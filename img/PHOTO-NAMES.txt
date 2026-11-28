@@ -1,0 +1,67 @@
+PRODUCT PHOTOS – put them in this img folder with exactly these names
+
+Tips: square photo of the front of the product (or the case), JPG, small (under 200 KB).
+Names must match exactly, all lowercase. A product without a photo shows a coloured tile with its name.
+
+
+COCA-COLA
+  cola-033.jpg   = Cola 0.33 can
+  cola-mini.jpg   = Cola mini 150/185
+  cola-025.jpg   = Cola 0.25 can
+  cola-glass.jpg   = Cola glass
+  cola-glass24.jpg   = Cola glass 24-pack
+  cola-1l.jpg   = Cola 1 L
+  colazero-033.jpg   = Cola Zero 0.33 can
+  colazero-mini.jpg   = Cola Zero mini 150/185
+  fanta-033.jpg   = Fanta 0.33 can
+  fanta-mini.jpg   = Fanta mini 150/185
+  fanta-1l.jpg   = Fanta 1 L
+  fanta-2l.jpg   = Fanta 2 L
+  sprite-033.jpg   = Sprite 0.33 can
+  sprite-mini.jpg   = Sprite mini 150/185
+  sprite-1l.jpg   = Sprite 1 L
+  sprite-2l.jpg   = Sprite 2 L
+
+PEPSI & CO
+  pepsi-033.jpg   = Pepsi 0.33 can
+  pepsi-mini.jpg   = Pepsi mini 150/185
+  pepsi-1l.jpg   = Pepsi 1 L
+  pepsi-2l.jpg   = Pepsi 2 L
+  pepsizero-mini.jpg   = Pepsi Zero mini 150/185
+  7up-033.jpg   = 7Up 0.33 can
+  7up-mini.jpg   = 7Up mini 150/185
+  dew-mini.jpg   = Mountain Dew mini 150/185
+  miranda-033.jpg   = Miranda 0.33 can
+  miranda-mini.jpg   = Miranda mini 150/185
+  royal-033.jpg   = Royal 0.33
+
+BIG BEAR
+  bb-cola-classic.jpg   = BB Cola Classic 0.25
+  bb-cola-arab.jpg   = BB Cola Arab (Финик) 0.25
+  bb-energy-025.jpg   = BB Energy Classic 0.25
+  bb-ginseng-025.jpg   = BB Energy Ginseng 0.25
+  bb-energy-045.jpg   = BB Energy Classic 0.45
+  bb-ginseng-045.jpg   = BB Energy Ginseng 0.45
+  bb-lemon.jpg   = BB Lemonade 0.33
+  bb-pomegranate.jpg   = BB Pomegranate 0.33
+  bb-cherry.jpg   = BB Sour Cherry 0.33
+  bb-lemonmint.jpg   = BB Lemon-Mint (Махита) 0.33
+  bb-strawberry.jpg   = BB Strawberry 0.33
+
+GLORY
+  glory-500.jpg   = Glory Energy 500 g
+  glory-250.jpg   = Glory Energy 250 g
+  mahita-glory-250.jpg   = Mahita Glory 250 g
+
+TOMATO PASTE
+  behdis-800.jpg   = Behdis 800 g
+  shadneh-800.jpg   = Shadneh 800 g
+  taimaz-800.jpg   = Taimaz 800 g
+  taimaz-400.jpg   = Taimaz 400 g
+
+RICE & OTHER
+  rice.jpg   = Rice bag
+  cumin.jpg   = Cumin (Зира) bag
+  tea.jpg   = Tea box
+  oil.jpg   = Oil box
+  mint.jpg   = Mint box

@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f5f58">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Shop Sales">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<title>Shop Sales</title>
+<style>
+  :root {
+    --accent: #0f5f58; --accent-2: #e6f2f1; --ink: #1c2421; --muted: #6b7672; --line: #e3e7e5;
+    --bg: #f5f6f4; --card: #fff; --warn: #b45309; --bad: #b42318; --good: #1f7a3f;
+    --safe-b: env(safe-area-inset-bottom, 0px);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif; }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  .app { max-width: 620px; margin: 0 auto; min-height: 100vh; padding-bottom: calc(96px + var(--safe-b)); }
+
+  header { position: sticky; top: 0; z-index: 20; background: var(--accent); color: #fff;
+    display: flex; align-items: center; gap: 8px; padding: 10px 12px; padding-top: calc(10px + env(safe-area-inset-top, 0px)); }
+  header h1 { font-size: 18px; margin: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hbtn { background: rgba(255,255,255,.14); border: 0; color: #fff; border-radius: 999px; padding: 7px 12px; font-size: 14px; }
+  .hbtn.badge { background: #fbbf24; color: #3b2a00; font-weight: 600; }
+  .hidden { display: none !important; }
+
+  .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 10px 12px 4px; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: none; border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 8px 14px; font-size: 15px; }
+  .tab.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .search { margin: 6px 12px 4px; display: block; width: calc(100% - 24px); padding: 10px 12px;
+    border: 1px solid var(--line); border-radius: 10px; background: var(--card); font-size: 16px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 10px 12px; }
+  @media (min-width: 480px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+  .tile { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 0 0 8px; text-align: center; overflow: hidden; display: flex; flex-direction: column; }
+  .tile:active { transform: scale(.97); }
+  .ph { aspect-ratio: 1 / 1; width: 100%; display: flex; align-items: center; justify-content: center;
+    background: #eef1ef; overflow: hidden; }
+  .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .ph .ini { color: #fff; font-weight: 700; font-size: 15px; padding: 6px; line-height: 1.15; word-break: break-word; }
+  .tile .nm { font-size: 13.5px; font-weight: 600; margin: 6px 6px 0; line-height: 1.2; }
+  .tile .sz { font-size: 12.5px; color: var(--muted); margin: 2px 6px 0; }
+  .tile .cnt { position: absolute; top: 6px; right: 6px; background: var(--accent); color: #fff; border-radius: 999px;
+    min-width: 26px; height: 26px; padding: 0 7px; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+  .empty { color: var(--muted); padding: 24px 16px; text-align: center; }
+
+  .cartbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; padding: 10px 12px calc(10px + var(--safe-b));
+    background: linear-gradient(to top, var(--bg) 70%, rgba(245,246,244,0)); }
+  .cartbar button { display: flex; width: 100%; max-width: 596px; margin: 0 auto; align-items: center; justify-content: space-between;
+    background: var(--accent); color: #fff; border: 0; border-radius: 14px; padding: 15px 18px; font-size: 17px; font-weight: 600;
+    box-shadow: 0 4px 14px rgba(15,95,88,.35); }
+
+  .page { padding: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+  .card h2 { font-size: 17px; margin: 0 0 10px; }
+  .line { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); width: 100%;
+    background: none; border-left: 0; border-right: 0; border-top: 0; text-align: left; }
+  .line:last-child { border-bottom: 0; }
+  .line .l-main { flex: 1; min-width: 0; }
+  .line .l-name { font-weight: 600; }
+  .line .l-sub { color: var(--muted); font-size: 14px; }
+  .line .l-sum { font-weight: 600; white-space: nowrap; }
+  label.f { display: block; font-size: 14px; color: var(--muted); margin: 10px 0 4px; }
+  input.in { width: 100%; padding: 11px 12px; border: 1px solid #cfd6d3; border-radius: 10px; background: #fff; font-size: 17px; }
+  input.in:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+  .tot { display: flex; justify-content: space-between; padding: 4px 0; }
+  .tot.big { font-size: 22px; font-weight: 700; padding-top: 10px; border-top: 1px solid var(--line); margin-top: 6px; }
+  .btn { display: block; width: 100%; border: 0; border-radius: 12px; padding: 15px; font-size: 17px; font-weight: 600; margin-top: 10px; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.ghost { background: var(--accent-2); color: var(--accent); }
+  .btn.danger { background: #fdecea; color: var(--bad); }
+  .btn:disabled { opacity: .5; }
+  .row2 { display: flex; gap: 10px; }
+  .row2 > * { flex: 1; }
+  .msg { padding: 10px 12px; border-radius: 10px; margin: 8px 0; font-size: 15px; }
+  .msg.warn { background: #fff7e6; color: #7a4a00; }
+  .msg.bad { background: #fdecea; color: var(--bad); }
+  .msg.good { background: #e8f5ec; color: var(--good); }
+
+  .overlay { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.4); display: flex; align-items: flex-end; justify-content: center; }
+  .sheet { background: #fff; width: 100%; max-width: 620px; border-radius: 18px 18px 0 0; padding: 14px 16px calc(16px + var(--safe-b));
+    max-height: 92vh; overflow-y: auto; animation: up .18s ease-out; }
+  @keyframes up { from { transform: translateY(40px); opacity: .6; } to { transform: none; opacity: 1; } }
+  .sh-head { display: flex; gap: 12px; align-items: center; margin-bottom: 4px; }
+  .sh-head .ph { width: 64px; height: 64px; flex: none; border-radius: 10px; aspect-ratio: auto; }
+  .sh-title { font-size: 19px; font-weight: 700; }
+  .sh-sub { color: var(--muted); font-size: 14px; }
+  .x { margin-left: auto; background: #eef1ef; border: 0; border-radius: 999px; width: 36px; height: 36px; font-size: 20px; flex: none; }
+  .stepper { display: flex; align-items: stretch; gap: 8px; }
+  .stepper button { width: 56px; border: 0; border-radius: 12px; background: var(--accent-2); color: var(--accent); font-size: 26px; font-weight: 700; }
+  .stepper input { text-align: center; font-size: 24px; font-weight: 700; flex: 1; min-width: 0; }
+  .chips { display: flex; gap: 8px; margin-top: 8px; }
+  .chips button { flex: 1; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 9px 0; font-size: 15px; }
+  .linesum { margin-top: 14px; padding: 12px; background: var(--accent-2); border-radius: 12px; display: flex; justify-content: space-between; align-items: baseline; }
+  .linesum .how { color: var(--muted); font-size: 14px; }
+  .linesum .val { font-size: 22px; font-weight: 700; color: var(--accent); }
+  .hint { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
+  .done { text-align: center; padding: 28px 16px 8px; }
+  .done .big { font-size: 54px; line-height: 1; }
+  .done h2 { margin: 10px 0 4px; font-size: 24px; }
+
+  .inv { background: #fff; border: 1px solid #b9d3e8; border-radius: 6px; padding: 14px; }
+  .inv .ih { display: flex; justify-content: space-between; font-weight: 700; color: #1d4f7a; font-size: 18px; border-bottom: 2px solid #b9d3e8; padding-bottom: 8px; }
+  .inv table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+  .inv th { text-align: left; color: #1d4f7a; font-weight: 600; border-bottom: 1px solid #b9d3e8; padding: 5px 3px; }
+  .inv td { border-bottom: 1px solid #e6eef5; padding: 6px 3px; vertical-align: top; }
+  .inv td.n, .inv th.n { text-align: right; white-space: nowrap; }
+  .inv .meta { font-size: 14px; color: #33536d; margin-top: 6px; }
+  .status { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 600; }
+  .status.sent { background: #e8f5ec; color: var(--good); }
+  .status.pending { background: #fff3d6; color: #7a4a00; }
+  .status.cancelled { background: #f1f1f1; color: #777; text-decoration: line-through; }
+  .sale-row { display: flex; gap: 10px; align-items: center; width: 100%; background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 12px; margin-bottom: 8px; text-align: left; }
+  .sale-row .s-main { flex: 1; min-width: 0; }
+  .sale-row .s-top { font-weight: 600; }
+  .sale-row .s-sub { color: var(--muted); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sellers { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .sellers button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 8px 14px; }
+  .sellers button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .toast { position: fixed; left: 50%; top: calc(64px + env(safe-area-inset-top, 0px)); transform: translateX(-50%); z-index: 60;
+    background: #1c2421; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 15px; box-shadow: 0 4px 14px rgba(0,0,0,.25); max-width: 90vw; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1 id="title">New sale</h1>
+    <button class="hbtn badge hidden" id="pendingBtn" type="button"></button>
+    <button class="hbtn" id="sellerBtn" type="button"></button>
+    <button class="hbtn" id="historyBtn" type="button" aria-label="Sales history">History</button>
+  </header>
+
+  <!-- Pick products -->
+  <section id="v-sale">
+    <div class="tabs" id="tabs"></div>
+    <input class="search" id="search" type="search" placeholder="Search product…" autocomplete="off">
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- Review & send -->
+  <section id="v-review" class="page hidden">
+    <div class="card">
+      <h2>This sale</h2>
+      <div id="lines"></div>
+      <button class="btn ghost" id="addMore" type="button">+ Add another product</button>
+    </div>
+    <div class="card">
+      <label class="f" for="customer">Customer (optional)</label>
+      <input class="in" id="customer" list="customerList" autocomplete="off" placeholder="Name or shop code, e.g. Биг 17-050">
+      <datalist id="customerList"></datalist>
+      <div class="row2">
+        <div><label class="f" for="discount">Discount / offer (₽)</label>
+          <input class="in" id="discount" inputmode="decimal" placeholder="0"></div>
+        <div><label class="f" for="note">Note</label>
+          <input class="in" id="note" autocomplete="off" placeholder="optional"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="tot"><span>Products</span><span id="subTotal"></span></div>
+      <div class="tot" id="discRow"><span>Discount</span><span id="discTotal"></span></div>
+      <div class="tot big"><span>Total</span><span id="grandTotal"></span></div>
+      <button class="btn primary" id="sendBtn" type="button">Send sale</button>
+      <button class="btn danger" id="clearBtn" type="button">Clear this sale</button>
+    </div>
+  </section>
+
+  <!-- After sending -->
+  <section id="v-done" class="page hidden">
+    <div class="done">
+      <div class="big" id="doneIcon">✓</div>
+      <h2 id="doneTitle"></h2>
+      <div id="doneText" class="hint" style="font-size:16px"></div>
+    </div>
+    <button class="btn primary" id="newSaleBtn" type="button">New sale</button>
+    <button class="btn ghost" id="showInvBtn" type="button">Show invoice (for the customer)</button>
+  </section>
+
+  <!-- History -->
+  <section id="v-history" class="page hidden">
+    <div id="pendingBox"></div>
+    <div id="historyList"></div>
+  </section>
+
+  <!-- One invoice -->
+  <section id="v-invoice" class="page hidden">
+    <div id="invBox"></div>
+    <div class="row2">
+      <button class="btn ghost" id="shareBtn" type="button">Share / copy</button>
+      <button class="btn ghost" id="invBackBtn" type="button">Back</button>
+    </div>
+    <button class="btn danger" id="cancelSaleBtn" type="button">Cancel this sale</button>
+  </section>
+
+  <!-- Setup / settings -->
+  <section id="v-setup" class="page hidden">
+    <div class="card">
+      <h2 id="setupTitle">Welcome</h2>
+      <div class="hint" id="setupHint">Do this once on this phone.</div>
+      <div id="apiBox">
+        <label class="f" for="apiUrl">Google Sheet link (web app)</label>
+        <input class="in" id="apiUrl" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec">
+      </div>
+      <label class="f" for="shopCode">1. Shop code</label>
+      <input class="in" id="shopCode" inputmode="numeric" autocomplete="off" placeholder="Ask the accountant">
+      <label class="f" for="sellerName">2. Who are you?</label>
+      <div class="sellers" id="sellerChoices"></div>
+      <input class="in" id="sellerName" autocomplete="off" placeholder="Tap your name above, or type it" style="margin-top:8px">
+      <div id="setupMsg"></div>
+      <button class="btn primary" id="setupSave" type="button">Start</button>
+      <button class="btn ghost hidden" id="refreshProducts" type="button">Update product list now</button>
+      <button class="btn ghost hidden" id="setupBack" type="button">Back</button>
+      <div class="hint" style="margin-top:12px" id="versionInfo"></div>
+    </div>
+  </section>
+</div>
+
+<div class="cartbar hidden" id="cartbar"><button type="button" id="cartBtn"><span id="cartCount"></span><span id="cartSum"></span></button></div>
+
+<div class="overlay hidden" id="overlay">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sh-head">
+      <div class="ph" id="shPh"></div>
+      <div><div class="sh-title" id="shTitle"></div><div class="sh-sub" id="shSub"></div></div>
+      <button class="x" id="shClose" type="button" aria-label="Close">×</button>
+    </div>
+    <label class="f" for="qty" id="qtyLabel">Cases</label>
+    <div class="stepper">
+      <button type="button" id="qMinus" aria-label="Less">−</button>
+      <input class="in" id="qty" inputmode="decimal" autocomplete="off">
+      <button type="button" id="qPlus" aria-label="More">+</button>
+    </div>
+    <div class="chips"><button type="button" data-add="1">+1</button><button type="button" data-add="5">+5</button><button type="button" data-add="10">+10</button><button type="button" data-add="50">+50</button></div>
+    <div class="row2">
+      <div><label class="f" for="price" id="priceLabel">Price</label><input class="in" id="price" inputmode="decimal" autocomplete="off">
+        <div class="hint" id="priceHint"></div></div>
+      <div><label class="f" for="per" id="perLabel">Per case</label><input class="in" id="per" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <label class="f" for="variant">Flavour / note (optional)</label>
+    <input class="in" id="variant" autocomplete="off" placeholder="e.g. apple, lemon, 5 kg packs">
+    <div class="linesum"><span class="how" id="lsHow"></span><span class="val" id="lsVal"></span></div>
+    <div id="shErr"></div>
+    <button class="btn primary" id="shSave" type="button">Add to sale</button>
+    <button class="btn danger hidden" id="shRemove" type="button">Remove from sale</button>
+  </div>
+</div>
+
+<script>
+/* ======================================================================
+   SETTINGS – paste your Google web-app link between the quotes below.
+   ====================================================================== */
+const CONFIG = {
+  API_URL: 'https://script.google.com/macros/s/AKfycbwGbkhFcwYDjyyqD1D7PsGA3badrdhPVm7x6hX5V3GT7aEBp1FKZxxU_WgSYh24VOsaTg/exec'
+};
+const APP_VERSION = '1.0';
+
+/* Built-in product list (used until the phone downloads the list from the Google Sheet). */
+const FALLBACK_PRODUCTS = [
+ {
+  "id": "cola-033",
+  "group": "Coca-Cola",
+  "name": "Cola",
+  "size": "0.33 can",
+  "stock": "Cola 0.33 (Кола)",
+  "per": 24,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": 980,
+  "photo": "img/cola-033.jpg"
+ },
+ {
+  "id": "cola-mini",
+  "group": "Coca-Cola",
+  "name": "Cola",
+  "size": "mini 150/185",
+  "stock": "Cola mini (Кола)",
+  "per": 30,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": 630,
+  "photo": "img/cola-mini.jpg"
+ },
+ {
+  "id": "cola-025",
+  "group": "Coca-Cola",
+  "name": "Cola",
+  "size": "0.25 can",
+  "stock": "Cola 0.25",
+  "per": 24,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": null,
+  "photo": "img/cola-025.jpg"
+ },
+ {
+  "id": "cola-glass",
+  "group": "Coca-Cola",
+  "name": "Cola",
+  "size": "glass",
+  "stock": "Cola glass (Кола стекло)",
+  "per": 15,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": 600,
+  "photo": "img/cola-glass.jpg"
+ },
+ {
+  "id": "cola-glass24",
+  "group": "Coca-Cola",
+  "name": "Cola",
+  "size": "glass 24-pack",
+  "stock": "Cola glass 24-pack (Кола-Стек)",
+  "per": 24,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": 1100,
+  "photo": "img/cola-glass24.jpg"
+ },
+ {
+  "id": "cola-1l",
+  "group": "Coca-Cola",
+  "name": "Cola",
+  "size": "1 L",
+  "stock": "Cola 1 L (Кола 1 L)",
+  "per": 12,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": 570,
+  "photo": "img/cola-1l.jpg"
+ },
+ {
+  "id": "colazero-033",
+  "group": "Coca-Cola",
+  "name": "Cola Zero",
+  "size": "0.33 can",
+  "stock": "Cola Zero 0.33 (Кола Зиро)",
+  "per": 24,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": 1050,
+  "photo": "img/colazero-033.jpg"
+ },
+ {
+  "id": "colazero-mini",
+  "group": "Coca-Cola",
+  "name": "Cola Zero",
+  "size": "mini 150/185",
+  "stock": "Cola Zero mini (Кола Зиро)",
+  "per": 30,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": 600,
+  "photo": "img/colazero-mini.jpg"
+ },
+ {
+  "id": "fanta-033",
+  "group": "Coca-Cola",
+  "name": "Fanta",
+  "size": "0.33 can",
+  "stock": "Fanta 0.33 (Фанта)",
+  "per": 24,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": 1150,
+  "photo": "img/fanta-033.jpg"
+ },
+ {
+  "id": "fanta-mini",
+  "group": "Coca-Cola",
+  "name": "Fanta",
+  "size": "mini 150/185",
+  "stock": "Fanta mini (Фанта)",
+  "per": 30,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": 600,
+  "photo": "img/fanta-mini.jpg"
+ },
+ {
+  "id": "fanta-1l",
+  "group": "Coca-Cola",
+  "name": "Fanta",
+  "size": "1 L",
+  "stock": "Fanta 1 L (Фанта 1Л)",
+  "per": 12,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": 550,
+  "photo": "img/fanta-1l.jpg"
+ },
+ {
+  "id": "fanta-2l",
+  "group": "Coca-Cola",
+  "name": "Fanta",
+  "size": "2 L",
+  "stock": "Fanta 2 L",
+  "per": 6,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": null,
+  "photo": "img/fanta-2l.jpg"
+ },
+ {
+  "id": "sprite-033",
+  "group": "Coca-Cola",
+  "name": "Sprite",
+  "size": "0.33 can",
+  "stock": "Sprite 0.33 (Спрайт)",
+  "per": 24,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": 1000,
+  "photo": "img/sprite-033.jpg"
+ },
+ {
+  "id": "sprite-mini",
+  "group": "Coca-Cola",
+  "name": "Sprite",
+  "size": "mini 150/185",
+  "stock": "Sprite mini (Спрайт)",
+  "per": 30,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": 600,
+  "photo": "img/sprite-mini.jpg"
+ },
+ {
+  "id": "sprite-1l",
+  "group": "Coca-Cola",
+  "name": "Sprite",
+  "size": "1 L",
+  "stock": "Sprite 1 L",
+  "per": 12,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": 600,
+  "photo": "img/sprite-1l.jpg"
+ },
+ {
+  "id": "sprite-2l",
+  "group": "Coca-Cola",
+  "name": "Sprite",
+  "size": "2 L",
+  "stock": "Sprite 2 L",
+  "per": 6,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": null,
+  "photo": "img/sprite-2l.jpg"
+ },
+ {
+  "id": "pepsi-033",
+  "group": "Pepsi & co",
+  "name": "Pepsi",
+  "size": "0.33 can",
+  "stock": "Pepsi 0.33 (Пипси)",
+  "per": 24,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": 1000,
+  "photo": "img/pepsi-033.jpg"
+ },
+ {
+  "id": "pepsi-mini",
+  "group": "Pepsi & co",
+  "name": "Pepsi",
+  "size": "mini 150/185",
+  "stock": "Pepsi mini (Пипси)",
+  "per": 30,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": 600,
+  "photo": "img/pepsi-mini.jpg"
+ },
+ {
+  "id": "pepsi-1l",
+  "group": "Pepsi & co",
+  "name": "Pepsi",
+  "size": "1 L",
+  "stock": "Pepsi 1 L (Пипси 1 L)",
+  "per": 12,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": 550,
+  "photo": "img/pepsi-1l.jpg"
+ },
+ {
+  "id": "pepsi-2l",
+  "group": "Pepsi & co",
+  "name": "Pepsi",
+  "size": "2 L",
+  "stock": "Pepsi 2 L",
+  "per": 6,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": null,
+  "photo": "img/pepsi-2l.jpg"
+ },
+ {
+  "id": "pepsizero-mini",
+  "group": "Pepsi & co",
+  "name": "Pepsi Zero",
+  "size": "mini 150/185",
+  "stock": "Pepsi Zero mini (Пипси Зиро)",
+  "per": 30,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": 600,
+  "photo": "img/pepsizero-mini.jpg"
+ },
+ {
+  "id": "7up-033",
+  "group": "Pepsi & co",
+  "name": "7Up",
+  "size": "0.33 can",
+  "stock": "7Up 0.33 (Тап)",
+  "per": 24,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": 900,
+  "photo": "img/7up-033.jpg"
+ },
+ {
+  "id": "7up-mini",
+  "group": "Pepsi & co",
+  "name": "7Up",
+  "size": "mini 150/185",
+  "stock": "7Up mini (Тап)",
+  "per": 30,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": 600,
+  "photo": "img/7up-mini.jpg"
+ },
+ {
+  "id": "dew-mini",
+  "group": "Pepsi & co",
+  "name": "Mountain Dew",
+  "size": "mini 150/185",
+  "stock": "Dew mini (M. Dew)",
+  "per": 30,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": 600,
+  "photo": "img/dew-mini.jpg"
+ },
+ {
+  "id": "miranda-033",
+  "group": "Pepsi & co",
+  "name": "Miranda",
+  "size": "0.33 can",
+  "stock": "Miranda 0.33 (Миранда)",
+  "per": 24,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": 800,
+  "photo": "img/miranda-033.jpg"
+ },
+ {
+  "id": "miranda-mini",
+  "group": "Pepsi & co",
+  "name": "Miranda",
+  "size": "mini 150/185",
+  "stock": "Miranda mini (Миранда)",
+  "per": 30,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": 600,
+  "photo": "img/miranda-mini.jpg"
+ },
+ {
+  "id": "royal-033",
+  "group": "Pepsi & co",
+  "name": "Royal",
+  "size": "0.33",
+  "stock": "Royal 0.33",
+  "per": 24,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": 700,
+  "photo": "img/royal-033.jpg"
+ },
+ {
+  "id": "bb-cola-classic",
+  "group": "Big Bear",
+  "name": "BB Cola Classic",
+  "size": "0.25",
+  "stock": "Cola Classic 0.25 (Bigbear Кола)",
+  "per": 24,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": 870,
+  "photo": "img/bb-cola-classic.jpg"
+ },
+ {
+  "id": "bb-cola-arab",
+  "group": "Big Bear",
+  "name": "BB Cola Arab (Финик)",
+  "size": "0.25",
+  "stock": "Cola Arab 0.25 (Кола Финик)",
+  "per": 24,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": 1230,
+  "photo": "img/bb-cola-arab.jpg"
+ },
+ {
+  "id": "bb-energy-025",
+  "group": "Big Bear",
+  "name": "BB Energy Classic",
+  "size": "0.25",
+  "stock": "Energy 0.25 (Энергит)",
+  "per": 24,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": 1000,
+  "photo": "img/bb-energy-025.jpg"
+ },
+ {
+  "id": "bb-ginseng-025",
+  "group": "Big Bear",
+  "name": "BB Energy Ginseng",
+  "size": "0.25",
+  "stock": "Energy 0.25 (Энергит)",
+  "per": 24,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": 1000,
+  "photo": "img/bb-ginseng-025.jpg"
+ },
+ {
+  "id": "bb-energy-045",
+  "group": "Big Bear",
+  "name": "BB Energy Classic",
+  "size": "0.45",
+  "stock": "Energy 0.45 (Энергит)",
+  "per": 12,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": null,
+  "photo": "img/bb-energy-045.jpg"
+ },
+ {
+  "id": "bb-ginseng-045",
+  "group": "Big Bear",
+  "name": "BB Energy Ginseng",
+  "size": "0.45",
+  "stock": "Energy 0.45 (Энергит)",
+  "per": 12,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": null,
+  "photo": "img/bb-ginseng-045.jpg"
+ },
+ {
+  "id": "bb-lemon",
+  "group": "Big Bear",
+  "name": "BB Lemonade",
+  "size": "0.33",
+  "stock": "Lemonade 0.33 (Bigbear-Лимон)",
+  "per": 12,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": 450,
+  "photo": "img/bb-lemon.jpg"
+ },
+ {
+  "id": "bb-pomegranate",
+  "group": "Big Bear",
+  "name": "BB Pomegranate",
+  "size": "0.33",
+  "stock": "Pomegranate Drink 0.33 (Bigbear-Гранат)",
+  "per": 12,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": 450,
+  "photo": "img/bb-pomegranate.jpg"
+ },
+ {
+  "id": "bb-cherry",
+  "group": "Big Bear",
+  "name": "BB Sour Cherry",
+  "size": "0.33",
+  "stock": "Sour Cherry Drink 0.33 (Bigbear-Чирш)",
+  "per": 12,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": 450,
+  "photo": "img/bb-cherry.jpg"
+ },
+ {
+  "id": "bb-lemonmint",
+  "group": "Big Bear",
+  "name": "BB Lemon-Mint (Махита)",
+  "size": "0.33",
+  "stock": "Lemon-Mint Drink 0.33 (Махита)",
+  "per": 12,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": 450,
+  "photo": "img/bb-lemonmint.jpg"
+ },
+ {
+  "id": "bb-strawberry",
+  "group": "Big Bear",
+  "name": "BB Strawberry",
+  "size": "0.33",
+  "stock": "Strawberry Drink 0.33 (Bigbear-Клубник)",
+  "per": 12,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": 450,
+  "photo": "img/bb-strawberry.jpg"
+ },
+ {
+  "id": "glory-500",
+  "group": "Glory",
+  "name": "Glory Energy",
+  "size": "500 g",
+  "stock": "Glory Energy 500 g",
+  "per": 24,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": null,
+  "photo": "img/glory-500.jpg"
+ },
+ {
+  "id": "glory-250",
+  "group": "Glory",
+  "name": "Glory Energy",
+  "size": "250 g",
+  "stock": "Glory Energy 250 g",
+  "per": 24,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": null,
+  "photo": "img/glory-250.jpg"
+ },
+ {
+  "id": "mahita-glory-250",
+  "group": "Glory",
+  "name": "Mahita Glory",
+  "size": "250 g",
+  "stock": "Mahita Glory 250 g",
+  "per": 24,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "case",
+  "price": null,
+  "photo": "img/mahita-glory-250.jpg"
+ },
+ {
+  "id": "behdis-800",
+  "group": "Tomato paste",
+  "name": "Behdis",
+  "size": "800 g",
+  "stock": "Behdis 800 g",
+  "per": 12,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "each",
+  "price": 110,
+  "photo": "img/behdis-800.jpg"
+ },
+ {
+  "id": "shadneh-800",
+  "group": "Tomato paste",
+  "name": "Shadneh",
+  "size": "800 g",
+  "stock": "Shadneh 800 g (Shadna)",
+  "per": 12,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "each",
+  "price": 105,
+  "photo": "img/shadneh-800.jpg"
+ },
+ {
+  "id": "taimaz-800",
+  "group": "Tomato paste",
+  "name": "Taimaz",
+  "size": "800 g",
+  "stock": "Taimaz 800 g",
+  "per": 12,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "each",
+  "price": 125,
+  "photo": "img/taimaz-800.jpg"
+ },
+ {
+  "id": "taimaz-400",
+  "group": "Tomato paste",
+  "name": "Taimaz",
+  "size": "400 g",
+  "stock": "Taimaz 400 g",
+  "per": 12,
+  "qtyUnit": "case",
+  "innerUnit": "pc",
+  "basis": "each",
+  "price": 75,
+  "photo": "img/taimaz-400.jpg"
+ },
+ {
+  "id": "rice",
+  "group": "Rice & other",
+  "name": "Rice",
+  "size": "bag",
+  "stock": "Rice",
+  "per": 20,
+  "qtyUnit": "bag",
+  "innerUnit": "kg",
+  "basis": "each",
+  "price": 180,
+  "photo": "img/rice.jpg"
+ },
+ {
+  "id": "cumin",
+  "group": "Rice & other",
+  "name": "Cumin (Зира)",
+  "size": "bag",
+  "stock": "Cumin",
+  "per": 25,
+  "qtyUnit": "bag",
+  "innerUnit": "kg",
+  "basis": "each",
+  "price": 280,
+  "photo": "img/cumin.jpg"
+ },
+ {
+  "id": "tea",
+  "group": "Rice & other",
+  "name": "Tea",
+  "size": "box",
+  "stock": "Tea",
+  "per": 20,
+  "qtyUnit": "box",
+  "innerUnit": "kg",
+  "basis": "each",
+  "price": 190,
+  "photo": "img/tea.jpg"
+ },
+ {
+  "id": "oil",
+  "group": "Rice & other",
+  "name": "Oil",
+  "size": "box",
+  "stock": "Oil",
+  "per": 1,
+  "qtyUnit": "box",
+  "innerUnit": "bottle",
+  "basis": "each",
+  "price": 550,
+  "photo": "img/oil.jpg"
+ },
+ {
+  "id": "mint",
+  "group": "Rice & other",
+  "name": "Mint",
+  "size": "box",
+  "stock": "Mint",
+  "per": 4,
+  "qtyUnit": "box",
+  "innerUnit": "pack",
+  "basis": "each",
+  "price": 400,
+  "photo": "img/mint.jpg"
+ }
+];
+
+const GROUP_COLORS = { 'Coca-Cola': '#b71c1c', 'Pepsi & co': '#1554a3', 'Big Bear': '#5d4037', 'Glory': '#8a5a00',
+  'Tomato paste': '#c2410c', 'Rice & other': '#4d7c0f' };
+
+/* ---------- storage ---------- */
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem('ss_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('ss_' + k, JSON.stringify(v)); } catch (e) { toast('Phone storage is full – could not save'); } }
+};
+let settings = LS.get('settings', { seller: '', code: '', api: '' });
+let products = LS.get('products', null) || FALLBACK_PRODUCTS;
+let sellers = LS.get('sellers', []);
+let cart = LS.get('cart', { lines: [], customer: '', discount: '', note: '' });
+let sales = LS.get('sales', []);            // newest first; status: pending | sent | cancelled
+let group = 'All', query = '', editing = null, current = null, viewStack = [];
+
+const $ = id => document.getElementById(id);
+const apiUrl = () => (settings.api || CONFIG.API_URL || '').trim();
+const saveCart = () => LS.set('cart', cart);
+const saveSales = () => { if (sales.length > 300) sales = sales.filter((s, i) => i < 300 || s.status === 'pending'); LS.set('sales', sales); };
+
+/* ---------- small helpers ---------- */
+function el(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  if (attrs) for (const k in attrs) {
+    if (k === 'class') n.className = attrs[k];
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), attrs[k]);
+    else n.setAttribute(k, attrs[k]);
+  }
+  for (const c of kids) if (c !== null && c !== undefined) n.append(c instanceof Node ? c : String(c));
+  return n;
+}
+function num(v) { const n = parseFloat(String(v === null || v === undefined ? '' : v).replace(/\s/g, '').replace(',', '.')); return isFinite(n) ? n : 0; }
+function r2(n) { return Math.round(n * 100) / 100; }
+function money(n) { return r2(n).toLocaleString('ru-RU', { maximumFractionDigits: 2 }) + ' ₽'; }
+function plain(n) { return r2(n).toLocaleString('ru-RU', { maximumFractionDigits: 2 }); }
+function uid() { try { return crypto.randomUUID(); } catch (e) { return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10); } }
+function lineSum(l) { return r2(l.basis === 'each' ? num(l.qty) * num(l.per) * num(l.price) : num(l.qty) * num(l.price)); }
+function cartTotal() { return r2(cart.lines.reduce((a, l) => a + lineSum(l), 0)); }
+function saleTotal(s) { return r2(s.lines.reduce((a, l) => a + lineSum(l), 0) - Math.abs(num(s.discount))); }
+function plural(u, n) { if (n === 1) return u; if (u === 'box') return 'boxes'; if (u === 'kg') return 'kg'; return u + 's'; }
+function perLabel(p) { return p.innerUnit + ' per ' + p.qtyUnit; }
+function priceLabel(p) { return 'Price per ' + (p.basis === 'each' ? p.innerUnit : p.qtyUnit); }
+function dt(iso) { const d = new Date(iso); return d.toLocaleDateString('ru-RU') + ' ' + d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }); }
+let toastTimer;
+function toast(t) {
+  let n = document.querySelector('.toast'); if (!n) { n = el('div', { class: 'toast' }); document.body.append(n); }
+  n.textContent = t; n.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer = setTimeout(() => n.classList.add('hidden'), 2600);
+}
+
+const missingPhotos = new Set();   // photos not uploaded yet – don't ask for them again
+function photoBox(p, box) {
+  box.textContent = '';
+  const ini = () => { box.textContent = ''; box.style.background = GROUP_COLORS[p.group] || '#56635e';
+    box.append(el('div', { class: 'ini' }, p.name, el('br'), p.size)); };
+  const src = p.photo || ('img/' + p.id + '.jpg');
+  if (!/^(img\/|https:\/\/)/.test(src) || missingPhotos.has(src)) { ini(); return box; }
+  const img = el('img', { alt: '', loading: 'lazy' });
+  img.addEventListener('error', () => { missingPhotos.add(src); ini(); }, { once: true });
+  img.src = src; box.style.background = ''; box.append(img);
+  return box;
+}
+
+/* ---------- views ---------- */
+const VIEWS = ['v-sale', 'v-review', 'v-done', 'v-history', 'v-invoice', 'v-setup'];
+const TITLES = { 'v-sale': 'New sale', 'v-review': 'Check & send', 'v-done': 'Sale', 'v-history': 'My sales', 'v-invoice': 'Invoice', 'v-setup': 'Settings' };
+let view = 'v-sale';
+function show(v, push) {
+  if (push && view !== v) viewStack.push(view);
+  view = v;
+  VIEWS.forEach(id => $(id).classList.toggle('hidden', id !== v));
+  $('title').textContent = v === 'v-setup' && !settings.seller ? 'Welcome' : TITLES[v];
+  if (v === 'v-sale') renderGrid();
+  if (v === 'v-review') renderReview();
+  if (v === 'v-history') renderHistory();
+  renderChrome();
+  window.scrollTo(0, 0);
+}
+function back() { show(viewStack.pop() || 'v-sale'); }
+
+function renderChrome() {
+  const n = cart.lines.length;
+  $('cartbar').classList.toggle('hidden', !(n && view === 'v-sale'));
+  $('cartCount').textContent = n + (n === 1 ? ' product' : ' products') + ' · Check & send';
+  $('cartSum').textContent = money(cartTotal());
+  $('sellerBtn').textContent = settings.seller ? '👤 ' + settings.seller : 'Set up';
+  const pend = sales.filter(s => s.status === 'pending').length;
+  $('pendingBtn').classList.toggle('hidden', !pend);
+  $('pendingBtn').textContent = '⏳ ' + pend + ' not sent';
+  $('historyBtn').classList.toggle('hidden', view === 'v-history');
+}
+
+/* ---------- product grid ---------- */
+function groups() { const g = []; products.forEach(p => { if (!g.includes(p.group)) g.push(p.group); }); return g; }
+function renderGrid() {
+  const tabs = $('tabs'); tabs.textContent = '';
+  ['All', ...groups()].forEach(g => tabs.append(el('button', { type: 'button', class: 'tab' + (g === group ? ' on' : ''),
+    onclick: () => { group = g; renderGrid(); } }, g)));
+  const grid = $('grid'); grid.textContent = '';
+  const q = query.trim().toLowerCase();
+  const list = products.filter(p => (group === 'All' || p.group === group) &&
+    (!q || (p.name + ' ' + p.size + ' ' + p.stock + ' ' + p.group).toLowerCase().includes(q)));
+  if (!list.length) { grid.append(el('div', { class: 'empty', style: 'grid-column:1/-1' }, 'No product found.')); return; }
+  list.forEach(p => {
+    const inCart = cart.lines.filter(l => l.pid === p.id).reduce((a, l) => a + num(l.qty), 0);
+    const tile = el('button', { type: 'button', class: 'tile', onclick: () => openSheet(p, null) },
+      photoBox(p, el('div', { class: 'ph' })),
+      el('div', { class: 'nm' }, p.name),
+      el('div', { class: 'sz' }, p.size + ' · ' + p.per + ' ' + p.innerUnit));
+    if (inCart) tile.append(el('div', { class: 'cnt' }, plain(inCart)));
+    grid.append(tile);
+  });
+}
+
+/* ---------- add / edit one product ---------- */
+function openSheet(p, lineIndex) {
+  editing = lineIndex;
+  const l = lineIndex === null ? null : cart.lines[lineIndex];
+  current = p;
+  photoBox(p, $('shPh'));
+  $('shTitle').textContent = p.name;
+  $('shSub').textContent = p.size + ' · ' + p.group;
+  $('qtyLabel').textContent = 'How many ' + plural(p.qtyUnit, 2) + '?';
+  $('perLabel').textContent = perLabel(p);
+  $('priceLabel').textContent = priceLabel(p);
+  $('qty').value = l ? l.qty : '';
+  $('per').value = l ? l.per : p.per;
+  $('price').value = l ? l.price : (p.price === null || p.price === undefined ? '' : p.price);
+  $('variant').value = l ? (l.variant || '') : '';
+  $('priceHint').textContent = (p.price ? 'usual: ' + plain(p.price) : 'no usual price – type it');
+  $('shSave').textContent = l ? 'Save changes' : 'Add to sale';
+  $('shRemove').classList.toggle('hidden', !l);
+  $('shErr').textContent = '';
+  updateLineSum();
+  $('overlay').classList.remove('hidden');
+  setTimeout(() => { $('qty').focus(); $('qty').select(); }, 60);
+}
+function closeSheet() { $('overlay').classList.add('hidden'); current = null; editing = null; document.activeElement && document.activeElement.blur(); }
+function sheetLine() {
+  const p = current;
+  return { pid: p.id, name: p.name, size: p.size, stock: p.stock, group: p.group, basis: p.basis,
+    qtyUnit: p.qtyUnit, innerUnit: p.innerUnit, qty: num($('qty').value), per: num($('per').value),
+    price: num($('price').value), variant: $('variant').value.trim() };
+}
+function updateLineSum() {
+  if (!current) return;
+  const l = sheetLine();
+  $('lsHow').textContent = l.basis === 'each'
+    ? plain(l.qty) + ' × ' + plain(l.per) + ' ' + l.innerUnit + ' × ' + plain(l.price)
+    : plain(l.qty) + ' ' + plural(l.qtyUnit, l.qty) + ' × ' + plain(l.price);
+  $('lsVal').textContent = money(lineSum(l));
+}
+function saveLine() {
+  const l = sheetLine();
+  const err = !(l.qty > 0) ? 'Type how many ' + plural(l.qtyUnit, 2) + '.' : !(l.price > 0) ? 'Type the price.' : !(l.per > 0) ? 'Type ' + perLabel(current) + '.' : '';
+  if (err) { $('shErr').textContent = ''; $('shErr').append(el('div', { class: 'msg bad' }, err)); return; }
+  if (editing === null) cart.lines.push(l); else cart.lines[editing] = l;
+  saveCart(); closeSheet();
+  toast(editing === null ? 'Added: ' + l.name + ' ' + l.size : 'Saved');
+  if (view === 'v-review') renderReview(); else renderGrid();
+  renderChrome();
+}
+
+/* ---------- review ---------- */
+function renderReview() {
+  const box = $('lines'); box.textContent = '';
+  if (!cart.lines.length) box.append(el('div', { class: 'empty' }, 'No products yet.'));
+  cart.lines.forEach((l, i) => {
+    const how = l.basis === 'each'
+      ? plain(l.qty) + ' ' + plural(l.qtyUnit, l.qty) + ' × ' + plain(l.per) + ' ' + l.innerUnit + ' × ' + plain(l.price)
+      : plain(l.qty) + ' ' + plural(l.qtyUnit, l.qty) + ' × ' + plain(l.price);
+    box.append(el('button', { type: 'button', class: 'line', onclick: () => {
+        const p = products.find(x => x.id === l.pid) || Object.assign({ id: l.pid, photo: '', price: l.price, per: l.per }, l); openSheet(p, i); } },
+      el('div', { class: 'l-main' }, el('div', { class: 'l-name' }, l.name + ' ' + l.size + (l.variant ? ' – ' + l.variant : '')),
+        el('div', { class: 'l-sub' }, how)),
+      el('div', { class: 'l-sum' }, money(lineSum(l)))));
+  });
+  $('customer').value = cart.customer || '';
+  $('discount').value = cart.discount || '';
+  $('note').value = cart.note || '';
+  const dl = $('customerList'); dl.textContent = '';
+  [...new Set(sales.map(s => s.customer).filter(Boolean))].slice(0, 50).forEach(c => dl.append(el('option', { value: c })));
+  updateTotals();
+}
+function updateTotals() {
+  const sub = cartTotal(), d = Math.abs(num(cart.discount));
+  $('subTotal').textContent = money(sub);
+  $('discRow').classList.toggle('hidden', !d);
+  $('discTotal').textContent = '− ' + money(d);
+  $('grandTotal').textContent = money(sub - d);
+  $('sendBtn').disabled = !cart.lines.length;
+}
+
+/* ---------- sending ---------- */
+function sendSale() {
+  if (!cart.lines.length) return;
+  if (!settings.seller) { openSetup(); return; }
+  const sale = { id: uid(), createdAt: new Date().toISOString(), seller: settings.seller,
+    customer: (cart.customer || '').trim(), discount: Math.abs(num(cart.discount)), note: (cart.note || '').trim(),
+    lines: cart.lines.map(l => Object.assign({}, l)), status: 'pending', invoice: null };
+  sales.unshift(sale); saveSales();
+  cart = { lines: [], customer: '', discount: '', note: '' }; saveCart();
+  showDone(sale);
+  flush();
+}
+function showDone(sale) {
+  current = null; viewStack = [];
+  doneSale = sale;
+  paintDone();
+  show('v-done');
+}
+let doneSale = null;
+function paintDone() {
+  const s = doneSale; if (!s) return;
+  if (s.status === 'sent') {
+    $('doneIcon').textContent = '✓'; $('doneTitle').textContent = 'Invoice № ' + s.invoice;
+    $('doneText').textContent = 'Sent to the accountant · ' + money(saleTotal(s));
+  } else if (s.status === 'cancelled') {
+    $('doneIcon').textContent = '✕'; $('doneTitle').textContent = 'Cancelled'; $('doneText').textContent = '';
+  } else {
+    $('doneIcon').textContent = '⏳'; $('doneTitle').textContent = 'Sending…';
+    $('doneText').textContent = 'Saved on this phone · ' + money(saleTotal(s)) + '. ' +
+      (s.error === 'offline' ? 'No internet right now – it will be sent automatically when there is internet.' :
+       s.error === 'bad_code' ? 'The shop code is wrong – open Settings and fix it.' :
+       s.error === 'no_link' ? 'The Google Sheet link is not set – open Settings.' :
+       s.error ? 'Not sent yet (' + s.error + '). It will try again.' : '');
+  }
+}
+
+let flushing = false;
+async function api(body) {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 25000);
+  try {
+    // No custom headers: keeps it a "simple" request that Google accepts from any site.
+    const r = await fetch(apiUrl(), { method: 'POST', body: JSON.stringify(body), signal: ctl.signal, redirect: 'follow' });
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+async function flush() {
+  if (flushing) return;
+  const pend = sales.filter(s => s.status === 'pending').reverse();   // oldest first
+  if (!pend.length) return;
+  if (!apiUrl()) { pend.forEach(s => s.error = 'no_link'); saveSales(); paintDone(); renderChrome(); return; }
+  flushing = true;
+  try {
+    for (const s of pend) {
+      let res;
+      try { res = await api({ action: 'sale', code: settings.code, sale: s }); }
+      catch (e) { s.error = 'offline'; break; }
+      if (res && res.ok) { s.status = 'sent'; s.invoice = res.invoice; delete s.error; }
+      else { s.error = (res && res.error) || 'unknown'; if (s.error === 'bad_code' || s.error === 'busy') break; }
+      saveSales();
+    }
+  } finally {
+    flushing = false; saveSales(); paintDone(); renderChrome();
+    if (view === 'v-history') renderHistory();
+    if (view === 'v-invoice' && invSale) renderInvoice(invSale);
+  }
+}
+
+/* ---------- history & invoice ---------- */
+function renderHistory() {
+  const pend = sales.filter(s => s.status === 'pending');
+  const pb = $('pendingBox'); pb.textContent = '';
+  if (pend.length) pb.append(el('div', { class: 'msg warn' }, pend.length + ' sale(s) are saved on this phone but not sent yet. ',
+    el('button', { type: 'button', class: 'btn primary', onclick: () => { toast('Sending…'); flush(); } }, 'Send now')));
+  const list = $('historyList'); list.textContent = '';
+  if (!sales.length) { list.append(el('div', { class: 'empty' }, 'No sales on this phone yet.')); return; }
+  sales.slice(0, 150).forEach(s => {
+    const st = s.status === 'sent' ? ['sent', '✓ sent'] : s.status === 'cancelled' ? ['cancelled', 'cancelled'] : ['pending', '⏳ not sent'];
+    list.append(el('button', { type: 'button', class: 'sale-row', onclick: () => { renderInvoice(s); show('v-invoice', true); } },
+      el('div', { class: 's-main' },
+        el('div', { class: 's-top' }, (s.invoice ? '№ ' + s.invoice : 'No number yet') + ' · ' + money(saleTotal(s))),
+        el('div', { class: 's-sub' }, dt(s.createdAt) + (s.customer ? ' · ' + s.customer : '') + ' · ' + s.lines.length + ' product(s)')),
+      el('span', { class: 'status ' + st[0] }, st[1])));
+  });
+}
+let invSale = null;
+function renderInvoice(s) {
+  invSale = s;
+  const box = $('invBox'); box.textContent = '';
+  const tb = el('tbody');
+  s.lines.forEach(l => tb.append(el('tr', null,
+    el('td', null, l.name + ' ' + l.size + (l.variant ? ' – ' + l.variant : '')),
+    el('td', { class: 'n' }, plain(l.qty)), el('td', { class: 'n' }, plain(l.per)),
+    el('td', { class: 'n' }, plain(l.price)), el('td', { class: 'n' }, plain(lineSum(l))))));
+  if (num(s.discount)) tb.append(el('tr', null, el('td', { colspan: '4' }, 'Discount'), el('td', { class: 'n' }, '−' + plain(Math.abs(num(s.discount))))));
+  tb.append(el('tr', null, el('td', { colspan: '4', style: 'font-weight:700' }, 'ИТОГО / Total'), el('td', { class: 'n', style: 'font-weight:700' }, plain(saleTotal(s)))));
+  const st = s.status === 'sent' ? ['sent', '✓ sent to accountant'] : s.status === 'cancelled' ? ['cancelled', 'cancelled'] : ['pending', '⏳ not sent yet'];
+  box.append(el('div', { class: 'inv' },
+    el('div', { class: 'ih' }, el('span', null, 'НАКЛАДНАЯ № ' + (s.invoice || '…')), el('span', null, new Date(s.createdAt).toLocaleDateString('ru-RU'))),
+    el('div', { class: 'meta' }, 'Customer: ' + (s.customer || '—') + ' · Seller: ' + s.seller),
+    el('table', null, el('thead', null, el('tr', null, el('th', null, 'Product'), el('th', { class: 'n' }, 'Qty'),
+      el('th', { class: 'n' }, 'Per'), el('th', { class: 'n' }, 'Price'), el('th', { class: 'n' }, 'Sum'))), tb),
+    el('div', { class: 'meta' }, el('span', { class: 'status ' + st[0] }, st[1]), s.note ? ' · ' + s.note : '')));
+  $('cancelSaleBtn').classList.toggle('hidden', s.status === 'cancelled');
+}
+function invoiceText(s) {
+  const rows = s.lines.map(l => '• ' + l.name + ' ' + l.size + (l.variant ? ' – ' + l.variant : '') + ': ' +
+    (l.basis === 'each' ? plain(l.qty) + '×' + plain(l.per) + '×' + plain(l.price) : plain(l.qty) + '×' + plain(l.price)) + ' = ' + plain(lineSum(l)));
+  if (num(s.discount)) rows.push('• Discount: −' + plain(Math.abs(num(s.discount))));
+  return 'Накладная № ' + (s.invoice || '…') + ' от ' + new Date(s.createdAt).toLocaleDateString('ru-RU') +
+    (s.customer ? '\nКому: ' + s.customer : '') + '\n' + rows.join('\n') + '\nИТОГО: ' + plain(saleTotal(s)) + ' ₽';
+}
+async function shareInvoice() {
+  const text = invoiceText(invSale);
+  try { if (navigator.share) { await navigator.share({ text }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text); toast('Copied – paste it in WhatsApp or Telegram'); } catch (e) { toast('Could not copy'); }
+}
+async function cancelSale() {
+  const s = invSale; if (!s || s.status === 'cancelled') return;
+  if (!confirm('Cancel this sale' + (s.invoice ? ' (№ ' + s.invoice + ')' : '') + '? It stays in the sheet marked as CANCELLED.')) return;
+  if (s.status === 'pending') { s.status = 'cancelled'; saveSales(); renderInvoice(s); renderChrome(); toast('Cancelled (it was never sent)'); return; }
+  try {
+    const res = await api({ action: 'cancel', code: settings.code, saleId: s.id, seller: settings.seller });
+    if (res && res.ok) { s.status = 'cancelled'; saveSales(); renderInvoice(s); renderChrome(); toast('Sale cancelled'); }
+    else toast('Could not cancel: ' + ((res && res.error) || 'error'));
+  } catch (e) { toast('No internet – try again later'); }
+}
+
+/* ---------- setup / settings ---------- */
+function openSetup() {
+  const first = !settings.seller;
+  $('setupTitle').textContent = first ? 'Welcome' : 'Settings';
+  $('setupHint').textContent = first ? 'Do this once on this phone.' : 'Change the seller on this phone, or the shop code.';
+  $('sellerName').value = settings.seller || '';
+  $('shopCode').value = settings.code || '';
+  $('apiUrl').value = settings.api || '';
+  $('apiBox').classList.toggle('hidden', !!CONFIG.API_URL && !settings.api);
+  $('setupSave').textContent = first ? 'Start' : 'Save';
+  $('setupBack').classList.toggle('hidden', first);
+  $('refreshProducts').classList.toggle('hidden', first);
+  $('setupMsg').textContent = '';
+  $('versionInfo').textContent = 'App ' + APP_VERSION + ' · ' + products.length + ' products';
+  paintSellerChoices();
+  show('v-setup', !first);
+}
+function paintSellerChoices() {
+  const box = $('sellerChoices'); box.textContent = '';
+  sellers.forEach(n => box.append(el('button', { type: 'button', class: n === $('sellerName').value.trim() ? 'on' : '',
+    onclick: () => { $('sellerName').value = n; paintSellerChoices(); } }, n)));
+}
+async function saveSetup() {
+  const name = $('sellerName').value.trim(), code = $('shopCode').value.trim(), link = $('apiUrl').value.trim();
+  const msg = m => { $('setupMsg').textContent = ''; $('setupMsg').append(m); };
+  if (!name) { msg(el('div', { class: 'msg bad' }, 'Type your name.')); return; }
+  if (link && !/^https:\/\/script\.google(usercontent)?\.com\//.test(link)) { msg(el('div', { class: 'msg bad' }, 'The link must start with https://script.google.com/')); return; }
+  const prev = Object.assign({}, settings);
+  settings = { seller: name, code, api: link };
+  if (apiUrl()) {
+    $('setupSave').disabled = true;
+    const r = await loadProducts();
+    $('setupSave').disabled = false;
+    if (r === 'bad_code') { settings = prev; msg(el('div', { class: 'msg bad' }, 'Wrong shop code.')); return; }
+    if (r === 'offline') toast('Saved. Could not reach Google right now – the code will be checked later.');
+  }
+  LS.set('settings', settings);
+  if (!prev.seller) toast('Hi ' + name + '!');
+  viewStack = []; show('v-sale'); flush();
+}
+async function loadProducts(code, link) {
+  const base = (link || apiUrl());
+  if (!base) return 'no_link';
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 20000);
+  try {
+    const c = code === undefined ? settings.code : code;
+    const r = await fetch(base + (base.includes('?') ? '&' : '?') + 'action=products&code=' + encodeURIComponent(c || ''), { signal: ctl.signal });
+    const res = await r.json();
+    if (!res.ok) return res.error || 'error';
+    if (Array.isArray(res.products) && res.products.length) { products = res.products; LS.set('products', products); }
+    if (Array.isArray(res.sellers)) { sellers = res.sellers; LS.set('sellers', sellers); }
+    return 'ok';
+  } catch (e) { return 'offline'; } finally { clearTimeout(t); }
+}
+
+/* ---------- wire up ---------- */
+$('search').addEventListener('input', e => { query = e.target.value; renderGrid(); });
+$('cartBtn').addEventListener('click', () => show('v-review', true));
+$('addMore').addEventListener('click', () => show('v-sale'));
+$('customer').addEventListener('input', e => { cart.customer = e.target.value; saveCart(); });
+$('discount').addEventListener('input', e => { cart.discount = e.target.value; saveCart(); updateTotals(); });
+$('note').addEventListener('input', e => { cart.note = e.target.value; saveCart(); });
+$('sendBtn').addEventListener('click', sendSale);
+$('clearBtn').addEventListener('click', () => { if (confirm('Remove all products from this sale?')) { cart = { lines: [], customer: '', discount: '', note: '' }; saveCart(); show('v-sale'); } });
+$('newSaleBtn').addEventListener('click', () => { viewStack = []; show('v-sale'); });
+$('showInvBtn').addEventListener('click', () => { renderInvoice(doneSale); show('v-invoice', true); });
+$('historyBtn').addEventListener('click', () => show('v-history', true));
+$('pendingBtn').addEventListener('click', () => { show('v-history', true); flush(); });
+$('sellerBtn').addEventListener('click', openSetup);
+$('shareBtn').addEventListener('click', shareInvoice);
+$('invBackBtn').addEventListener('click', back);
+$('cancelSaleBtn').addEventListener('click', cancelSale);
+$('setupSave').addEventListener('click', saveSetup);
+$('setupBack').addEventListener('click', back);
+$('sellerName').addEventListener('input', paintSellerChoices);
+let codeTimer;
+$('shopCode').addEventListener('input', () => {
+  clearTimeout(codeTimer);
+  const code = $('shopCode').value.trim(), link = $('apiUrl').value.trim() || CONFIG.API_URL;
+  if (code.length < 4 || !link) return;
+  codeTimer = setTimeout(async () => {
+    const r = await loadProducts(code, link);
+    $('setupMsg').textContent = '';
+    if (r === 'ok') paintSellerChoices();
+    else if (r === 'bad_code') $('setupMsg').append(el('div', { class: 'msg bad' }, 'Wrong shop code.'));
+  }, 400);
+});
+$('refreshProducts').addEventListener('click', async () => {
+  const r = await loadProducts();
+  toast(r === 'ok' ? 'Product list updated (' + products.length + ')' : r === 'bad_code' ? 'Wrong shop code' : 'Could not reach Google');
+  $('versionInfo').textContent = 'App ' + APP_VERSION + ' · ' + products.length + ' products';
+});
+$('shClose').addEventListener('click', closeSheet);
+$('overlay').addEventListener('click', e => { if (e.target === $('overlay')) closeSheet(); });
+$('shSave').addEventListener('click', saveLine);
+$('shRemove').addEventListener('click', () => { if (editing !== null) { cart.lines.splice(editing, 1); saveCart(); } closeSheet(); renderReview(); renderChrome(); });
+['qty', 'per', 'price'].forEach(id => $(id).addEventListener('input', updateLineSum));
+$('qty').addEventListener('keydown', e => { if (e.key === 'Enter') saveLine(); });
+$('price').addEventListener('keydown', e => { if (e.key === 'Enter') saveLine(); });
+$('qMinus').addEventListener('click', () => { $('qty').value = String(r2(Math.max(0, num($('qty').value) - 1))); updateLineSum(); });
+$('qPlus').addEventListener('click', () => { $('qty').value = String(r2(num($('qty').value) + 1)); updateLineSum(); });
+document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => {
+  $('qty').value = String(num($('qty').value) + num(b.dataset.add)); updateLineSum(); }));
+window.addEventListener('online', flush);
+setInterval(() => { if (sales.some(s => s.status === 'pending')) flush(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) flush(); });
+
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
+if (!settings.seller) openSetup(); else { show('v-sale'); loadProducts().then(r => { if (r === 'ok' && view === 'v-sale') renderGrid(); }); flush(); }
+</script>
+</body>
+</html>
