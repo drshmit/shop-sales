@@ -77,13 +77,27 @@ Everything goes into one Google Sheet, and Excel can pull it in with **Refresh**
    - iPhone: **Share ⬆ → Add to Home Screen**
 3. Open it, type the **shop code**, and tap your name. Done. The app remembers both on that phone.
 
-## D. Get the sales into Excel (receipts.xlsx)
+## D. Get the data into Excel (only with the shop code)
 
-1. In the Google Sheet: **File → Share → Publish to web**. Choose the **Sales** sheet and **Comma-separated values (.csv)**, then click **Publish** and copy the link.
-   Anyone with this link can see the sales list, so keep it private.
-2. In Excel: **Data → From Web**, paste the link, then **Load**. A new sheet with all the app sales appears.
-   If Russian letters look broken, click **Transform Data**, set **File Origin = 65001: Unicode (UTF-8)**, then **Close & Load**.
-3. Whenever you want the latest sales: **Data → Refresh All**.
+Excel reads the tables through the same Google link as the app, and **only answers when the link contains the shop code**. Without the right code it just says "Wrong shop code". Don't use Google's *Publish to web*, because that link has no code. If you already published, go to **File → Share → Publish to web → Published content & settings → Stop publishing**.
+
+Your links: take the app's Google link (ends with `/exec`), add one of these at the end, and put your shop code instead of `1234`:
+
+| Table | Add to the link |
+|---|---|
+| Debts – one row per record (cancelled ones left out) | `?action=csv&tab=Debts&code=1234` |
+| Balances – one row per customer: took, paid, balance, unpaid since, last payment | `?action=csv&tab=Balances&code=1234` |
+| Customers | `?action=csv&tab=Customers&code=1234` |
+| Sales | `?action=csv&tab=Sales&code=1234` |
+
+Add `&all=1` to Debts or Sales if you also want the cancelled rows.
+
+1. In Excel: **Data → From Web**, paste the full link, then **OK**. If Excel asks how to connect, choose **Anonymous → Connect**.
+2. Click **Load**. A new sheet with the table appears. Repeat for each table you want.
+3. Whenever you want the latest data: **Data → Refresh All**.
+
+If Russian or Persian letters look broken, click **Transform Data**, set **File Origin = 65001: Unicode (UTF-8)**, then **Close & Load**.
+If you change the shop code, edit the code in each link: **Data → Queries & Connections**, right-click the query, choose **Edit**, open **Source** and change the code.
 
 ---
 
@@ -112,7 +126,7 @@ Everything goes into one Google Sheet, and Excel can pull it in with **Refresh**
 - **Sales part (later, with a printer)**: on *Check & send*, choose **On credit** or **Part paid** and pick the customer. The sale then goes onto his debt page with its invoice number by itself.
 
 **Debts sheet columns:** Date · Customer ID · Customer · Type (took / paid / discount / received / gave) · Invoice № · Took (+) · Paid (−) · Method · Note · Seller · Status · Entry ID · Page in book · Received.
-Balance of a customer = sum of *Took* − sum of *Paid* over rows whose Status is OK. To bring it into Excel, publish the **Debts** tab as CSV and use **Data → From Web**, the same way as for Sales (section D).
+Balance of a customer = sum of *Took* − sum of *Paid* over rows whose Status is OK. To bring it into Excel, use the **Debts** or **Balances** link from section D.
 
 ## Sales sheet columns
 
