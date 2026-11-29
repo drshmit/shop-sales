@@ -24,7 +24,8 @@
   button { cursor: pointer; }
   .app { max-width: 620px; margin: 0 auto; min-height: 100vh; padding-bottom: calc(96px + var(--safe-b)); }
 
-  header { position: sticky; top: 0; z-index: 20; background: var(--accent); color: #fff;
+  .top { position: sticky; top: 0; z-index: 20; }
+  header { background: var(--accent); color: #fff;
     display: flex; align-items: center; gap: 8px; padding: 10px 12px; padding-top: calc(10px + env(safe-area-inset-top, 0px)); }
   header h1 { font-size: 18px; margin: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .hbtn { background: rgba(255,255,255,.14); border: 0; color: #fff; border-radius: 999px; padding: 7px 12px; font-size: 14px; }
@@ -130,19 +131,59 @@
   .sellers button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
   .toast { position: fixed; left: 50%; top: calc(64px + env(safe-area-inset-top, 0px)); transform: translateX(-50%); z-index: 60;
     background: #1c2421; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 15px; box-shadow: 0 4px 14px rgba(0,0,0,.25); max-width: 90vw; }
+  .modes { display: flex; gap: 6px; padding: 8px 12px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .modes button { flex: 1; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 9px; font-weight: 600; font-size: 15px; }
+  .modes button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .sum2 { display: flex; gap: 10px; }
+  .sum2 > div { flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+  .sum2 .k { font-size: 13px; color: var(--muted); }
+  .sum2 .v { font-size: 20px; font-weight: 700; margin-top: 2px; }
+  .v.owe { color: var(--bad); } .v.weowe { color: #1d4f7a; }
+  .bigbtns { display: flex; gap: 10px; margin: 12px 0; }
+  .bigbtns button { flex: 1; border: 0; border-radius: 14px; padding: 16px 8px; font-size: 16px; font-weight: 700; }
+  .b-took { background: #fdecea; color: var(--bad); } .b-paid { background: #e8f5ec; color: var(--good); }
+  .chipsrow { display: flex; gap: 8px; overflow-x: auto; margin: 8px 0; scrollbar-width: none; }
+  .chipsrow::-webkit-scrollbar { display: none; }
+  .chipsrow button { flex: none; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 13px; font-size: 14px; }
+  .chipsrow button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .cust { display: flex; align-items: center; gap: 10px; width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 11px 12px; margin-bottom: 8px; text-align: left; }
+  .cust .c-main { flex: 1; min-width: 0; }
+  .cust .c-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cust .c-sub { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+  .cust .c-bal { font-weight: 700; white-space: nowrap; text-align: right; }
+  .cust .c-bal.weowe { color: #1d4f7a; }
+  .cust .c-bal small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
+  .cust .c-bal small.late { color: var(--bad); font-weight: 700; }
+  .balcard { text-align: center; padding: 16px; border-radius: 14px; margin-bottom: 12px; }
+  .balcard .bk { font-size: 14px; } .balcard .bv { font-size: 30px; font-weight: 800; margin-top: 2px; }
+  .bal-owe { background: #fdecea; color: var(--bad); } .bal-we { background: #e7f0f8; color: #1d4f7a; } .bal-zero { background: #e8f5ec; color: var(--good); }
+  .dl { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); width: 100%; background: none; border-left: 0; border-right: 0; border-top: 0; text-align: left; }
+  .dl:last-child { border-bottom: 0; }
+  .dl .d-main { flex: 1; min-width: 0; } .dl .d-top { font-weight: 600; } .dl .d-sub { color: var(--muted); font-size: 13px; text-align: left; }
+  .dl .d-amt { text-align: right; white-space: nowrap; font-weight: 700; } .dl .d-amt small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .amt-took { color: var(--bad); } .amt-paid { color: var(--good); }
+  .seg { display: flex; gap: 8px; flex-wrap: wrap; }
+  .seg button { flex: 1 1 28%; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 11px 6px; font-size: 15px; font-weight: 600; }
+  .seg button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .chosen { display: flex; align-items: center; gap: 10px; padding: 12px; border: 1px solid #cfd6d3; border-radius: 12px; background: #fff; width: 100%; text-align: left; }
 </style>
 </head>
 <body>
 <div class="app">
+  <div class="top">
   <header>
-    <h1 id="title">New sale</h1>
+    <button class="hbtn hidden" id="backBtn" type="button" aria-label="Back">‹ Back</button>
+    <h1 id="title">Debts</h1>
     <button class="hbtn badge hidden" id="pendingBtn" type="button"></button>
     <button class="hbtn" id="sellerBtn" type="button"></button>
     <button class="hbtn" id="historyBtn" type="button" aria-label="Sales history">History</button>
   </header>
+  <nav class="modes" id="modes"><button type="button" id="modeDebts">Debts</button><button type="button" id="modeSales">Sales</button></nav>
+  </div>
 
   <!-- Pick products -->
-  <section id="v-sale">
+  <section id="v-sale" class="hidden">
     <div class="tabs" id="tabs"></div>
     <input class="search" id="search" type="search" placeholder="Search product…" autocomplete="off">
     <div class="grid" id="grid"></div>
@@ -164,6 +205,15 @@
           <input class="in" id="discount" inputmode="decimal" placeholder="0"></div>
         <div><label class="f" for="note">Note</label>
           <input class="in" id="note" autocomplete="off" placeholder="optional"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Payment</h2>
+      <div class="seg" id="payModes"><button type="button" data-pay="paid">Paid</button><button type="button" data-pay="credit">On credit</button><button type="button" data-pay="part">Part paid</button></div>
+      <div id="payCreditBox" class="hidden">
+        <label class="f">Whose debt? (it goes on his debt page)</label>
+        <button type="button" class="chosen" id="payCust"></button>
+        <div id="payPartBox"><label class="f" for="paidNow">Paid now (₽)</label><input class="in" id="paidNow" inputmode="decimal" autocomplete="off"></div>
       </div>
     </div>
     <div class="card">
@@ -200,6 +250,74 @@
       <button class="btn ghost" id="invBackBtn" type="button">Back</button>
     </div>
     <button class="btn danger" id="cancelSaleBtn" type="button">Cancel this sale</button>
+  </section>
+
+  <!-- Debts: list -->
+  <section id="v-debts" class="page hidden">
+    <div class="sum2">
+      <div><div class="k">Customers owe us</div><div class="v owe" id="dOwe"></div></div>
+      <div><div class="k">We owe</div><div class="v weowe" id="dWeOwe"></div></div>
+    </div>
+    <div class="bigbtns">
+      <button type="button" class="b-took" id="dTookBtn">+ Took goods</button>
+      <button type="button" class="b-paid" id="dPaidBtn">+ Paid</button>
+    </div>
+    <input class="search" id="dSearch" type="search" placeholder="Search name, code or phone…" autocomplete="off" style="margin:0;width:100%">
+    <div class="chipsrow" id="dFilters"></div>
+    <div class="hint" style="margin:0 2px 8px;display:flex;gap:8px;align-items:center"><span id="dSync" style="flex:1"></span>
+      <button type="button" class="hbtn" id="dRefresh" style="background:var(--accent-2);color:var(--accent)">↻ Update</button></div>
+    <div id="dList"></div>
+    <button class="btn ghost" id="dNewCust" type="button">+ New customer</button>
+  </section>
+
+  <!-- Debts: one customer -->
+  <section id="v-customer" class="page hidden">
+    <div id="cHead" class="card"></div>
+    <div id="cBal" class="balcard"></div>
+    <div id="cSaved"></div>
+    <div class="bigbtns" id="cBtns"></div>
+    <button class="btn ghost" id="cShare" type="button" style="margin-top:0">Send statement to customer</button>
+    <div class="card" style="margin-top:12px"><h2>History <span class="hint" style="font-weight:400">(tap a line to cancel it)</span></h2><div id="cLines"></div></div>
+  </section>
+
+  <!-- Debts: new record -->
+  <section id="v-entry" class="page hidden">
+    <div class="card">
+      <label class="f">Customer</label>
+      <button type="button" class="chosen" id="eCust"></button>
+      <label class="f">What happened?</label>
+      <div class="seg" id="eTypes"></div>
+      <label class="f" for="eInv" id="eInvLabel">Invoice №</label>
+      <input class="in" id="eInv" inputmode="numeric" autocomplete="off">
+      <div id="eInvWarn"></div>
+      <label class="f" for="eAmt">Amount (₽)</label>
+      <input class="in" id="eAmt" inputmode="decimal" autocomplete="off" style="font-size:22px;font-weight:700">
+      <div id="eMethodBox"><label class="f">How was it paid?</label><div class="seg" id="eMethods"></div></div>
+      <div class="row2">
+        <div><label class="f" for="eDate">Date</label><input class="in" id="eDate" type="date"></div>
+        <div><label class="f" for="eNote">Note</label><input class="in" id="eNote" autocomplete="off" placeholder="optional"></div>
+      </div>
+      <div class="linesum"><span class="how" id="eHow"></span><span class="val" id="eAfter"></span></div>
+      <div id="eErr"></div>
+      <button class="btn primary" id="eSave" type="button">Save</button>
+    </div>
+  </section>
+
+  <!-- Debts: add / edit customer -->
+  <section id="v-custedit" class="page hidden">
+    <div class="card">
+      <label class="f" for="ceName">Name</label><input class="in" id="ceName" autocomplete="off" placeholder="e.g. Farhad">
+      <label class="f" for="ceFa">Name in Persian (optional)</label><input class="in" id="ceFa" dir="auto" autocomplete="off" placeholder="فرهاد">
+      <div class="row2">
+        <div><label class="f" for="ceCode">Container code</label><input class="in" id="ceCode" autocomplete="off" placeholder="L-14-082"></div>
+        <div><label class="f" for="cePhone">Phone</label><input class="in" id="cePhone" type="tel" autocomplete="off" placeholder="+7…"></div>
+      </div>
+      <label class="f">Type</label>
+      <div class="seg" id="ceType"><button type="button" data-type="customer">Customer (owes us)</button><button type="button" data-type="supplier">Supplier (we owe him)</button></div>
+      <label class="f" for="ceNote">Note</label><input class="in" id="ceNote" autocomplete="off" placeholder="optional">
+      <div id="ceErr"></div>
+      <button class="btn primary" id="ceSave" type="button">Save</button>
+    </div>
   </section>
 
   <!-- Setup / settings -->
@@ -252,6 +370,15 @@
     <div id="shErr"></div>
     <button class="btn primary" id="shSave" type="button">Add to sale</button>
     <button class="btn danger hidden" id="shRemove" type="button">Remove from sale</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="pickOverlay">
+  <div class="sheet" role="dialog" aria-modal="true" style="min-height:70vh">
+    <div class="sh-head"><div class="sh-title">Choose customer</div><button class="x" id="pickClose" type="button" aria-label="Close">×</button></div>
+    <input class="in" id="pickSearch" type="search" placeholder="Search name, code or phone…" autocomplete="off">
+    <div id="pickList" style="margin-top:10px"></div>
+    <button class="btn ghost" id="pickNew" type="button">+ New customer</button>
   </div>
 </div>
 
@@ -929,7 +1056,9 @@ const LS = {
 let settings = LS.get('settings', { seller: '', code: '', api: '' });
 let products = LS.get('products', null) || FALLBACK_PRODUCTS;
 let sellers = LS.get('sellers', []);
-let cart = LS.get('cart', { lines: [], customer: '', discount: '', note: '' });
+const emptyCart = () => ({ lines: [], customer: '', discount: '', note: '', pay: { mode: 'paid', customerId: '', paidNow: '' } });
+let cart = LS.get('cart', null) || emptyCart();
+if (!cart.pay) cart.pay = { mode: 'paid', customerId: '', paidNow: '' };
 let sales = LS.get('sales', []);            // newest first; status: pending | sent | cancelled
 let group = 'All', query = '', editing = null, current = null, viewStack = [];
 
@@ -981,21 +1110,28 @@ function photoBox(p, box) {
 }
 
 /* ---------- views ---------- */
-const VIEWS = ['v-sale', 'v-review', 'v-done', 'v-history', 'v-invoice', 'v-setup'];
-const TITLES = { 'v-sale': 'New sale', 'v-review': 'Check & send', 'v-done': 'Sale', 'v-history': 'My sales', 'v-invoice': 'Invoice', 'v-setup': 'Settings' };
-let view = 'v-sale';
+const VIEWS = ['v-sale', 'v-review', 'v-done', 'v-history', 'v-invoice', 'v-setup', 'v-debts', 'v-customer', 'v-entry', 'v-custedit'];
+const TITLES = { 'v-sale': 'New sale', 'v-review': 'Check & send', 'v-done': 'Sale', 'v-history': 'My sales', 'v-invoice': 'Invoice',
+  'v-setup': 'Settings', 'v-debts': 'Debts', 'v-customer': 'Customer', 'v-entry': 'New record', 'v-custedit': 'Customer' };
+let view = '';
+let mode = LS.get('mode', 'debts');          // which part of the app: 'debts' or 'sales'
+function home() { return mode === 'sales' ? 'v-sale' : 'v-debts'; }
+function setMode(m) { mode = m; LS.set('mode', m); viewStack = []; show(home()); if (m === 'debts') { loadDebts(); flushOutbox(); } }
 function show(v, push) {
-  if (push && view !== v) viewStack.push(view);
+  if (push && view && view !== v) viewStack.push(view);
   view = v;
   VIEWS.forEach(id => $(id).classList.toggle('hidden', id !== v));
   $('title').textContent = v === 'v-setup' && !settings.seller ? 'Welcome' : TITLES[v];
   if (v === 'v-sale') renderGrid();
   if (v === 'v-review') renderReview();
   if (v === 'v-history') renderHistory();
+  if (v === 'v-debts') renderDebts();
+  if (v === 'v-customer') renderCustomer();
+  if (v === 'v-entry' && entry) paintEntry();
   renderChrome();
   window.scrollTo(0, 0);
 }
-function back() { show(viewStack.pop() || 'v-sale'); }
+function back() { show(viewStack.pop() || home()); }
 
 function renderChrome() {
   const n = cart.lines.length;
@@ -1003,10 +1139,14 @@ function renderChrome() {
   $('cartCount').textContent = n + (n === 1 ? ' product' : ' products') + ' · Check & send';
   $('cartSum').textContent = money(cartTotal());
   $('sellerBtn').textContent = settings.seller ? '👤 ' + settings.seller : 'Set up';
-  const pend = sales.filter(s => s.status === 'pending').length;
+  const pend = sales.filter(s => s.status === 'pending').length + outbox.length;
   $('pendingBtn').classList.toggle('hidden', !pend);
   $('pendingBtn').textContent = '⏳ ' + pend + ' not sent';
-  $('historyBtn').classList.toggle('hidden', view === 'v-history');
+  $('historyBtn').classList.toggle('hidden', view !== 'v-sale');
+  $('backBtn').classList.toggle('hidden', !viewStack.length || view === home() || view === 'v-done');
+  $('modes').classList.toggle('hidden', view === 'v-setup');
+  $('modeDebts').classList.toggle('on', mode === 'debts');
+  $('modeSales').classList.toggle('on', mode === 'sales');
 }
 
 /* ---------- product grid ---------- */
@@ -1100,6 +1240,19 @@ function renderReview() {
   const dl = $('customerList'); dl.textContent = '';
   [...new Set(sales.map(s => s.customer).filter(Boolean))].slice(0, 50).forEach(c => dl.append(el('option', { value: c })));
   updateTotals();
+  paintPay();
+}
+function paintPay() {
+  const p = cart.pay;
+  document.querySelectorAll('#payModes button').forEach(b => b.classList.toggle('on', b.dataset.pay === p.mode));
+  $('payCreditBox').classList.toggle('hidden', p.mode === 'paid');
+  $('payPartBox').classList.toggle('hidden', p.mode !== 'part');
+  const c = p.customerId ? custById(p.customerId) : null;
+  const pc = $('payCust'); pc.textContent = '';
+  if (c) pc.append(el('div', { style: 'flex:1;min-width:0' }, el('div', { style: 'font-weight:700' }, c.name),
+    el('div', { class: 'hint' }, balText(custStats(c.id).bal))), el('div', { class: 'hint' }, 'change'));
+  else pc.append(el('div', { style: 'color:var(--muted)' }, 'Tap to choose the customer'));
+  if (document.activeElement !== $('paidNow')) $('paidNow').value = p.paidNow || '';
 }
 function updateTotals() {
   const sub = cartTotal(), d = Math.abs(num(cart.discount));
@@ -1114,11 +1267,20 @@ function updateTotals() {
 function sendSale() {
   if (!cart.lines.length) return;
   if (!settings.seller) { openSetup(); return; }
+  const pay = cart.pay;
+  if (pay.mode !== 'paid') {
+    if (!pay.customerId || !custById(pay.customerId)) { toast('Choose whose debt it is'); return; }
+    const tot = cartTotal() - Math.abs(num(cart.discount)), pn = num(pay.paidNow);
+    if (pay.mode === 'part' && !(pn > 0 && pn < tot)) { toast('Type how much he paid now'); $('paidNow').focus(); return; }
+  }
+  const pc = pay.mode !== 'paid' ? custById(pay.customerId) : null;
   const sale = { id: uid(), createdAt: new Date().toISOString(), seller: settings.seller,
-    customer: (cart.customer || '').trim(), discount: Math.abs(num(cart.discount)), note: (cart.note || '').trim(),
+    customer: (cart.customer || '').trim() || (pc ? pc.name + (pc.code ? ' ' + pc.code : '') : ''),
+    discount: Math.abs(num(cart.discount)), note: (cart.note || '').trim(),
+    payment: pay.mode === 'paid' ? { mode: 'paid' } : { mode: pay.mode, customerId: pay.customerId, paidNow: num(pay.paidNow) },
     lines: cart.lines.map(l => Object.assign({}, l)), status: 'pending', invoice: null };
   sales.unshift(sale); saveSales();
-  cart = { lines: [], customer: '', discount: '', note: '' }; saveCart();
+  cart = emptyCart(); saveCart();
   showDone(sale);
   flush();
 }
@@ -1133,12 +1295,12 @@ function paintDone() {
   const s = doneSale; if (!s) return;
   if (s.status === 'sent') {
     $('doneIcon').textContent = '✓'; $('doneTitle').textContent = 'Invoice № ' + s.invoice;
-    $('doneText').textContent = 'Sent to the accountant · ' + money(saleTotal(s));
+    $('doneText').textContent = 'Sent to the accountant · ' + money(saleTotal(s)) + creditInfo(s);
   } else if (s.status === 'cancelled') {
     $('doneIcon').textContent = '✕'; $('doneTitle').textContent = 'Cancelled'; $('doneText').textContent = '';
   } else {
     $('doneIcon').textContent = '⏳'; $('doneTitle').textContent = 'Sending…';
-    $('doneText').textContent = 'Saved on this phone · ' + money(saleTotal(s)) + '. ' +
+    $('doneText').textContent = 'Saved on this phone · ' + money(saleTotal(s)) + creditInfo(s) + '. ' +
       (s.error === 'offline' ? 'No internet right now – it will be sent automatically when there is internet.' :
        s.error === 'bad_code' ? 'The shop code is wrong – open Settings and fix it.' :
        s.error === 'no_link' ? 'The Google Sheet link is not set – open Settings.' :
@@ -1146,6 +1308,11 @@ function paintDone() {
   }
 }
 
+function creditInfo(s) {
+  if (!s.payment || s.payment.mode === 'paid') return '';
+  const c = custById(s.payment.customerId);
+  return ' · on credit: ' + (c ? c.name : '?') + (s.payment.mode === 'part' ? ' (paid now ' + money(s.payment.paidNow) + ')' : '');
+}
 let flushing = false;
 async function api(body) {
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 25000);
@@ -1156,7 +1323,9 @@ async function api(body) {
   } finally { clearTimeout(t); }
 }
 async function flush() {
+  await flushOutbox();          // new customers / debt records first, so credit sales find their customer
   if (flushing) return;
+  let creditSent = false;
   const pend = sales.filter(s => s.status === 'pending').reverse();   // oldest first
   if (!pend.length) return;
   if (!apiUrl()) { pend.forEach(s => s.error = 'no_link'); saveSales(); paintDone(); renderChrome(); return; }
@@ -1166,7 +1335,7 @@ async function flush() {
       let res;
       try { res = await api({ action: 'sale', code: settings.code, sale: s }); }
       catch (e) { s.error = 'offline'; break; }
-      if (res && res.ok) { s.status = 'sent'; s.invoice = res.invoice; delete s.error; }
+      if (res && res.ok) { s.status = 'sent'; s.invoice = res.invoice; delete s.error; if (s.payment && s.payment.mode !== 'paid') creditSent = true; }
       else { s.error = (res && res.error) || 'unknown'; if (s.error === 'bad_code' || s.error === 'busy') break; }
       saveSales();
     }
@@ -1174,6 +1343,7 @@ async function flush() {
     flushing = false; saveSales(); paintDone(); renderChrome();
     if (view === 'v-history') renderHistory();
     if (view === 'v-invoice' && invSale) renderInvoice(invSale);
+    if (creditSent) loadDebts();
   }
 }
 
@@ -1221,8 +1391,8 @@ function invoiceText(s) {
   return 'Накладная № ' + (s.invoice || '…') + ' от ' + new Date(s.createdAt).toLocaleDateString('ru-RU') +
     (s.customer ? '\nКому: ' + s.customer : '') + '\n' + rows.join('\n') + '\nИТОГО: ' + plain(saleTotal(s)) + ' ₽';
 }
-async function shareInvoice() {
-  const text = invoiceText(invSale);
+async function shareInvoice() { return shareText(invoiceText(invSale)); }
+async function shareText(text) {
   try { if (navigator.share) { await navigator.share({ text }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(text); toast('Copied – paste it in WhatsApp or Telegram'); } catch (e) { toast('Could not copy'); }
 }
@@ -1275,7 +1445,7 @@ async function saveSetup() {
   }
   LS.set('settings', settings);
   if (!prev.seller) toast('Hi ' + name + '!');
-  viewStack = []; show('v-sale'); flush();
+  viewStack = []; show(home()); flush(); loadDebts();
 }
 async function loadProducts(code, link) {
   const base = (link || apiUrl());
@@ -1292,6 +1462,348 @@ async function loadProducts(code, link) {
   } catch (e) { return 'offline'; } finally { clearTimeout(t); }
 }
 
+/* ======================= DEBT BOOK ======================= */
+let debts = LS.get('debts', { customers: [], lines: [], time: null });
+let outbox = LS.get('outbox', []);          // debt records / customers waiting to be sent: {kind, data, error}
+let debtsLoadError = '', dFilter = 'owe', dQuery = '', curCust = null, entry = null, savedBanner = null;
+let ceEdit = null, ceReturn = null, ceType = 'customer', ceConfirm = false, pickCb = null;
+const saveOutbox = () => LS.set('outbox', outbox);
+const saveDebts = () => LS.set('debts', debts);
+const LATE_DAYS = 14;
+// took-column types make the balance go up (he owes more); paid-column types make it go down.
+const DTYPES = {
+  took:     { col: 'took', label: 'Took goods', short: 'Took goods', fa: 'برد' },
+  paid:     { col: 'paid', label: 'Paid us', short: 'Paid', fa: 'رسید', method: true },
+  discount: { col: 'paid', label: 'Discount', short: 'Discount', fa: 'تخفیف' },
+  received: { col: 'paid', label: 'We received goods / money', short: 'We received', fa: 'رسید' },
+  gave:     { col: 'took', label: 'We paid him / he took goods', short: 'We paid / he took', fa: 'برد', method: true }
+};
+const METHODS = { cash: 'Cash', card: 'Card', transfer: 'Transfer', other: 'Other' };
+function typesFor(c) { return c && c.type === 'supplier' ? ['received', 'gave'] : ['took', 'paid', 'discount']; }
+function mapType(t, c) {
+  const allowed = typesFor(c); if (allowed.includes(t)) return t;
+  const col = (DTYPES[t] || DTYPES.took).col; return allowed.find(x => DTYPES[x].col === col) || allowed[0];
+}
+function customersEff() {
+  const m = new Map(debts.customers.map(c => [c.id, Object.assign({}, c)]));
+  outbox.forEach(o => { if (o.kind === 'customer') m.set(o.data.id, Object.assign(m.get(o.data.id) || {}, o.data, { pending: true })); });
+  return [...m.values()];
+}
+function linesEff() {
+  const cancelled = new Set(outbox.filter(o => o.kind === 'cancelDebt').map(o => o.data.entryId));
+  const out = debts.lines.filter(l => !cancelled.has(l.id));
+  outbox.forEach(o => { if (o.kind === 'debt') out.push(Object.assign({ pending: true }, o.data)); });
+  return out;
+}
+function custById(id) { return customersEff().find(c => c.id === id) || null; }
+function custLines(id) { return linesEff().filter(l => l.c === id); }
+function custStats(id, lines) {
+  lines = lines || custLines(id);
+  let bal = 0, lastPaid = '', lastDate = '', credit = 0;
+  const queue = [];                       // unpaid "took" amounts, oldest first – tells since when he owes
+  lines.forEach(l => {
+    if (l.d) lastDate = l.d;
+    const d = l.d || lastDate, tk = num(l.took), pd = num(l.paid);
+    bal = r2(bal + tk - pd);
+    if (tk > 0) { let a = tk; const u = Math.min(credit, a); credit -= u; a -= u; if (a > 0.001) queue.push({ d, a }); }
+    if (pd > 0) {
+      if (l.t === 'paid' && d && d > lastPaid) lastPaid = d;
+      let a = pd;
+      while (a > 0.001 && queue.length) { const u = Math.min(queue[0].a, a); queue[0].a -= u; a -= u; if (queue[0].a <= 0.001) queue.shift(); }
+      credit += a;
+    }
+  });
+  const since = bal > 0.005 && queue.length ? queue[0].d : '';
+  return { bal, lastPaid, since, days: since ? daysSince(since) : null };
+}
+function daysSince(ymd) {
+  const [y, m, d] = ymd.split('-').map(Number), t = new Date();
+  return Math.max(0, Math.floor((Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) - Date.UTC(y, m - 1, d)) / 86400000));
+}
+function dShort(ymd) { if (!ymd) return '—'; const p = ymd.split('-'); return p[2] + '.' + p[1]; }
+function dLong(ymd) { if (!ymd) return 'no date'; const p = ymd.split('-'); return p[2] + '.' + p[1] + '.' + p[0]; }
+function todayYmd() { const t = new Date(); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); }
+function balText(b) { return Math.abs(b) < 0.005 ? 'Settled' : b > 0 ? 'Owes us ' + money(b) : 'We owe ' + money(-b); }
+function fmtTime(iso) { const m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/.exec(iso || ''); return m ? m[3] + '.' + m[2] + ' ' + m[4] + ':' + m[5] : ''; }
+
+/* ---- talking to the Google Sheet ---- */
+let loadingDebts = false, flushingOut = false;
+async function loadDebts() {
+  if (!apiUrl() || loadingDebts) return;
+  loadingDebts = true;
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 20000);
+  try {
+    const u = apiUrl() + (apiUrl().includes('?') ? '&' : '?') + 'action=debts&code=' + encodeURIComponent(settings.code || '');
+    const res = await (await fetch(u, { signal: ctl.signal })).json();
+    if (res.ok) { debts = { customers: res.customers || [], lines: res.lines || [], time: res.time }; saveDebts(); debtsLoadError = ''; }
+    else debtsLoadError = res.error === 'no_debt_book' ? 'the debt book is not set up in the Google Sheet yet – run setupDebts' : (res.error || 'error');
+  } catch (e) { debtsLoadError = 'offline'; }
+  finally { clearTimeout(t); loadingDebts = false; rerenderDebts(); }
+}
+function rerenderDebts() {
+  if (view === 'v-debts') renderDebts(); else if (view === 'v-customer') renderCustomer();
+  else if (view === 'v-review') paintPay();
+  if (!$('pickOverlay').classList.contains('hidden')) renderPicker();
+  renderChrome();
+}
+async function flushOutbox() {
+  if (flushingOut || !outbox.length || !apiUrl()) return;
+  flushingOut = true; let sent = 0;
+  try {
+    for (const o of outbox.slice()) {
+      const body = { action: o.kind, code: settings.code };
+      if (o.kind === 'customer') body.customer = o.data;
+      if (o.kind === 'debt') body.entry = o.data;
+      if (o.kind === 'cancelDebt') { body.entryId = o.data.entryId; body.seller = o.data.seller; }
+      let res;
+      try { res = await api(body); } catch (e) { o.error = 'offline'; break; }
+      if (res && (res.ok || (o.kind === 'cancelDebt' && res.error === 'not_found'))) {
+        outbox = outbox.filter(x => x !== o); sent++; applyLocally(o);
+      } else {
+        o.error = (res && res.error) || 'unknown';
+        if (o.error === 'bad_code' || o.error === 'busy') break;
+      }
+      saveOutbox(); saveDebts();
+    }
+  } finally { flushingOut = false; saveOutbox(); rerenderDebts(); }
+  if (sent) loadDebts();
+}
+function applyLocally(o) {   // keep the phone's copy right until the next download
+  if (o.kind === 'customer') {
+    const c = Object.assign({}, o.data), i = debts.customers.findIndex(x => x.id === c.id);
+    if (i >= 0) debts.customers[i] = c; else debts.customers.push(c);
+  }
+  if (o.kind === 'debt' && !debts.lines.some(l => l.id === o.data.id)) debts.lines.push(Object.assign({}, o.data));
+  if (o.kind === 'cancelDebt') debts.lines = debts.lines.filter(l => l.id !== o.data.entryId);
+}
+function syncText() {
+  const n = outbox.length, err = outbox.find(o => o.error && o.error !== 'offline');
+  return (debtsLoadError === 'offline' ? 'No internet – showing the copy saved on this phone. ' : debtsLoadError ? 'Could not update: ' + debtsLoadError + '. ' : '') +
+    (debts.time ? 'Updated ' + fmtTime(debts.time) : 'Not downloaded yet') +
+    (n ? ' · ⏳ ' + n + ' waiting to send' + (err ? ' (' + err.error + ')' : '') : '');
+}
+
+/* ---- list of customers ---- */
+function custRow(c, s, onclick) {
+  const late = s.bal > 0.005 && s.days !== null && s.days >= LATE_DAYS;
+  const info = s.bal > 0.005 ? (s.since ? 'since ' + dShort(s.since) + ' · ' + s.days + ' d' : '') : s.bal < -0.005 ? 'we owe' : 'settled';
+  return el('button', { type: 'button', class: 'cust', onclick },
+    el('div', { class: 'c-main' }, el('div', { class: 'c-name' }, c.name + (c.pending ? ' ⏳' : '')),
+      el('div', { class: 'c-sub', dir: 'auto' }, [c.code, c.nameFa].filter(Boolean).join(' · ') || ' ')),
+    el('div', { class: 'c-bal' + (s.bal < -0.005 ? ' weowe' : '') }, Math.abs(s.bal) < 0.005 ? '0 ₽' : money(Math.abs(s.bal)),
+      el('small', { class: late ? 'late' : '' }, info)));
+}
+function renderDebts() {
+  const custs = customersEff(), st = new Map();
+  const all = linesEff(), byC = new Map();
+  all.forEach(l => { if (!byC.has(l.c)) byC.set(l.c, []); byC.get(l.c).push(l); });
+  custs.forEach(c => st.set(c.id, custStats(c.id, byC.get(c.id) || [])));
+  let owe = 0, weOwe = 0;
+  st.forEach(s => { if (s.bal > 0) owe += s.bal; else weOwe -= s.bal; });
+  $('dOwe').textContent = money(owe); $('dWeOwe').textContent = money(weOwe);
+  const lateN = custs.filter(c => { const s = st.get(c.id); return s.bal > 0.005 && s.days !== null && s.days >= LATE_DAYS; }).length;
+  const F = [['owe', 'Owe us'], ['late', 'Late ' + LATE_DAYS + '+ days (' + lateN + ')'], ['we', 'We owe'], ['settled', 'Settled'], ['all', 'All']];
+  const fr = $('dFilters'); fr.textContent = '';
+  F.forEach(([k, t]) => fr.append(el('button', { type: 'button', class: k === dFilter ? 'on' : '', onclick: () => { dFilter = k; renderDebts(); } }, t)));
+  $('dSync').textContent = syncText();
+  const q = dQuery.trim().toLowerCase();
+  const list = custs.filter(c => {
+    const s = st.get(c.id);
+    if (q) return (c.name + ' ' + (c.nameFa || '') + ' ' + (c.code || '') + ' ' + (c.phone || '')).toLowerCase().includes(q);
+    if (dFilter === 'owe') return s.bal > 0.005;
+    if (dFilter === 'late') return s.bal > 0.005 && s.days !== null && s.days >= LATE_DAYS;
+    if (dFilter === 'we') return s.bal < -0.005;
+    if (dFilter === 'settled') return Math.abs(s.bal) < 0.005;
+    return true;
+  }).sort((a, b) => Math.abs(st.get(b.id).bal) - Math.abs(st.get(a.id).bal) || a.name.localeCompare(b.name));
+  const box = $('dList'); box.textContent = '';
+  if (!custs.length) box.append(el('div', { class: 'empty' }, debts.time ? 'No customers yet.' : 'Connect to the internet once to download the debt book.'));
+  else if (!list.length) box.append(el('div', { class: 'empty' }, q ? 'No customer found.' : 'Nobody here.'));
+  list.forEach(c => box.append(custRow(c, st.get(c.id), () => openCustomer(c.id))));
+}
+
+/* ---- one customer's page ---- */
+function openCustomer(id) { curCust = id; savedBanner = null; show('v-customer', true); }
+function renderCustomer() {
+  const c = custById(curCust); if (!c) { viewStack = []; show('v-debts'); return; }
+  const lines = custLines(c.id), s = custStats(c.id, lines);
+  const head = $('cHead'); head.textContent = '';
+  head.append(el('div', { style: 'display:flex;gap:10px;align-items:flex-start' },
+    el('div', { style: 'flex:1;min-width:0' },
+      el('div', { style: 'font-size:20px;font-weight:700' }, c.name + (c.pending ? ' ⏳' : '')),
+      c.nameFa ? el('div', { dir: 'auto', style: 'font-size:17px;margin-top:2px;text-align:left' }, c.nameFa) : null,
+      el('div', { class: 'hint' }, (c.type === 'supplier' ? 'Supplier' : 'Customer') + ' · ' + (c.code ? 'code ' + c.code : 'no code yet')),
+      c.phone ? el('a', { href: 'tel:' + c.phone.replace(/[^\d+]/g, ''), style: 'display:inline-block;margin-top:6px;color:var(--accent);font-weight:600;text-decoration:none' }, '📞 ' + c.phone)
+              : el('div', { class: 'hint' }, 'No phone yet – tap Edit to add it'),
+      c.note ? el('div', { class: 'hint', style: 'margin-top:4px' }, c.note) : null),
+    el('button', { type: 'button', class: 'hbtn', style: 'background:var(--accent-2);color:var(--accent)', onclick: () => openCustEdit(c.id, null) }, 'Edit')));
+  const b = $('cBal'); b.textContent = '';
+  b.className = 'balcard ' + (s.bal > 0.005 ? 'bal-owe' : s.bal < -0.005 ? 'bal-we' : 'bal-zero');
+  b.append(el('div', { class: 'bk' }, s.bal > 0.005 ? 'Owes us' : s.bal < -0.005 ? 'We owe him' : 'Settled'),
+    el('div', { class: 'bv' }, money(Math.abs(s.bal))),
+    el('div', { class: 'bk', style: 'margin-top:4px' }, [s.since ? 'unpaid since ' + dLong(s.since) + ' (' + s.days + ' days)' : '',
+      s.lastPaid ? 'last payment ' + dLong(s.lastPaid) : (c.type !== 'supplier' && s.bal > 0.005 ? 'no payment yet' : '')].filter(Boolean).join(' · ')));
+  const sv = $('cSaved'); sv.textContent = '';
+  if (savedBanner && savedBanner.cid === c.id) {
+    const share = savedBanner.share;
+    sv.append(el('div', { class: 'msg good' }, savedBanner.text,
+      el('button', { type: 'button', class: 'btn ghost', style: 'margin-top:8px;padding:11px', onclick: () => shareText(share) }, 'Send receipt to customer')));
+  }
+  const bb = $('cBtns'); bb.textContent = '';
+  const [tk, pd] = c.type === 'supplier' ? ['gave', 'received'] : ['took', 'paid'];
+  bb.append(el('button', { type: 'button', class: 'b-took', onclick: () => openEntry(tk, c.id) }, '+ ' + DTYPES[tk].short),
+            el('button', { type: 'button', class: 'b-paid', onclick: () => openEntry(pd, c.id) }, '+ ' + DTYPES[pd].short));
+  const cl = $('cLines'); cl.textContent = '';
+  if (!lines.length) cl.append(el('div', { class: 'empty' }, 'No records yet.'));
+  let run = 0;
+  const rows = lines.map(l => { run = r2(run + num(l.took) - num(l.paid)); return [l, run]; }).reverse();   // newest first
+  rows.forEach(([l, bal]) => {
+    const T = DTYPES[l.t] || DTYPES.took, isTook = num(l.took) > 0;
+    const top = T.short + (l.inv ? ' · inv ' + l.inv : '') + (l.m && METHODS[l.m] ? ' · ' + METHODS[l.m] : '') + (l.pending ? ' ⏳' : '');
+    const sub = [dLong(l.d), l.n, l.s === 'notebook' ? 'from notebook' : l.s ? 'by ' + l.s : ''].filter(Boolean).join(' · ');
+    cl.append(el('button', { type: 'button', class: 'dl', onclick: () => cancelDebtLine(l) },
+      el('div', { class: 'd-main' }, el('div', { class: 'd-top' }, top), el('div', { class: 'd-sub', dir: 'auto' }, sub)),
+      el('div', { class: 'd-amt ' + (isTook ? 'amt-took' : 'amt-paid') }, (isTook ? '+' : '−') + plain(isTook ? l.took : l.paid),
+        el('small', null, 'balance ' + plain(bal)))));
+  });
+}
+function cancelDebtLine(l) {
+  const T = DTYPES[l.t] || DTYPES.took;
+  if (!confirm('Cancel this record?\n\n' + T.short + (l.inv ? ' · invoice ' + l.inv : '') + ' · ' + plain(num(l.took) || num(l.paid)) + ' ₽ · ' + dLong(l.d) +
+    '\n\nIt stays in the Google Sheet, marked CANCELLED.')) return;
+  if (l.pending) outbox = outbox.filter(o => !(o.kind === 'debt' && o.data.id === l.id));
+  else outbox.push({ kind: 'cancelDebt', data: { entryId: l.id, seller: settings.seller } });
+  saveOutbox(); savedBanner = null; renderCustomer(); renderChrome(); toast('Record cancelled'); flushOutbox();
+}
+function statementText(c) {
+  const lines = custLines(c.id);
+  const rows = lines.map(l => { const T = DTYPES[l.t] || DTYPES.took;
+    return dShort(l.d) + ' ' + T.fa + (l.inv ? ' (بل ' + l.inv + ')' : '') + ': ' + plain(num(l.took) || num(l.paid)); });
+  const s = custStats(c.id, lines);
+  const end = Math.abs(s.bal) < 0.005 ? 'تسویه' : (s.bal > 0 ? 'باقی' : 'طلب') + ': ' + plain(Math.abs(s.bal)) + ' ₽';
+  return 'صورت حساب – ' + (c.nameFa || c.name) + (c.code ? ' ' + c.code : '') + '\n' + rows.slice(-25).join('\n') + '\n' + end;
+}
+
+/* ---- new record (took goods / paid) ---- */
+function openEntry(type, cid) {
+  entry = { type: type || 'took', cid: cid || '', method: 'cash', confirmDup: false };
+  $('eInv').value = ''; $('eAmt').value = ''; $('eNote').value = ''; $('eDate').value = todayYmd();
+  $('eErr').textContent = ''; $('eInvWarn').textContent = '';
+  show('v-entry', true);
+  if (!cid) openPicker(id => { entry.cid = id; paintEntry(); setTimeout(() => focusEntry(), 60); });
+  else setTimeout(() => focusEntry(), 80);
+}
+function focusEntry() { if (!entry) return; (entry.type === 'took' ? $('eInv') : $('eAmt')).focus(); }
+function paintEntry() {
+  if (!entry) return;
+  const c = entry.cid ? custById(entry.cid) : null;
+  const ec = $('eCust'); ec.textContent = '';
+  if (c) ec.append(el('div', { style: 'flex:1;min-width:0' }, el('div', { style: 'font-weight:700' }, c.name),
+      el('div', { class: 'hint', dir: 'auto', style: 'text-align:left' }, [c.code, c.nameFa].filter(Boolean).join(' · ') || ' ')),
+    el('div', { style: 'text-align:right;font-size:14px;font-weight:600' }, balText(custStats(c.id).bal), el('div', { class: 'hint' }, 'change')));
+  else ec.append(el('div', { style: 'color:var(--muted)' }, 'Tap to choose the customer'));
+  entry.type = mapType(entry.type, c);
+  const tb = $('eTypes'); tb.textContent = '';
+  typesFor(c).forEach(t => tb.append(el('button', { type: 'button', class: t === entry.type ? 'on' : '',
+    onclick: () => { entry.type = t; entry.confirmDup = false; paintEntry(); } }, DTYPES[t].label)));
+  const T = DTYPES[entry.type];
+  $('eInvLabel').textContent = entry.type === 'took' ? 'Sale invoice № (накладная) – required' :
+    entry.type === 'received' ? 'Their bill № (optional)' : 'For invoice № (optional)';
+  $('eMethodBox').classList.toggle('hidden', !T.method);
+  const mb = $('eMethods'); mb.textContent = '';
+  Object.keys(METHODS).forEach(k => mb.append(el('button', { type: 'button', class: k === entry.method ? 'on' : '',
+    onclick: () => { entry.method = k; paintEntry(); } }, METHODS[k])));
+  $('eSave').textContent = entry.confirmDup ? 'Save anyway' : 'Save';
+  updateEntryPreview();
+}
+function updateEntryPreview() {
+  if (!entry) return;
+  const c = entry.cid ? custById(entry.cid) : null, T = DTYPES[entry.type];
+  const w = $('eInvWarn'); w.textContent = '';
+  if (!c) { $('eHow').textContent = ''; $('eAfter').textContent = ''; return; }
+  const amt = Math.abs(num($('eAmt').value)), before = custStats(c.id).bal, after = r2(before + (T.col === 'took' ? amt : -amt));
+  $('eHow').textContent = 'Balance ' + plain(before) + ' →';
+  $('eAfter').textContent = money(after);
+  const inv = $('eInv').value.trim();
+  if (entry.type === 'took' && inv) {
+    const same = linesEff().filter(l => l.t === 'took' && String(l.inv) === inv);
+    const other = same.find(l => l.c !== c.id);
+    if (other) { const who = custById(other.c);
+      w.append(el('div', { class: 'msg warn' }, 'Invoice ' + inv + ' is already on ' + (who ? who.name : 'another customer') + '’s page (' + money(other.took) + ', ' + dLong(other.d) + ').')); }
+    else if (same.length) w.append(el('div', { class: 'msg warn' }, 'Invoice ' + inv + ' is already recorded for this customer (' + money(same[0].took) + ').'));
+  }
+}
+function saveEntry() {
+  if (!entry) return;
+  const c = entry.cid ? custById(entry.cid) : null;
+  const err = m => { $('eErr').textContent = ''; $('eErr').append(el('div', { class: 'msg bad' }, m)); };
+  if (!c) { err('Choose the customer.'); return; }
+  const T = DTYPES[entry.type], inv = $('eInv').value.trim(), amt = r2(Math.abs(num($('eAmt').value)));
+  if (entry.type === 'took' && !inv) { err('Type the sale invoice number (from the накладная).'); $('eInv').focus(); return; }
+  if (!(amt > 0)) { err('Type the amount.'); $('eAmt').focus(); return; }
+  if (entry.type === 'took' && !entry.confirmDup && linesEff().some(l => l.t === 'took' && String(l.inv) === inv)) {
+    entry.confirmDup = true; $('eSave').textContent = 'Save anyway';
+    err('This invoice number is already used – please check it. If it is right, tap "Save anyway".'); return;
+  }
+  const d = $('eDate').value || todayYmd();
+  const data = { id: uid(), d, c: c.id, t: entry.type, inv, took: T.col === 'took' ? amt : 0, paid: T.col === 'paid' ? amt : 0,
+    m: T.method ? entry.method : '', n: $('eNote').value.trim(), s: settings.seller, createdAt: new Date().toISOString() };
+  outbox.push({ kind: 'debt', data }); saveOutbox();
+  const bal = custStats(c.id).bal;
+  const balFa = Math.abs(bal) < 0.005 ? 'تسویه' : (bal > 0 ? 'باقی' : 'طلب') + ': ' + plain(Math.abs(bal)) + ' ₽';
+  savedBanner = { cid: c.id, text: 'Saved ✓ ' + T.short + ' ' + money(amt) + '. ' + balText(bal) + '. ',
+    share: (c.nameFa || c.name) + '\n' + dLong(d) + ' – ' + T.fa + (inv ? ' (بل ' + inv + ')' : '') + ': ' + plain(amt) + ' ₽\n' + balFa };
+  entry = null; curCust = c.id; viewStack = ['v-debts'];
+  show('v-customer');
+  toast('Saved');
+  flushOutbox();
+}
+
+/* ---- add / edit a customer ---- */
+function openCustEdit(id, onDone) {
+  ceEdit = id || null; ceReturn = onDone || null; ceConfirm = false;
+  const c = id ? custById(id) : null;
+  $('ceName').value = c ? c.name : ''; $('ceFa').value = c ? c.nameFa || '' : ''; $('ceCode').value = c ? c.code || '' : '';
+  $('cePhone').value = c ? c.phone || '' : ''; $('ceNote').value = c ? c.note || '' : '';
+  ceType = c ? (c.type || 'customer') : 'customer'; paintCeType();
+  $('ceErr').textContent = ''; $('ceSave').textContent = 'Save';
+  TITLES['v-custedit'] = c ? 'Edit customer' : 'New customer';
+  show('v-custedit', true);
+  if (!c) setTimeout(() => $('ceName').focus(), 60);
+}
+function paintCeType() { document.querySelectorAll('#ceType button').forEach(b => b.classList.toggle('on', b.dataset.type === ceType)); }
+function saveCustEdit() {
+  const name = $('ceName').value.trim(), code = $('ceCode').value.trim();
+  const err = m => { $('ceErr').textContent = ''; $('ceErr').append(el('div', { class: 'msg bad' }, m)); };
+  if (!name) { err('Type the name.'); return; }
+  if (!ceEdit && !ceConfirm) {
+    const dup = customersEff().find(c => c.name.toLowerCase() === name.toLowerCase() || (code && c.code && c.code.toLowerCase() === code.toLowerCase()));
+    if (dup) { ceConfirm = true; $('ceSave').textContent = 'Save anyway';
+      err('There is already "' + dup.name + '"' + (dup.code ? ' (' + dup.code + ')' : '') + '. Go back and use that one – or tap "Save anyway" if this is a different person.'); return; }
+  }
+  const data = { id: ceEdit || ('C' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 4).toUpperCase()),
+    name, nameFa: $('ceFa').value.trim(), code, phone: $('cePhone').value.trim(), type: ceType, note: $('ceNote').value.trim() };
+  outbox.push({ kind: 'customer', data }); saveOutbox();
+  const cb = ceReturn; ceReturn = null;
+  toast(ceEdit ? 'Saved' : 'Customer added');
+  if (cb) { back(); cb(data.id); }
+  else if (ceEdit) back();
+  else { viewStack = ['v-debts']; curCust = data.id; savedBanner = null; show('v-customer'); }
+  flushOutbox();
+}
+
+/* ---- choose a customer (pop-up) ---- */
+function openPicker(cb) { pickCb = cb; $('pickSearch').value = ''; renderPicker(); $('pickOverlay').classList.remove('hidden'); setTimeout(() => $('pickSearch').focus(), 60); }
+function closePicker() { $('pickOverlay').classList.add('hidden'); pickCb = null; }
+function renderPicker() {
+  const q = $('pickSearch').value.trim().toLowerCase(), box = $('pickList'); box.textContent = '';
+  const custs = customersEff();
+  const list = custs.filter(c => !q || (c.name + ' ' + (c.nameFa || '') + ' ' + (c.code || '') + ' ' + (c.phone || '')).toLowerCase().includes(q))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  if (!list.length) box.append(el('div', { class: 'empty' }, custs.length ? 'No customer found – add a new one below.' : 'No customers on this phone yet – open Debts with internet once, or add a new one.'));
+  list.slice(0, 80).forEach(c => box.append(custRow(c, custStats(c.id), () => { const cb = pickCb; closePicker(); if (cb) cb(c.id); })));
+}
+
 /* ---------- wire up ---------- */
 $('search').addEventListener('input', e => { query = e.target.value; renderGrid(); });
 $('cartBtn').addEventListener('click', () => show('v-review', true));
@@ -1300,11 +1812,11 @@ $('customer').addEventListener('input', e => { cart.customer = e.target.value; s
 $('discount').addEventListener('input', e => { cart.discount = e.target.value; saveCart(); updateTotals(); });
 $('note').addEventListener('input', e => { cart.note = e.target.value; saveCart(); });
 $('sendBtn').addEventListener('click', sendSale);
-$('clearBtn').addEventListener('click', () => { if (confirm('Remove all products from this sale?')) { cart = { lines: [], customer: '', discount: '', note: '' }; saveCart(); show('v-sale'); } });
+$('clearBtn').addEventListener('click', () => { if (confirm('Remove all products from this sale?')) { cart = emptyCart(); saveCart(); show('v-sale'); } });
 $('newSaleBtn').addEventListener('click', () => { viewStack = []; show('v-sale'); });
 $('showInvBtn').addEventListener('click', () => { renderInvoice(doneSale); show('v-invoice', true); });
 $('historyBtn').addEventListener('click', () => show('v-history', true));
-$('pendingBtn').addEventListener('click', () => { show('v-history', true); flush(); });
+$('pendingBtn').addEventListener('click', () => { toast('Sending…'); if (sales.some(s => s.status === 'pending')) show('v-history', true); flush(); });
 $('sellerBtn').addEventListener('click', openSetup);
 $('shareBtn').addEventListener('click', shareInvoice);
 $('invBackBtn').addEventListener('click', back);
@@ -1340,6 +1852,31 @@ $('qMinus').addEventListener('click', () => { $('qty').value = String(r2(Math.ma
 $('qPlus').addEventListener('click', () => { $('qty').value = String(r2(num($('qty').value) + 1)); updateLineSum(); });
 document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => {
   $('qty').value = String(num($('qty').value) + num(b.dataset.add)); updateLineSum(); }));
+$('backBtn').addEventListener('click', back);
+$('modeDebts').addEventListener('click', () => setMode('debts'));
+$('modeSales').addEventListener('click', () => setMode('sales'));
+document.querySelectorAll('#payModes button').forEach(b => b.addEventListener('click', () => { cart.pay.mode = b.dataset.pay; saveCart(); paintPay(); }));
+$('payCust').addEventListener('click', () => openPicker(id => {
+  cart.pay.customerId = id; const c = custById(id);
+  if (c && !cart.customer) { cart.customer = c.name + (c.code ? ' ' + c.code : ''); $('customer').value = cart.customer; }
+  saveCart(); paintPay(); }));
+$('paidNow').addEventListener('input', e => { cart.pay.paidNow = e.target.value; saveCart(); });
+$('dTookBtn').addEventListener('click', () => openEntry('took', ''));
+$('dPaidBtn').addEventListener('click', () => openEntry('paid', ''));
+$('dSearch').addEventListener('input', e => { dQuery = e.target.value; renderDebts(); });
+$('dRefresh').addEventListener('click', () => { $('dSync').textContent = 'Updating…'; flushOutbox(); loadDebts(); });
+$('dNewCust').addEventListener('click', () => openCustEdit(null, null));
+$('cShare').addEventListener('click', () => { const c = custById(curCust); if (c) shareText(statementText(c)); });
+$('eCust').addEventListener('click', () => openPicker(id => { entry.cid = id; entry.confirmDup = false; paintEntry(); }));
+$('eSave').addEventListener('click', saveEntry);
+['eInv', 'eAmt'].forEach(id => $(id).addEventListener('input', () => { if (entry) { if (id === 'eInv') { entry.confirmDup = false; $('eSave').textContent = 'Save'; } updateEntryPreview(); } }));
+$('eAmt').addEventListener('keydown', e => { if (e.key === 'Enter') saveEntry(); });
+document.querySelectorAll('#ceType button').forEach(b => b.addEventListener('click', () => { ceType = b.dataset.type; paintCeType(); }));
+$('ceSave').addEventListener('click', saveCustEdit);
+$('pickClose').addEventListener('click', closePicker);
+$('pickOverlay').addEventListener('click', e => { if (e.target === $('pickOverlay')) closePicker(); });
+$('pickSearch').addEventListener('input', renderPicker);
+$('pickNew').addEventListener('click', () => { const cb = pickCb; closePicker(); openCustEdit(null, cb); });
 window.addEventListener('online', flush);
 setInterval(() => { if (sales.some(s => s.status === 'pending')) flush(); }, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) flush(); });
@@ -1348,7 +1885,8 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
-if (!settings.seller) openSetup(); else { show('v-sale'); loadProducts().then(r => { if (r === 'ok' && view === 'v-sale') renderGrid(); }); flush(); }
+if (!settings.seller) openSetup();
+else { show(home()); loadProducts().then(r => { if (r === 'ok' && view === 'v-sale') renderGrid(); }); loadDebts(); flush(); }
 </script>
 </body>
 </html>

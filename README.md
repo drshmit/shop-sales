@@ -1,7 +1,22 @@
-# Shop Sales – phone app for recording sales
+# Shop Sales – phone app for the shop's debts and sales
 
-Sellers pick products by picture on their phone, type the number of cases, and tap **Send**.
-Each sale goes into a Google Sheet as one row per product. The sheet gives the invoice number and date automatically, and Excel can pull the rows in with **Refresh**.
+Two parts, switched with the **Debts | Sales** buttons at the top:
+
+- **Debts**: the customers' debt notebook on the phone. Record "took goods" (with the paper invoice №) and "paid", see who owes what, and send customers their statement.
+- **Sales**: sellers pick products by picture, type the number of cases, and tap **Send**. The sheet gives the invoice number and date automatically.
+
+Everything goes into one Google Sheet, and Excel can pull it in with **Refresh**.
+
+> **Privacy:** `Code.gs` holds the customers' names and debts from the notebook. Keep it **only** on your computer and in the Google Sheet. **Never upload it to GitHub**, because the repository is public.
+
+## Updating to the version with Debts (already set up the sales version)
+
+1. Open `Code.gs` in Notepad, select everything (**Ctrl+A**) and copy it (**Ctrl+C**).
+2. In the Google Sheet, go to **Extensions → Apps Script**. Select all the old code, paste the new code over it, and save (**Ctrl+S**).
+3. In the function list at the top, choose **setupDebts**, then click **▶ Run**. This creates the **Customers** and **Debts** tabs with the 26 notebook pages (105 records). It only fills empty tabs, so running it twice does no harm.
+4. Go to **Deploy → Manage deployments → ✏️ (edit)**. Set **Version: New version** and click **Deploy**. The link stays the same, so phones keep working.
+5. **Recommended:** now that the debts are in the app, change the **Shop code** (Settings tab, B3) to 6–8 digits. Each phone then has to type the new code once (tap the name button at the top).
+
 
 **Files**
 
@@ -10,7 +25,7 @@ Each sale goes into a Google Sheet as one row per product. The sheet gives the i
 | `index.html` | the app | GitHub |
 | `sw.js`, `manifest.json`, `icon-192.png`, `icon-512.png` | let the app install on the home screen and open without internet | GitHub |
 | `img/` | product photos (names in `img/PHOTO-NAMES.txt`) | GitHub |
-| `Code.gs` | the script that receives sales | Google Sheet → Apps Script (not needed on GitHub) |
+| `Code.gs` | the script that receives sales and debts, plus the notebook history | Google Sheet → Apps Script **only, never GitHub** |
 
 ---
 
@@ -82,6 +97,20 @@ Each sale goes into a Google Sheet as one row per product. The sheet gives the i
   - **Price basis**: `case` means sum = cases × price. `each` means sum = cases × per unit × price, which is used for tomato paste (price per piece) and rice, cumin and tea (price per kg).
 - **Same sale sent twice** because of a bad connection: the sheet notices and keeps only one copy.
 - **Changing the shop code** in Settings: every phone then has to type the new code (tap the name button at the top).
+
+## Debts – how it works
+
+- **Home screen**: what customers owe us and what we owe, with the biggest debts first. The filters are **Owe us · Late 14+ days · We owe · Settled · All**. You can search by name, container code or phone. "since 05.11 · 24 d" means he has owed money since 5 November, 24 days ago. It shows in red after 14 days.
+- **+ Took goods**: choose the customer, type the **sale invoice № from the накладная** (required) and the amount, then tap Save. If that invoice number is already on someone's page, the app warns you and asks for a second tap.
+- **+ Paid**: choose the customer, type the amount, choose cash, card or transfer, then tap Save. After saving, **Send receipt to customer** copies or shares a short message in Persian (رسید … باقی …).
+- **Customer page**: balance, "unpaid since" and last payment, then every record with the running balance (newest first). **Send statement to customer** gives his whole page as a message. **Edit** adds a phone (tap it to call), container code, Persian name or note.
+- **Suppliers / "we owe him"** pages (Qasim/Hashem, Bakhta, Shahram) have **We received** (goods or money from him) and **We paid / he took**.
+- **Mistake**: tap the line on the customer page to cancel it. It stays in the sheet marked CANCELLED.
+- **No internet**: everything recorded is kept on the phone (⏳) and sent automatically later. The last downloaded debt book stays readable offline.
+- **Sales part (later, with a printer)**: on *Check & send*, choose **On credit** or **Part paid** and pick the customer. The sale then goes onto his debt page with its invoice number by itself.
+
+**Debts sheet columns:** Date · Customer ID · Customer · Type (took / paid / discount / received / gave) · Invoice № · Took (+) · Paid (−) · Method · Note · Seller · Status · Entry ID · Page in book · Received.
+Balance of a customer = sum of *Took* − sum of *Paid* over rows whose Status is OK. To bring it into Excel, publish the **Debts** tab as CSV and use **Data → From Web**, the same way as for Sales (section D).
 
 ## Sales sheet columns
 
