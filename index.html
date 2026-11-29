@@ -50,7 +50,7 @@
   .ph .ini { color: #fff; font-weight: 700; font-size: 15px; padding: 6px; line-height: 1.15; word-break: break-word; }
   .tile .nm { font-size: 13.5px; font-weight: 600; margin: 6px 6px 0; line-height: 1.2; }
   .tile .sz { font-size: 12.5px; color: var(--muted); margin: 2px 6px 0; }
-  .tile .cnt { position: absolute; top: 6px; right: 6px; background: var(--accent); color: #fff; border-radius: 999px;
+  .tile .cnt { position: absolute; top: 6px; inset-inline-end: 6px; background: var(--accent); color: #fff; border-radius: 999px;
     min-width: 26px; height: 26px; padding: 0 7px; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
   .empty { color: var(--muted); padding: 24px 16px; text-align: center; }
 
@@ -64,7 +64,7 @@
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
   .card h2 { font-size: 17px; margin: 0 0 10px; }
   .line { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); width: 100%;
-    background: none; border-left: 0; border-right: 0; border-top: 0; text-align: left; }
+    background: none; border-left: 0; border-right: 0; border-top: 0; text-align: start; }
   .line:last-child { border-bottom: 0; }
   .line .l-main { flex: 1; min-width: 0; }
   .line .l-name { font-weight: 600; }
@@ -95,7 +95,7 @@
   .sh-head .ph { width: 64px; height: 64px; flex: none; border-radius: 10px; aspect-ratio: auto; }
   .sh-title { font-size: 19px; font-weight: 700; }
   .sh-sub { color: var(--muted); font-size: 14px; }
-  .x { margin-left: auto; background: #eef1ef; border: 0; border-radius: 999px; width: 36px; height: 36px; font-size: 20px; flex: none; }
+  .x { margin-inline-start: auto; background: #eef1ef; border: 0; border-radius: 999px; width: 36px; height: 36px; font-size: 20px; flex: none; }
   .stepper { display: flex; align-items: stretch; gap: 8px; }
   .stepper button { width: 56px; border: 0; border-radius: 12px; background: var(--accent-2); color: var(--accent); font-size: 26px; font-weight: 700; }
   .stepper input { text-align: center; font-size: 24px; font-weight: 700; flex: 1; min-width: 0; }
@@ -113,16 +113,16 @@
   .inv { background: #fff; border: 1px solid #b9d3e8; border-radius: 6px; padding: 14px; }
   .inv .ih { display: flex; justify-content: space-between; font-weight: 700; color: #1d4f7a; font-size: 18px; border-bottom: 2px solid #b9d3e8; padding-bottom: 8px; }
   .inv table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
-  .inv th { text-align: left; color: #1d4f7a; font-weight: 600; border-bottom: 1px solid #b9d3e8; padding: 5px 3px; }
+  .inv th { text-align: start; color: #1d4f7a; font-weight: 600; border-bottom: 1px solid #b9d3e8; padding: 5px 3px; }
   .inv td { border-bottom: 1px solid #e6eef5; padding: 6px 3px; vertical-align: top; }
-  .inv td.n, .inv th.n { text-align: right; white-space: nowrap; }
+  .inv td.n, .inv th.n { text-align: end; white-space: nowrap; }
   .inv .meta { font-size: 14px; color: #33536d; margin-top: 6px; }
   .status { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 600; }
   .status.sent { background: #e8f5ec; color: var(--good); }
   .status.pending { background: #fff3d6; color: #7a4a00; }
   .status.cancelled { background: #f1f1f1; color: #777; text-decoration: line-through; }
   .sale-row { display: flex; gap: 10px; align-items: center; width: 100%; background: var(--card); border: 1px solid var(--line);
-    border-radius: 12px; padding: 12px; margin-bottom: 8px; text-align: left; }
+    border-radius: 12px; padding: 12px; margin-bottom: 8px; text-align: start; }
   .sale-row .s-main { flex: 1; min-width: 0; }
   .sale-row .s-top { font-weight: 600; }
   .sale-row .s-sub { color: var(--muted); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -147,26 +147,31 @@
   .chipsrow button { flex: none; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 13px; font-size: 14px; }
   .chipsrow button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
   .cust { display: flex; align-items: center; gap: 10px; width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-    padding: 11px 12px; margin-bottom: 8px; text-align: left; }
+    padding: 11px 12px; margin-bottom: 8px; text-align: start; }
   .cust .c-main { flex: 1; min-width: 0; }
   .cust .c-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .cust .c-sub { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
-  .cust .c-bal { font-weight: 700; white-space: nowrap; text-align: right; }
+  .cust .c-sub { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: start; }
+  .cust .c-bal { font-weight: 700; white-space: nowrap; text-align: end; }
   .cust .c-bal.weowe { color: #1d4f7a; }
   .cust .c-bal small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
   .cust .c-bal small.late { color: var(--bad); font-weight: 700; }
   .balcard { text-align: center; padding: 16px; border-radius: 14px; margin-bottom: 12px; }
   .balcard .bk { font-size: 14px; } .balcard .bv { font-size: 30px; font-weight: 800; margin-top: 2px; }
   .bal-owe { background: #fdecea; color: var(--bad); } .bal-we { background: #e7f0f8; color: #1d4f7a; } .bal-zero { background: #e8f5ec; color: var(--good); }
-  .dl { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); width: 100%; background: none; border-left: 0; border-right: 0; border-top: 0; text-align: left; }
+  .dl { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); width: 100%; background: none; border-left: 0; border-right: 0; border-top: 0; text-align: start; }
   .dl:last-child { border-bottom: 0; }
-  .dl .d-main { flex: 1; min-width: 0; } .dl .d-top { font-weight: 600; } .dl .d-sub { color: var(--muted); font-size: 13px; text-align: left; }
-  .dl .d-amt { text-align: right; white-space: nowrap; font-weight: 700; } .dl .d-amt small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .dl .d-main { flex: 1; min-width: 0; } .dl .d-top { font-weight: 600; } .dl .d-sub { color: var(--muted); font-size: 13px; text-align: start; }
+  .dl .d-amt { text-align: end; white-space: nowrap; font-weight: 700; } .dl .d-amt small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
   .amt-took { color: var(--bad); } .amt-paid { color: var(--good); }
   .seg { display: flex; gap: 8px; flex-wrap: wrap; }
   .seg button { flex: 1 1 28%; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 11px 6px; font-size: 15px; font-weight: 600; }
   .seg button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .chosen { display: flex; align-items: center; gap: 10px; padding: 12px; border: 1px solid #cfd6d3; border-radius: 12px; background: #fff; width: 100%; text-align: left; }
+  .chosen { display: flex; align-items: center; gap: 10px; padding: 12px; border: 1px solid #cfd6d3; border-radius: 12px; background: #fff; width: 100%; text-align: start; }
+  .num { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+  .cust .c-sub, .dl .d-sub, .alignstart { text-align: left; }
+  html[dir=rtl] .cust .c-sub, html[dir=rtl] .dl .d-sub, html[dir=rtl] .alignstart { text-align: right; }
+  html[dir=rtl] body { font-family: Tahoma, "Segoe UI", "Noto Sans Arabic", "Noto Naskh Arabic", Roboto, Arial, sans-serif; }
+  #langSeg button { flex: 1 1 28%; }
 </style>
 </head>
 <body>
@@ -177,51 +182,51 @@
     <h1 id="title">Debts</h1>
     <button class="hbtn badge hidden" id="pendingBtn" type="button"></button>
     <button class="hbtn" id="sellerBtn" type="button"></button>
-    <button class="hbtn" id="historyBtn" type="button" aria-label="Sales history">History</button>
+    <button class="hbtn" id="historyBtn" type="button" data-t="history">History</button>
   </header>
-  <nav class="modes" id="modes"><button type="button" id="modeDebts">Debts</button><button type="button" id="modeSales">Sales</button></nav>
+  <nav class="modes" id="modes"><button type="button" id="modeDebts" data-t="modeDebts">Debts</button><button type="button" id="modeSales" data-t="modeSales">Sales</button></nav>
   </div>
 
   <!-- Pick products -->
   <section id="v-sale" class="hidden">
     <div class="tabs" id="tabs"></div>
-    <input class="search" id="search" type="search" placeholder="Search product…" autocomplete="off">
+    <input class="search" id="search" type="search" data-tp="searchProduct" placeholder="Search product…" autocomplete="off">
     <div class="grid" id="grid"></div>
   </section>
 
   <!-- Review & send -->
   <section id="v-review" class="page hidden">
     <div class="card">
-      <h2>This sale</h2>
+      <h2 data-t="thisSale">This sale</h2>
       <div id="lines"></div>
-      <button class="btn ghost" id="addMore" type="button">+ Add another product</button>
+      <button class="btn ghost" id="addMore" type="button" data-t="addAnother">+ Add another product</button>
     </div>
     <div class="card">
-      <label class="f" for="customer">Customer (optional)</label>
-      <input class="in" id="customer" list="customerList" autocomplete="off" placeholder="Name or shop code, e.g. Биг 17-050">
+      <label class="f" for="customer" data-t="customerOpt">Customer (optional)</label>
+      <input class="in" id="customer" list="customerList" autocomplete="off" dir="auto" data-tp="customerPh" placeholder="Name or shop code, e.g. Биг 17-050">
       <datalist id="customerList"></datalist>
       <div class="row2">
-        <div><label class="f" for="discount">Discount / offer (₽)</label>
+        <div><label class="f" for="discount" data-t="discountOffer">Discount / offer (₽)</label>
           <input class="in" id="discount" inputmode="decimal" placeholder="0"></div>
-        <div><label class="f" for="note">Note</label>
-          <input class="in" id="note" autocomplete="off" placeholder="optional"></div>
+        <div><label class="f" for="note" data-t="note">Note</label>
+          <input class="in" id="note" autocomplete="off" data-tp="optional" placeholder="optional"></div>
       </div>
     </div>
     <div class="card">
-      <h2>Payment</h2>
-      <div class="seg" id="payModes"><button type="button" data-pay="paid">Paid</button><button type="button" data-pay="credit">On credit</button><button type="button" data-pay="part">Part paid</button></div>
+      <h2 data-t="payment">Payment</h2>
+      <div class="seg" id="payModes"><button type="button" data-pay="paid" data-t="payPaid">Paid</button><button type="button" data-pay="credit" data-t="payCredit">On credit</button><button type="button" data-pay="part" data-t="payPart">Part paid</button></div>
       <div id="payCreditBox" class="hidden">
-        <label class="f">Whose debt? (it goes on his debt page)</label>
+        <label class="f" data-t="whoseDebt">Whose debt? (it goes on his debt page)</label>
         <button type="button" class="chosen" id="payCust"></button>
-        <div id="payPartBox"><label class="f" for="paidNow">Paid now (₽)</label><input class="in" id="paidNow" inputmode="decimal" autocomplete="off"></div>
+        <div id="payPartBox"><label class="f" for="paidNow" data-t="paidNow">Paid now (₽)</label><input class="in" id="paidNow" inputmode="decimal" autocomplete="off"></div>
       </div>
     </div>
     <div class="card">
-      <div class="tot"><span>Products</span><span id="subTotal"></span></div>
-      <div class="tot" id="discRow"><span>Discount</span><span id="discTotal"></span></div>
-      <div class="tot big"><span>Total</span><span id="grandTotal"></span></div>
-      <button class="btn primary" id="sendBtn" type="button">Send sale</button>
-      <button class="btn danger" id="clearBtn" type="button">Clear this sale</button>
+      <div class="tot"><span data-t="products">Products</span><span id="subTotal"></span></div>
+      <div class="tot" id="discRow"><span data-t="discount">Discount</span><span id="discTotal" class="num"></span></div>
+      <div class="tot big"><span data-t="total">Total</span><span id="grandTotal"></span></div>
+      <button class="btn primary" id="sendBtn" type="button" data-t="sendSale">Send sale</button>
+      <button class="btn danger" id="clearBtn" type="button" data-t="clearSale">Clear this sale</button>
     </div>
   </section>
 
@@ -232,8 +237,8 @@
       <h2 id="doneTitle"></h2>
       <div id="doneText" class="hint" style="font-size:16px"></div>
     </div>
-    <button class="btn primary" id="newSaleBtn" type="button">New sale</button>
-    <button class="btn ghost" id="showInvBtn" type="button">Show invoice (for the customer)</button>
+    <button class="btn primary" id="newSaleBtn" type="button" data-t="newSale">New sale</button>
+    <button class="btn ghost" id="showInvBtn" type="button" data-t="showInvoice">Show invoice (for the customer)</button>
   </section>
 
   <!-- History -->
@@ -246,28 +251,28 @@
   <section id="v-invoice" class="page hidden">
     <div id="invBox"></div>
     <div class="row2">
-      <button class="btn ghost" id="shareBtn" type="button">Share / copy</button>
-      <button class="btn ghost" id="invBackBtn" type="button">Back</button>
+      <button class="btn ghost" id="shareBtn" type="button" data-t="shareCopy">Share / copy</button>
+      <button class="btn ghost" id="invBackBtn" type="button" data-t="back2">Back</button>
     </div>
-    <button class="btn danger" id="cancelSaleBtn" type="button">Cancel this sale</button>
+    <button class="btn danger" id="cancelSaleBtn" type="button" data-t="cancelSale">Cancel this sale</button>
   </section>
 
   <!-- Debts: list -->
   <section id="v-debts" class="page hidden">
     <div class="sum2">
-      <div><div class="k">Customers owe us</div><div class="v owe" id="dOwe"></div></div>
-      <div><div class="k">We owe</div><div class="v weowe" id="dWeOwe"></div></div>
+      <div><div class="k" data-t="oweUs">Customers owe us</div><div class="v owe" id="dOwe"></div></div>
+      <div><div class="k" data-t="weOwe">We owe</div><div class="v weowe" id="dWeOwe"></div></div>
     </div>
     <div class="bigbtns">
-      <button type="button" class="b-took" id="dTookBtn">+ Took goods</button>
-      <button type="button" class="b-paid" id="dPaidBtn">+ Paid</button>
+      <button type="button" class="b-took" id="dTookBtn" data-t="plusTook">+ Took goods</button>
+      <button type="button" class="b-paid" id="dPaidBtn" data-t="plusPaid">+ Paid</button>
     </div>
-    <input class="search" id="dSearch" type="search" placeholder="Search name, code or phone…" autocomplete="off" style="margin:0;width:100%">
+    <input class="search" id="dSearch" type="search" data-tp="searchCust" placeholder="Search name, code or phone…" autocomplete="off" style="margin:0;width:100%">
     <div class="chipsrow" id="dFilters"></div>
     <div class="hint" style="margin:0 2px 8px;display:flex;gap:8px;align-items:center"><span id="dSync" style="flex:1"></span>
-      <button type="button" class="hbtn" id="dRefresh" style="background:var(--accent-2);color:var(--accent)">↻ Update</button></div>
+      <button type="button" class="hbtn" id="dRefresh" data-t="update" style="background:var(--accent-2);color:var(--accent)">↻ Update</button></div>
     <div id="dList"></div>
-    <button class="btn ghost" id="dNewCust" type="button">+ New customer</button>
+    <button class="btn ghost" id="dNewCust" type="button" data-t="plusNewCust">+ New customer</button>
   </section>
 
   <!-- Debts: one customer -->
@@ -276,28 +281,28 @@
     <div id="cBal" class="balcard"></div>
     <div id="cSaved"></div>
     <div class="bigbtns" id="cBtns"></div>
-    <button class="btn ghost" id="cShare" type="button" style="margin-top:0">Send statement to customer</button>
-    <div class="card" style="margin-top:12px"><h2>History <span class="hint" style="font-weight:400">(tap a line to cancel it)</span></h2><div id="cLines"></div></div>
+    <button class="btn ghost" id="cShare" type="button" style="margin-top:0" data-t="sendStatement">Send statement to customer</button>
+    <div class="card" style="margin-top:12px"><h2><span data-t="history2">History</span> <span class="hint" style="font-weight:400" data-t="tapToCancel">(tap a line to cancel it)</span></h2><div id="cLines"></div></div>
   </section>
 
   <!-- Debts: new record -->
   <section id="v-entry" class="page hidden">
     <div class="card">
-      <label class="f">Customer</label>
+      <label class="f" data-t="customer">Customer</label>
       <button type="button" class="chosen" id="eCust"></button>
-      <label class="f">What happened?</label>
+      <label class="f" data-t="whatHappened">What happened?</label>
       <div class="seg" id="eTypes"></div>
       <label class="f" for="eInv" id="eInvLabel">Invoice №</label>
       <input class="in" id="eInv" inputmode="numeric" autocomplete="off">
       <div id="eInvWarn"></div>
-      <label class="f" for="eAmt">Amount (₽)</label>
+      <label class="f" for="eAmt" data-t="amount">Amount (₽)</label>
       <input class="in" id="eAmt" inputmode="decimal" autocomplete="off" style="font-size:22px;font-weight:700">
-      <div id="eMethodBox"><label class="f">How was it paid?</label><div class="seg" id="eMethods"></div></div>
+      <div id="eMethodBox"><label class="f" data-t="howPaid">How was it paid?</label><div class="seg" id="eMethods"></div></div>
       <div class="row2">
-        <div><label class="f" for="eDate">Date</label><input class="in" id="eDate" type="date"></div>
-        <div><label class="f" for="eNote">Note</label><input class="in" id="eNote" autocomplete="off" placeholder="optional"></div>
+        <div><label class="f" for="eDate" data-t="date">Date</label><input class="in" id="eDate" type="date"></div>
+        <div><label class="f" for="eNote" data-t="note">Note</label><input class="in" id="eNote" dir="auto" autocomplete="off" data-tp="optional" placeholder="optional"></div>
       </div>
-      <div class="linesum"><span class="how" id="eHow"></span><span class="val" id="eAfter"></span></div>
+      <div class="linesum"><span class="how" id="eHow"></span><span class="val num" id="eAfter"></span></div>
       <div id="eErr"></div>
       <button class="btn primary" id="eSave" type="button">Save</button>
     </div>
@@ -306,17 +311,17 @@
   <!-- Debts: add / edit customer -->
   <section id="v-custedit" class="page hidden">
     <div class="card">
-      <label class="f" for="ceName">Name</label><input class="in" id="ceName" autocomplete="off" placeholder="e.g. Farhad">
-      <label class="f" for="ceFa">Name in Persian (optional)</label><input class="in" id="ceFa" dir="auto" autocomplete="off" placeholder="فرهاد">
+      <label class="f" for="ceName" data-t="name">Name</label><input class="in" id="ceName" dir="auto" autocomplete="off" data-tp="namePh" placeholder="e.g. Farhad">
+      <label class="f" for="ceFa" data-t="nameFa">Name in Persian (optional)</label><input class="in" id="ceFa" dir="auto" autocomplete="off" placeholder="فرهاد">
       <div class="row2">
-        <div><label class="f" for="ceCode">Container code</label><input class="in" id="ceCode" autocomplete="off" placeholder="L-14-082"></div>
-        <div><label class="f" for="cePhone">Phone</label><input class="in" id="cePhone" type="tel" autocomplete="off" placeholder="+7…"></div>
+        <div><label class="f" for="ceCode" data-t="contCode">Container code</label><input class="in" id="ceCode" dir="ltr" autocomplete="off" placeholder="L-14-082"></div>
+        <div><label class="f" for="cePhone" data-t="phone">Phone</label><input class="in" id="cePhone" dir="ltr" type="tel" autocomplete="off" placeholder="+7…"></div>
       </div>
-      <label class="f">Type</label>
-      <div class="seg" id="ceType"><button type="button" data-type="customer">Customer (owes us)</button><button type="button" data-type="supplier">Supplier (we owe him)</button></div>
-      <label class="f" for="ceNote">Note</label><input class="in" id="ceNote" autocomplete="off" placeholder="optional">
+      <label class="f" data-t="type">Type</label>
+      <div class="seg" id="ceType"><button type="button" data-type="customer" data-t="typeCust">Customer (owes us)</button><button type="button" data-type="supplier" data-t="typeSupp">Supplier (we owe him)</button></div>
+      <label class="f" for="ceNote" data-t="note">Note</label><input class="in" id="ceNote" dir="auto" autocomplete="off" data-tp="optional" placeholder="optional">
       <div id="ceErr"></div>
-      <button class="btn primary" id="ceSave" type="button">Save</button>
+      <button class="btn primary" id="ceSave" type="button" data-t="save">Save</button>
     </div>
   </section>
 
@@ -325,19 +330,21 @@
     <div class="card">
       <h2 id="setupTitle">Welcome</h2>
       <div class="hint" id="setupHint">Do this once on this phone.</div>
+      <label class="f" data-t="language">Language</label>
+      <div class="seg" id="langSeg"><button type="button" data-lang="en">English</button><button type="button" data-lang="ru">Русский</button><button type="button" data-lang="fa">فارسی</button></div>
       <div id="apiBox">
-        <label class="f" for="apiUrl">Google Sheet link (web app)</label>
+        <label class="f" for="apiUrl" data-t="sheetLink">Google Sheet link (web app)</label>
         <input class="in" id="apiUrl" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec">
       </div>
-      <label class="f" for="shopCode">1. Shop code</label>
-      <input class="in" id="shopCode" inputmode="numeric" autocomplete="off" placeholder="Ask the accountant">
-      <label class="f" for="sellerName">2. Who are you?</label>
+      <label class="f" for="shopCode" data-t="shopCode">1. Shop code</label>
+      <input class="in" id="shopCode" inputmode="numeric" autocomplete="off" data-tp="askAccountant" placeholder="Ask the accountant">
+      <label class="f" for="sellerName" data-t="whoAreYou">2. Who are you?</label>
       <div class="sellers" id="sellerChoices"></div>
-      <input class="in" id="sellerName" autocomplete="off" placeholder="Tap your name above, or type it" style="margin-top:8px">
+      <input class="in" id="sellerName" dir="auto" autocomplete="off" data-tp="tapName" placeholder="Tap your name above, or type it" style="margin-top:8px">
       <div id="setupMsg"></div>
       <button class="btn primary" id="setupSave" type="button">Start</button>
-      <button class="btn ghost hidden" id="refreshProducts" type="button">Update product list now</button>
-      <button class="btn ghost hidden" id="setupBack" type="button">Back</button>
+      <button class="btn ghost hidden" id="refreshProducts" type="button" data-t="updateProducts">Update product list now</button>
+      <button class="btn ghost hidden" id="setupBack" type="button" data-t="back2">Back</button>
       <div class="hint" style="margin-top:12px" id="versionInfo"></div>
     </div>
   </section>
@@ -364,21 +371,21 @@
         <div class="hint" id="priceHint"></div></div>
       <div><label class="f" for="per" id="perLabel">Per case</label><input class="in" id="per" inputmode="decimal" autocomplete="off"></div>
     </div>
-    <label class="f" for="variant">Flavour / note (optional)</label>
-    <input class="in" id="variant" autocomplete="off" placeholder="e.g. apple, lemon, 5 kg packs">
-    <div class="linesum"><span class="how" id="lsHow"></span><span class="val" id="lsVal"></span></div>
+    <label class="f" for="variant" data-t="variant">Flavour / note (optional)</label>
+    <input class="in" id="variant" dir="auto" autocomplete="off" data-tp="variantPh" placeholder="e.g. apple, lemon, 5 kg packs">
+    <div class="linesum"><span class="how" id="lsHow"></span><span class="val num" id="lsVal"></span></div>
     <div id="shErr"></div>
     <button class="btn primary" id="shSave" type="button">Add to sale</button>
-    <button class="btn danger hidden" id="shRemove" type="button">Remove from sale</button>
+    <button class="btn danger hidden" id="shRemove" type="button" data-t="removeFromSale">Remove from sale</button>
   </div>
 </div>
 
 <div class="overlay hidden" id="pickOverlay">
   <div class="sheet" role="dialog" aria-modal="true" style="min-height:70vh">
-    <div class="sh-head"><div class="sh-title">Choose customer</div><button class="x" id="pickClose" type="button" aria-label="Close">×</button></div>
-    <input class="in" id="pickSearch" type="search" placeholder="Search name, code or phone…" autocomplete="off">
+    <div class="sh-head"><div class="sh-title" data-t="chooseCust">Choose customer</div><button class="x" id="pickClose" type="button" aria-label="Close">×</button></div>
+    <input class="in" id="pickSearch" type="search" data-tp="searchCust" placeholder="Search name, code or phone…" autocomplete="off">
     <div id="pickList" style="margin-top:10px"></div>
-    <button class="btn ghost" id="pickNew" type="button">+ New customer</button>
+    <button class="btn ghost" id="pickNew" type="button" data-t="plusNewCust">+ New customer</button>
   </div>
 </div>
 
@@ -1051,7 +1058,7 @@ const GROUP_COLORS = { 'Coca-Cola': '#b71c1c', 'Pepsi & co': '#1554a3', 'Big Bea
 /* ---------- storage ---------- */
 const LS = {
   get(k, d) { try { const v = localStorage.getItem('ss_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem('ss_' + k, JSON.stringify(v)); } catch (e) { toast('Phone storage is full – could not save'); } }
+  set(k, v) { try { localStorage.setItem('ss_' + k, JSON.stringify(v)); } catch (e) { toast(t('storageFull')); } }
 };
 let settings = LS.get('settings', { seller: '', code: '', api: '' });
 let products = LS.get('products', null) || FALLBACK_PRODUCTS;
@@ -1060,6 +1067,289 @@ const emptyCart = () => ({ lines: [], customer: '', discount: '', note: '', pay:
 let cart = LS.get('cart', null) || emptyCart();
 if (!cart.pay) cart.pay = { mode: 'paid', customerId: '', paidNow: '' };
 let sales = LS.get('sales', []);            // newest first; status: pending | sent | cancelled
+
+/* ---------- languages: [English, Русский, فارسی] ---------- */
+const LANGS = ['en', 'ru', 'fa'];
+const TXT = {
+  // header, modes, titles
+  setUp: ['Set up', 'Настроить', 'تنظیم'],
+  history: ['History', 'История', 'سابقه'],
+  notSentN: ['⏳ {n} not sent', '⏳ {n} не отправлено', '⏳ {n} ارسال نشده'],
+  back: ['‹ Back', '‹ Назад', '› بازگشت'],
+  back2: ['Back', 'Назад', 'بازگشت'],
+  modeDebts: ['Debts', 'Долги', 'قرض‌ها'],
+  modeSales: ['Sales', 'Продажи', 'فروش'],
+  tt_sale: ['New sale', 'Новая продажа', 'فروش جدید'],
+  tt_review: ['Check & send', 'Проверить и отправить', 'بررسی و ارسال'],
+  tt_done: ['Sale', 'Продажа', 'فروش'],
+  tt_history: ['My sales', 'Мои продажи', 'فروش‌های من'],
+  tt_invoice: ['Invoice', 'Накладная', 'بل'],
+  tt_setup: ['Settings', 'Настройки', 'تنظیمات'],
+  tt_welcome: ['Welcome', 'Добро пожаловать', 'خوش آمدید'],
+  tt_debts: ['Debts', 'Долги', 'قرض‌ها'],
+  tt_customer: ['Customer', 'Клиент', 'مشتری'],
+  tt_entry: ['New record', 'Новая запись', 'ثبت جدید'],
+  tt_newCust: ['New customer', 'Новый клиент', 'مشتری جدید'],
+  tt_editCust: ['Edit customer', 'Изменить клиента', 'ویرایش مشتری'],
+  // general
+  all: ['All', 'Все', 'همه'],
+  save: ['Save', 'Сохранить', 'ثبت'],
+  saveAnyway: ['Save anyway', 'Всё равно сохранить', 'باز هم ثبت کن'],
+  saved: ['Saved', 'Сохранено', 'ثبت شد'],
+  sending: ['Sending…', 'Отправка…', 'در حال ارسال…'],
+  note: ['Note', 'Примечание', 'یادداشت'],
+  optional: ['optional', 'необязательно', 'اختیاری'],
+  change: ['change', 'изменить', 'تغییر'],
+  tapChoose: ['Tap to choose the customer', 'Нажмите, чтобы выбрать клиента', 'برای انتخاب مشتری بزنید'],
+  storageFull: ['Phone storage is full – could not save', 'Память телефона заполнена – не удалось сохранить', 'حافظهٔ گوشی پر است – ذخیره نشد'],
+  copied: ['Copied – paste it in WhatsApp or Telegram', 'Скопировано – вставьте в WhatsApp или Telegram', 'کپی شد – در واتساپ یا تلگرام بچسبانید'],
+  copyFail: ['Could not copy', 'Не удалось скопировать', 'کپی نشد'],
+  noDate: ['no date', 'без даты', 'بدون تاریخ'],
+  // sales: products
+  searchProduct: ['Search product…', 'Поиск товара…', 'جستجوی جنس…'],
+  noProduct: ['No product found.', 'Товар не найден.', 'جنسی پیدا نشد.'],
+  cart1: ['1 product · Check & send', '1 товар · Проверить и отправить', '1 جنس · بررسی و ارسال'],
+  cartN: ['{n} products · Check & send', 'Товаров: {n} · Проверить и отправить', '{n} جنس · بررسی و ارسال'],
+  howMany: ['How many {units}?', 'Сколько {units}?', 'چند {units}؟'],
+  perLbl: ['{inner} per {unit}', '{inner} в 1 {unit}', '{inner} در هر {unit}'],
+  priceLbl: ['Price per {unit}', 'Цена за 1 {unit}', 'قیمت هر {unit}'],
+  usual: ['usual: {p}', 'обычно: {p}', 'معمولاً: {p}'],
+  noUsual: ['no usual price – type it', 'нет обычной цены – введите', 'قیمت معمول ندارد – بنویسید'],
+  variant: ['Flavour / note (optional)', 'Вкус / примечание (необязательно)', 'طعم / یادداشت (اختیاری)'],
+  variantPh: ['e.g. apple, lemon, 5 kg packs', 'напр. яблоко, лимон, пачки по 5 кг', 'مثلاً سیب، لیمو، بسته‌های 5 کیلویی'],
+  addToSale: ['Add to sale', 'Добавить в продажу', 'افزودن به فروش'],
+  saveChanges: ['Save changes', 'Сохранить изменения', 'ذخیرهٔ تغییرات'],
+  removeFromSale: ['Remove from sale', 'Убрать из продажи', 'حذف از فروش'],
+  typeQty: ['Type how many {units}.', 'Введите количество.', 'تعداد را بنویسید.'],
+  typePrice: ['Type the price.', 'Введите цену.', 'قیمت را بنویسید.'],
+  typePer: ['Type {per}.', 'Введите: {per}.', '{per} را بنویسید.'],
+  added: ['Added: {name}', 'Добавлено: {name}', 'اضافه شد: {name}'],
+  // sales: review
+  thisSale: ['This sale', 'Эта продажа', 'این فروش'],
+  addAnother: ['+ Add another product', '+ Добавить ещё товар', '+ افزودن جنس دیگر'],
+  noProducts: ['No products yet.', 'Пока нет товаров.', 'هنوز جنسی نیست.'],
+  customerOpt: ['Customer (optional)', 'Покупатель (необязательно)', 'مشتری (اختیاری)'],
+  customerPh: ['Name or shop code, e.g. Биг 17-050', 'Имя или код точки, напр. Биг 17-050', 'نام یا کد دوکان، مثلاً Биг 17-050'],
+  discountOffer: ['Discount / offer (₽)', 'Скидка (₽)', 'تخفیف (₽)'],
+  payment: ['Payment', 'Оплата', 'پرداخت'],
+  payPaid: ['Paid', 'Оплачено', 'پرداخت شد'],
+  payCredit: ['On credit', 'В долг', 'قرض'],
+  payPart: ['Part paid', 'Частично', 'قسمتی پرداخت'],
+  whoseDebt: ['Whose debt? (it goes on his debt page)', 'Чей долг? (запишется на его страницу долгов)', 'قرض کی؟ (در صفحهٔ قرض او ثبت می‌شود)'],
+  paidNow: ['Paid now (₽)', 'Оплачено сейчас (₽)', 'الان پرداخت کرد (₽)'],
+  products: ['Products', 'Товары', 'اجناس'],
+  discount: ['Discount', 'Скидка', 'تخفیف'],
+  total: ['Total', 'Итого', 'مجموع'],
+  sendSale: ['Send sale', 'Отправить продажу', 'ارسال فروش'],
+  clearSale: ['Clear this sale', 'Очистить продажу', 'پاک کردن این فروش'],
+  confirmClear: ['Remove all products from this sale?', 'Удалить все товары из этой продажи?', 'همهٔ اجناس از این فروش حذف شوند؟'],
+  chooseWhose: ['Choose whose debt it is', 'Выберите, чей это долг', 'انتخاب کنید قرض کیست'],
+  typePaidNow: ['Type how much he paid now', 'Введите, сколько он заплатил сейчас', 'بنویسید الان چقدر پرداخت کرد'],
+  // sales: done / history / invoice
+  invoiceN: ['Invoice № {n}', 'Накладная № {n}', 'بل شماره {n}'],
+  sentAcc: ['Sent to the accountant · {amt}', 'Отправлено бухгалтеру · {amt}', 'به حسابدار ارسال شد · {amt}'],
+  cancelledT: ['Cancelled', 'Отменено', 'لغو شد'],
+  savedPhone: ['Saved on this phone · {amt}', 'Сохранено на телефоне · {amt}', 'روی گوشی ذخیره شد · {amt}'],
+  errOffline: ['No internet right now – it will be sent automatically when there is internet.', 'Сейчас нет интернета – отправится автоматически, когда он появится.', 'فعلاً اینترنت نیست – وقتی اینترنت بیاید خودکار ارسال می‌شود.'],
+  errCode: ['The shop code is wrong – open Settings and fix it.', 'Неверный код магазина – откройте Настройки и исправьте.', 'کد دوکان اشتباه است – تنظیمات را باز کنید و درست کنید.'],
+  errLink: ['The Google Sheet link is not set – open Settings.', 'Не указана ссылка на Google таблицу – откройте Настройки.', 'لینک گوگل شیت تنظیم نشده – تنظیمات را باز کنید.'],
+  errOther: ['Not sent yet ({e}). It will try again.', 'Ещё не отправлено ({e}). Попробуем снова.', 'هنوز ارسال نشده ({e}). دوباره تلاش می‌شود.'],
+  onCreditInfo: [' · on credit: {name}', ' · в долг: {name}', ' · قرض: {name}'],
+  paidNowInfo: [' (paid now {amt})', ' (оплачено сейчас {amt})', ' (الان پرداخت: {amt})'],
+  newSale: ['New sale', 'Новая продажа', 'فروش جدید'],
+  showInvoice: ['Show invoice (for the customer)', 'Показать накладную (для покупателя)', 'نشان دادن بل (برای مشتری)'],
+  pendSales: ['{n} sale(s) are saved on this phone but not sent yet.', 'Продаж на телефоне, ещё не отправленных: {n}.', '{n} فروش روی گوشی ذخیره است ولی هنوز ارسال نشده.'],
+  sendNow: ['Send now', 'Отправить сейчас', 'الان ارسال کن'],
+  noSales: ['No sales on this phone yet.', 'На этом телефоне пока нет продаж.', 'هنوز فروشی روی این گوشی نیست.'],
+  stSent: ['✓ sent', '✓ отправлено', '✓ ارسال شد'],
+  stCancelled: ['cancelled', 'отменено', 'لغو شد'],
+  stPending: ['⏳ not sent', '⏳ не отправлено', '⏳ ارسال نشده'],
+  stSentAcc: ['✓ sent to accountant', '✓ отправлено бухгалтеру', '✓ به حسابدار ارسال شد'],
+  stNotYet: ['⏳ not sent yet', '⏳ ещё не отправлено', '⏳ هنوز ارسال نشده'],
+  noNumber: ['No number yet', 'Пока без номера', 'هنوز شماره ندارد'],
+  nProducts: ['{n} product(s)', 'товаров: {n}', '{n} جنس'],
+  totalInv: ['ИТОГО / Total', 'ИТОГО', 'ИТОГО / مجموع'],
+  custSeller: ['Customer: {c} · Seller: {s}', 'Покупатель: {c} · Продавец: {s}', 'مشتری: {c} · فروشنده: {s}'],
+  thProduct: ['Product', 'Товар', 'جنس'],
+  thQty: ['Qty', 'Кол.', 'تعداد'],
+  thPer: ['Per', 'В уп.', 'در هر'],
+  thPrice: ['Price', 'Цена', 'قیمت'],
+  thSum: ['Sum', 'Сумма', 'مبلغ'],
+  shareCopy: ['Share / copy', 'Поделиться / копировать', 'ارسال / کپی'],
+  cancelSale: ['Cancel this sale', 'Отменить продажу', 'لغو این فروش'],
+  confirmCancelSale: ['Cancel this sale{n}? It stays in the sheet marked as CANCELLED.', 'Отменить продажу{n}? Она останется в таблице с отметкой CANCELLED.', 'این فروش{n} لغو شود؟ در شیت با علامت CANCELLED می‌ماند.'],
+  cancelledNever: ['Cancelled (it was never sent)', 'Отменено (не было отправлено)', 'لغو شد (هرگز ارسال نشده بود)'],
+  saleCancelled: ['Sale cancelled', 'Продажа отменена', 'فروش لغو شد'],
+  cantCancel: ['Could not cancel: {e}', 'Не удалось отменить: {e}', 'لغو نشد: {e}'],
+  noNetLater: ['No internet – try again later', 'Нет интернета – попробуйте позже', 'اینترنت نیست – بعداً دوباره امتحان کنید'],
+  // setup
+  language: ['Language', 'Язык', 'زبان'],
+  setupHint1: ['Do this once on this phone.', 'Сделайте это один раз на этом телефоне.', 'این کار را یک بار روی این گوشی انجام دهید.'],
+  setupHint2: ['Change the seller on this phone, the shop code or the language.', 'Смените продавца на этом телефоне, код магазина или язык.', 'فروشنده، کد دوکان یا زبان را روی این گوشی تغییر دهید.'],
+  sheetLink: ['Google Sheet link (web app)', 'Ссылка на Google таблицу (web app)', 'لینک گوگل شیت (web app)'],
+  shopCode: ['1. Shop code', '1. Код магазина', '1. کد دوکان'],
+  askAccountant: ['Ask the accountant', 'Спросите у бухгалтера', 'از حسابدار بپرسید'],
+  whoAreYou: ['2. Who are you?', '2. Кто вы?', '2. شما کی هستید؟'],
+  tapName: ['Tap your name above, or type it', 'Нажмите своё имя выше или введите его', 'نام خود را از بالا انتخاب کنید یا بنویسید'],
+  start: ['Start', 'Начать', 'شروع'],
+  updateProducts: ['Update product list now', 'Обновить список товаров', 'به‌روز کردن لیست اجناس'],
+  version: ['App {v} · {n} products', 'Приложение {v} · товаров: {n}', 'برنامه {v} · {n} جنس'],
+  typeYourName: ['Type your name.', 'Введите своё имя.', 'نام خود را بنویسید.'],
+  linkErr: ['The link must start with https://script.google.com/', 'Ссылка должна начинаться с https://script.google.com/', 'لینک باید با https://script.google.com/ شروع شود'],
+  wrongCode: ['Wrong shop code.', 'Неверный код магазина.', 'کد دوکان اشتباه است.'],
+  savedNoGoogle: ['Saved. Could not reach Google right now – the code will be checked later.', 'Сохранено. Сейчас нет связи с Google – код проверим позже.', 'ذخیره شد. فعلاً به گوگل وصل نشد – کد بعداً بررسی می‌شود.'],
+  hi: ['Hi {name}!', 'Привет, {name}!', 'سلام {name}!'],
+  productsUpdated: ['Product list updated ({n})', 'Список товаров обновлён ({n})', 'لیست اجناس به‌روز شد ({n})'],
+  noGoogle: ['Could not reach Google', 'Нет связи с Google', 'به گوگل وصل نشد'],
+  // debts: home
+  oweUs: ['Customers owe us', 'Нам должны', 'طلب ما'],
+  weOwe: ['We owe', 'Мы должны', 'قرض ما'],
+  plusTook: ['+ Took goods', '+ Взял товар', '+ جنس برد'],
+  plusPaid: ['+ Paid', '+ Оплатил', '+ رسید (پول داد)'],
+  searchCust: ['Search name, code or phone…', 'Поиск: имя, код или телефон…', 'جستجو: نام، کد یا تلفن…'],
+  update: ['↻ Update', '↻ Обновить', '↻ به‌روز کردن'],
+  updating: ['Updating…', 'Обновление…', 'در حال به‌روز شدن…'],
+  plusNewCust: ['+ New customer', '+ Новый клиент', '+ مشتری جدید'],
+  fOwe: ['Owe us', 'Должны нам', 'قرضدار'],
+  fLate: ['Late {d}+ days ({n})', 'Просрочка {d}+ дн. ({n})', 'دیر، {d}+ روز ({n})'],
+  fWe: ['We owe', 'Мы должны', 'ما قرضداریم'],
+  fSettled: ['Settled', 'Без долга', 'تسویه'],
+  syncOffline: ['No internet – showing the copy saved on this phone. ', 'Нет интернета – показана копия с телефона. ', 'اینترنت نیست – نسخهٔ ذخیره‌شده روی گوشی نشان داده می‌شود. '],
+  syncFail: ['Could not update: {e}. ', 'Не удалось обновить: {e}. ', 'به‌روز نشد: {e}. '],
+  noDebtBook: ['the debt book is not set up in the Google Sheet yet – run setupDebts', 'книга долгов ещё не создана в Google таблице – запустите setupDebts', 'دفتر قرض هنوز در گوگل شیت ساخته نشده – setupDebts را اجرا کنید'],
+  updatedAt: ['Updated {t}', 'Обновлено {t}', 'به‌روز شده {t}'],
+  notDownloaded: ['Not downloaded yet', 'Ещё не загружено', 'هنوز دانلود نشده'],
+  waitingN: [' · ⏳ {n} waiting to send', ' · ⏳ {n} ждут отправки', ' · ⏳ {n} در انتظار ارسال'],
+  sinceDays: ['since {d} · {n} d', 'с {d} · {n} дн.', 'از {d} · {n} روز'],
+  weOweSmall: ['we owe', 'мы должны', 'ما قرضداریم'],
+  settledSmall: ['settled', 'без долга', 'تسویه'],
+  noCustomers: ['No customers yet.', 'Клиентов пока нет.', 'هنوز مشتری نیست.'],
+  connectOnce: ['Connect to the internet once to download the debt book.', 'Подключитесь к интернету один раз, чтобы загрузить книгу долгов.', 'یک بار به اینترنت وصل شوید تا دفتر قرض دانلود شود.'],
+  noCustFound: ['No customer found.', 'Клиент не найден.', 'مشتری پیدا نشد.'],
+  nobody: ['Nobody here.', 'Никого нет.', 'کسی نیست.'],
+  // debts: customer page
+  supplier: ['Supplier', 'Поставщик', 'تأمین‌کننده'],
+  customerW: ['Customer', 'Клиент', 'مشتری'],
+  codeX: ['code {c}', 'код {c}', 'کد {c}'],
+  noCode: ['no code yet', 'кода пока нет', 'هنوز کد ندارد'],
+  noPhone: ['No phone yet – tap Edit to add it', 'Телефона пока нет – нажмите «Изменить», чтобы добавить', 'هنوز شماره تلفن ندارد – برای افزودن «ویرایش» را بزنید'],
+  edit: ['Edit', 'Изменить', 'ویرایش'],
+  hOwes: ['Owes us', 'Должен нам', 'باقی (به ما قرضدار)'],
+  hWeOwe: ['We owe him', 'Мы должны ему', 'طلب او (ما قرضداریم)'],
+  hSettled: ['Settled', 'Долга нет', 'تسویه'],
+  unpaidSince: ['unpaid since {d} ({n} days)', 'не оплачено с {d} ({n} дн.)', 'قرضدار از {d} ({n} روز)'],
+  lastPay: ['last payment {d}', 'последняя оплата {d}', 'آخرین رسید {d}'],
+  noPayYet: ['no payment yet', 'оплат ещё не было', 'هنوز رسید نداده'],
+  sendReceipt: ['Send receipt to customer', 'Отправить квитанцию клиенту', 'ارسال رسید به مشتری'],
+  sendStatement: ['Send statement to customer', 'Отправить выписку клиенту', 'ارسال صورت حساب به مشتری'],
+  history2: ['History', 'История', 'سابقه'],
+  tapToCancel: ['(tap a line to cancel it)', '(нажмите на строку, чтобы отменить)', '(برای لغو، روی سطر بزنید)'],
+  noRecords: ['No records yet.', 'Записей пока нет.', 'هنوز ثبتی نیست.'],
+  invShort: ['inv', 'накл.', 'بل'],
+  fromNotebook: ['from notebook', 'из тетради', 'از کتابچه'],
+  byX: ['by {s}', 'записал: {s}', 'ثبت: {s}'],
+  balanceW: ['balance', 'остаток', 'باقی'],
+  confirmCancelRec: ['Cancel this record?\n\n{what}\n\nIt stays in the Google Sheet, marked CANCELLED.', 'Отменить эту запись?\n\n{what}\n\nОна останется в Google таблице с отметкой CANCELLED.', 'این ثبت لغو شود؟\n\n{what}\n\nدر گوگل شیت با علامت CANCELLED باقی می‌ماند.'],
+  recCancelled: ['Record cancelled', 'Запись отменена', 'ثبت لغو شد'],
+  balOwes: ['Owes us {m}', 'Должен нам {m}', 'باقی: {m}'],
+  balWeOwe: ['We owe {m}', 'Мы должны {m}', 'طلب او: {m}'],
+  balSettled: ['Settled', 'Долга нет', 'تسویه'],
+  // debts: record types and payment methods
+  dt_took: ['Took goods', 'Взял товар', 'جنس برد'],
+  dt_paid: ['Paid us', 'Оплатил нам', 'پول داد (رسید)'],
+  dt_discount: ['Discount', 'Скидка', 'تخفیف'],
+  dt_received: ['We received goods / money', 'Мы получили товар / деньги', 'از او جنس / پول گرفتیم'],
+  dt_gave: ['We paid him / he took goods', 'Мы заплатили ему / он взял товар', 'به او پول دادیم / جنس برد'],
+  ds_took: ['Took goods', 'Взял товар', 'جنس برد'],
+  ds_paid: ['Paid', 'Оплата', 'رسید'],
+  ds_discount: ['Discount', 'Скидка', 'تخفیف'],
+  ds_received: ['We received', 'Мы получили', 'از او گرفتیم'],
+  ds_gave: ['We paid / he took', 'Мы заплатили / он взял', 'ما دادیم / او برد'],
+  m_cash: ['Cash', 'Наличные', 'نقد'],
+  m_card: ['Card', 'Карта', 'کارت'],
+  m_transfer: ['Transfer', 'Перевод', 'انتقال بانکی'],
+  m_other: ['Other', 'Другое', 'دیگر'],
+  // debts: new record
+  customer: ['Customer', 'Клиент', 'مشتری'],
+  whatHappened: ['What happened?', 'Что произошло?', 'چه شد؟'],
+  invReq: ['Sale invoice № (накладная) – required', 'Номер накладной – обязательно', 'شماره بل فروش (накладная) – ضروری'],
+  invTheir: ['Their bill № (optional)', 'Номер их накладной (необязательно)', 'شماره بل او (اختیاری)'],
+  invFor: ['For invoice № (optional)', 'По накладной № (необязательно)', 'برای بل شماره (اختیاری)'],
+  amount: ['Amount (₽)', 'Сумма (₽)', 'مبلغ (₽)'],
+  howPaid: ['How was it paid?', 'Как оплатил?', 'چطور پرداخت شد؟'],
+  date: ['Date', 'Дата', 'تاریخ'],
+  balArrow: ['Balance {n} →', 'Остаток {n} →', 'باقی {n} ←'],
+  dupOther: ["Invoice {inv} is already on {name}'s page ({amt}, {d}).", 'Накладная {inv} уже записана у клиента {name} ({amt}, {d}).', 'بل {inv} قبلاً در صفحهٔ {name} ثبت شده ({amt}، {d}).'],
+  dupSame: ['Invoice {inv} is already recorded for this customer ({amt}).', 'Накладная {inv} уже записана у этого клиента ({amt}).', 'بل {inv} قبلاً برای همین مشتری ثبت شده ({amt}).'],
+  anotherCust: ['another customer', 'другого клиента', 'مشتری دیگر'],
+  chooseCust2: ['Choose the customer.', 'Выберите клиента.', 'مشتری را انتخاب کنید.'],
+  typeInv: ['Type the sale invoice number (from the накладная).', 'Введите номер накладной.', 'شماره بل فروش (از накладная) را بنویسید.'],
+  typeAmt: ['Type the amount.', 'Введите сумму.', 'مبلغ را بنویسید.'],
+  dupConfirm: ['This invoice number is already used – please check it. If it is right, tap "Save anyway".', 'Этот номер накладной уже использован – проверьте. Если всё верно, нажмите «Всё равно сохранить».', 'این شماره بل قبلاً استفاده شده – لطفاً بررسی کنید. اگر درست است، «باز هم ثبت کن» را بزنید.'],
+  savedBanner: ['Saved ✓ {type} {amt}. {bal}. ', 'Сохранено ✓ {type} {amt}. {bal}. ', 'ثبت شد ✓ {type} {amt}. {bal}. '],
+  // debts: customer details
+  name: ['Name', 'Имя (латиницей)', 'نام (با حروف لاتین)'],
+  namePh: ['e.g. Farhad', 'напр. Farhad', 'مثلاً Farhad'],
+  nameFa: ['Name in Persian (optional)', 'Имя на персидском (необязательно)', 'نام به فارسی'],
+  contCode: ['Container code', 'Код контейнера', 'کد کانتینر'],
+  phone: ['Phone', 'Телефон', 'تلفن'],
+  type: ['Type', 'Тип', 'نوع'],
+  typeCust: ['Customer (owes us)', 'Клиент (должен нам)', 'مشتری (به ما قرضدار)'],
+  typeSupp: ['Supplier (we owe him)', 'Поставщик (мы должны ему)', 'تأمین‌کننده (ما قرضداریم)'],
+  typeName: ['Type the name.', 'Введите имя.', 'نام را بنویسید.'],
+  dupCust: ['There is already "{name}"{code}. Go back and use that one – or tap "Save anyway" if this is a different person.', 'Уже есть «{name}»{code}. Вернитесь и выберите его – или нажмите «Всё равно сохранить», если это другой человек.', '«{name}»{code} از قبل هست. برگردید و همان را انتخاب کنید – یا اگر شخص دیگری است «باز هم ثبت کن» را بزنید.'],
+  custAdded: ['Customer added', 'Клиент добавлен', 'مشتری اضافه شد'],
+  // debts: choose customer
+  chooseCust: ['Choose customer', 'Выберите клиента', 'انتخاب مشتری'],
+  pickNone: ['No customer found – add a new one below.', 'Клиент не найден – добавьте нового ниже.', 'مشتری پیدا نشد – پایین یک مشتری جدید اضافه کنید.'],
+  pickEmpty: ['No customers on this phone yet – open Debts with internet once, or add a new one.', 'На телефоне пока нет клиентов – откройте «Долги» с интернетом или добавьте нового.', 'هنوز مشتری روی این گوشی نیست – یک بار با اینترنت «قرض‌ها» را باز کنید، یا مشتری جدید اضافه کنید.']
+};
+// units: English [one, many], Russian short, Russian "how many" form, Persian
+const UNITS = {
+  case: [['case', 'cases'], 'ящ.', 'ящиков', 'کارتن'], bag: [['bag', 'bags'], 'меш.', 'мешков', 'کیسه'],
+  box: [['box', 'boxes'], 'кор.', 'коробок', 'جعبه'], pc: [['pc', 'pcs'], 'шт.', 'штук', 'دانه'],
+  kg: [['kg', 'kg'], 'кг', 'кг', 'کیلو'], bottle: [['bottle', 'bottles'], 'бут.', 'бутылок', 'بطری'],
+  pack: [['pack', 'packs'], 'уп.', 'упаковок', 'بسته']
+};
+// product words shown in Russian / Persian (brand names stay as they are)
+const PNAME = { 'Rice': ['Рис', 'برنج'], 'Cumin (Зира)': ['Зира', 'زیره'], 'Tea': ['Чай', 'چای'], 'Oil': ['Масло', 'روغن'], 'Mint': ['Мята', 'نعناع'] };
+const PSIZE = { '0.33 can': ['0,33 банка', 'قوطی 0.33'], '0.25 can': ['0,25 банка', 'قوطی 0.25'], 'mini 150/185': ['мини 150/185', 'مینی 150/185'],
+  'glass': ['стекло', 'شیشه'], 'glass 24-pack': ['стекло, 24 шт.', 'شیشه 24تایی'], 'bag': ['мешок', 'کیسه'], 'box': ['коробка', 'جعبه'] };
+const PGROUP = { 'Pepsi & co': ['Pepsi и др.', 'Pepsi و غیره'], 'Tomato paste': ['Томатная паста', 'رب گوجه'], 'Rice & other': ['Рис и другое', 'برنج و غیره'] };
+
+function detectLang() {
+  const n = (navigator.language || '').toLowerCase();
+  return n.startsWith('ru') ? 'ru' : (n.startsWith('fa') || n.startsWith('prs') || n.startsWith('ps')) ? 'fa' : 'en';
+}
+let lang = LS.get('lang', null) || detectLang();
+function t(k, p) {
+  const e = TXT[k]; let s = e ? (e[LANGS.indexOf(lang)] ?? e[0]) : k;
+  if (p) s = s.replace(/\{(\w+)\}/g, (m, x) => (p[x] !== undefined && p[x] !== null ? p[x] : m));
+  return s;
+}
+function trw(map, s) { const m = map[s]; return m && lang !== 'en' ? m[lang === 'ru' ? 0 : 1] : s; }
+function pName(p) { return trw(PNAME, p.name); }
+function pSize(p) { return trw(PSIZE, p.size); }
+function pGroup(g) { return trw(PGROUP, g); }
+function uOne(u) { const x = UNITS[u]; return !x ? u : lang === 'ru' ? x[1] : lang === 'fa' ? x[3] : x[0][0]; }
+function uQty(u, n) { const x = UNITS[u]; return !x ? u : lang === 'ru' ? x[1] : lang === 'fa' ? x[3] : x[0][n === 1 ? 0 : 1]; }
+function uMany(u) { const x = UNITS[u]; return !x ? u : lang === 'ru' ? x[2] : lang === 'fa' ? x[3] : x[0][1]; }
+function cName(c) { return lang === 'fa' && c.nameFa ? c.nameFa : c.name; }
+function cSub(c) { return [c.code, lang === 'fa' && c.nameFa ? c.name : c.nameFa].filter(Boolean).join(' · '); }
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(n => { n.textContent = t(n.dataset.t); });
+  document.querySelectorAll('[data-tp]').forEach(n => { n.placeholder = t(n.dataset.tp); });
+  document.querySelectorAll('#langSeg button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+}
+function setLang(l) {
+  lang = l; LS.set('lang', l); applyLang();
+  if (view === 'v-setup') { paintSetupTexts(); $('title').textContent = t(settings.seller ? 'tt_setup' : 'tt_welcome'); renderChrome(); }
+  else if (view) show(view);
+}
+
+
 let group = 'All', query = '', editing = null, current = null, viewStack = [];
 
 const $ = id => document.getElementById(id);
@@ -1086,9 +1376,9 @@ function uid() { try { return crypto.randomUUID(); } catch (e) { return Date.now
 function lineSum(l) { return r2(l.basis === 'each' ? num(l.qty) * num(l.per) * num(l.price) : num(l.qty) * num(l.price)); }
 function cartTotal() { return r2(cart.lines.reduce((a, l) => a + lineSum(l), 0)); }
 function saleTotal(s) { return r2(s.lines.reduce((a, l) => a + lineSum(l), 0) - Math.abs(num(s.discount))); }
-function plural(u, n) { if (n === 1) return u; if (u === 'box') return 'boxes'; if (u === 'kg') return 'kg'; return u + 's'; }
-function perLabel(p) { return p.innerUnit + ' per ' + p.qtyUnit; }
-function priceLabel(p) { return 'Price per ' + (p.basis === 'each' ? p.innerUnit : p.qtyUnit); }
+function plural(u, n) { return uQty(u, n); }
+function perLabel(p) { return t('perLbl', { inner: uOne(p.innerUnit), unit: uOne(p.qtyUnit) }); }
+function priceLabel(p) { return t('priceLbl', { unit: uOne(p.basis === 'each' ? p.innerUnit : p.qtyUnit) }); }
 function dt(iso) { const d = new Date(iso); return d.toLocaleDateString('ru-RU') + ' ' + d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }); }
 let toastTimer;
 function toast(t) {
@@ -1100,7 +1390,7 @@ const missingPhotos = new Set();   // photos not uploaded yet – don't ask for 
 function photoBox(p, box) {
   box.textContent = '';
   const ini = () => { box.textContent = ''; box.style.background = GROUP_COLORS[p.group] || '#56635e';
-    box.append(el('div', { class: 'ini' }, p.name, el('br'), p.size)); };
+    box.append(el('div', { class: 'ini' }, pName(p), el('br'), pSize(p))); };
   const src = p.photo || ('img/' + p.id + '.jpg');
   if (!/^(img\/|https:\/\/)/.test(src) || missingPhotos.has(src)) { ini(); return box; }
   const img = el('img', { alt: '', loading: 'lazy' });
@@ -1111,8 +1401,8 @@ function photoBox(p, box) {
 
 /* ---------- views ---------- */
 const VIEWS = ['v-sale', 'v-review', 'v-done', 'v-history', 'v-invoice', 'v-setup', 'v-debts', 'v-customer', 'v-entry', 'v-custedit'];
-const TITLES = { 'v-sale': 'New sale', 'v-review': 'Check & send', 'v-done': 'Sale', 'v-history': 'My sales', 'v-invoice': 'Invoice',
-  'v-setup': 'Settings', 'v-debts': 'Debts', 'v-customer': 'Customer', 'v-entry': 'New record', 'v-custedit': 'Customer' };
+const TITLES = { 'v-sale': 'tt_sale', 'v-review': 'tt_review', 'v-done': 'tt_done', 'v-history': 'tt_history', 'v-invoice': 'tt_invoice',
+  'v-setup': 'tt_setup', 'v-debts': 'tt_debts', 'v-customer': 'tt_customer', 'v-entry': 'tt_entry', 'v-custedit': 'tt_newCust' };
 let view = '';
 let mode = LS.get('mode', 'debts');          // which part of the app: 'debts' or 'sales'
 function home() { return mode === 'sales' ? 'v-sale' : 'v-debts'; }
@@ -1121,7 +1411,7 @@ function show(v, push) {
   if (push && view && view !== v) viewStack.push(view);
   view = v;
   VIEWS.forEach(id => $(id).classList.toggle('hidden', id !== v));
-  $('title').textContent = v === 'v-setup' && !settings.seller ? 'Welcome' : TITLES[v];
+  $('title').textContent = t(v === 'v-setup' && !settings.seller ? 'tt_welcome' : TITLES[v]);
   if (v === 'v-sale') renderGrid();
   if (v === 'v-review') renderReview();
   if (v === 'v-history') renderHistory();
@@ -1136,12 +1426,13 @@ function back() { show(viewStack.pop() || home()); }
 function renderChrome() {
   const n = cart.lines.length;
   $('cartbar').classList.toggle('hidden', !(n && view === 'v-sale'));
-  $('cartCount').textContent = n + (n === 1 ? ' product' : ' products') + ' · Check & send';
-  $('cartSum').textContent = money(cartTotal());
-  $('sellerBtn').textContent = settings.seller ? '👤 ' + settings.seller : 'Set up';
+  $('cartCount').textContent = t(n === 1 ? 'cart1' : 'cartN', { n });
+  $('cartSum').replaceChildren(el('span', { class: 'num' }, money(cartTotal())));
+  $('sellerBtn').textContent = settings.seller ? '👤 ' + settings.seller : t('setUp');
+  $('backBtn').textContent = t('back');
   const pend = sales.filter(s => s.status === 'pending').length + outbox.length;
   $('pendingBtn').classList.toggle('hidden', !pend);
-  $('pendingBtn').textContent = '⏳ ' + pend + ' not sent';
+  $('pendingBtn').textContent = t('notSentN', { n: pend });
   $('historyBtn').classList.toggle('hidden', view !== 'v-sale');
   $('backBtn').classList.toggle('hidden', !viewStack.length || view === home() || view === 'v-done');
   $('modes').classList.toggle('hidden', view === 'v-setup');
@@ -1154,18 +1445,18 @@ function groups() { const g = []; products.forEach(p => { if (!g.includes(p.grou
 function renderGrid() {
   const tabs = $('tabs'); tabs.textContent = '';
   ['All', ...groups()].forEach(g => tabs.append(el('button', { type: 'button', class: 'tab' + (g === group ? ' on' : ''),
-    onclick: () => { group = g; renderGrid(); } }, g)));
+    onclick: () => { group = g; renderGrid(); } }, g === 'All' ? t('all') : pGroup(g))));
   const grid = $('grid'); grid.textContent = '';
   const q = query.trim().toLowerCase();
   const list = products.filter(p => (group === 'All' || p.group === group) &&
-    (!q || (p.name + ' ' + p.size + ' ' + p.stock + ' ' + p.group).toLowerCase().includes(q)));
-  if (!list.length) { grid.append(el('div', { class: 'empty', style: 'grid-column:1/-1' }, 'No product found.')); return; }
+    (!q || (p.name + ' ' + p.size + ' ' + p.stock + ' ' + p.group + ' ' + pName(p) + ' ' + pSize(p) + ' ' + pGroup(p.group)).toLowerCase().includes(q)));
+  if (!list.length) { grid.append(el('div', { class: 'empty', style: 'grid-column:1/-1' }, t('noProduct'))); return; }
   list.forEach(p => {
     const inCart = cart.lines.filter(l => l.pid === p.id).reduce((a, l) => a + num(l.qty), 0);
     const tile = el('button', { type: 'button', class: 'tile', onclick: () => openSheet(p, null) },
       photoBox(p, el('div', { class: 'ph' })),
-      el('div', { class: 'nm' }, p.name),
-      el('div', { class: 'sz' }, p.size + ' · ' + p.per + ' ' + p.innerUnit));
+      el('div', { class: 'nm' }, pName(p)),
+      el('div', { class: 'sz' }, pSize(p) + ' · ' + p.per + ' ' + uOne(p.innerUnit)));
     if (inCart) tile.append(el('div', { class: 'cnt' }, plain(inCart)));
     grid.append(tile);
   });
@@ -1177,17 +1468,17 @@ function openSheet(p, lineIndex) {
   const l = lineIndex === null ? null : cart.lines[lineIndex];
   current = p;
   photoBox(p, $('shPh'));
-  $('shTitle').textContent = p.name;
-  $('shSub').textContent = p.size + ' · ' + p.group;
-  $('qtyLabel').textContent = 'How many ' + plural(p.qtyUnit, 2) + '?';
+  $('shTitle').textContent = pName(p);
+  $('shSub').textContent = pSize(p) + ' · ' + pGroup(p.group);
+  $('qtyLabel').textContent = t('howMany', { units: uMany(p.qtyUnit) });
   $('perLabel').textContent = perLabel(p);
   $('priceLabel').textContent = priceLabel(p);
   $('qty').value = l ? l.qty : '';
   $('per').value = l ? l.per : p.per;
   $('price').value = l ? l.price : (p.price === null || p.price === undefined ? '' : p.price);
   $('variant').value = l ? (l.variant || '') : '';
-  $('priceHint').textContent = (p.price ? 'usual: ' + plain(p.price) : 'no usual price – type it');
-  $('shSave').textContent = l ? 'Save changes' : 'Add to sale';
+  $('priceHint').textContent = (p.price ? t('usual', { p: plain(p.price) }) : t('noUsual'));
+  $('shSave').textContent = l ? t('saveChanges') : t('addToSale');
   $('shRemove').classList.toggle('hidden', !l);
   $('shErr').textContent = '';
   updateLineSum();
@@ -1205,17 +1496,17 @@ function updateLineSum() {
   if (!current) return;
   const l = sheetLine();
   $('lsHow').textContent = l.basis === 'each'
-    ? plain(l.qty) + ' × ' + plain(l.per) + ' ' + l.innerUnit + ' × ' + plain(l.price)
+    ? plain(l.qty) + ' × ' + plain(l.per) + ' ' + uOne(l.innerUnit) + ' × ' + plain(l.price)
     : plain(l.qty) + ' ' + plural(l.qtyUnit, l.qty) + ' × ' + plain(l.price);
   $('lsVal').textContent = money(lineSum(l));
 }
 function saveLine() {
   const l = sheetLine();
-  const err = !(l.qty > 0) ? 'Type how many ' + plural(l.qtyUnit, 2) + '.' : !(l.price > 0) ? 'Type the price.' : !(l.per > 0) ? 'Type ' + perLabel(current) + '.' : '';
+  const err = !(l.qty > 0) ? t('typeQty', { units: uMany(l.qtyUnit) }) : !(l.price > 0) ? t('typePrice') : !(l.per > 0) ? t('typePer', { per: perLabel(current) }) : '';
   if (err) { $('shErr').textContent = ''; $('shErr').append(el('div', { class: 'msg bad' }, err)); return; }
   if (editing === null) cart.lines.push(l); else cart.lines[editing] = l;
   saveCart(); closeSheet();
-  toast(editing === null ? 'Added: ' + l.name + ' ' + l.size : 'Saved');
+  toast(editing === null ? t('added', { name: pName(l) + ' ' + pSize(l) }) : t('saved'));
   if (view === 'v-review') renderReview(); else renderGrid();
   renderChrome();
 }
@@ -1223,14 +1514,14 @@ function saveLine() {
 /* ---------- review ---------- */
 function renderReview() {
   const box = $('lines'); box.textContent = '';
-  if (!cart.lines.length) box.append(el('div', { class: 'empty' }, 'No products yet.'));
+  if (!cart.lines.length) box.append(el('div', { class: 'empty' }, t('noProducts')));
   cart.lines.forEach((l, i) => {
     const how = l.basis === 'each'
-      ? plain(l.qty) + ' ' + plural(l.qtyUnit, l.qty) + ' × ' + plain(l.per) + ' ' + l.innerUnit + ' × ' + plain(l.price)
+      ? plain(l.qty) + ' ' + plural(l.qtyUnit, l.qty) + ' × ' + plain(l.per) + ' ' + uOne(l.innerUnit) + ' × ' + plain(l.price)
       : plain(l.qty) + ' ' + plural(l.qtyUnit, l.qty) + ' × ' + plain(l.price);
     box.append(el('button', { type: 'button', class: 'line', onclick: () => {
         const p = products.find(x => x.id === l.pid) || Object.assign({ id: l.pid, photo: '', price: l.price, per: l.per }, l); openSheet(p, i); } },
-      el('div', { class: 'l-main' }, el('div', { class: 'l-name' }, l.name + ' ' + l.size + (l.variant ? ' – ' + l.variant : '')),
+      el('div', { class: 'l-main' }, el('div', { class: 'l-name' }, pName(l) + ' ' + pSize(l) + (l.variant ? ' – ' + l.variant : '')),
         el('div', { class: 'l-sub' }, how)),
       el('div', { class: 'l-sum' }, money(lineSum(l)))));
   });
@@ -1249,17 +1540,17 @@ function paintPay() {
   $('payPartBox').classList.toggle('hidden', p.mode !== 'part');
   const c = p.customerId ? custById(p.customerId) : null;
   const pc = $('payCust'); pc.textContent = '';
-  if (c) pc.append(el('div', { style: 'flex:1;min-width:0' }, el('div', { style: 'font-weight:700' }, c.name),
-    el('div', { class: 'hint' }, balText(custStats(c.id).bal))), el('div', { class: 'hint' }, 'change'));
-  else pc.append(el('div', { style: 'color:var(--muted)' }, 'Tap to choose the customer'));
+  if (c) pc.append(el('div', { style: 'flex:1;min-width:0' }, el('div', { style: 'font-weight:700', dir: 'auto' }, cName(c)),
+    el('div', { class: 'hint' }, balText(custStats(c.id).bal))), el('div', { class: 'hint' }, t('change')));
+  else pc.append(el('div', { style: 'color:var(--muted)' }, t('tapChoose')));
   if (document.activeElement !== $('paidNow')) $('paidNow').value = p.paidNow || '';
 }
 function updateTotals() {
   const sub = cartTotal(), d = Math.abs(num(cart.discount));
-  $('subTotal').textContent = money(sub);
+  $('subTotal').replaceChildren(el('span', { class: 'num' }, money(sub)));
   $('discRow').classList.toggle('hidden', !d);
   $('discTotal').textContent = '− ' + money(d);
-  $('grandTotal').textContent = money(sub - d);
+  $('grandTotal').replaceChildren(el('span', { class: 'num' }, money(sub - d)));
   $('sendBtn').disabled = !cart.lines.length;
 }
 
@@ -1269,9 +1560,9 @@ function sendSale() {
   if (!settings.seller) { openSetup(); return; }
   const pay = cart.pay;
   if (pay.mode !== 'paid') {
-    if (!pay.customerId || !custById(pay.customerId)) { toast('Choose whose debt it is'); return; }
+    if (!pay.customerId || !custById(pay.customerId)) { toast(t('chooseWhose')); return; }
     const tot = cartTotal() - Math.abs(num(cart.discount)), pn = num(pay.paidNow);
-    if (pay.mode === 'part' && !(pn > 0 && pn < tot)) { toast('Type how much he paid now'); $('paidNow').focus(); return; }
+    if (pay.mode === 'part' && !(pn > 0 && pn < tot)) { toast(t('typePaidNow')); $('paidNow').focus(); return; }
   }
   const pc = pay.mode !== 'paid' ? custById(pay.customerId) : null;
   const sale = { id: uid(), createdAt: new Date().toISOString(), seller: settings.seller,
@@ -1294,24 +1585,22 @@ let doneSale = null;
 function paintDone() {
   const s = doneSale; if (!s) return;
   if (s.status === 'sent') {
-    $('doneIcon').textContent = '✓'; $('doneTitle').textContent = 'Invoice № ' + s.invoice;
-    $('doneText').textContent = 'Sent to the accountant · ' + money(saleTotal(s)) + creditInfo(s);
+    $('doneIcon').textContent = '✓'; $('doneTitle').textContent = t('invoiceN', { n: s.invoice });
+    $('doneText').textContent = t('sentAcc', { amt: money(saleTotal(s)) }) + creditInfo(s);
   } else if (s.status === 'cancelled') {
-    $('doneIcon').textContent = '✕'; $('doneTitle').textContent = 'Cancelled'; $('doneText').textContent = '';
+    $('doneIcon').textContent = '✕'; $('doneTitle').textContent = t('cancelledT'); $('doneText').textContent = '';
   } else {
-    $('doneIcon').textContent = '⏳'; $('doneTitle').textContent = 'Sending…';
-    $('doneText').textContent = 'Saved on this phone · ' + money(saleTotal(s)) + creditInfo(s) + '. ' +
-      (s.error === 'offline' ? 'No internet right now – it will be sent automatically when there is internet.' :
-       s.error === 'bad_code' ? 'The shop code is wrong – open Settings and fix it.' :
-       s.error === 'no_link' ? 'The Google Sheet link is not set – open Settings.' :
-       s.error ? 'Not sent yet (' + s.error + '). It will try again.' : '');
+    $('doneIcon').textContent = '⏳'; $('doneTitle').textContent = t('sending');
+    $('doneText').textContent = t('savedPhone', { amt: money(saleTotal(s)) }) + creditInfo(s) + '. ' +
+      (s.error === 'offline' ? t('errOffline') : s.error === 'bad_code' ? t('errCode') :
+       s.error === 'no_link' ? t('errLink') : s.error ? t('errOther', { e: s.error }) : '');
   }
 }
 
 function creditInfo(s) {
   if (!s.payment || s.payment.mode === 'paid') return '';
   const c = custById(s.payment.customerId);
-  return ' · on credit: ' + (c ? c.name : '?') + (s.payment.mode === 'part' ? ' (paid now ' + money(s.payment.paidNow) + ')' : '');
+  return t('onCreditInfo', { name: c ? cName(c) : '?' }) + (s.payment.mode === 'part' ? t('paidNowInfo', { amt: money(s.payment.paidNow) }) : '');
 }
 let flushing = false;
 async function api(body) {
@@ -1351,16 +1640,16 @@ async function flush() {
 function renderHistory() {
   const pend = sales.filter(s => s.status === 'pending');
   const pb = $('pendingBox'); pb.textContent = '';
-  if (pend.length) pb.append(el('div', { class: 'msg warn' }, pend.length + ' sale(s) are saved on this phone but not sent yet. ',
-    el('button', { type: 'button', class: 'btn primary', onclick: () => { toast('Sending…'); flush(); } }, 'Send now')));
+  if (pend.length) pb.append(el('div', { class: 'msg warn' }, t('pendSales', { n: pend.length }) + ' ',
+    el('button', { type: 'button', class: 'btn primary', onclick: () => { toast(t('sending')); flush(); } }, t('sendNow'))));
   const list = $('historyList'); list.textContent = '';
-  if (!sales.length) { list.append(el('div', { class: 'empty' }, 'No sales on this phone yet.')); return; }
+  if (!sales.length) { list.append(el('div', { class: 'empty' }, t('noSales'))); return; }
   sales.slice(0, 150).forEach(s => {
-    const st = s.status === 'sent' ? ['sent', '✓ sent'] : s.status === 'cancelled' ? ['cancelled', 'cancelled'] : ['pending', '⏳ not sent'];
+    const st = s.status === 'sent' ? ['sent', t('stSent')] : s.status === 'cancelled' ? ['cancelled', t('stCancelled')] : ['pending', t('stPending')];
     list.append(el('button', { type: 'button', class: 'sale-row', onclick: () => { renderInvoice(s); show('v-invoice', true); } },
       el('div', { class: 's-main' },
-        el('div', { class: 's-top' }, (s.invoice ? '№ ' + s.invoice : 'No number yet') + ' · ' + money(saleTotal(s))),
-        el('div', { class: 's-sub' }, dt(s.createdAt) + (s.customer ? ' · ' + s.customer : '') + ' · ' + s.lines.length + ' product(s)')),
+        el('div', { class: 's-top' }, (s.invoice ? '№ ' + s.invoice : t('noNumber')) + ' · ' + money(saleTotal(s))),
+        el('div', { class: 's-sub' }, dt(s.createdAt) + (s.customer ? ' · ' + s.customer : '') + ' · ' + t('nProducts', { n: s.lines.length }))),
       el('span', { class: 'status ' + st[0] }, st[1])));
   });
 }
@@ -1370,57 +1659,61 @@ function renderInvoice(s) {
   const box = $('invBox'); box.textContent = '';
   const tb = el('tbody');
   s.lines.forEach(l => tb.append(el('tr', null,
-    el('td', null, l.name + ' ' + l.size + (l.variant ? ' – ' + l.variant : '')),
+    el('td', null, pName(l) + ' ' + pSize(l) + (l.variant ? ' – ' + l.variant : '')),
     el('td', { class: 'n' }, plain(l.qty)), el('td', { class: 'n' }, plain(l.per)),
     el('td', { class: 'n' }, plain(l.price)), el('td', { class: 'n' }, plain(lineSum(l))))));
-  if (num(s.discount)) tb.append(el('tr', null, el('td', { colspan: '4' }, 'Discount'), el('td', { class: 'n' }, '−' + plain(Math.abs(num(s.discount))))));
-  tb.append(el('tr', null, el('td', { colspan: '4', style: 'font-weight:700' }, 'ИТОГО / Total'), el('td', { class: 'n', style: 'font-weight:700' }, plain(saleTotal(s)))));
-  const st = s.status === 'sent' ? ['sent', '✓ sent to accountant'] : s.status === 'cancelled' ? ['cancelled', 'cancelled'] : ['pending', '⏳ not sent yet'];
+  if (num(s.discount)) tb.append(el('tr', null, el('td', { colspan: '4' }, t('discount')), el('td', { class: 'n' }, '−' + plain(Math.abs(num(s.discount))))));
+  tb.append(el('tr', null, el('td', { colspan: '4', style: 'font-weight:700' }, t('totalInv')), el('td', { class: 'n', style: 'font-weight:700' }, plain(saleTotal(s)))));
+  const st = s.status === 'sent' ? ['sent', t('stSentAcc')] : s.status === 'cancelled' ? ['cancelled', t('stCancelled')] : ['pending', t('stNotYet')];
   box.append(el('div', { class: 'inv' },
     el('div', { class: 'ih' }, el('span', null, 'НАКЛАДНАЯ № ' + (s.invoice || '…')), el('span', null, new Date(s.createdAt).toLocaleDateString('ru-RU'))),
-    el('div', { class: 'meta' }, 'Customer: ' + (s.customer || '—') + ' · Seller: ' + s.seller),
-    el('table', null, el('thead', null, el('tr', null, el('th', null, 'Product'), el('th', { class: 'n' }, 'Qty'),
-      el('th', { class: 'n' }, 'Per'), el('th', { class: 'n' }, 'Price'), el('th', { class: 'n' }, 'Sum'))), tb),
+    el('div', { class: 'meta' }, t('custSeller', { c: s.customer || '—', s: s.seller })),
+    el('table', null, el('thead', null, el('tr', null, el('th', null, t('thProduct')), el('th', { class: 'n' }, t('thQty')),
+      el('th', { class: 'n' }, t('thPer')), el('th', { class: 'n' }, t('thPrice')), el('th', { class: 'n' }, t('thSum')))), tb),
     el('div', { class: 'meta' }, el('span', { class: 'status ' + st[0] }, st[1]), s.note ? ' · ' + s.note : '')));
   $('cancelSaleBtn').classList.toggle('hidden', s.status === 'cancelled');
 }
 function invoiceText(s) {
   const rows = s.lines.map(l => '• ' + l.name + ' ' + l.size + (l.variant ? ' – ' + l.variant : '') + ': ' +
     (l.basis === 'each' ? plain(l.qty) + '×' + plain(l.per) + '×' + plain(l.price) : plain(l.qty) + '×' + plain(l.price)) + ' = ' + plain(lineSum(l)));
-  if (num(s.discount)) rows.push('• Discount: −' + plain(Math.abs(num(s.discount))));
+  if (num(s.discount)) rows.push('• Скидка: −' + plain(Math.abs(num(s.discount))));
   return 'Накладная № ' + (s.invoice || '…') + ' от ' + new Date(s.createdAt).toLocaleDateString('ru-RU') +
     (s.customer ? '\nКому: ' + s.customer : '') + '\n' + rows.join('\n') + '\nИТОГО: ' + plain(saleTotal(s)) + ' ₽';
 }
 async function shareInvoice() { return shareText(invoiceText(invSale)); }
 async function shareText(text) {
   try { if (navigator.share) { await navigator.share({ text }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
-  try { await navigator.clipboard.writeText(text); toast('Copied – paste it in WhatsApp or Telegram'); } catch (e) { toast('Could not copy'); }
+  try { await navigator.clipboard.writeText(text); toast(t('copied')); } catch (e) { toast(t('copyFail')); }
 }
 async function cancelSale() {
   const s = invSale; if (!s || s.status === 'cancelled') return;
-  if (!confirm('Cancel this sale' + (s.invoice ? ' (№ ' + s.invoice + ')' : '') + '? It stays in the sheet marked as CANCELLED.')) return;
-  if (s.status === 'pending') { s.status = 'cancelled'; saveSales(); renderInvoice(s); renderChrome(); toast('Cancelled (it was never sent)'); return; }
+  if (!confirm(t('confirmCancelSale', { n: s.invoice ? ' (№ ' + s.invoice + ')' : '' }))) return;
+  if (s.status === 'pending') { s.status = 'cancelled'; saveSales(); renderInvoice(s); renderChrome(); toast(t('cancelledNever')); return; }
   try {
     const res = await api({ action: 'cancel', code: settings.code, saleId: s.id, seller: settings.seller });
-    if (res && res.ok) { s.status = 'cancelled'; saveSales(); renderInvoice(s); renderChrome(); toast('Sale cancelled'); }
-    else toast('Could not cancel: ' + ((res && res.error) || 'error'));
-  } catch (e) { toast('No internet – try again later'); }
+    if (res && res.ok) { s.status = 'cancelled'; saveSales(); renderInvoice(s); renderChrome(); toast(t('saleCancelled')); }
+    else toast(t('cantCancel', { e: (res && res.error) || 'error' }));
+  } catch (e) { toast(t('noNetLater')); }
 }
 
 /* ---------- setup / settings ---------- */
+function paintSetupTexts() {
+  const first = !settings.seller;
+  $('setupTitle').textContent = t(first ? 'tt_welcome' : 'tt_setup');
+  $('setupHint').textContent = t(first ? 'setupHint1' : 'setupHint2');
+  $('setupSave').textContent = t(first ? 'start' : 'save');
+  $('versionInfo').textContent = t('version', { v: APP_VERSION, n: products.length });
+}
 function openSetup() {
   const first = !settings.seller;
-  $('setupTitle').textContent = first ? 'Welcome' : 'Settings';
-  $('setupHint').textContent = first ? 'Do this once on this phone.' : 'Change the seller on this phone, or the shop code.';
+  paintSetupTexts();
   $('sellerName').value = settings.seller || '';
   $('shopCode').value = settings.code || '';
   $('apiUrl').value = settings.api || '';
   $('apiBox').classList.toggle('hidden', !!CONFIG.API_URL && !settings.api);
-  $('setupSave').textContent = first ? 'Start' : 'Save';
   $('setupBack').classList.toggle('hidden', first);
   $('refreshProducts').classList.toggle('hidden', first);
   $('setupMsg').textContent = '';
-  $('versionInfo').textContent = 'App ' + APP_VERSION + ' · ' + products.length + ' products';
   paintSellerChoices();
   show('v-setup', !first);
 }
@@ -1432,19 +1725,19 @@ function paintSellerChoices() {
 async function saveSetup() {
   const name = $('sellerName').value.trim(), code = $('shopCode').value.trim(), link = $('apiUrl').value.trim();
   const msg = m => { $('setupMsg').textContent = ''; $('setupMsg').append(m); };
-  if (!name) { msg(el('div', { class: 'msg bad' }, 'Type your name.')); return; }
-  if (link && !/^https:\/\/script\.google(usercontent)?\.com\//.test(link)) { msg(el('div', { class: 'msg bad' }, 'The link must start with https://script.google.com/')); return; }
+  if (!name) { msg(el('div', { class: 'msg bad' }, t('typeYourName'))); return; }
+  if (link && !/^https:\/\/script\.google(usercontent)?\.com\//.test(link)) { msg(el('div', { class: 'msg bad' }, t('linkErr'))); return; }
   const prev = Object.assign({}, settings);
   settings = { seller: name, code, api: link };
   if (apiUrl()) {
     $('setupSave').disabled = true;
     const r = await loadProducts();
     $('setupSave').disabled = false;
-    if (r === 'bad_code') { settings = prev; msg(el('div', { class: 'msg bad' }, 'Wrong shop code.')); return; }
-    if (r === 'offline') toast('Saved. Could not reach Google right now – the code will be checked later.');
+    if (r === 'bad_code') { settings = prev; msg(el('div', { class: 'msg bad' }, t('wrongCode'))); return; }
+    if (r === 'offline') toast(t('savedNoGoogle'));
   }
   LS.set('settings', settings);
-  if (!prev.seller) toast('Hi ' + name + '!');
+  if (!prev.seller) toast(t('hi', { name }));
   viewStack = []; show(home()); flush(); loadDebts();
 }
 async function loadProducts(code, link) {
@@ -1472,13 +1765,16 @@ const saveDebts = () => LS.set('debts', debts);
 const LATE_DAYS = 14;
 // took-column types make the balance go up (he owes more); paid-column types make it go down.
 const DTYPES = {
-  took:     { col: 'took', label: 'Took goods', short: 'Took goods', fa: 'برد' },
-  paid:     { col: 'paid', label: 'Paid us', short: 'Paid', fa: 'رسید', method: true },
-  discount: { col: 'paid', label: 'Discount', short: 'Discount', fa: 'تخفیف' },
-  received: { col: 'paid', label: 'We received goods / money', short: 'We received', fa: 'رسید' },
-  gave:     { col: 'took', label: 'We paid him / he took goods', short: 'We paid / he took', fa: 'برد', method: true }
-};
-const METHODS = { cash: 'Cash', card: 'Card', transfer: 'Transfer', other: 'Other' };
+  took:     { col: 'took', fa: 'برد' },
+  paid:     { col: 'paid', fa: 'رسید', method: true },
+  discount: { col: 'paid', fa: 'تخفیف' },
+  received: { col: 'paid', fa: 'رسید' },
+  gave:     { col: 'took', fa: 'برد', method: true }
+};   // .fa = word used in the Persian receipts/statements sent to customers
+Object.keys(DTYPES).forEach(k => Object.defineProperties(DTYPES[k], {
+  label: { get: () => t('dt_' + k) }, short: { get: () => t('ds_' + k) } }));
+const METHODS = {};
+['cash', 'card', 'transfer', 'other'].forEach(k => Object.defineProperty(METHODS, k, { get: () => t('m_' + k), enumerable: true }));
 function typesFor(c) { return c && c.type === 'supplier' ? ['received', 'gave'] : ['took', 'paid', 'discount']; }
 function mapType(t, c) {
   const allowed = typesFor(c); if (allowed.includes(t)) return t;
@@ -1521,9 +1817,9 @@ function daysSince(ymd) {
   return Math.max(0, Math.floor((Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) - Date.UTC(y, m - 1, d)) / 86400000));
 }
 function dShort(ymd) { if (!ymd) return '—'; const p = ymd.split('-'); return p[2] + '.' + p[1]; }
-function dLong(ymd) { if (!ymd) return 'no date'; const p = ymd.split('-'); return p[2] + '.' + p[1] + '.' + p[0]; }
+function dLong(ymd) { if (!ymd) return t('noDate'); const p = ymd.split('-'); return p[2] + '.' + p[1] + '.' + p[0]; }
 function todayYmd() { const t = new Date(); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); }
-function balText(b) { return Math.abs(b) < 0.005 ? 'Settled' : b > 0 ? 'Owes us ' + money(b) : 'We owe ' + money(-b); }
+function balText(b) { return Math.abs(b) < 0.005 ? t('balSettled') : b > 0 ? t('balOwes', { m: money(b) }) : t('balWeOwe', { m: money(-b) }); }
 function fmtTime(iso) { const m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/.exec(iso || ''); return m ? m[3] + '.' + m[2] + ' ' + m[4] + ':' + m[5] : ''; }
 
 /* ---- talking to the Google Sheet ---- */
@@ -1536,7 +1832,7 @@ async function loadDebts() {
     const u = apiUrl() + (apiUrl().includes('?') ? '&' : '?') + 'action=debts&code=' + encodeURIComponent(settings.code || '');
     const res = await (await fetch(u, { signal: ctl.signal })).json();
     if (res.ok) { debts = { customers: res.customers || [], lines: res.lines || [], time: res.time }; saveDebts(); debtsLoadError = ''; }
-    else debtsLoadError = res.error === 'no_debt_book' ? 'the debt book is not set up in the Google Sheet yet – run setupDebts' : (res.error || 'error');
+    else debtsLoadError = res.error || 'error';
   } catch (e) { debtsLoadError = 'offline'; }
   finally { clearTimeout(t); loadingDebts = false; rerenderDebts(); }
 }
@@ -1578,19 +1874,19 @@ function applyLocally(o) {   // keep the phone's copy right until the next downl
 }
 function syncText() {
   const n = outbox.length, err = outbox.find(o => o.error && o.error !== 'offline');
-  return (debtsLoadError === 'offline' ? 'No internet – showing the copy saved on this phone. ' : debtsLoadError ? 'Could not update: ' + debtsLoadError + '. ' : '') +
-    (debts.time ? 'Updated ' + fmtTime(debts.time) : 'Not downloaded yet') +
-    (n ? ' · ⏳ ' + n + ' waiting to send' + (err ? ' (' + err.error + ')' : '') : '');
+  return (debtsLoadError === 'offline' ? t('syncOffline') : debtsLoadError ? t('syncFail', { e: debtsLoadError === 'no_debt_book' ? t('noDebtBook') : debtsLoadError }) : '') +
+    (debts.time ? t('updatedAt', { t: fmtTime(debts.time) }) : t('notDownloaded')) +
+    (n ? t('waitingN', { n }) + (err ? ' (' + err.error + ')' : '') : '');
 }
 
 /* ---- list of customers ---- */
 function custRow(c, s, onclick) {
   const late = s.bal > 0.005 && s.days !== null && s.days >= LATE_DAYS;
-  const info = s.bal > 0.005 ? (s.since ? 'since ' + dShort(s.since) + ' · ' + s.days + ' d' : '') : s.bal < -0.005 ? 'we owe' : 'settled';
+  const info = s.bal > 0.005 ? (s.since ? t('sinceDays', { d: dShort(s.since), n: s.days }) : '') : s.bal < -0.005 ? t('weOweSmall') : t('settledSmall');
   return el('button', { type: 'button', class: 'cust', onclick },
-    el('div', { class: 'c-main' }, el('div', { class: 'c-name' }, c.name + (c.pending ? ' ⏳' : '')),
-      el('div', { class: 'c-sub', dir: 'auto' }, [c.code, c.nameFa].filter(Boolean).join(' · ') || ' ')),
-    el('div', { class: 'c-bal' + (s.bal < -0.005 ? ' weowe' : '') }, Math.abs(s.bal) < 0.005 ? '0 ₽' : money(Math.abs(s.bal)),
+    el('div', { class: 'c-main' }, el('div', { class: 'c-name', dir: 'auto' }, cName(c) + (c.pending ? ' ⏳' : '')),
+      el('div', { class: 'c-sub', dir: 'auto' }, cSub(c) || ' ')),
+    el('div', { class: 'c-bal' + (s.bal < -0.005 ? ' weowe' : '') }, el('span', { class: 'num' }, Math.abs(s.bal) < 0.005 ? '0 ₽' : money(Math.abs(s.bal))),
       el('small', { class: late ? 'late' : '' }, info)));
 }
 function renderDebts() {
@@ -1600,9 +1896,9 @@ function renderDebts() {
   custs.forEach(c => st.set(c.id, custStats(c.id, byC.get(c.id) || [])));
   let owe = 0, weOwe = 0;
   st.forEach(s => { if (s.bal > 0) owe += s.bal; else weOwe -= s.bal; });
-  $('dOwe').textContent = money(owe); $('dWeOwe').textContent = money(weOwe);
+  $('dOwe').replaceChildren(el('span', { class: 'num' }, money(owe))); $('dWeOwe').replaceChildren(el('span', { class: 'num' }, money(weOwe)));
   const lateN = custs.filter(c => { const s = st.get(c.id); return s.bal > 0.005 && s.days !== null && s.days >= LATE_DAYS; }).length;
-  const F = [['owe', 'Owe us'], ['late', 'Late ' + LATE_DAYS + '+ days (' + lateN + ')'], ['we', 'We owe'], ['settled', 'Settled'], ['all', 'All']];
+  const F = [['owe', t('fOwe')], ['late', t('fLate', { d: LATE_DAYS, n: lateN })], ['we', t('fWe')], ['settled', t('fSettled')], ['all', t('all')]];
   const fr = $('dFilters'); fr.textContent = '';
   F.forEach(([k, t]) => fr.append(el('button', { type: 'button', class: k === dFilter ? 'on' : '', onclick: () => { dFilter = k; renderDebts(); } }, t)));
   $('dSync').textContent = syncText();
@@ -1617,8 +1913,8 @@ function renderDebts() {
     return true;
   }).sort((a, b) => Math.abs(st.get(b.id).bal) - Math.abs(st.get(a.id).bal) || a.name.localeCompare(b.name));
   const box = $('dList'); box.textContent = '';
-  if (!custs.length) box.append(el('div', { class: 'empty' }, debts.time ? 'No customers yet.' : 'Connect to the internet once to download the debt book.'));
-  else if (!list.length) box.append(el('div', { class: 'empty' }, q ? 'No customer found.' : 'Nobody here.'));
+  if (!custs.length) box.append(el('div', { class: 'empty' }, debts.time ? t('noCustomers') : t('connectOnce')));
+  else if (!list.length) box.append(el('div', { class: 'empty' }, q ? t('noCustFound') : t('nobody')));
   list.forEach(c => box.append(custRow(c, st.get(c.id), () => openCustomer(c.id))));
 }
 
@@ -1630,50 +1926,49 @@ function renderCustomer() {
   const head = $('cHead'); head.textContent = '';
   head.append(el('div', { style: 'display:flex;gap:10px;align-items:flex-start' },
     el('div', { style: 'flex:1;min-width:0' },
-      el('div', { style: 'font-size:20px;font-weight:700' }, c.name + (c.pending ? ' ⏳' : '')),
-      c.nameFa ? el('div', { dir: 'auto', style: 'font-size:17px;margin-top:2px;text-align:left' }, c.nameFa) : null,
-      el('div', { class: 'hint' }, (c.type === 'supplier' ? 'Supplier' : 'Customer') + ' · ' + (c.code ? 'code ' + c.code : 'no code yet')),
-      c.phone ? el('a', { href: 'tel:' + c.phone.replace(/[^\d+]/g, ''), style: 'display:inline-block;margin-top:6px;color:var(--accent);font-weight:600;text-decoration:none' }, '📞 ' + c.phone)
-              : el('div', { class: 'hint' }, 'No phone yet – tap Edit to add it'),
+      el('div', { style: 'font-size:20px;font-weight:700', dir: 'auto' }, cName(c) + (c.pending ? ' ⏳' : '')),
+      (lang === 'fa' ? (c.nameFa ? c.name : '') : c.nameFa) ? el('div', { dir: 'auto', class: 'alignstart', style: 'font-size:17px;margin-top:2px' }, lang === 'fa' ? c.name : c.nameFa) : null,
+      el('div', { class: 'hint' }, (c.type === 'supplier' ? t('supplier') : t('customerW')) + ' · ' + (c.code ? t('codeX', { c: c.code }) : t('noCode'))),
+      c.phone ? el('a', { dir: 'ltr', href: 'tel:' + c.phone.replace(/[^\d+]/g, ''), style: 'display:inline-block;margin-top:6px;color:var(--accent);font-weight:600;text-decoration:none' }, '📞 ' + c.phone)
+              : el('div', { class: 'hint' }, t('noPhone')),
       c.note ? el('div', { class: 'hint', style: 'margin-top:4px' }, c.note) : null),
-    el('button', { type: 'button', class: 'hbtn', style: 'background:var(--accent-2);color:var(--accent)', onclick: () => openCustEdit(c.id, null) }, 'Edit')));
+    el('button', { type: 'button', class: 'hbtn', style: 'background:var(--accent-2);color:var(--accent)', onclick: () => openCustEdit(c.id, null) }, t('edit'))));
   const b = $('cBal'); b.textContent = '';
   b.className = 'balcard ' + (s.bal > 0.005 ? 'bal-owe' : s.bal < -0.005 ? 'bal-we' : 'bal-zero');
-  b.append(el('div', { class: 'bk' }, s.bal > 0.005 ? 'Owes us' : s.bal < -0.005 ? 'We owe him' : 'Settled'),
-    el('div', { class: 'bv' }, money(Math.abs(s.bal))),
-    el('div', { class: 'bk', style: 'margin-top:4px' }, [s.since ? 'unpaid since ' + dLong(s.since) + ' (' + s.days + ' days)' : '',
-      s.lastPaid ? 'last payment ' + dLong(s.lastPaid) : (c.type !== 'supplier' && s.bal > 0.005 ? 'no payment yet' : '')].filter(Boolean).join(' · ')));
+  b.append(el('div', { class: 'bk' }, s.bal > 0.005 ? t('hOwes') : s.bal < -0.005 ? t('hWeOwe') : t('hSettled')),
+    el('div', { class: 'bv' }, el('span', { class: 'num' }, money(Math.abs(s.bal)))),
+    el('div', { class: 'bk', style: 'margin-top:4px' }, [s.since ? t('unpaidSince', { d: dLong(s.since), n: s.days }) : '',
+      s.lastPaid ? t('lastPay', { d: dLong(s.lastPaid) }) : (c.type !== 'supplier' && s.bal > 0.005 ? t('noPayYet') : '')].filter(Boolean).join(' · ')));
   const sv = $('cSaved'); sv.textContent = '';
   if (savedBanner && savedBanner.cid === c.id) {
     const share = savedBanner.share;
     sv.append(el('div', { class: 'msg good' }, savedBanner.text,
-      el('button', { type: 'button', class: 'btn ghost', style: 'margin-top:8px;padding:11px', onclick: () => shareText(share) }, 'Send receipt to customer')));
+      el('button', { type: 'button', class: 'btn ghost', style: 'margin-top:8px;padding:11px', onclick: () => shareText(share) }, t('sendReceipt'))));
   }
   const bb = $('cBtns'); bb.textContent = '';
   const [tk, pd] = c.type === 'supplier' ? ['gave', 'received'] : ['took', 'paid'];
   bb.append(el('button', { type: 'button', class: 'b-took', onclick: () => openEntry(tk, c.id) }, '+ ' + DTYPES[tk].short),
             el('button', { type: 'button', class: 'b-paid', onclick: () => openEntry(pd, c.id) }, '+ ' + DTYPES[pd].short));
   const cl = $('cLines'); cl.textContent = '';
-  if (!lines.length) cl.append(el('div', { class: 'empty' }, 'No records yet.'));
+  if (!lines.length) cl.append(el('div', { class: 'empty' }, t('noRecords')));
   let run = 0;
   const rows = lines.map(l => { run = r2(run + num(l.took) - num(l.paid)); return [l, run]; }).reverse();   // newest first
   rows.forEach(([l, bal]) => {
     const T = DTYPES[l.t] || DTYPES.took, isTook = num(l.took) > 0;
-    const top = T.short + (l.inv ? ' · inv ' + l.inv : '') + (l.m && METHODS[l.m] ? ' · ' + METHODS[l.m] : '') + (l.pending ? ' ⏳' : '');
-    const sub = [dLong(l.d), l.n, l.s === 'notebook' ? 'from notebook' : l.s ? 'by ' + l.s : ''].filter(Boolean).join(' · ');
+    const top = T.short + (l.inv ? ' · ' + t('invShort') + ' ' + l.inv : '') + (l.m && METHODS[l.m] ? ' · ' + METHODS[l.m] : '') + (l.pending ? ' ⏳' : '');
+    const sub = [dLong(l.d), l.n, l.s === 'notebook' ? t('fromNotebook') : l.s ? t('byX', { s: l.s }) : ''].filter(Boolean).join(' · ');
     cl.append(el('button', { type: 'button', class: 'dl', onclick: () => cancelDebtLine(l) },
       el('div', { class: 'd-main' }, el('div', { class: 'd-top' }, top), el('div', { class: 'd-sub', dir: 'auto' }, sub)),
-      el('div', { class: 'd-amt ' + (isTook ? 'amt-took' : 'amt-paid') }, (isTook ? '+' : '−') + plain(isTook ? l.took : l.paid),
-        el('small', null, 'balance ' + plain(bal)))));
+      el('div', { class: 'd-amt ' + (isTook ? 'amt-took' : 'amt-paid') }, el('span', { class: 'num' }, (isTook ? '+' : '−') + plain(isTook ? l.took : l.paid)),
+        el('small', null, t('balanceW') + ' ', el('span', { class: 'num' }, plain(bal))))));
   });
 }
 function cancelDebtLine(l) {
   const T = DTYPES[l.t] || DTYPES.took;
-  if (!confirm('Cancel this record?\n\n' + T.short + (l.inv ? ' · invoice ' + l.inv : '') + ' · ' + plain(num(l.took) || num(l.paid)) + ' ₽ · ' + dLong(l.d) +
-    '\n\nIt stays in the Google Sheet, marked CANCELLED.')) return;
+  if (!confirm(t('confirmCancelRec', { what: T.short + (l.inv ? ' · ' + t('invShort') + ' ' + l.inv : '') + ' · ' + plain(num(l.took) || num(l.paid)) + ' ₽ · ' + dLong(l.d) }))) return;
   if (l.pending) outbox = outbox.filter(o => !(o.kind === 'debt' && o.data.id === l.id));
   else outbox.push({ kind: 'cancelDebt', data: { entryId: l.id, seller: settings.seller } });
-  saveOutbox(); savedBanner = null; renderCustomer(); renderChrome(); toast('Record cancelled'); flushOutbox();
+  saveOutbox(); savedBanner = null; renderCustomer(); renderChrome(); toast(t('recCancelled')); flushOutbox();
 }
 function statementText(c) {
   const lines = custLines(c.id);
@@ -1698,22 +1993,21 @@ function paintEntry() {
   if (!entry) return;
   const c = entry.cid ? custById(entry.cid) : null;
   const ec = $('eCust'); ec.textContent = '';
-  if (c) ec.append(el('div', { style: 'flex:1;min-width:0' }, el('div', { style: 'font-weight:700' }, c.name),
-      el('div', { class: 'hint', dir: 'auto', style: 'text-align:left' }, [c.code, c.nameFa].filter(Boolean).join(' · ') || ' ')),
-    el('div', { style: 'text-align:right;font-size:14px;font-weight:600' }, balText(custStats(c.id).bal), el('div', { class: 'hint' }, 'change')));
-  else ec.append(el('div', { style: 'color:var(--muted)' }, 'Tap to choose the customer'));
+  if (c) ec.append(el('div', { style: 'flex:1;min-width:0' }, el('div', { style: 'font-weight:700', dir: 'auto' }, cName(c)),
+      el('div', { class: 'hint alignstart', dir: 'auto' }, cSub(c) || ' ')),
+    el('div', { style: 'text-align:end;font-size:14px;font-weight:600' }, balText(custStats(c.id).bal), el('div', { class: 'hint' }, t('change'))));
+  else ec.append(el('div', { style: 'color:var(--muted)' }, t('tapChoose')));
   entry.type = mapType(entry.type, c);
   const tb = $('eTypes'); tb.textContent = '';
-  typesFor(c).forEach(t => tb.append(el('button', { type: 'button', class: t === entry.type ? 'on' : '',
-    onclick: () => { entry.type = t; entry.confirmDup = false; paintEntry(); } }, DTYPES[t].label)));
+  typesFor(c).forEach(ty => tb.append(el('button', { type: 'button', class: ty === entry.type ? 'on' : '',
+    onclick: () => { entry.type = ty; entry.confirmDup = false; paintEntry(); } }, DTYPES[ty].label)));
   const T = DTYPES[entry.type];
-  $('eInvLabel').textContent = entry.type === 'took' ? 'Sale invoice № (накладная) – required' :
-    entry.type === 'received' ? 'Their bill № (optional)' : 'For invoice № (optional)';
+  $('eInvLabel').textContent = entry.type === 'took' ? t('invReq') : entry.type === 'received' ? t('invTheir') : t('invFor');
   $('eMethodBox').classList.toggle('hidden', !T.method);
   const mb = $('eMethods'); mb.textContent = '';
   Object.keys(METHODS).forEach(k => mb.append(el('button', { type: 'button', class: k === entry.method ? 'on' : '',
     onclick: () => { entry.method = k; paintEntry(); } }, METHODS[k])));
-  $('eSave').textContent = entry.confirmDup ? 'Save anyway' : 'Save';
+  $('eSave').textContent = entry.confirmDup ? t('saveAnyway') : t('save');
   updateEntryPreview();
 }
 function updateEntryPreview() {
@@ -1722,28 +2016,28 @@ function updateEntryPreview() {
   const w = $('eInvWarn'); w.textContent = '';
   if (!c) { $('eHow').textContent = ''; $('eAfter').textContent = ''; return; }
   const amt = Math.abs(num($('eAmt').value)), before = custStats(c.id).bal, after = r2(before + (T.col === 'took' ? amt : -amt));
-  $('eHow').textContent = 'Balance ' + plain(before) + ' →';
+  $('eHow').textContent = t('balArrow', { n: plain(before) });
   $('eAfter').textContent = money(after);
   const inv = $('eInv').value.trim();
   if (entry.type === 'took' && inv) {
     const same = linesEff().filter(l => l.t === 'took' && String(l.inv) === inv);
     const other = same.find(l => l.c !== c.id);
     if (other) { const who = custById(other.c);
-      w.append(el('div', { class: 'msg warn' }, 'Invoice ' + inv + ' is already on ' + (who ? who.name : 'another customer') + '’s page (' + money(other.took) + ', ' + dLong(other.d) + ').')); }
-    else if (same.length) w.append(el('div', { class: 'msg warn' }, 'Invoice ' + inv + ' is already recorded for this customer (' + money(same[0].took) + ').'));
+      w.append(el('div', { class: 'msg warn' }, t('dupOther', { inv, name: who ? cName(who) : t('anotherCust'), amt: money(other.took), d: dLong(other.d) }))); }
+    else if (same.length) w.append(el('div', { class: 'msg warn' }, t('dupSame', { inv, amt: money(same[0].took) })));
   }
 }
 function saveEntry() {
   if (!entry) return;
   const c = entry.cid ? custById(entry.cid) : null;
   const err = m => { $('eErr').textContent = ''; $('eErr').append(el('div', { class: 'msg bad' }, m)); };
-  if (!c) { err('Choose the customer.'); return; }
+  if (!c) { err(t('chooseCust2')); return; }
   const T = DTYPES[entry.type], inv = $('eInv').value.trim(), amt = r2(Math.abs(num($('eAmt').value)));
-  if (entry.type === 'took' && !inv) { err('Type the sale invoice number (from the накладная).'); $('eInv').focus(); return; }
-  if (!(amt > 0)) { err('Type the amount.'); $('eAmt').focus(); return; }
+  if (entry.type === 'took' && !inv) { err(t('typeInv')); $('eInv').focus(); return; }
+  if (!(amt > 0)) { err(t('typeAmt')); $('eAmt').focus(); return; }
   if (entry.type === 'took' && !entry.confirmDup && linesEff().some(l => l.t === 'took' && String(l.inv) === inv)) {
-    entry.confirmDup = true; $('eSave').textContent = 'Save anyway';
-    err('This invoice number is already used – please check it. If it is right, tap "Save anyway".'); return;
+    entry.confirmDup = true; $('eSave').textContent = t('saveAnyway');
+    err(t('dupConfirm')); return;
   }
   const d = $('eDate').value || todayYmd();
   const data = { id: uid(), d, c: c.id, t: entry.type, inv, took: T.col === 'took' ? amt : 0, paid: T.col === 'paid' ? amt : 0,
@@ -1751,11 +2045,11 @@ function saveEntry() {
   outbox.push({ kind: 'debt', data }); saveOutbox();
   const bal = custStats(c.id).bal;
   const balFa = Math.abs(bal) < 0.005 ? 'تسویه' : (bal > 0 ? 'باقی' : 'طلب') + ': ' + plain(Math.abs(bal)) + ' ₽';
-  savedBanner = { cid: c.id, text: 'Saved ✓ ' + T.short + ' ' + money(amt) + '. ' + balText(bal) + '. ',
+  savedBanner = { cid: c.id, text: t('savedBanner', { type: T.short, amt: money(amt), bal: balText(bal) }),
     share: (c.nameFa || c.name) + '\n' + dLong(d) + ' – ' + T.fa + (inv ? ' (بل ' + inv + ')' : '') + ': ' + plain(amt) + ' ₽\n' + balFa };
   entry = null; curCust = c.id; viewStack = ['v-debts'];
   show('v-customer');
-  toast('Saved');
+  toast(t('saved'));
   flushOutbox();
 }
 
@@ -1766,26 +2060,26 @@ function openCustEdit(id, onDone) {
   $('ceName').value = c ? c.name : ''; $('ceFa').value = c ? c.nameFa || '' : ''; $('ceCode').value = c ? c.code || '' : '';
   $('cePhone').value = c ? c.phone || '' : ''; $('ceNote').value = c ? c.note || '' : '';
   ceType = c ? (c.type || 'customer') : 'customer'; paintCeType();
-  $('ceErr').textContent = ''; $('ceSave').textContent = 'Save';
-  TITLES['v-custedit'] = c ? 'Edit customer' : 'New customer';
+  $('ceErr').textContent = ''; $('ceSave').textContent = t('save');
+  TITLES['v-custedit'] = c ? 'tt_editCust' : 'tt_newCust';
   show('v-custedit', true);
   if (!c) setTimeout(() => $('ceName').focus(), 60);
 }
 function paintCeType() { document.querySelectorAll('#ceType button').forEach(b => b.classList.toggle('on', b.dataset.type === ceType)); }
 function saveCustEdit() {
-  const name = $('ceName').value.trim(), code = $('ceCode').value.trim();
+  const name = $('ceName').value.trim() || $('ceFa').value.trim(), code = $('ceCode').value.trim();
   const err = m => { $('ceErr').textContent = ''; $('ceErr').append(el('div', { class: 'msg bad' }, m)); };
-  if (!name) { err('Type the name.'); return; }
+  if (!name) { err(t('typeName')); return; }
   if (!ceEdit && !ceConfirm) {
     const dup = customersEff().find(c => c.name.toLowerCase() === name.toLowerCase() || (code && c.code && c.code.toLowerCase() === code.toLowerCase()));
-    if (dup) { ceConfirm = true; $('ceSave').textContent = 'Save anyway';
-      err('There is already "' + dup.name + '"' + (dup.code ? ' (' + dup.code + ')' : '') + '. Go back and use that one – or tap "Save anyway" if this is a different person.'); return; }
+    if (dup) { ceConfirm = true; $('ceSave').textContent = t('saveAnyway');
+      err(t('dupCust', { name: cName(dup), code: dup.code ? ' (' + dup.code + ')' : '' })); return; }
   }
   const data = { id: ceEdit || ('C' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 4).toUpperCase()),
     name, nameFa: $('ceFa').value.trim(), code, phone: $('cePhone').value.trim(), type: ceType, note: $('ceNote').value.trim() };
   outbox.push({ kind: 'customer', data }); saveOutbox();
   const cb = ceReturn; ceReturn = null;
-  toast(ceEdit ? 'Saved' : 'Customer added');
+  toast(ceEdit ? t('saved') : t('custAdded'));
   if (cb) { back(); cb(data.id); }
   else if (ceEdit) back();
   else { viewStack = ['v-debts']; curCust = data.id; savedBanner = null; show('v-customer'); }
@@ -1800,7 +2094,7 @@ function renderPicker() {
   const custs = customersEff();
   const list = custs.filter(c => !q || (c.name + ' ' + (c.nameFa || '') + ' ' + (c.code || '') + ' ' + (c.phone || '')).toLowerCase().includes(q))
     .sort((a, b) => a.name.localeCompare(b.name));
-  if (!list.length) box.append(el('div', { class: 'empty' }, custs.length ? 'No customer found – add a new one below.' : 'No customers on this phone yet – open Debts with internet once, or add a new one.'));
+  if (!list.length) box.append(el('div', { class: 'empty' }, custs.length ? t('pickNone') : t('pickEmpty')));
   list.slice(0, 80).forEach(c => box.append(custRow(c, custStats(c.id), () => { const cb = pickCb; closePicker(); if (cb) cb(c.id); })));
 }
 
@@ -1812,11 +2106,11 @@ $('customer').addEventListener('input', e => { cart.customer = e.target.value; s
 $('discount').addEventListener('input', e => { cart.discount = e.target.value; saveCart(); updateTotals(); });
 $('note').addEventListener('input', e => { cart.note = e.target.value; saveCart(); });
 $('sendBtn').addEventListener('click', sendSale);
-$('clearBtn').addEventListener('click', () => { if (confirm('Remove all products from this sale?')) { cart = emptyCart(); saveCart(); show('v-sale'); } });
+$('clearBtn').addEventListener('click', () => { if (confirm(t('confirmClear'))) { cart = emptyCart(); saveCart(); show('v-sale'); } });
 $('newSaleBtn').addEventListener('click', () => { viewStack = []; show('v-sale'); });
 $('showInvBtn').addEventListener('click', () => { renderInvoice(doneSale); show('v-invoice', true); });
 $('historyBtn').addEventListener('click', () => show('v-history', true));
-$('pendingBtn').addEventListener('click', () => { toast('Sending…'); if (sales.some(s => s.status === 'pending')) show('v-history', true); flush(); });
+$('pendingBtn').addEventListener('click', () => { toast(t('sending')); if (sales.some(s => s.status === 'pending')) show('v-history', true); flush(); });
 $('sellerBtn').addEventListener('click', openSetup);
 $('shareBtn').addEventListener('click', shareInvoice);
 $('invBackBtn').addEventListener('click', back);
@@ -1833,13 +2127,13 @@ $('shopCode').addEventListener('input', () => {
     const r = await loadProducts(code, link);
     $('setupMsg').textContent = '';
     if (r === 'ok') paintSellerChoices();
-    else if (r === 'bad_code') $('setupMsg').append(el('div', { class: 'msg bad' }, 'Wrong shop code.'));
+    else if (r === 'bad_code') $('setupMsg').append(el('div', { class: 'msg bad' }, t('wrongCode')));
   }, 400);
 });
 $('refreshProducts').addEventListener('click', async () => {
   const r = await loadProducts();
-  toast(r === 'ok' ? 'Product list updated (' + products.length + ')' : r === 'bad_code' ? 'Wrong shop code' : 'Could not reach Google');
-  $('versionInfo').textContent = 'App ' + APP_VERSION + ' · ' + products.length + ' products';
+  toast(r === 'ok' ? t('productsUpdated', { n: products.length }) : r === 'bad_code' ? t('wrongCode') : t('noGoogle'));
+  $('versionInfo').textContent = t('version', { v: APP_VERSION, n: products.length });
 });
 $('shClose').addEventListener('click', closeSheet);
 $('overlay').addEventListener('click', e => { if (e.target === $('overlay')) closeSheet(); });
@@ -1853,6 +2147,7 @@ $('qPlus').addEventListener('click', () => { $('qty').value = String(r2(num($('q
 document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => {
   $('qty').value = String(num($('qty').value) + num(b.dataset.add)); updateLineSum(); }));
 $('backBtn').addEventListener('click', back);
+document.querySelectorAll('#langSeg button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 $('modeDebts').addEventListener('click', () => setMode('debts'));
 $('modeSales').addEventListener('click', () => setMode('sales'));
 document.querySelectorAll('#payModes button').forEach(b => b.addEventListener('click', () => { cart.pay.mode = b.dataset.pay; saveCart(); paintPay(); }));
@@ -1864,12 +2159,12 @@ $('paidNow').addEventListener('input', e => { cart.pay.paidNow = e.target.value;
 $('dTookBtn').addEventListener('click', () => openEntry('took', ''));
 $('dPaidBtn').addEventListener('click', () => openEntry('paid', ''));
 $('dSearch').addEventListener('input', e => { dQuery = e.target.value; renderDebts(); });
-$('dRefresh').addEventListener('click', () => { $('dSync').textContent = 'Updating…'; flushOutbox(); loadDebts(); });
+$('dRefresh').addEventListener('click', () => { $('dSync').textContent = t('updating'); flushOutbox(); loadDebts(); });
 $('dNewCust').addEventListener('click', () => openCustEdit(null, null));
 $('cShare').addEventListener('click', () => { const c = custById(curCust); if (c) shareText(statementText(c)); });
 $('eCust').addEventListener('click', () => openPicker(id => { entry.cid = id; entry.confirmDup = false; paintEntry(); }));
 $('eSave').addEventListener('click', saveEntry);
-['eInv', 'eAmt'].forEach(id => $(id).addEventListener('input', () => { if (entry) { if (id === 'eInv') { entry.confirmDup = false; $('eSave').textContent = 'Save'; } updateEntryPreview(); } }));
+['eInv', 'eAmt'].forEach(id => $(id).addEventListener('input', () => { if (entry) { if (id === 'eInv') { entry.confirmDup = false; $('eSave').textContent = t('save'); } updateEntryPreview(); } }));
 $('eAmt').addEventListener('keydown', e => { if (e.key === 'Enter') saveEntry(); });
 document.querySelectorAll('#ceType button').forEach(b => b.addEventListener('click', () => { ceType = b.dataset.type; paintCeType(); }));
 $('ceSave').addEventListener('click', saveCustEdit);
@@ -1885,6 +2180,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
+applyLang();
 if (!settings.seller) openSetup();
 else { show(home()); loadProducts().then(r => { if (r === 'ok' && view === 'v-sale') renderGrid(); }); loadDebts(); flush(); }
 </script>

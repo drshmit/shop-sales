@@ -7,6 +7,8 @@ Two parts, switched with the **Debts | Sales** buttons at the top:
 
 Everything goes into one Google Sheet, and Excel can pull it in with **Refresh**.
 
+**Languages:** English, Русский and فارسی (right-to-left). Each phone picks its language automatically from the phone's settings, and anyone can change it under **👤 name → Language**. In Persian, customers' Persian names are shown first.
+
 > **Privacy:** `Code.gs` holds the customers' names and debts from the notebook. Keep it **only** on your computer and in the Google Sheet. **Never upload it to GitHub**, because the repository is public.
 
 ## Updating to the version with Debts (already set up the sales version)
