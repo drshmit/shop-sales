@@ -51,7 +51,7 @@ The script comes as two files because one very long file got damaged when it was
 4. Go back to the sheet. You now have three tabs:
    - **Sales**: the phones write here. Don't change the column order.
    - **Products**: the product list the phones show. You can change prices here.
-   - **Settings**: the **shop code** (give it to the sellers), the **next invoice number** (starts at 110), and **Sellers**, where you write the names separated by commas, for example `Elaheh, Taher, Mirza`.
+   - **Settings**: the **shop code** (give it to the sellers), the **next invoice number** (starts at 110), **Sellers**, where you write the names separated by commas, for example `Elaheh, Taher, Mirza`, and **Shop name**, which is printed at the top of the PDF statements (phones pick it up the next time the app is opened).
 5. In Apps Script, click **Deploy → New deployment**, then the gear icon → **Web app**.
    - Execute as: **Me**
    - Who has access: **Anyone**
@@ -130,13 +130,15 @@ If you change the shop code, edit the code in each link: **Data → Queries & Co
 - **Home screen**: what customers owe us and what we owe, with the biggest debts first. The filters are **Owe us · Late 14+ days · We owe · Settled · All**. You can search by name, container code or phone. "since 05.11 · 24 d" means he has owed money since 5 November, 24 days ago. It shows in red after 14 days.
 - **+ Took goods**: choose the customer, type the **sale invoice № from the накладная** (required) and the amount, then tap Save. If that invoice number is already on someone's page, the app warns you and asks for a second tap.
 - **+ Paid**: choose the customer, type the amount, choose cash, card or transfer, then tap Save. After saving, **Send receipt to customer** copies or shares a short message in Persian (رسید … باقی …).
-- **Customer page**: balance, "unpaid since" and last payment, then every record with the running balance (newest first). Records can't be cancelled from here. **Send statement to customer** gives his whole page as a message. **Edit** adds a phone (tap it to call), container code, Persian name or note.
+- **Customer page**: balance, "unpaid since" and last payment, then every record with the running balance (newest first). **Edit** adds a phone (tap it to call), container code, Persian name or note.
+- **Adding details later**: tap any record on a customer page. You can add or change its **date**, **invoice/bill №**, **details – what it was for** (for example "10 cases Cola 0.33, 5 Fanta") and, for payments, **how it was paid**. Then tap **Save details**. The **amount can't be changed** on a phone (only in the Google Sheet), and a *took goods* record must keep a bill number. The sheet records who changed it and when in the **Edited** column.
+- **📄 Statement (PDF)**: makes a clean A4 PDF of the customer's whole page **in Russian**: shop name, date, customer, code, phone, and the balance at the top. Then a table with Дата · Описание (type, накл. №, how paid, and the details) · Взял · Оплатил · Остаток, the totals, and page numbers. On a phone it opens the share menu (WhatsApp, Telegram…). On a computer it is saved to Downloads. **Send as text instead** gives the same thing as a short Russian message. The details print exactly as typed, so type them in Russian if the customer should read them.
 - **Suppliers / "we owe him"** pages (Qasim/Hashem, Bakhta, Shahram) have **We received** (goods or money from him) and **We paid / he took**.
 - **Mistake / cancelling a record**: this can't be done on a phone. Only the accountant can do it, in the Google Sheet: **Debts** tab → find the row (Ctrl+F) → in the **Status** column (K) type **CANCELLED**. To undo, type **OK** again. Phones show the change after **↻ Update**. Never delete rows.
 - **No internet**: everything recorded is kept on the phone (⏳) and sent automatically later. The last downloaded debt book stays readable offline.
 - **Sales part (later, with a printer)**: on *Check & send*, choose **On credit** or **Part paid** and pick the customer. The sale then goes onto his debt page with its invoice number by itself.
 
-**Debts sheet columns:** Date · Customer ID · Customer · Type (took / paid / discount / received / gave) · Invoice № · Took (+) · Paid (−) · Method · Note · Seller · Status · Entry ID · Page in book · Received.
+**Debts sheet columns:** Date · Customer ID · Customer · Type (took / paid / discount / received / gave) · Invoice № · Took (+) · Paid (−) · Method · Note · Seller · Status · Entry ID · Page in book · Received · Edited.
 Balance of a customer = sum of *Took* − sum of *Paid* over rows whose Status is OK. To bring it into Excel, use the **Debts** or **Balances** link from section D.
 
 ## Sales sheet columns

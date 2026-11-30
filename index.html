@@ -71,7 +71,8 @@
   .line .l-sub { color: var(--muted); font-size: 14px; }
   .line .l-sum { font-weight: 600; white-space: nowrap; }
   label.f { display: block; font-size: 14px; color: var(--muted); margin: 10px 0 4px; }
-  input.in { width: 100%; padding: 11px 12px; border: 1px solid #cfd6d3; border-radius: 10px; background: #fff; font-size: 17px; }
+  input.in, textarea.in { width: 100%; padding: 11px 12px; border: 1px solid #cfd6d3; border-radius: 10px; background: #fff; font-size: 17px; font-family: inherit; color: inherit; }
+  textarea.in { resize: vertical; min-height: 84px; line-height: 1.4; display: block; }
   input.in:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
   .tot { display: flex; justify-content: space-between; padding: 4px 0; }
   .tot.big { font-size: 22px; font-weight: 700; padding-top: 10px; border-top: 1px solid var(--line); margin-top: 6px; }
@@ -159,6 +160,7 @@
   .balcard .bk { font-size: 14px; } .balcard .bv { font-size: 30px; font-weight: 800; margin-top: 2px; }
   .bal-owe { background: #fdecea; color: var(--bad); } .bal-we { background: #e7f0f8; color: #1d4f7a; } .bal-zero { background: #e8f5ec; color: var(--good); }
   .dl { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); width: 100%; background: none; border-left: 0; border-right: 0; border-top: 0; text-align: start; }
+  button.dl { font: inherit; color: inherit; cursor: pointer; border-radius: 0; } button.dl:active { background: #f1f5f4; }
   .dl:last-child { border-bottom: 0; }
   .dl .d-main { flex: 1; min-width: 0; } .dl .d-top { font-weight: 600; } .dl .d-sub { color: var(--muted); font-size: 13px; text-align: start; }
   .dl .d-amt { text-align: end; white-space: nowrap; font-weight: 700; } .dl .d-amt small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
@@ -281,8 +283,9 @@
     <div id="cBal" class="balcard"></div>
     <div id="cSaved"></div>
     <div class="bigbtns" id="cBtns"></div>
-    <button class="btn ghost" id="cShare" type="button" style="margin-top:0" data-t="sendStatement">Send statement to customer</button>
-    <div class="card" style="margin-top:12px"><h2><span data-t="history2">History</span></h2><div id="cLines"></div></div>
+    <button class="btn primary" id="cPdf" type="button" style="margin-top:0" data-t="statementPdf">📄 Statement (PDF)</button>
+    <button class="btn ghost" id="cShare" type="button" style="padding:10px;font-size:15px" data-t="sendAsText">Send as text instead</button>
+    <div class="card" style="margin-top:12px"><h2><span data-t="history2">History</span> <span class="hint" style="font-weight:400" data-t="tapToEdit">(tap a record to add details)</span></h2><div id="cLines"></div></div>
   </section>
 
   <!-- Debts: new record -->
@@ -305,6 +308,21 @@
       <div class="linesum"><span class="how" id="eHow"></span><span class="val num" id="eAfter"></span></div>
       <div id="eErr"></div>
       <button class="btn primary" id="eSave" type="button">Save</button>
+    </div>
+  </section>
+
+  <!-- Debts: details of one record -->
+  <section id="v-recedit" class="page hidden">
+    <div class="card">
+      <div id="rInfo"></div>
+      <label class="f" for="rDate" data-t="date">Date</label><input class="in" id="rDate" type="date">
+      <label class="f" for="rInv" id="rInvLabel">Invoice №</label><input class="in" id="rInv" inputmode="numeric" autocomplete="off" dir="ltr">
+      <div id="rInvWarn"></div>
+      <label class="f" for="rNote" data-t="details">Details – what it was for</label>
+      <textarea class="in" id="rNote" rows="3" dir="auto" data-tp="detailsPh" placeholder="e.g. 10 cases Cola 0.33, 5 Fanta"></textarea>
+      <div id="rMethodBox"><label class="f" data-t="howPaid">How was it paid?</label><div class="seg" id="rMethods"></div></div>
+      <div id="rErr"></div>
+      <button class="btn primary" id="rSave" type="button" data-t="saveDetails">Save details</button>
     </div>
   </section>
 
@@ -1091,6 +1109,18 @@ const TXT = {
   tt_entry: ['New record', 'Новая запись', 'ثبت جدید'],
   tt_newCust: ['New customer', 'Новый клиент', 'مشتری جدید'],
   tt_editCust: ['Edit customer', 'Изменить клиента', 'ویرایش مشتری'],
+  tt_recEdit: ['Record details', 'Детали записи', 'جزئیات ثبت'],
+  details: ['Details – what it was for (optional)', 'Подробности – за что (необязательно)', 'جزئیات – برای چه بود (اختیاری)'],
+  detailsPh: ['e.g. 10 cases Cola 0.33, 5 Fanta', 'напр. 10 ящ. Cola 0,33, 5 Fanta', 'مثلاً 10 کارتن Cola 0.33، 5 Fanta'],
+  amountLocked: ['The amount can only be changed by the accountant in the Google Sheet.', 'Сумму может изменить только бухгалтер в Google таблице.', 'مبلغ را فقط حسابدار در گوگل شیت می‌تواند تغییر دهد.'],
+  saveDetails: ['Save details', 'Сохранить детали', 'ثبت جزئیات'],
+  detailsSaved: ['Details saved', 'Детали сохранены', 'جزئیات ثبت شد'],
+  tapToEdit: ['(tap a record to add details)', '(нажмите на запись, чтобы добавить детали)', '(برای افزودن جزئیات روی ثبت بزنید)'],
+  statementPdf: ['📄 Statement (PDF)', '📄 Выписка (PDF)', '📄 صورت حساب (PDF)'],
+  sendAsText: ['Send as text instead', 'Отправить текстом', 'ارسال به صورت متن'],
+  makingPdf: ['Making the PDF…', 'Создаём PDF…', 'در حال ساختن PDF…'],
+  pdfSaved: ['PDF saved to Downloads', 'PDF сохранён в «Загрузки»', 'PDF در «دانلودها» ذخیره شد'],
+  pdfFail: ['Could not make the PDF', 'Не удалось создать PDF', 'PDF ساخته نشد'],
   // general
   all: ['All', 'Все', 'همه'],
   save: ['Save', 'Сохранить', 'ثبت'],
@@ -1397,9 +1427,9 @@ function photoBox(p, box) {
 }
 
 /* ---------- views ---------- */
-const VIEWS = ['v-sale', 'v-review', 'v-done', 'v-history', 'v-invoice', 'v-setup', 'v-debts', 'v-customer', 'v-entry', 'v-custedit'];
+const VIEWS = ['v-sale', 'v-review', 'v-done', 'v-history', 'v-invoice', 'v-setup', 'v-debts', 'v-customer', 'v-entry', 'v-custedit', 'v-recedit'];
 const TITLES = { 'v-sale': 'tt_sale', 'v-review': 'tt_review', 'v-done': 'tt_done', 'v-history': 'tt_history', 'v-invoice': 'tt_invoice',
-  'v-setup': 'tt_setup', 'v-debts': 'tt_debts', 'v-customer': 'tt_customer', 'v-entry': 'tt_entry', 'v-custedit': 'tt_newCust' };
+  'v-setup': 'tt_setup', 'v-debts': 'tt_debts', 'v-customer': 'tt_customer', 'v-entry': 'tt_entry', 'v-custedit': 'tt_newCust', 'v-recedit': 'tt_recEdit' };
 let view = '';
 let mode = LS.get('mode', 'debts');          // which part of the app: 'debts' or 'sales'
 function home() { return mode === 'sales' ? 'v-sale' : 'v-debts'; }
@@ -1415,6 +1445,7 @@ function show(v, push) {
   if (v === 'v-debts') renderDebts();
   if (v === 'v-customer') renderCustomer();
   if (v === 'v-entry' && entry) paintEntry();
+  if (v === 'v-recedit' && rec) paintRec();
   renderChrome();
   window.scrollTo(0, 0);
 }
@@ -1748,6 +1779,7 @@ async function loadProducts(code, link) {
     if (!res.ok) return res.error || 'error';
     if (Array.isArray(res.products) && res.products.length) { products = res.products; LS.set('products', products); }
     if (Array.isArray(res.sellers)) { sellers = res.sellers; LS.set('sellers', sellers); }
+    if (typeof res.shop === 'string') LS.set('shop', res.shop);
     return 'ok';
   } catch (e) { return 'offline'; } finally { clearTimeout(t); }
 }
@@ -1784,8 +1816,9 @@ function customersEff() {
   return [...m.values()];
 }
 function linesEff() {
-  const out = debts.lines.slice();
+  const out = debts.lines.map(l => Object.assign({}, l));
   outbox.forEach(o => { if (o.kind === 'debt') out.push(Object.assign({ pending: true }, o.data)); });
+  outbox.forEach(o => { if (o.kind === 'editDebt') { const l = out.find(x => x.id === o.data.id); if (l) Object.assign(l, o.data, { pending: true }); } });
   return out;
 }
 function custById(id) { return customersEff().find(c => c.id === id) || null; }
@@ -1847,6 +1880,7 @@ async function flushOutbox() {
       const body = { action: o.kind, code: settings.code };
       if (o.kind === 'customer') body.customer = o.data;
       if (o.kind === 'debt') body.entry = o.data;
+      if (o.kind === 'editDebt') { body.edit = o.data; body.seller = settings.seller; }
       let res;
       try { res = await api(body); } catch (e) { o.error = 'offline'; break; }
       if (res && res.ok) {
@@ -1866,6 +1900,7 @@ function applyLocally(o) {   // keep the phone's copy right until the next downl
     if (i >= 0) debts.customers[i] = c; else debts.customers.push(c);
   }
   if (o.kind === 'debt' && !debts.lines.some(l => l.id === o.data.id)) debts.lines.push(Object.assign({}, o.data));
+  if (o.kind === 'editDebt') { const l = debts.lines.find(x => x.id === o.data.id); if (l) Object.assign(l, o.data); }
 }
 function syncText() {
   const n = outbox.length, err = outbox.find(o => o.error && o.error !== 'offline');
@@ -1952,19 +1987,19 @@ function renderCustomer() {
     const T = DTYPES[l.t] || DTYPES.took, isTook = num(l.took) > 0;
     const top = T.short + (l.inv ? ' · ' + t('invShort') + ' ' + l.inv : '') + (l.m && METHODS[l.m] ? ' · ' + METHODS[l.m] : '') + (l.pending ? ' ⏳' : '');
     const sub = [dLong(l.d), l.n, l.s === 'notebook' ? t('fromNotebook') : l.s ? t('byX', { s: l.s }) : ''].filter(Boolean).join(' · ');
-    cl.append(el('div', { class: 'dl' },
+    cl.append(el('button', { type: 'button', class: 'dl', onclick: () => openRecEdit(l) },
       el('div', { class: 'd-main' }, el('div', { class: 'd-top' }, top), el('div', { class: 'd-sub', dir: 'auto' }, sub)),
       el('div', { class: 'd-amt ' + (isTook ? 'amt-took' : 'amt-paid') }, el('span', { class: 'num' }, (isTook ? '+' : '−') + plain(isTook ? l.took : l.paid)),
         el('small', null, t('balanceW') + ' ', el('span', { class: 'num' }, plain(bal))))));
   });
 }
-function statementText(c) {
-  const lines = custLines(c.id);
-  const rows = lines.map(l => { const T = DTYPES[l.t] || DTYPES.took;
-    return dShort(l.d) + ' ' + T.fa + (l.inv ? ' (بل ' + l.inv + ')' : '') + ': ' + plain(num(l.took) || num(l.paid)); });
-  const s = custStats(c.id, lines);
-  const end = Math.abs(s.bal) < 0.005 ? 'تسویه' : (s.bal > 0 ? 'باقی' : 'طلب') + ': ' + plain(Math.abs(s.bal)) + ' ₽';
-  return 'صورت حساب – ' + (c.nameFa || c.name) + (c.code ? ' ' + c.code : '') + '\n' + rows.slice(-25).join('\n') + '\n' + end;
+function statementText(c) {        // customer statement as a text message – in Russian
+  const lines = custLines(c.id), s = custStats(c.id, lines);
+  const rows = lines.map(l => { const [d1, d2] = ruDesc(l);
+    return (l.d ? dLong(l.d).slice(0, 5) : '—') + ' ' + d1 + (d2 ? ' (' + d2 + ')' : '') + ': ' + (num(l.took) ? '+' : '−') + plain(num(l.took) || num(l.paid)); });
+  const end = Math.abs(s.bal) < 0.005 ? 'Долга нет' : (s.bal > 0 ? 'Ваш долг' : 'Мы должны вам') + ': ' + plain(Math.abs(s.bal)) + ' ₽';
+  return 'Выписка по счёту – ' + (c.name || c.nameFa) + (c.code ? ' (' + c.code + ')' : '') + ', ' + new Date().toLocaleDateString('ru-RU') +
+    '\n' + rows.slice(-25).join('\n') + '\n' + end;
 }
 
 /* ---- new record (took goods / paid) ---- */
@@ -2040,6 +2075,202 @@ function saveEntry() {
   toast(t('saved'));
   flushOutbox();
 }
+
+/* ---- details of one record (date, bill №, note, payment method) – the amount stays locked ---- */
+let rec = null;
+function openRecEdit(l) {
+  rec = { id: l.id, t: l.t, c: l.c, pending: !!l.pending, m: l.m || '', confirmDup: false };
+  $('rDate').value = l.d || ''; $('rInv').value = l.inv || ''; $('rNote').value = l.n || '';
+  $('rErr').textContent = ''; $('rInvWarn').textContent = '';
+  show('v-recedit', true);
+}
+function paintRec() {
+  if (!rec) return;
+  const l = linesEff().find(x => x.id === rec.id), c = custById(rec.c);
+  if (!l || !c) { back(); return; }
+  const T = DTYPES[l.t] || DTYPES.took, isTook = num(l.took) > 0;
+  const info = $('rInfo'); info.textContent = '';
+  info.append(el('div', { style: 'display:flex;gap:10px;align-items:baseline' },
+      el('div', { style: 'flex:1;min-width:0' }, el('div', { style: 'font-weight:700', dir: 'auto' }, cName(c)), el('div', { class: 'hint' }, T.short)),
+      el('div', { class: 'd-amt ' + (isTook ? 'amt-took' : 'amt-paid'), style: 'font-size:22px' }, el('span', { class: 'num' }, money(isTook ? l.took : l.paid)))),
+    el('div', { class: 'hint', style: 'margin-top:4px' }, t('amountLocked')));
+  $('rInvLabel').textContent = l.t === 'took' ? t('invReq') : l.t === 'received' ? t('invTheir') : t('invFor');
+  $('rMethodBox').classList.toggle('hidden', !T.method);
+  const mb = $('rMethods'); mb.textContent = '';
+  Object.keys(METHODS).forEach(k => mb.append(el('button', { type: 'button', class: k === rec.m ? 'on' : '',
+    onclick: () => { rec.m = rec.m === k ? '' : k; paintRec(); } }, METHODS[k])));
+  $('rSave').textContent = rec.confirmDup ? t('saveAnyway') : t('saveDetails');
+  recInvWarn();
+}
+function recInvWarn() {
+  const w = $('rInvWarn'); w.textContent = '';
+  if (!rec || rec.t !== 'took') return;
+  const inv = $('rInv').value.trim();
+  if (!inv) return;
+  const other = linesEff().find(x => x.t === 'took' && x.id !== rec.id && String(x.inv) === inv);
+  if (other) { const who = custById(other.c);
+    w.append(el('div', { class: 'msg warn' }, t('dupOther', { inv, name: who ? cName(who) : t('anotherCust'), amt: money(other.took), d: dLong(other.d) }))); }
+}
+function saveRec() {
+  if (!rec) return;
+  const err = m => { $('rErr').textContent = ''; $('rErr').append(el('div', { class: 'msg bad' }, m)); };
+  const d = $('rDate').value || '', inv = $('rInv').value.trim(), n = $('rNote').value.trim();
+  if (rec.t === 'took' && !inv) { err(t('typeInv')); $('rInv').focus(); return; }
+  if (rec.t === 'took' && !rec.confirmDup && linesEff().some(x => x.t === 'took' && x.id !== rec.id && String(x.inv) === inv)) {
+    rec.confirmDup = true; $('rSave').textContent = t('saveAnyway'); err(t('dupConfirm')); return;
+  }
+  const fields = { d, inv, n, m: DTYPES[rec.t] && DTYPES[rec.t].method ? rec.m : undefined };
+  if (rec.pending) {                       // not sent yet: just change the waiting record
+    const o = outbox.find(x => x.kind === 'debt' && x.data.id === rec.id);
+    if (o) { Object.keys(fields).forEach(k => { if (fields[k] !== undefined) o.data[k] = fields[k]; }); }
+  } else {
+    const data = { id: rec.id };
+    Object.keys(fields).forEach(k => { if (fields[k] !== undefined) data[k] = fields[k]; });
+    outbox.push({ kind: 'editDebt', data });
+  }
+  saveOutbox(); savedBanner = null; rec = null;
+  toast(t('detailsSaved')); back(); flushOutbox();
+}
+
+/* ---- statement as a clean A4 PDF (drawn on the phone, Persian with Russian headings) ---- */
+const PDF_FONT = 'Arial, "Helvetica Neue", Roboto, "Segoe UI", Tahoma, sans-serif';
+// Statement wording (Russian, written to the customer)
+const RU_TYPE = { took: 'Взял товар', paid: 'Оплата', discount: 'Скидка', received: 'Получено от вас', gave: 'Оплачено вам / взяли товар' };
+function ruMethod(m) { const e = TXT['m_' + m]; return e ? e[1].toLowerCase() : ''; }
+function ruDesc(l) {
+  return [(RU_TYPE[l.t] || 'Запись') + (l.inv ? ' · накл. № ' + l.inv : '') + (l.m && ruMethod(l.m) ? ' · ' + ruMethod(l.m) : ''), l.n || ''];
+}
+function ruBal(b) {
+  return Math.abs(b) < 0.005 ? ['Долга нет', '#1f7a3f'] : b > 0 ? ['Ваш долг', '#b42318'] : ['Мы должны вам', '#1d4f7a'];
+}
+function canvasJpeg(cv) {
+  return new Promise((res, rej) => cv.toBlob(b => b ? b.arrayBuffer().then(a => res(new Uint8Array(a))) : rej(new Error('jpeg')), 'image/jpeg', 0.9));
+}
+function pdfFromJpegs(imgs, wPt, hPt) {        // a minimal PDF: one full-page JPEG per page
+  const enc = new TextEncoder(), parts = [], offs = []; let len = 0;
+  const push = x => { const b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); len += b.length; };
+  push('%PDF-1.4\n'); push(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+  const n = imgs.length, kids = [];
+  for (let i = 0; i < n; i++) kids.push((3 + 3 * i) + ' 0 R');
+  offs[1] = len; push('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+  offs[2] = len; push('2 0 obj\n<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + n + ' >>\nendobj\n');
+  imgs.forEach((im, i) => {
+    const pg = 3 + 3 * i, io = pg + 1, co = pg + 2;
+    const content = 'q ' + wPt + ' 0 0 ' + hPt + ' 0 0 cm /Im0 Do Q';
+    offs[pg] = len; push(pg + ' 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + wPt + ' ' + hPt + '] /Resources << /XObject << /Im0 ' + io + ' 0 R >> >> /Contents ' + co + ' 0 R >>\nendobj\n');
+    offs[io] = len; push(io + ' 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + im.w + ' /Height ' + im.h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + im.bytes.length + ' >>\nstream\n');
+    push(im.bytes); push('\nendstream\nendobj\n');
+    offs[co] = len; push(co + ' 0 obj\n<< /Length ' + content.length + ' >>\nstream\n' + content + '\nendstream\nendobj\n');
+  });
+  const size = 3 + 3 * n, xref = len;
+  let x = 'xref\n0 ' + size + '\n0000000000 65535 f \n';
+  for (let i = 1; i < size; i++) x += String(offs[i]).padStart(10, '0') + ' 00000 n \n';
+  push(x + 'trailer\n<< /Size ' + size + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n');
+  return new Blob(parts, { type: 'application/pdf' });
+}
+async function statementPdf(c) {
+  const lines = custLines(c.id), st = custStats(c.id, lines);
+  const W = 1240, H = 1754, M = 72, LH = 30, shop = (LS.get('shop', '') || '').trim();
+  const pages = []; let ctx = null, y = 0;
+  const cols = [{ k: 'd', w: 140, ru: 'Дата' }, { k: 'desc', w: 0, ru: 'Описание' },
+    { k: 'took', w: 150, ru: 'Взял, ₽' }, { k: 'paid', w: 160, ru: 'Оплатил, ₽' }, { k: 'bal', w: 165, ru: 'Остаток, ₽' }];
+  cols[1].w = W - 2 * M - cols.reduce((a, x) => a + x.w, 0);
+  let xl = M; cols.forEach(col => { col.xl = xl; col.xr = xl + col.w; xl = col.xr; });     // left to right
+  const font = (size, bold) => (bold ? 'bold ' : '') + size + 'px ' + PDF_FONT;
+  const txt = (s, x, yy, o = {}) => { ctx.font = font(o.size || 22, o.bold); ctx.fillStyle = o.color || '#1c2421';
+    ctx.direction = 'ltr'; ctx.textAlign = o.align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(String(s), x, yy); };
+  const wrap = (s, maxW, size, bold) => { ctx.font = font(size, bold); const out = []; let line = '';
+    String(s || '').split(/\s+/).filter(Boolean).forEach(w => { const tt = line ? line + ' ' + w : w;
+      if (!line || ctx.measureText(tt).width <= maxW) line = tt; else { out.push(line); line = w; } });
+    if (line) out.push(line); return out; };
+  const hline = (yy, color, wdt) => { ctx.strokeStyle = color || '#d5dcd9'; ctx.lineWidth = wdt || 1.5; ctx.beginPath(); ctx.moveTo(M, yy); ctx.lineTo(W - M, yy); ctx.stroke(); };
+  const isNum = k => k === 'took' || k === 'paid' || k === 'bal';
+  function tableHead() {
+    ctx.fillStyle = '#0f5f58'; ctx.fillRect(M, y, W - 2 * M, 50);
+    cols.forEach(col => txt(col.ru, isNum(col.k) ? col.xr - 12 : col.xl + 12, y + 33, { size: 20, bold: true, color: '#fff', align: isNum(col.k) ? 'right' : 'left' }));
+    y += 50;
+  }
+  function newPage() {
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; pages.push(cv);
+    ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); y = M;
+    if (pages.length === 1) {
+      txt('Выписка по счёту', M, y + 46, { size: 46, bold: true, color: '#0f5f58' });
+      if (shop) txt(shop, W - M, y + 40, { size: 26, bold: true, align: 'right' });
+      txt('Дата: ' + new Date().toLocaleDateString('ru-RU'), W - M, y + 80, { size: 21, color: '#56635e', align: 'right' });
+      y += 104; hline(y, '#0f5f58', 3); y += 22;
+      ctx.fillStyle = '#f3f6f5'; ctx.fillRect(M, y, W - 2 * M, 140);
+      txt('Клиент', M + 20, y + 34, { size: 18, color: '#56635e' });
+      txt(c.name || c.nameFa, M + 20, y + 76, { size: 34, bold: true });
+      txt([c.code ? 'Код: ' + c.code : '', c.phone ? 'Тел.: ' + c.phone : ''].filter(Boolean).join('     ') || ' ', M + 20, y + 114, { size: 21, color: '#33403b' });
+      const [bru, bcol] = ruBal(st.bal);
+      txt(bru, W - M - 20, y + 40, { size: 20, color: '#56635e', align: 'right' });
+      txt(money(Math.abs(st.bal)), W - M - 20, y + 92, { size: 42, bold: true, color: bcol, align: 'right' });
+      y += 140 + 28;
+    } else {
+      txt('Выписка по счёту · ' + (c.name || c.nameFa), M, y + 30, { size: 22, bold: true, color: '#0f5f58' });
+      y += 50;
+    }
+    tableHead();
+  }
+  newPage();
+  let run = 0, tookSum = 0, paidSum = 0, zebra = false;
+  const dc = cols[1];
+  lines.forEach(l => {
+    const tk = num(l.took), pd = num(l.paid); run = r2(run + tk - pd); tookSum += tk; paidSum += pd;
+    const [d1, d2] = ruDesc(l);
+    const dl = wrap(d1, dc.w - 24, 21, true).concat(d2 ? wrap(d2, dc.w - 24, 19, false) : []);
+    const rowH = Math.max(1, dl.length) * LH + 22;
+    if (y + rowH > H - M - 70) { newPage(); zebra = false; }
+    if (zebra) { ctx.fillStyle = '#f7f9f8'; ctx.fillRect(M, y, W - 2 * M, rowH); }
+    zebra = !zebra;
+    const base = y + 11 + 22;
+    txt(l.d ? dLong(l.d) : '—', cols[0].xl + 12, base, { size: 20 });
+    dl.forEach((s, i) => txt(s, dc.xl + 12, base + i * LH, i === 0 ? { size: 21, bold: true } : { size: 19, color: '#45524d' }));
+    if (tk) txt(plain(tk), cols[2].xr - 12, base, { size: 21, color: '#b42318', align: 'right' });
+    if (pd) txt(plain(pd), cols[3].xr - 12, base, { size: 21, color: '#1f7a3f', align: 'right' });
+    txt(plain(run), cols[4].xr - 12, base, { size: 21, bold: true, align: 'right' });
+    y += rowH; hline(y);
+  });
+  if (!lines.length) { txt('Записей нет', W / 2, y + 50, { size: 22, align: 'center', color: '#56635e' }); y += 80; }
+  if (y + 150 > H - M - 70) newPage();
+  hline(y, '#0f5f58', 3);
+  txt('Итого', dc.xl + 12, y + 40, { size: 22, bold: true });
+  txt(plain(tookSum), cols[2].xr - 12, y + 40, { size: 22, bold: true, color: tookSum ? '#b42318' : '#9aa5a1', align: 'right' });
+  txt(plain(paidSum), cols[3].xr - 12, y + 40, { size: 22, bold: true, color: paidSum ? '#1f7a3f' : '#9aa5a1', align: 'right' });
+  txt(plain(run), cols[4].xr - 12, y + 40, { size: 22, bold: true, align: 'right' });
+  y += 70;
+  const [bru, bcol] = ruBal(st.bal);
+  ctx.fillStyle = '#f3f6f5'; ctx.fillRect(M, y, W - 2 * M, 72);
+  txt(bru + (Math.abs(st.bal) < 0.005 ? '' : ' на ' + new Date().toLocaleDateString('ru-RU')), M + 20, y + 46, { size: 24, bold: true, color: bcol });
+  txt(money(Math.abs(st.bal)), W - M - 20, y + 48, { size: 30, bold: true, color: bcol, align: 'right' });
+  pages.forEach((cv, i) => { ctx = cv.getContext('2d'); hline(H - M - 34, '#d5dcd9', 1);
+    txt('Стр. ' + (i + 1) + ' из ' + pages.length, W - M, H - M, { size: 17, color: '#6b7672', align: 'right' });
+    txt((shop ? shop + '  ·  ' : '') + 'Сформировано ' + new Date().toLocaleString('ru-RU', { dateStyle: 'short', timeStyle: 'short' }), M, H - M, { size: 17, color: '#6b7672' }); });
+  const imgs = [];
+  for (const cv of pages) imgs.push({ w: W, h: H, bytes: await canvasJpeg(cv) });
+  return pdfFromJpegs(imgs, 595.28, 841.89);
+}
+async function sendStatementPdf() {
+  const c = custById(curCust); if (!c) return;
+  const b = $('cPdf'); b.disabled = true; const old = b.textContent; b.textContent = t('makingPdf');
+  try {
+    const blob = await statementPdf(c);
+    const safe = (c.name || 'customer').replace(/[^A-Za-z0-9\-]+/g, '-').replace(/^-|-$/g, '') || 'customer';
+    const fname = 'statement-' + safe + '-' + todayYmd() + '.pdf';
+    lastPdf = blob;
+    const file = new File([blob], fname, { type: 'application/pdf' });
+    let shared = false;
+    try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: fname }); shared = true; } }
+    catch (e) { if (e && e.name === 'AbortError') shared = true; }
+    if (!shared) {
+      const url = URL.createObjectURL(blob), a = el('a', { href: url, download: fname });
+      document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+      toast(t('pdfSaved'));
+    }
+  } catch (e) { toast(t('pdfFail')); }
+  finally { b.disabled = false; b.textContent = old; }
+}
+let lastPdf = null;
 
 /* ---- add / edit a customer ---- */
 function openCustEdit(id, onDone) {
@@ -2152,6 +2383,9 @@ $('dNewCust').addEventListener('click', () => openCustEdit(null, null));
 $('cShare').addEventListener('click', () => { const c = custById(curCust); if (c) shareText(statementText(c)); });
 $('eCust').addEventListener('click', () => openPicker(id => { entry.cid = id; entry.confirmDup = false; paintEntry(); }));
 $('eSave').addEventListener('click', saveEntry);
+$('rSave').addEventListener('click', saveRec);
+$('rInv').addEventListener('input', () => { if (rec) { rec.confirmDup = false; $('rSave').textContent = t('saveDetails'); recInvWarn(); } });
+$('cPdf').addEventListener('click', sendStatementPdf);
 ['eInv', 'eAmt'].forEach(id => $(id).addEventListener('input', () => { if (entry) { if (id === 'eInv') { entry.confirmDup = false; $('eSave').textContent = t('save'); } updateEntryPreview(); } }));
 $('eAmt').addEventListener('keydown', e => { if (e.key === 'Enter') saveEntry(); });
 document.querySelectorAll('#ceType button').forEach(b => b.addEventListener('click', () => { ceType = b.dataset.type; paintCeType(); }));
