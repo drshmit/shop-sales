@@ -1110,6 +1110,8 @@ const TXT = {
   tt_newCust: ['New customer', 'Новый клиент', 'مشتری جدید'],
   tt_editCust: ['Edit customer', 'Изменить клиента', 'ویرایش مشتری'],
   tt_recEdit: ['Record details', 'Детали записи', 'جزئیات ثبت'],
+  invOpt: ['Sale invoice № (накладная) – if you know it', 'Номер накладной – если известен', 'شماره بل فروش (накладная) – اگر معلوم است'],
+  invKeep: ['The bill number can be changed, but not removed.', 'Номер накладной можно изменить, но не удалить.', 'شماره بل را می‌توان تغییر داد، ولی نمی‌توان پاک کرد.'],
   details: ['Details – what it was for (optional)', 'Подробности – за что (необязательно)', 'جزئیات – برای چه بود (اختیاری)'],
   detailsPh: ['e.g. 10 cases Cola 0.33, 5 Fanta', 'напр. 10 ящ. Cola 0,33, 5 Fanta', 'مثلاً 10 کارتن Cola 0.33، 5 Fanta'],
   amountLocked: ['The amount can only be changed by the accountant in the Google Sheet.', 'Сумму может изменить только бухгалтер в Google таблице.', 'مبلغ را فقط حسابدار در گوگل شیت می‌تواند تغییر دهد.'],
@@ -1998,7 +2000,7 @@ function statementText(c) {        // customer statement as a text message – i
   const rows = lines.map(l => { const [d1, d2] = ruDesc(l);
     return (l.d ? dLong(l.d).slice(0, 5) : '—') + ' ' + d1 + (d2 ? ' (' + d2 + ')' : '') + ': ' + (num(l.took) ? '+' : '−') + plain(num(l.took) || num(l.paid)); });
   const end = Math.abs(s.bal) < 0.005 ? 'Долга нет' : (s.bal > 0 ? 'Ваш долг' : 'Мы должны вам') + ': ' + plain(Math.abs(s.bal)) + ' ₽';
-  return 'Выписка по счёту – ' + (c.name || c.nameFa) + (c.code ? ' (' + c.code + ')' : '') + ', ' + new Date().toLocaleDateString('ru-RU') +
+  return 'Выписка по счёту – ' + printName(c) + (c.code ? ' (' + c.code + ')' : '') + ', ' + new Date().toLocaleDateString('ru-RU') +
     '\n' + rows.slice(-25).join('\n') + '\n' + end;
 }
 
@@ -2079,7 +2081,7 @@ function saveEntry() {
 /* ---- details of one record (date, bill №, note, payment method) – the amount stays locked ---- */
 let rec = null;
 function openRecEdit(l) {
-  rec = { id: l.id, t: l.t, c: l.c, pending: !!l.pending, m: l.m || '', confirmDup: false };
+  rec = { id: l.id, t: l.t, c: l.c, pending: !!l.pending, m: l.m || '', confirmDup: false, hadInv: !!String(l.inv || '').trim() };
   $('rDate').value = l.d || ''; $('rInv').value = l.inv || ''; $('rNote').value = l.n || '';
   $('rErr').textContent = ''; $('rInvWarn').textContent = '';
   show('v-recedit', true);
@@ -2094,7 +2096,7 @@ function paintRec() {
       el('div', { style: 'flex:1;min-width:0' }, el('div', { style: 'font-weight:700', dir: 'auto' }, cName(c)), el('div', { class: 'hint' }, T.short)),
       el('div', { class: 'd-amt ' + (isTook ? 'amt-took' : 'amt-paid'), style: 'font-size:22px' }, el('span', { class: 'num' }, money(isTook ? l.took : l.paid)))),
     el('div', { class: 'hint', style: 'margin-top:4px' }, t('amountLocked')));
-  $('rInvLabel').textContent = l.t === 'took' ? t('invReq') : l.t === 'received' ? t('invTheir') : t('invFor');
+  $('rInvLabel').textContent = l.t === 'took' ? (rec.hadInv ? t('invReq') : t('invOpt')) : l.t === 'received' ? t('invTheir') : t('invFor');
   $('rMethodBox').classList.toggle('hidden', !T.method);
   const mb = $('rMethods'); mb.textContent = '';
   Object.keys(METHODS).forEach(k => mb.append(el('button', { type: 'button', class: k === rec.m ? 'on' : '',
@@ -2115,11 +2117,11 @@ function saveRec() {
   if (!rec) return;
   const err = m => { $('rErr').textContent = ''; $('rErr').append(el('div', { class: 'msg bad' }, m)); };
   const d = $('rDate').value || '', inv = $('rInv').value.trim(), n = $('rNote').value.trim();
-  if (rec.t === 'took' && !inv) { err(t('typeInv')); $('rInv').focus(); return; }
-  if (rec.t === 'took' && !rec.confirmDup && linesEff().some(x => x.t === 'took' && x.id !== rec.id && String(x.inv) === inv)) {
+  if (rec.t === 'took' && !inv && rec.hadInv) { err(t('invKeep')); $('rInv').focus(); return; }
+  if (rec.t === 'took' && inv && !rec.confirmDup && linesEff().some(x => x.t === 'took' && x.id !== rec.id && String(x.inv) === inv)) {
     rec.confirmDup = true; $('rSave').textContent = t('saveAnyway'); err(t('dupConfirm')); return;
   }
-  const fields = { d, inv, n, m: DTYPES[rec.t] && DTYPES[rec.t].method ? rec.m : undefined };
+  const fields = { d, inv: inv || rec.hadInv ? inv : undefined, n, m: DTYPES[rec.t] && DTYPES[rec.t].method ? rec.m : undefined };
   if (rec.pending) {                       // not sent yet: just change the waiting record
     const o = outbox.find(x => x.kind === 'debt' && x.data.id === rec.id);
     if (o) { Object.keys(fields).forEach(k => { if (fields[k] !== undefined) o.data[k] = fields[k]; }); }
@@ -2139,6 +2141,9 @@ const RU_TYPE = { took: 'Взял товар', paid: 'Оплата', discount: '
 function ruMethod(m) { const e = TXT['m_' + m]; return e ? e[1].toLowerCase() : ''; }
 function ruDesc(l) {
   return [(RU_TYPE[l.t] || 'Запись') + (l.inv ? ' · накл. № ' + l.inv : '') + (l.m && ruMethod(l.m) ? ' · ' + ruMethod(l.m) : ''), l.n || ''];
+}
+function printName(c) {      // "Abdulmajid (neighbour)" -> "Abdulmajid" on papers that go to the customer
+  return String(c.name || '').replace(/\s*\([^)]*\)/g, '').trim() || c.nameFa || c.name || '';
 }
 function ruBal(b) {
   return Math.abs(b) < 0.005 ? ['Долга нет', '#1f7a3f'] : b > 0 ? ['Ваш долг', '#b42318'] : ['Мы должны вам', '#1d4f7a'];
@@ -2200,14 +2205,14 @@ async function statementPdf(c) {
       y += 104; hline(y, '#0f5f58', 3); y += 22;
       ctx.fillStyle = '#f3f6f5'; ctx.fillRect(M, y, W - 2 * M, 140);
       txt('Клиент', M + 20, y + 34, { size: 18, color: '#56635e' });
-      txt(c.name || c.nameFa, M + 20, y + 76, { size: 34, bold: true });
+      txt(printName(c), M + 20, y + 76, { size: 34, bold: true });
       txt([c.code ? 'Код: ' + c.code : '', c.phone ? 'Тел.: ' + c.phone : ''].filter(Boolean).join('     ') || ' ', M + 20, y + 114, { size: 21, color: '#33403b' });
       const [bru, bcol] = ruBal(st.bal);
       txt(bru, W - M - 20, y + 40, { size: 20, color: '#56635e', align: 'right' });
       txt(money(Math.abs(st.bal)), W - M - 20, y + 92, { size: 42, bold: true, color: bcol, align: 'right' });
       y += 140 + 28;
     } else {
-      txt('Выписка по счёту · ' + (c.name || c.nameFa), M, y + 30, { size: 22, bold: true, color: '#0f5f58' });
+      txt('Выписка по счёту · ' + printName(c), M, y + 30, { size: 22, bold: true, color: '#0f5f58' });
       y += 50;
     }
     tableHead();
@@ -2255,7 +2260,7 @@ async function sendStatementPdf() {
   const b = $('cPdf'); b.disabled = true; const old = b.textContent; b.textContent = t('makingPdf');
   try {
     const blob = await statementPdf(c);
-    const safe = (c.name || 'customer').replace(/[^A-Za-z0-9\-]+/g, '-').replace(/^-|-$/g, '') || 'customer';
+    const safe = (printName(c) || 'customer').replace(/[^A-Za-z0-9\-]+/g, '-').replace(/^-|-$/g, '') || 'customer';
     const fname = 'statement-' + safe + '-' + todayYmd() + '.pdf';
     lastPdf = blob;
     const file = new File([blob], fname, { type: 'application/pdf' });
