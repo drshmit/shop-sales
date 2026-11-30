@@ -130,9 +130,9 @@ If you change the shop code, edit the code in each link: **Data → Queries & Co
 - **Home screen**: what customers owe us and what we owe, with the biggest debts first. The filters are **Owe us · Late 14+ days · We owe · Settled · All**. You can search by name, container code or phone. "since 05.11 · 24 d" means he has owed money since 5 November, 24 days ago. It shows in red after 14 days.
 - **+ Took goods**: choose the customer, type the **sale invoice № from the накладная** (required) and the amount, then tap Save. If that invoice number is already on someone's page, the app warns you and asks for a second tap.
 - **+ Paid**: choose the customer, type the amount, choose cash, card or transfer, then tap Save. After saving, **Send receipt to customer** copies or shares a short message in Persian (رسید … باقی …).
-- **Customer page**: balance, "unpaid since" and last payment, then every record with the running balance (newest first). **Send statement to customer** gives his whole page as a message. **Edit** adds a phone (tap it to call), container code, Persian name or note.
+- **Customer page**: balance, "unpaid since" and last payment, then every record with the running balance (newest first). Records can't be cancelled from here. **Send statement to customer** gives his whole page as a message. **Edit** adds a phone (tap it to call), container code, Persian name or note.
 - **Suppliers / "we owe him"** pages (Qasim/Hashem, Bakhta, Shahram) have **We received** (goods or money from him) and **We paid / he took**.
-- **Mistake**: tap the line on the customer page to cancel it. It stays in the sheet marked CANCELLED.
+- **Mistake / cancelling a record**: this can't be done on a phone. Only the accountant can do it, in the Google Sheet: **Debts** tab → find the row (Ctrl+F) → in the **Status** column (K) type **CANCELLED**. To undo, type **OK** again. Phones show the change after **↻ Update**. Never delete rows.
 - **No internet**: everything recorded is kept on the phone (⏳) and sent automatically later. The last downloaded debt book stays readable offline.
 - **Sales part (later, with a printer)**: on *Check & send*, choose **On credit** or **Part paid** and pick the customer. The sale then goes onto his debt page with its invoice number by itself.
 

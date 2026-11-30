@@ -282,7 +282,7 @@
     <div id="cSaved"></div>
     <div class="bigbtns" id="cBtns"></div>
     <button class="btn ghost" id="cShare" type="button" style="margin-top:0" data-t="sendStatement">Send statement to customer</button>
-    <div class="card" style="margin-top:12px"><h2><span data-t="history2">History</span> <span class="hint" style="font-weight:400" data-t="tapToCancel">(tap a line to cancel it)</span></h2><div id="cLines"></div></div>
+    <div class="card" style="margin-top:12px"><h2><span data-t="history2">History</span></h2><div id="cLines"></div></div>
   </section>
 
   <!-- Debts: new record -->
@@ -1243,14 +1243,11 @@ const TXT = {
   sendReceipt: ['Send receipt to customer', 'Отправить квитанцию клиенту', 'ارسال رسید به مشتری'],
   sendStatement: ['Send statement to customer', 'Отправить выписку клиенту', 'ارسال صورت حساب به مشتری'],
   history2: ['History', 'История', 'سابقه'],
-  tapToCancel: ['(tap a line to cancel it)', '(нажмите на строку, чтобы отменить)', '(برای لغو، روی سطر بزنید)'],
   noRecords: ['No records yet.', 'Записей пока нет.', 'هنوز ثبتی نیست.'],
   invShort: ['inv', 'накл.', 'بل'],
   fromNotebook: ['from notebook', 'из тетради', 'از کتابچه'],
   byX: ['by {s}', 'записал: {s}', 'ثبت: {s}'],
   balanceW: ['balance', 'остаток', 'باقی'],
-  confirmCancelRec: ['Cancel this record?\n\n{what}\n\nIt stays in the Google Sheet, marked CANCELLED.', 'Отменить эту запись?\n\n{what}\n\nОна останется в Google таблице с отметкой CANCELLED.', 'این ثبت لغو شود؟\n\n{what}\n\nدر گوگل شیت با علامت CANCELLED باقی می‌ماند.'],
-  recCancelled: ['Record cancelled', 'Запись отменена', 'ثبت لغو شد'],
   balOwes: ['Owes us {m}', 'Должен нам {m}', 'باقی: {m}'],
   balWeOwe: ['We owe {m}', 'Мы должны {m}', 'طلب او: {m}'],
   balSettled: ['Settled', 'Долга нет', 'تسویه'],
@@ -1757,7 +1754,8 @@ async function loadProducts(code, link) {
 
 /* ======================= DEBT BOOK ======================= */
 let debts = LS.get('debts', { customers: [], lines: [], time: null });
-let outbox = LS.get('outbox', []);          // debt records / customers waiting to be sent: {kind, data, error}
+let outbox = LS.get('outbox', []).filter(o => o.kind !== 'cancelDebt');   // debt records / customers waiting to be sent
+// Records can only be cancelled by the accountant in the Google Sheet (Status column), never on a phone.
 let debtsLoadError = '', dFilter = 'owe', dQuery = '', curCust = null, entry = null, savedBanner = null;
 let ceEdit = null, ceReturn = null, ceType = 'customer', ceConfirm = false, pickCb = null;
 const saveOutbox = () => LS.set('outbox', outbox);
@@ -1786,8 +1784,7 @@ function customersEff() {
   return [...m.values()];
 }
 function linesEff() {
-  const cancelled = new Set(outbox.filter(o => o.kind === 'cancelDebt').map(o => o.data.entryId));
-  const out = debts.lines.filter(l => !cancelled.has(l.id));
+  const out = debts.lines.slice();
   outbox.forEach(o => { if (o.kind === 'debt') out.push(Object.assign({ pending: true }, o.data)); });
   return out;
 }
@@ -1850,10 +1847,9 @@ async function flushOutbox() {
       const body = { action: o.kind, code: settings.code };
       if (o.kind === 'customer') body.customer = o.data;
       if (o.kind === 'debt') body.entry = o.data;
-      if (o.kind === 'cancelDebt') { body.entryId = o.data.entryId; body.seller = o.data.seller; }
       let res;
       try { res = await api(body); } catch (e) { o.error = 'offline'; break; }
-      if (res && (res.ok || (o.kind === 'cancelDebt' && res.error === 'not_found'))) {
+      if (res && res.ok) {
         outbox = outbox.filter(x => x !== o); sent++; applyLocally(o);
       } else {
         o.error = (res && res.error) || 'unknown';
@@ -1870,7 +1866,6 @@ function applyLocally(o) {   // keep the phone's copy right until the next downl
     if (i >= 0) debts.customers[i] = c; else debts.customers.push(c);
   }
   if (o.kind === 'debt' && !debts.lines.some(l => l.id === o.data.id)) debts.lines.push(Object.assign({}, o.data));
-  if (o.kind === 'cancelDebt') debts.lines = debts.lines.filter(l => l.id !== o.data.entryId);
 }
 function syncText() {
   const n = outbox.length, err = outbox.find(o => o.error && o.error !== 'offline');
@@ -1957,18 +1952,11 @@ function renderCustomer() {
     const T = DTYPES[l.t] || DTYPES.took, isTook = num(l.took) > 0;
     const top = T.short + (l.inv ? ' · ' + t('invShort') + ' ' + l.inv : '') + (l.m && METHODS[l.m] ? ' · ' + METHODS[l.m] : '') + (l.pending ? ' ⏳' : '');
     const sub = [dLong(l.d), l.n, l.s === 'notebook' ? t('fromNotebook') : l.s ? t('byX', { s: l.s }) : ''].filter(Boolean).join(' · ');
-    cl.append(el('button', { type: 'button', class: 'dl', onclick: () => cancelDebtLine(l) },
+    cl.append(el('div', { class: 'dl' },
       el('div', { class: 'd-main' }, el('div', { class: 'd-top' }, top), el('div', { class: 'd-sub', dir: 'auto' }, sub)),
       el('div', { class: 'd-amt ' + (isTook ? 'amt-took' : 'amt-paid') }, el('span', { class: 'num' }, (isTook ? '+' : '−') + plain(isTook ? l.took : l.paid)),
         el('small', null, t('balanceW') + ' ', el('span', { class: 'num' }, plain(bal))))));
   });
-}
-function cancelDebtLine(l) {
-  const T = DTYPES[l.t] || DTYPES.took;
-  if (!confirm(t('confirmCancelRec', { what: T.short + (l.inv ? ' · ' + t('invShort') + ' ' + l.inv : '') + ' · ' + plain(num(l.took) || num(l.paid)) + ' ₽ · ' + dLong(l.d) }))) return;
-  if (l.pending) outbox = outbox.filter(o => !(o.kind === 'debt' && o.data.id === l.id));
-  else outbox.push({ kind: 'cancelDebt', data: { entryId: l.id, seller: settings.seller } });
-  saveOutbox(); savedBanner = null; renderCustomer(); renderChrome(); toast(t('recCancelled')); flushOutbox();
 }
 function statementText(c) {
   const lines = custLines(c.id);
