@@ -9,16 +9,27 @@ Everything goes into one Google Sheet, and Excel can pull it in with **Refresh**
 
 **Languages:** English, Русский and فارسی (right-to-left). Each phone picks its language automatically from the phone's settings, and anyone can change it under **👤 name → Language**. In Persian, customers' Persian names are shown first.
 
-> **Privacy:** `Code.gs` holds the customers' names and debts from the notebook. Keep it **only** on your computer and in the Google Sheet. **Never upload it to GitHub**, because the repository is public.
+> **Privacy:** `Data.gs` holds the customers' names and debts from the notebook. Keep `Code.gs` and `Data.gs` **only** on your computer and in the Google Sheet. **Never upload them to GitHub**, because the repository is public.
 
-## Updating to the version with Debts (already set up the sales version)
+## Updating the Google script (two files: Code.gs and Data.gs)
 
-1. Open `Code.gs` in Notepad, select everything (**Ctrl+A**) and copy it (**Ctrl+C**).
-2. In the Google Sheet, go to **Extensions → Apps Script**. Select all the old code, paste the new code over it, and save (**Ctrl+S**).
-3. In the function list at the top, choose **setupDebts**, then click **▶ Run**. This creates the **Customers** and **Debts** tabs with the 26 notebook pages (105 records). It only fills empty tabs, so running it twice does no harm.
-4. Go to **Deploy → Manage deployments → ✏️ (edit)**. Set **Version: New version** and click **Deploy**. The link stays the same, so phones keep working.
-5. **Recommended:** now that the debts are in the app, change the **Shop code** (Settings tab, B3) to 6–8 digits. Each phone then has to type the new code once (tap the name button at the top).
+The script comes as two files because one very long file got damaged when it was pasted into the Google editor.
 
+1. In the Google Sheet, go to **Extensions → Apps Script**.
+2. **Code.gs:**
+   - Open `Code.gs` in Notepad. If it was already open, close it and open it again.
+   - Press **Ctrl+A**, **Ctrl+C**.
+   - In Apps Script, click **Code.gs** on the left, click inside the code, then press **Ctrl+A** and **Delete**. Check that the editor is now empty.
+   - Press **Ctrl+V**. The last line number should be about **474**.
+3. **Data.gs:**
+   - Click **+** next to *Files*, choose **Script** and name it `Data`.
+   - Delete its few lines.
+   - Open `Data.gs` in Notepad, then **Ctrl+A**, **Ctrl+C**, and **Ctrl+V** into the new file. It should be about **797** lines.
+   - If `Data` already exists, select everything in it, delete it, and paste the new one.
+4. Press **Ctrl+S**. It must save without an error.
+5. Only if the **Customers** and **Debts** tabs don't exist yet: choose **setupDebts** in the function list and click **▶ Run**. It never touches tabs that already have data.
+6. Go to **Deploy → Manage deployments → ✏️ (edit)**. Set **Version: New version** and click **Deploy**. The link stays the same, so phones keep working.
+7. **Recommended:** change the **Shop code** (Settings tab, B3) to 6–8 digits. Each phone then has to type the new code once (tap the name button at the top).
 
 **Files**
 
@@ -27,14 +38,14 @@ Everything goes into one Google Sheet, and Excel can pull it in with **Refresh**
 | `index.html` | the app | GitHub |
 | `sw.js`, `manifest.json`, `icon-192.png`, `icon-512.png` | let the app install on the home screen and open without internet | GitHub |
 | `img/` | product photos (names in `img/PHOTO-NAMES.txt`) | GitHub |
-| `Code.gs` | the script that receives sales and debts, plus the notebook history | Google Sheet → Apps Script **only, never GitHub** |
+| `Code.gs`, `Data.gs` | the script (Code.gs) and the starting products + notebook history (Data.gs) | Google Sheet → Apps Script, as two files – **never GitHub** |
 
 ---
 
 ## A. Google Sheet (about 10 minutes, on a computer)
 
 1. Open **sheets.google.com** and create a blank spreadsheet. Name it **Shop Sales**.
-2. Menu **Extensions → Apps Script**. Delete the few lines that are already there, paste the **whole** `Code.gs`, and click the save icon.
+2. Menu **Extensions → Apps Script**. Delete the few lines that are already there and paste the **whole** `Code.gs`. Then click **+ → Script**, name it `Data`, delete its few lines and paste the whole `Data.gs`. Click the save icon.
 3. At the top, in the function list, choose **setup**, then click **Run**.
    Google asks for permission. Click **Review permissions**, pick your account, then **Advanced → Go to Shop Sales (unsafe) → Allow**. This warning is normal for a script you wrote yourself.
 4. Go back to the sheet. You now have three tabs:
