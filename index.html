@@ -212,6 +212,16 @@
   .lg.del { border-color: #f3c7c2; } .lg.del .lg-what { color: var(--bad); }
   .lg.add .lg-what { color: var(--accent); } .lg.warn { border-color: #f5d48c; }
   .lg .btn { padding: 9px; font-size: 15px; margin-top: 8px; }
+  .lg-dsum { font-size: 13px; color: var(--muted); margin: -3px 2px 6px; }
+  .lgr { display: flex; gap: 10px; align-items: flex-start; padding: 9px 6px; border-bottom: 1px solid var(--line); cursor: pointer; border-inline-start: 3px solid transparent; }
+  .lgr .tm { width: 40px; font-size: 12px; color: var(--muted); padding-top: 3px; flex: none; }
+  .lgr .m { flex: 1; min-width: 0; }
+  .lgr .t1 { font-weight: 600; word-break: break-word; }
+  .lgr .t2 { font-size: 13px; color: var(--muted); word-break: break-word; }
+  .lgr .a { font-weight: 700; white-space: nowrap; text-align: end; }
+  .lgr .a.plus { color: #0a7a3b; } .lgr .a.minus { color: #b42318; }
+  .lgr.del { border-inline-start-color: var(--bad); } .lgr.warn { border-inline-start-color: #e0a526; }
+  .lgx { padding: 4px 0 8px; } .lgx .lg { margin: 4px 0 0; }
   .tagwarn { color: #9a5b00; font-weight: 700; }
   .ni { display: flex; gap: 8px; width: 100%; text-align: start; background: #fff; border: 1px solid #f5d48c; border-radius: 10px; padding: 9px 10px; margin-top: 6px; }
   .ni .ni-main { flex: 1; min-width: 0; } .ni .ni-sub { color: var(--muted); font-size: 13px; }
@@ -460,6 +470,7 @@
   <section id="v-log" class="page hidden">
     <input class="search" id="logSearch" type="search" data-tp="logSearchPh" placeholder="Search name, bill №, amount…" autocomplete="off" style="margin:0;width:100%">
     <div class="chipsrow" id="logFilters"></div>
+    <select class="in" id="logWho" style="margin:0 0 8px;width:100%"></select>
     <div class="hint" style="margin:0 2px 8px;display:flex;gap:8px;align-items:center"><span id="logInfo" style="flex:1"></span>
       <button type="button" class="hbtn" id="logOrder" style="background:var(--accent-2);color:var(--accent)"></button>
       <button type="button" class="hbtn" id="logRefresh" style="background:var(--accent-2);color:var(--accent)">↻</button></div>
@@ -1600,6 +1611,44 @@ const TXT = {
   lf_all: ['All', 'Всё', 'همه'], lf_debts: ['Records', 'Записи', 'ثبت‌ها'], lf_cust: ['Customers', 'Клиенты', 'مشتری‌ها'],
   lf_sales: ['Sales', 'Продажи', 'فروش'], lf_del: ['Deleted', 'Удалённые', 'حذف‌شده'], lf_sheet: ['Sheet edits', 'Правки в таблице', 'تغییر در شیت'],
   lf_access: ['Logins', 'Входы', 'ورود'],
+  lf_money: ['Money', 'Деньги', 'پول'],
+  lf_check: ['To check', 'Проверить', 'بررسی'],
+  lf_other: ['Other', 'Прочее', 'سایر'],
+  logAnyone: ['Everybody', 'Все', 'همه'],
+  ls_dt_took: ['{c} took goods', '{c} взял товар', '{c} جنس برد'],
+  ls_dt_paid: ['{c} paid', '{c} оплатил', '{c} پرداخت کرد'],
+  ls_dt_received: ['Received from {c}', 'Получили от {c}', 'از {c} گرفتیم'],
+  ls_dt_gave: ['Paid to {c}', 'Заплатили {c}', 'به {c} پرداختیم'],
+  ls_dt_discount: ['Discount for {c}', 'Скидка для {c}', 'تخفیف برای {c}'],
+  ls_dtn_took: ['took goods', 'взял товар', 'جنس برد'],
+  ls_dtn_paid: ['payment', 'оплата', 'پرداخت'],
+  ls_dtn_received: ['received goods', 'получили товар', 'دریافت جنس'],
+  ls_dtn_gave: ['we paid', 'мы заплатили', 'ما پرداختیم'],
+  ls_dtn_discount: ['discount', 'скидка', 'تخفیف'],
+  ls_edit: ['{c}: record changed', '{c}: запись изменена', '{c}: ثبت تغییر کرد'],
+  ls_del: ['{c}: record deleted', '{c}: запись удалена', '{c}: ثبت حذف شد'],
+  ls_restore: ['{c}: record brought back', '{c}: запись возвращена', '{c}: ثبت برگردانده شد'],
+  ls_sale: ['Sale {n}', 'Продажа {n}', 'فروش {n}'],
+  ls_sale_cancel: ['Sale cancelled', 'Продажа отменена', 'فروش لغو شد'],
+  ls_sale_pay: ['Sale: payment method changed', 'Продажа: способ оплаты изменён', 'فروش: روش پرداخت تغییر کرد'],
+  ls_cash_in: ['Cash put in', 'Внесли наличные', 'پول گذاشته شد'],
+  ls_cash_out: ['Cash taken out', 'Расход наличных', 'پول برداشته شد'],
+  ls_cash_count: ['Cash counted', 'Наличные пересчитаны', 'پول نقد شمرده شد'],
+  ls_cash_open: ['Cash book started', 'Кассовая книга начата', 'دفتر نقد شروع شد'],
+  ls_cash_edit: ['Cash entry changed', 'Запись кассы изменена', 'ثبت نقد تغییر کرد'],
+  ls_cash_del: ['Cash entry deleted', 'Запись кассы удалена', 'ثبت نقد حذف شد'],
+  ls_cash_restore: ['Cash entry brought back', 'Запись кассы возвращена', 'ثبت نقد برگردانده شد'],
+  ls_cust_add: ['New customer: {c}', 'Новый клиент: {c}', 'مشتری جدید: {c}'],
+  ls_cust_edit: ['Customer changed: {c}', 'Клиент изменён: {c}', 'مشتری تغییر کرد: {c}'],
+  ls_cust_del: ['Customer deleted: {c}', 'Клиент удалён: {c}', 'مشتری حذف شد: {c}'],
+  ls_cust_restore: ['Customer brought back: {c}', 'Клиент возвращён: {c}', 'مشتری برگردانده شد: {c}'],
+  ls_sheet: ['Changed by hand in the Google Sheet', 'Изменено вручную в Google таблице', 'دستی در گوگل شیت تغییر داده شد'],
+  ls_login: ['Admin logged in', 'Вход администратора', 'ورود مدیر'],
+  ls_bad_pass: ['Wrong password tried', 'Неверный пароль', 'رمز اشتباه'],
+  ls_pass: ['Password changed', 'Пароль изменён', 'رمز تغییر کرد'],
+  ld_sales: ['{n} sales · {a}', 'Продаж: {n} · {a}', '{n} فروش · {a}'],
+  ld_paid: ['paid to us {a}', 'оплатили нам {a}', 'به ما پرداخت شد {a}'],
+  ld_took: ['new debts {a}', 'новые долги {a}', 'بدهی جدید {a}'],
   logNewest: ['Newest first', 'Сначала новые', 'اول جدیدترین'],
   logOldest: ['Oldest first', 'Сначала старые', 'اول قدیمی‌ترین'],
   logCount: ['{n} event(s)', 'Событий: {n}', '{n} رویداد'],
@@ -2820,9 +2869,14 @@ async function delCust() {
 }
 
 /* ---- full-access account: the log of everything ---- */
-let logData = null, logErr = '', logFilter = 'all', logQuery = '', logAsc = false, logShown = 150, loadingLog = false;
-const LOG_F = { all: () => true, debts: c => /^debt_/.test(c), cust: c => /^cust_/.test(c), sales: c => /^sale/.test(c),
-  del: c => /_del$|_restore$|cancel/.test(c), sheet: c => c === 'sheet', access: c => /^(pass|login|bad_pass)$/.test(c) };
+let logData = null, logErr = '', logFilter = 'all', logQuery = '', logAsc = false, logShown = 150, loadingLog = false, logWho = '', logOpen = {};
+// quiet entries (logins, passwords, system notes, the old paper-notebook import) are kept apart under "Other"
+function logQuiet(x) { return /^(login|pass|bad_pass|note)$/.test(x.code) || x.who === 'notebook' || x.who === 'system'; }
+const LOG_F = { all: x => !logQuiet(x),
+  money: x => !logQuiet(x) && /^(sale|debt_add|cash_in|cash_out)$/.test(x.code),
+  check: x => !logQuiet(x) && /(_edit|_del|_restore|cancel|cash_count|cash_open|sale_pay)/.test(x.code) || x.code === 'sheet',
+  cust: x => !logQuiet(x) && /^cust_/.test(x.code),
+  other: x => logQuiet(x) };
 function openLog() { logShown = 150; show('v-log', true); loadLog(); loadDebts(); }
 async function loadLog() {
   if (loadingLog) return;
@@ -2890,6 +2944,56 @@ function logItem(x) {
   if (x.code === 'cust_del' && x.ref && !customersEff().some(c => c.id === x.ref)) { n.append(el('div', { class: 'hint' }, t('deletedNow'))); n.append(restoreBtn('restoreCustomer', x.ref)); }
   return n;
 }
+function logLine(x) {          // plain-words sentence, amount, tone and a short second line for one log entry
+  const L = x.data && (x.data.line || (x.data.t ? x.data : null)), c = x.cust || '', det = x.det || '';
+  const first = re => { const r = re.exec(det); return r ? num(r[1]) : 0; };
+  let text, amt = 0, sign = 0, sub = [];
+  if (/^debt_/.test(x.code)) {
+    const ty = L ? L.t : 'took'; amt = L ? num(L.took) || num(L.paid) : 0;
+    const base = t('ls_dt_' + ty, { c });
+    text = x.code === 'debt_add' ? base : t('ls_' + x.code.slice(5), { c }) + ' · ' + t('ls_dtn_' + ty);
+    sign = x.code === 'debt_add' ? (ty === 'paid' ? 1 : ty === 'gave' ? -1 : 0) : 0;
+    if (L && hasInv(L.inv)) sub.push(t('invShort') + ' ' + L.inv);
+    if (L && L.d) sub.push(dLong(L.d));
+    if (L && L.n) sub.push(L.n);
+  } else if (x.code === 'sale') {
+    amt = first(/total ([\d.]+)/); sign = /\(paid/.test(det) ? 1 : 0;
+    text = t('ls_sale', { n: (x.data && x.data.inv) || '' }) + (c ? ' · ' + c : '');
+    const pr = /\(([^)]*)\)\s*$/.exec(det); if (pr) sub.push(pr[1]);
+  } else if (x.code === 'sale_cancel') { text = t('ls_sale_cancel') + (c ? ' · ' + c : ''); sub.push(det); }
+  else if (x.code === 'cash_in' || x.code === 'cash_out') {
+    amt = first(/^(?:Put in|Spent|Correction) (-?[\d.]+)/); sign = x.code === 'cash_in' ? 1 : -1;
+    text = t('ls_' + x.code); const r = /^(?:Put in|Spent|Correction) -?[\d.]+(?:, ([^,]+))?(?:, (.*))?$/.exec(det);
+    if (r) { if (r[1]) text += ' · ' + catLabel(r[1]); if (r[2]) sub.push(r[2]); }
+  } else if (x.code === 'cash_count') { const d = x.data ? num(x.data.diff) : 0; text = t('ls_cash_count'); amt = Math.abs(d); sign = d > 0 ? 1 : d < 0 ? -1 : 0; if (!d) sub.push(t('countNoDiff')); }
+  else if (x.code === 'cash_open') { text = t('ls_cash_open'); amt = x.data ? num(x.data.amt) : 0; }
+  else if (/^cash_/.test(x.code) || x.code === 'sale_pay') { text = t('ls_' + x.code); amt = first(/(-?[\d.]+)/); sub.push(det.split(' | ')[0]); }
+  else if (/^cust_/.test(x.code)) { text = t('ls_' + x.code, { c }); if (det && x.code === 'cust_add') sub.push(det); }
+  else if (x.code === 'sheet') { text = t('ls_sheet') + (c ? ' · ' + c : ''); if (x.bef || x.aft) sub.push((x.bef || '—') + ' → ' + (x.aft || '—')); }
+  else text = TXT['ls_' + x.code] ? t('ls_' + x.code) : (TXT['lg_' + x.code] ? t('lg_' + x.code) : x.what) + (c ? ' · ' + c : '');
+  const who = x.who === 'notebook' ? t('fromNotebook') : x.who;
+  const tone = /_del$|cancel|bad_pass/.test(x.code) ? 'del' : /_edit$|^sheet$|cash_count|sale_pay|_restore$/.test(x.code) ? 'warn' : '';
+  return { text, amt, sign, tone, sub: [who ? '👤 ' + who : '', ...sub].filter(Boolean).join(' · ') };
+}
+function logDaySummary(items) {           // one line under the day: what came in / went out that day
+  let sales = 0, saleSum = 0, paid = 0, took = 0;
+  items.forEach(x => {
+    if (x.code === 'sale') { sales++; const r = /total ([\d.]+)/.exec(x.det || ''); if (r) saleSum += num(r[1]); }
+    const L = x.data && (x.data.line || (x.data.t ? x.data : null));
+    if (x.code === 'debt_add' && L) { if (L.t === 'paid') paid += num(L.paid); if (L.t === 'took') took += num(L.took); }
+  });
+  return [sales ? t('ld_sales', { n: sales, a: money(saleSum) }) : '', paid ? t('ld_paid', { a: money(paid) }) : '', took ? t('ld_took', { a: money(took) }) : ''].filter(Boolean).join(' · ');
+}
+function logRow(x) {
+  const l = logLine(x), key = x.i, open = !!logOpen[key];
+  const time = x.w.length > 10 ? x.w.slice(11, 16) : '';
+  const row = el('div', { class: 'lgr ' + l.tone, role: 'button', onclick: () => { logOpen[key] = !logOpen[key]; renderLog(); } },
+    el('div', { class: 'tm num' }, time),
+    el('div', { class: 'm' }, el('div', { class: 't1', dir: 'auto' }, l.text), l.sub ? el('div', { class: 't2', dir: 'auto' }, l.sub) : null),
+    l.amt ? el('div', { class: 'a num ' + (l.sign > 0 ? 'plus' : l.sign < 0 ? 'minus' : '') }, (l.sign > 0 ? '+ ' : l.sign < 0 ? '− ' : '') + money(l.amt)) : null);
+  if (!open) return row;
+  return el('div', null, row, el('div', { class: 'lgx' }, logItem(x)));
+}
 function renderLog() {
   const fr = $('logFilters'); fr.textContent = '';
   Object.keys(LOG_F).forEach(k => fr.append(el('button', { type: 'button', class: k === logFilter ? 'on' : '',
@@ -2897,16 +3001,27 @@ function renderLog() {
   $('logOrder').textContent = logAsc ? t('logOldest') : t('logNewest');
   const box = $('logList'); box.textContent = '';
   if (!logData) { $('logInfo').textContent = logErr ? logErrText(logErr) : t('logLoading'); $('logMore').classList.add('hidden'); return; }
+  const all = logData.map((x, i) => Object.assign({ i }, x));
+  const people = []; all.forEach(x => { if (x.who && x.who !== 'notebook' && x.who !== 'system' && !people.includes(x.who)) people.push(x.who); });
+  const ws = $('logWho'); ws.textContent = '';
+  ws.append(el('option', { value: '' }, t('logAnyone')));
+  people.sort().forEach(p => ws.append(el('option', { value: p }, '👤 ' + p)));
+  if (logWho && !people.includes(logWho)) logWho = '';
+  ws.value = logWho;
   const q = logQuery.trim().toLowerCase();
-  const list = logData.map((x, i) => Object.assign({ i }, x)).filter(x => LOG_F[logFilter](x.code) && (!q || logHay(x).includes(q)));
+  const list = all.filter(x => LOG_F[logFilter](x) && (!logWho || x.who === logWho) && (!q || logHay(x).includes(q)));
   list.sort((a, b) => (a.w < b.w ? -1 : a.w > b.w ? 1 : a.i - b.i) * (logAsc ? 1 : -1));
   $('logInfo').textContent = (loadingLog ? t('logLoading') + ' ' : '') + t('logCount', { n: list.length }) + (logErr ? ' · ' + logErrText(logErr) : '');
   if (!list.length) box.append(el('div', { class: 'empty' }, t('logEmpty')));
   let day = null;
   list.slice(0, logShown).forEach(x => {
     const d = x.w.slice(0, 10);
-    if (d !== day) { day = d; box.append(el('div', { class: 'lg-day' }, /^\d{4}-\d{2}-\d{2}$/.test(d) ? dayName(d) + ' ' + dLong(d) : t('dateUnknown'))); }
-    box.append(logItem(x));
+    if (d !== day) {
+      day = d; box.append(el('div', { class: 'lg-day' }, /^\d{4}-\d{2}-\d{2}$/.test(d) ? dayName(d) + ' ' + dLong(d) : t('dateUnknown')));
+      const sm = logFilter === 'other' ? '' : logDaySummary(all.filter(z => z.w.slice(0, 10) === d && !logQuiet(z)));
+      if (sm) box.append(el('div', { class: 'lg-dsum' }, sm));
+    }
+    box.append(logRow(x));
   });
   $('logMore').classList.toggle('hidden', list.length <= logShown);
 }
@@ -3228,6 +3343,7 @@ $('ceDel').addEventListener('click', delCust);
 $('logBtn').addEventListener('click', openLog);
 $('logSearch').addEventListener('input', e => { logQuery = e.target.value; logShown = 150; renderLog(); });
 $('logOrder').addEventListener('click', () => { logAsc = !logAsc; renderLog(); });
+$('logWho').addEventListener('change', e => { logWho = e.target.value; logShown = 150; renderLog(); });
 $('logRefresh').addEventListener('click', () => { loadLog(); loadDebts(); });
 $('logMore').addEventListener('click', () => { logShown += 150; renderLog(); });
 $('pwChangeBtn').addEventListener('click', changePass);
