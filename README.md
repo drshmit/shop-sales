@@ -20,11 +20,11 @@ The script comes as two files because one very long file got damaged when it was
    - Open `Code.gs` in Notepad. If it was already open, close it and open it again.
    - Press **Ctrl+A**, **Ctrl+C**.
    - In Apps Script, click **Code.gs** on the left, click inside the code, then press **Ctrl+A** and **Delete**. Check that the editor is now empty.
-   - Press **Ctrl+V**. The last line number should be about **474**.
+   - Press **Ctrl+V**. The last line number should be about **843**.
 3. **Data.gs:**
    - Click **+** next to *Files*, choose **Script** and name it `Data`.
    - Delete its few lines.
-   - Open `Data.gs` in Notepad, then **Ctrl+A**, **Ctrl+C**, and **Ctrl+V** into the new file. It should be about **797** lines.
+   - Open `Data.gs` in Notepad, then **Ctrl+A**, **Ctrl+C**, and **Ctrl+V** into the new file. It should be about **796** lines.
    - If `Data` already exists, select everything in it, delete it, and paste the new one.
 4. Press **Ctrl+S**. It must save without an error.
 5. Only if the **Customers** and **Debts** tabs don't exist yet: choose **setupDebts** in the function list and click **▶ Run**. It never touches tabs that already have data.
@@ -128,15 +128,35 @@ If you change the shop code, edit the code in each link: **Data → Queries & Co
 ## Debts – how it works
 
 - **Home screen**: what customers owe us and what we owe, with the biggest debts first. The filters are **Owe us · Late 14+ days · We owe · Settled · All**. You can search by name, container code or phone. "since 05.11 · 24 d" means he has owed money since 5 November, 24 days ago. It shows in red after 14 days.
-- **+ Took goods**: choose the customer, type the **sale invoice № from the накладная** (required) and the amount, then tap Save. If that invoice number is already on someone's page, the app warns you and asks for a second tap.
+- **+ Took goods**: choose the customer, type the **sale invoice № from the накладная** and the amount, then tap Save. If that invoice number is already on someone's page, the app warns you and asks for a second tap.
+- **No bill number yet?** It can be saved without one. The first tap on Save only reminds ("There is no bill number…") and the button becomes **Save without bill №**. After that the app keeps reminding everybody: a yellow **⚠ N record(s) have no bill number** box at the top of the Debts screen (tap **Show them**, then a record, to add the number), **⚠ no bill №** next to the record on the customer page, and an **Add the bill № now** button right after saving. "0" or "00" counts as no number. Old notebook records are not included.
 - **+ Paid**: choose the customer, type the amount, choose cash, card or transfer, then tap Save. After saving, **Send receipt to customer** copies or shares a short message in Persian (رسید … باقی …).
 - **Customer page**: balance, "unpaid since" and last payment, then every record with the running balance (newest first). **Edit** adds a phone (tap it to call), container code, Persian name or note.
-- **Adding details later**: tap any record on a customer page. You can add or change its **date**, **invoice/bill №**, **details – what it was for** (for example "10 cases Cola 0.33, 5 Fanta") and, for payments, **how it was paid**. Then tap **Save details**. The **amount can't be changed** on a phone (only in the Google Sheet). A bill number can be changed but not removed. Old notebook records that never had one can get a date and details without it. The sheet records who changed it and when in the **Edited** column.
+- **Adding details later**: tap any record on a customer page. You can add or change its **date**, **invoice/bill №**, **details – what it was for** (for example "10 cases Cola 0.33, 5 Fanta") and, for payments, **how it was paid**. Then tap **Save details**. The **amount can't be changed** on a phone (only in the Google Sheet, or by the full-access account below). A bill number can be changed but not removed. Old notebook records that never had one can get a date and details without it. The sheet records who changed it and when in the **Edited** column.
 - **📄 Statement (PDF)**: makes a clean A4 PDF of the customer's whole page **in Russian**: shop name, date, customer, code, phone, and the balance at the top. Then a table with Дата · Описание (type, накл. №, how paid, and the details) · Взял · Оплатил · Остаток, the totals, and page numbers. On a phone it opens the share menu (WhatsApp, Telegram…). On a computer it is saved to Downloads. **Send as text instead** gives the same thing as a short Russian message. The customer's name is printed without our own remarks in brackets, for example "Abdulmajid (neighbour)" prints as "Abdulmajid". The details print exactly as typed, so type them in Russian if the customer should read them.
 - **Suppliers / "we owe him"** pages (Qasim/Hashem, Bakhta, Shahram) have **We received** (goods or money from him) and **We paid / he took**.
-- **Mistake / cancelling a record**: this can't be done on a phone. Only the accountant can do it, in the Google Sheet: **Debts** tab → find the row (Ctrl+F) → in the **Status** column (K) type **CANCELLED**. To undo, type **OK** again. Phones show the change after **↻ Update**. Never delete rows.
+- **Mistake / cancelling a record**: other phones can't do it. The accountant can, either in the app with the full-access account (below), or in the Google Sheet: **Debts** tab → find the row (Ctrl+F) → in the **Status** column (K) type **CANCELLED**. To undo, type **OK** again. Phones show the change after **↻ Update**. Never delete rows.
 - **No internet**: everything recorded is kept on the phone (⏳) and sent automatically later. The last downloaded debt book stays readable offline.
 - **Sales part (later, with a printer)**: on *Check & send*, choose **On credit** or **Part paid** and pick the customer. The sale then goes onto his debt page with its invoice number by itself.
+
+## Full-access account (the accountant)
+
+One seller name has full access. It is set in the **Settings** tab:
+
+| Setting (column A) | Value (column B) |
+|---|---|
+| `Admin (full access)` | the seller name, e.g. `Matin` |
+| `Admin password` | type the password here (at least 6 characters, letters + digits). As soon as you press Enter it turns into `sha256:…` so nobody can read it. To change it, type a new one over it. Empty = no full access (the name then works like any seller). |
+
+On the phone, choosing that name asks for the password (once per phone). Other phones can't use that name without it. After 8 wrong passwords the account is locked for 15 minutes. With full access you get:
+
+- **📜 Log** (top bar): everything that happened, by day, newest or oldest first. It shows records added, changed (old → new for each field), deleted and brought back; customers added, changed and deleted; sales; changes typed by hand in the Google Sheet (old → new); logins and wrong passwords. You can search and filter (Records · Customers · Sales · Deleted · Sheet edits · Logins). The same list is in the **Log** tab of the sheet. Don't edit that tab.
+- **Change anything in a record**: tap a record. As well as the date, bill № and details, you can change the **amount**, the **type** (took / paid / discount …) and the **customer**, or remove a bill №.
+- **Delete a record** (button at the bottom of the record). It is not erased: the Status becomes `CANCELLED … by Matin (in the app)`, and **↩ Bring it back** in the Log undoes it.
+- **Delete a customer** (customer → Edit → Delete this customer). This also deletes his records, and **↩ Bring it back** in the Log restores him with the same records.
+- **Change password**: 👤 name → Change password. If the password is changed (in the app or in the sheet), other phones logged in as that name ask for it again. Their waiting records stay on the phone until it is typed.
+
+The Log starts the first time the new script runs. Older history is rebuilt from the tabs: when each record reached the sheet and who sent it; the paper-notebook records by their own date. Changes made before the Log existed show only *that* something changed, not the old value.
 
 **Debts sheet columns:** Date · Customer ID · Customer · Type (took / paid / discount / received / gave) · Invoice № · Took (+) · Paid (−) · Method · Note · Seller · Status · Entry ID · Page in book · Received · Edited.
 Balance of a customer = sum of *Took* − sum of *Paid* over rows whose Status is OK. To bring it into Excel, use the **Debts** or **Balances** link from section D.

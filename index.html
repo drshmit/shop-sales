@@ -174,6 +174,20 @@
   html[dir=rtl] .cust .c-sub, html[dir=rtl] .dl .d-sub, html[dir=rtl] .alignstart { text-align: right; }
   html[dir=rtl] body { font-family: Tahoma, "Segoe UI", "Noto Sans Arabic", "Noto Naskh Arabic", Roboto, Arial, sans-serif; }
   #langSeg button { flex: 1 1 28%; }
+  .lg-day { font-weight: 700; color: var(--accent); margin: 14px 2px 6px; font-size: 15px; }
+  .lg { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+  .lg .lg-top { display: flex; gap: 8px; align-items: baseline; }
+  .lg .lg-what { font-weight: 700; flex: 1; min-width: 0; }
+  .lg .lg-time { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .lg .lg-sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .lg .lg-det { font-size: 14px; margin-top: 4px; word-break: break-word; }
+  .lg .lg-chg { font-size: 14px; margin-top: 4px; background: #f6f7f6; border-radius: 8px; padding: 6px 8px; }
+  .lg.del { border-color: #f3c7c2; } .lg.del .lg-what { color: var(--bad); }
+  .lg.add .lg-what { color: var(--accent); } .lg.warn { border-color: #f5d48c; }
+  .lg .btn { padding: 9px; font-size: 15px; margin-top: 8px; }
+  .tagwarn { color: #9a5b00; font-weight: 700; }
+  .ni { display: flex; gap: 8px; width: 100%; text-align: start; background: #fff; border: 1px solid #f5d48c; border-radius: 10px; padding: 9px 10px; margin-top: 6px; }
+  .ni .ni-main { flex: 1; min-width: 0; } .ni .ni-sub { color: var(--muted); font-size: 13px; }
 </style>
 </head>
 <body>
@@ -183,6 +197,7 @@
     <button class="hbtn hidden" id="backBtn" type="button" aria-label="Back">‹ Back</button>
     <h1 id="title">Debts</h1>
     <button class="hbtn badge hidden" id="pendingBtn" type="button"></button>
+    <button class="hbtn hidden" id="logBtn" type="button" data-t="logBtn">📜 Log</button>
     <button class="hbtn" id="sellerBtn" type="button"></button>
     <button class="hbtn" id="historyBtn" type="button" data-t="history">History</button>
   </header>
@@ -265,6 +280,7 @@
       <div><div class="k" data-t="oweUs">Customers owe us</div><div class="v owe" id="dOwe"></div></div>
       <div><div class="k" data-t="weOwe">We owe</div><div class="v weowe" id="dWeOwe"></div></div>
     </div>
+    <div id="dNoInv"></div>
     <div class="bigbtns">
       <button type="button" class="b-took" id="dTookBtn" data-t="plusTook">+ Took goods</button>
       <button type="button" class="b-paid" id="dPaidBtn" data-t="plusPaid">+ Paid</button>
@@ -315,6 +331,12 @@
   <section id="v-recedit" class="page hidden">
     <div class="card">
       <div id="rInfo"></div>
+      <div id="rAdmin" class="hidden">
+        <label class="f" data-t="customer">Customer</label><button type="button" class="chosen" id="rCust"></button>
+        <label class="f" data-t="whatHappened">What happened?</label><div class="seg" id="rTypes"></div>
+        <label class="f" for="rAmt" data-t="amount">Amount (₽)</label>
+        <input class="in" id="rAmt" inputmode="decimal" autocomplete="off" style="font-size:22px;font-weight:700">
+      </div>
       <label class="f" for="rDate" data-t="date">Date</label><input class="in" id="rDate" type="date">
       <label class="f" for="rInv" id="rInvLabel">Invoice №</label><input class="in" id="rInv" inputmode="numeric" autocomplete="off" dir="ltr">
       <div id="rInvWarn"></div>
@@ -323,6 +345,7 @@
       <div id="rMethodBox"><label class="f" data-t="howPaid">How was it paid?</label><div class="seg" id="rMethods"></div></div>
       <div id="rErr"></div>
       <button class="btn primary" id="rSave" type="button" data-t="saveDetails">Save details</button>
+      <button class="btn danger hidden" id="rDel" type="button" data-t="delRecord">Delete this record</button>
     </div>
   </section>
 
@@ -340,7 +363,19 @@
       <label class="f" for="ceNote" data-t="note">Note</label><input class="in" id="ceNote" dir="auto" autocomplete="off" data-tp="optional" placeholder="optional">
       <div id="ceErr"></div>
       <button class="btn primary" id="ceSave" type="button" data-t="save">Save</button>
+      <button class="btn danger hidden" id="ceDel" type="button" data-t="delCust">Delete this customer</button>
     </div>
+  </section>
+
+  <!-- Admin: the full log -->
+  <section id="v-log" class="page hidden">
+    <input class="search" id="logSearch" type="search" data-tp="logSearchPh" placeholder="Search name, bill №, amount…" autocomplete="off" style="margin:0;width:100%">
+    <div class="chipsrow" id="logFilters"></div>
+    <div class="hint" style="margin:0 2px 8px;display:flex;gap:8px;align-items:center"><span id="logInfo" style="flex:1"></span>
+      <button type="button" class="hbtn" id="logOrder" style="background:var(--accent-2);color:var(--accent)"></button>
+      <button type="button" class="hbtn" id="logRefresh" style="background:var(--accent-2);color:var(--accent)">↻</button></div>
+    <div id="logList"></div>
+    <button class="btn ghost hidden" id="logMore" type="button" data-t="showMore">Show more</button>
   </section>
 
   <!-- Setup / settings -->
@@ -359,11 +394,25 @@
       <label class="f" for="sellerName" data-t="whoAreYou">2. Who are you?</label>
       <div class="sellers" id="sellerChoices"></div>
       <input class="in" id="sellerName" dir="auto" autocomplete="off" data-tp="tapName" placeholder="Tap your name above, or type it" style="margin-top:8px">
+      <div id="pwBox" class="hidden">
+        <label class="f" for="adminPass" id="pwLabel">Password</label>
+        <input class="in" id="adminPass" type="password" autocomplete="current-password" dir="ltr">
+        <div class="hint" data-t="pwHint">This account has full access, so it has its own password.</div>
+      </div>
       <div id="setupMsg"></div>
       <button class="btn primary" id="setupSave" type="button">Start</button>
       <button class="btn ghost hidden" id="refreshProducts" type="button" data-t="updateProducts">Update product list now</button>
       <button class="btn ghost hidden" id="setupBack" type="button" data-t="back2">Back</button>
       <div class="hint" style="margin-top:12px" id="versionInfo"></div>
+    </div>
+    <div class="card hidden" id="pwChangeBox">
+      <h2 data-t="pwChangeH">Change password</h2>
+      <label class="f" for="pwNew" data-t="pwNew">New password (at least 6 characters)</label>
+      <input class="in" id="pwNew" type="password" autocomplete="new-password" dir="ltr">
+      <label class="f" for="pwNew2" data-t="pwRepeat">Repeat the new password</label>
+      <input class="in" id="pwNew2" type="password" autocomplete="new-password" dir="ltr">
+      <div id="pwMsg"></div>
+      <button class="btn ghost" id="pwChangeBtn" type="button" data-t="pwChangeH">Change password</button>
     </div>
   </section>
 </div>
@@ -1078,7 +1127,8 @@ const LS = {
   get(k, d) { try { const v = localStorage.getItem('ss_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('ss_' + k, JSON.stringify(v)); } catch (e) { toast(t('storageFull')); } }
 };
-let settings = LS.get('settings', { seller: '', code: '', api: '' });
+let settings = LS.get('settings', { seller: '', code: '', api: '' });   // + pass, admin for the full-access account
+let adminInfo = LS.get('admin', { name: '', lock: false });           // who has full access, and whether a password is set
 let products = LS.get('products', null) || FALLBACK_PRODUCTS;
 let sellers = LS.get('sellers', []);
 const emptyCart = () => ({ lines: [], customer: '', discount: '', note: '', pay: { mode: 'paid', customerId: '', paidNow: '' } });
@@ -1331,7 +1381,77 @@ const TXT = {
   // debts: choose customer
   chooseCust: ['Choose customer', 'Выберите клиента', 'انتخاب مشتری'],
   pickNone: ['No customer found – add a new one below.', 'Клиент не найден – добавьте нового ниже.', 'مشتری پیدا نشد – پایین یک مشتری جدید اضافه کنید.'],
-  pickEmpty: ['No customers on this phone yet – open Debts with internet once, or add a new one.', 'На телефоне пока нет клиентов – откройте «Долги» с интернетом или добавьте нового.', 'هنوز مشتری روی این گوشی نیست – یک بار با اینترنت «قرض‌ها» را باز کنید، یا مشتری جدید اضافه کنید.']
+  pickEmpty: ['No customers on this phone yet – open Debts with internet once, or add a new one.', 'На телефоне пока нет клиентов – откройте «Долги» с интернетом или добавьте нового.', 'هنوز مشتری روی این گوشی نیست – یک بار با اینترنت «قرض‌ها» را باز کنید، یا مشتری جدید اضافه کنید.'],
+  // bill number reminders (everybody)
+  invPlease: ['Sale invoice № (накладная) – please write it', 'Номер накладной – пожалуйста, укажите', 'شماره بل فروش (накладная) – لطفاً بنویسید'],
+  noInvWarn: ['There is no bill number. You can save it now, but please add the number as soon as you have the bill.', 'Нет номера накладной. Можно сохранить сейчас, но добавьте номер, как только будет накладная.', 'شماره بل نوشته نشده. الان می‌توانید ثبت کنید، ولی لطفاً هر وقت بل را داشتید شماره‌اش را اضافه کنید.'],
+  saveNoInv: ['Save without bill №', 'Сохранить без номера', 'ثبت بدون شماره بل'],
+  noInvBanner: ['⚠ {n} record(s) have no bill number – please add them', '⚠ Записей без номера накладной: {n} – пожалуйста, добавьте', '⚠ {n} ثبت شماره بل ندارد – لطفاً اضافه کنید'],
+  showThem: ['Show them', 'Показать', 'نشان بده'],
+  hideThem: ['Hide', 'Скрыть', 'پنهان کن'],
+  noInvTag: ['⚠ no bill №', '⚠ нет накладной', '⚠ بدون شماره بل'],
+  savedNoInv: ['⚠ No bill number yet – please add it.', '⚠ Номера накладной пока нет – добавьте его.', '⚠ هنوز شماره بل ندارد – لطفاً اضافه کنید.'],
+  addInvNow: ['Add the bill № now', 'Добавить номер сейчас', 'الان شماره بل را اضافه کن'],
+  // admin account (full access)
+  logBtn: ['📜 Log', '📜 Журнал', '📜 گزارش'],
+  tt_log: ['Log – everything', 'Журнал – всё', 'گزارش – همه چیز'],
+  pwLabel: ['Password for {name}', 'Пароль для {name}', 'رمز {name}'],
+  pwHint: ['This account has full access, so it has its own password.', 'У этого аккаунта полный доступ, поэтому у него свой пароль.', 'این حساب دسترسی کامل دارد، برای همین رمز جداگانه دارد.'],
+  pwType: ['Type the password.', 'Введите пароль.', 'رمز را بنویسید.'],
+  pwWrong: ['Wrong password.', 'Неверный пароль.', 'رمز اشتباه است.'],
+  pwLocked: ['Too many wrong passwords – wait 15 minutes and try again.', 'Слишком много неверных паролей – подождите 15 минут.', 'رمز اشتباه زیاد وارد شد – ۱۵ دقیقه صبر کنید و دوباره امتحان کنید.'],
+  pwNeedNet: ['Connect to the internet to check the password.', 'Подключитесь к интернету, чтобы проверить пароль.', 'برای بررسی رمز به اینترنت وصل شوید.'],
+  pwNeeded: ['This account needs its password – type it below.', 'Для этого аккаунта нужен пароль – введите его ниже.', 'این حساب رمز لازم دارد – پایین بنویسید.'],
+  pwChangeH: ['Change password', 'Сменить пароль', 'تغییر رمز'],
+  pwNew: ['New password (at least 6 characters)', 'Новый пароль (не меньше 6 символов)', 'رمز جدید (حداقل ۶ حرف)'],
+  pwRepeat: ['Repeat the new password', 'Повторите новый пароль', 'رمز جدید را دوباره بنویسید'],
+  pwShort: ['The new password must have at least 6 characters.', 'Новый пароль должен быть не короче 6 символов.', 'رمز جدید باید حداقل ۶ حرف باشد.'],
+  pwMismatch: ['The two passwords are not the same.', 'Пароли не совпадают.', 'دو رمز یکی نیستند.'],
+  pwChanged: ['Password changed', 'Пароль изменён', 'رمز تغییر کرد'],
+  fullAccess: ['🔑 Full access', '🔑 Полный доступ', '🔑 دسترسی کامل'],
+  adminEditHint: ['🔑 Full access: you can change everything in this record, or delete it.', '🔑 Полный доступ: можно изменить всё в записи или удалить её.', '🔑 دسترسی کامل: می‌توانید همه چیز این ثبت را تغییر دهید یا حذفش کنید.'],
+  delRecord: ['Delete this record', 'Удалить запись', 'حذف این ثبت'],
+  confirmDelRec: ['Delete this record ({type} {amt}, {name})? You can bring it back later from the Log.', 'Удалить запись ({type} {amt}, {name})? Её можно вернуть из Журнала.', 'این ثبت حذف شود؟ ({type} {amt}، {name}) بعداً از «گزارش» می‌توانید برگردانید.'],
+  recDeleted: ['Deleted – you can bring it back from the Log', 'Удалено – можно вернуть из Журнала', 'حذف شد – از «گزارش» قابل برگشت است'],
+  delCust: ['Delete this customer', 'Удалить клиента', 'حذف این مشتری'],
+  confirmDelCust: ['Delete {name} and his {n} record(s)? You can bring them back later from the Log.', 'Удалить {name} и его записи ({n})? Их можно вернуть из Журнала.', '{name} و {n} ثبت او حذف شوند؟ بعداً از «گزارش» قابل برگشت است.'],
+  custDeleted: ['Customer deleted', 'Клиент удалён', 'مشتری حذف شد'],
+  restore: ['↩ Bring it back', '↩ Вернуть', '↩ برگرداندن'],
+  confirmRestore: ['Bring this back?', 'Вернуть это?', 'برگردانده شود؟'],
+  restored: ['Brought back', 'Возвращено', 'برگردانده شد'],
+  notAllowed: ['Only the full-access account can do this.', 'Это может сделать только аккаунт с полным доступом.', 'این کار فقط با حساب دسترسی کامل ممکن است.'],
+  cantDo: ['Could not do it: {e}', 'Не получилось: {e}', 'انجام نشد: {e}'],
+  logSearchPh: ['Search name, bill №, amount, who…', 'Поиск: имя, накладная, сумма, кто…', 'جستجو: نام، شماره بل، مبلغ، چه کسی…'],
+  lf_all: ['All', 'Всё', 'همه'], lf_debts: ['Records', 'Записи', 'ثبت‌ها'], lf_cust: ['Customers', 'Клиенты', 'مشتری‌ها'],
+  lf_sales: ['Sales', 'Продажи', 'فروش'], lf_del: ['Deleted', 'Удалённые', 'حذف‌شده'], lf_sheet: ['Sheet edits', 'Правки в таблице', 'تغییر در شیت'],
+  lf_access: ['Logins', 'Входы', 'ورود'],
+  logNewest: ['Newest first', 'Сначала новые', 'اول جدیدترین'],
+  logOldest: ['Oldest first', 'Сначала старые', 'اول قدیمی‌ترین'],
+  logCount: ['{n} event(s)', 'Событий: {n}', '{n} رویداد'],
+  withRecs: ['together with {n} record(s)', 'вместе с записями: {n}', 'همراه با {n} ثبت'],
+  logLoading: ['Loading the log…', 'Загрузка журнала…', 'در حال دریافت گزارش…'],
+  logEmpty: ['Nothing found.', 'Ничего не найдено.', 'چیزی پیدا نشد.'],
+  showMore: ['Show more', 'Показать ещё', 'بیشتر'],
+  timeUnknown: ['time not known', 'время неизвестно', 'ساعت نامعلوم'],
+  dateUnknown: ['Date not written', 'Дата не записана', 'تاریخ نوشته نشده'],
+  deletedNow: ['(deleted now)', '(сейчас удалено)', '(الان حذف است)'],
+  lg_debt_add: ['Record added', 'Запись добавлена', 'ثبت اضافه شد'],
+  lg_debt_edit: ['Record changed', 'Запись изменена', 'ثبت تغییر کرد'],
+  lg_debt_del: ['Record deleted', 'Запись удалена', 'ثبت حذف شد'],
+  lg_debt_restore: ['Record brought back', 'Запись возвращена', 'ثبت برگردانده شد'],
+  lg_cust_add: ['Customer added', 'Клиент добавлен', 'مشتری اضافه شد'],
+  lg_cust_edit: ['Customer changed', 'Клиент изменён', 'مشتری تغییر کرد'],
+  lg_cust_del: ['Customer deleted', 'Клиент удалён', 'مشتری حذف شد'],
+  lg_cust_restore: ['Customer brought back', 'Клиент возвращён', 'مشتری برگردانده شد'],
+  lg_sale: ['Sale sent', 'Продажа отправлена', 'فروش ارسال شد'],
+  lg_sale_cancel: ['Sale cancelled', 'Продажа отменена', 'فروش لغو شد'],
+  lg_sheet: ['Changed by hand in the Google Sheet', 'Изменено вручную в Google таблице', 'دستی در گوگل شیت تغییر داده شد'],
+  lg_pass: ['Password', 'Пароль', 'رمز'],
+  lg_login: ['Logged in', 'Вход', 'ورود'],
+  lg_bad_pass: ['Wrong password', 'Неверный пароль', 'رمز اشتباه'],
+  lg_note: ['Note', 'Заметка', 'یادداشت'],
+  f_amt: ['Amount', 'Сумма', 'مبلغ'], f_inv: ['Bill №', 'Накладная №', 'شماره بل'], f_d: ['Date', 'Дата', 'تاریخ'],
+  f_n: ['Details', 'Подробности', 'جزئیات'], f_m: ['Paid by', 'Оплата', 'روش پرداخت'], f_t: ['Type', 'Тип', 'نوع'], f_c: ['Customer', 'Клиент', 'مشتری']
 };
 // units: English [one, many], Russian short, Russian "how many" form, Persian
 const UNITS = {
@@ -1429,9 +1549,9 @@ function photoBox(p, box) {
 }
 
 /* ---------- views ---------- */
-const VIEWS = ['v-sale', 'v-review', 'v-done', 'v-history', 'v-invoice', 'v-setup', 'v-debts', 'v-customer', 'v-entry', 'v-custedit', 'v-recedit'];
+const VIEWS = ['v-sale', 'v-review', 'v-done', 'v-history', 'v-invoice', 'v-setup', 'v-debts', 'v-customer', 'v-entry', 'v-custedit', 'v-recedit', 'v-log'];
 const TITLES = { 'v-sale': 'tt_sale', 'v-review': 'tt_review', 'v-done': 'tt_done', 'v-history': 'tt_history', 'v-invoice': 'tt_invoice',
-  'v-setup': 'tt_setup', 'v-debts': 'tt_debts', 'v-customer': 'tt_customer', 'v-entry': 'tt_entry', 'v-custedit': 'tt_newCust', 'v-recedit': 'tt_recEdit' };
+  'v-setup': 'tt_setup', 'v-debts': 'tt_debts', 'v-customer': 'tt_customer', 'v-entry': 'tt_entry', 'v-custedit': 'tt_newCust', 'v-recedit': 'tt_recEdit', 'v-log': 'tt_log' };
 let view = '';
 let mode = LS.get('mode', 'debts');          // which part of the app: 'debts' or 'sales'
 function home() { return mode === 'sales' ? 'v-sale' : 'v-debts'; }
@@ -1448,6 +1568,7 @@ function show(v, push) {
   if (v === 'v-customer') renderCustomer();
   if (v === 'v-entry' && entry) paintEntry();
   if (v === 'v-recedit' && rec) paintRec();
+  if (v === 'v-log') renderLog();
   renderChrome();
   window.scrollTo(0, 0);
 }
@@ -1458,7 +1579,8 @@ function renderChrome() {
   $('cartbar').classList.toggle('hidden', !(n && view === 'v-sale'));
   $('cartCount').textContent = t(n === 1 ? 'cart1' : 'cartN', { n });
   $('cartSum').replaceChildren(el('span', { class: 'num' }, money(cartTotal())));
-  $('sellerBtn').textContent = settings.seller ? '👤 ' + settings.seller : t('setUp');
+  $('sellerBtn').textContent = settings.seller ? '👤 ' + settings.seller + (isAdmin() ? ' 🔑' : '') : t('setUp');
+  $('logBtn').classList.toggle('hidden', !(isAdmin() && view === home()));
   $('backBtn').textContent = t('back');
   const pend = sales.filter(s => s.status === 'pending').length + outbox.length;
   $('pendingBtn').classList.toggle('hidden', !pend);
@@ -1633,7 +1755,25 @@ function creditInfo(s) {
   return t('onCreditInfo', { name: c ? cName(c) : '?' }) + (s.payment.mode === 'part' ? t('paidNowInfo', { amt: money(s.payment.paidNow) }) : '');
 }
 let flushing = false;
+function isAdminSeller(name) { return !!adminInfo.name && String(name || '').trim().toLowerCase() === adminInfo.name.trim().toLowerCase(); }
+function needsPass(name) { return !!adminInfo.lock && isAdminSeller(name); }
+function isAdmin() { return !!settings.admin && !!settings.pass && !!adminInfo.lock && isAdminSeller(settings.seller); }
+function waitingForPass() { return needsPass(settings.seller) && !isAdmin(); }   // don't send anything as the admin without the password
+function passFailed(err) {          // the server refused the saved password (changed on another phone, or too many tries)
+  settings.admin = false; settings.pass = ''; LS.set('settings', settings); renderChrome(); askPass(err === 'locked' ? 'pwLocked' : 'pwNeeded');
+}
+function askPass(key) {
+  if (view !== 'v-setup') openSetup();
+  $('setupMsg').textContent = ''; $('setupMsg').append(el('div', { class: 'msg warn' }, t(key || 'pwNeeded')));
+}
+function checkAdmin() {             // after the product list (with the admin info) is downloaded
+  if (!settings.seller) return;
+  if (settings.admin && !adminInfo.lock) { settings.admin = false; settings.pass = ''; LS.set('settings', settings); }
+  renderChrome();
+  if (waitingForPass()) askPass();
+}
 async function api(body) {
+  if (settings.pass && body.pass === undefined) body.pass = settings.pass;
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 25000);
   try {
     // No custom headers: keeps it a "simple" request that Google accepts from any site.
@@ -1648,6 +1788,7 @@ async function flush() {
   const pend = sales.filter(s => s.status === 'pending').reverse();   // oldest first
   if (!pend.length) return;
   if (!apiUrl()) { pend.forEach(s => s.error = 'no_link'); saveSales(); paintDone(); renderChrome(); return; }
+  if (waitingForPass()) return;
   flushing = true;
   try {
     for (const s of pend) {
@@ -1655,7 +1796,11 @@ async function flush() {
       try { res = await api({ action: 'sale', code: settings.code, sale: s }); }
       catch (e) { s.error = 'offline'; break; }
       if (res && res.ok) { s.status = 'sent'; s.invoice = res.invoice; delete s.error; if (s.payment && s.payment.mode !== 'paid') creditSent = true; }
-      else { s.error = (res && res.error) || 'unknown'; if (s.error === 'bad_code' || s.error === 'busy') break; }
+      else {
+        s.error = (res && res.error) || 'unknown';
+        if (s.error === 'bad_pass' || s.error === 'locked') { saveSales(); passFailed(s.error); break; }
+        if (s.error === 'bad_code' || s.error === 'busy') break;
+      }
       saveSales();
     }
   } finally {
@@ -1744,6 +1889,7 @@ function openSetup() {
   $('setupBack').classList.toggle('hidden', first);
   $('refreshProducts').classList.toggle('hidden', first);
   $('setupMsg').textContent = '';
+  $('adminPass').value = ''; $('pwNew').value = ''; $('pwNew2').value = ''; $('pwMsg').textContent = '';
   paintSellerChoices();
   show('v-setup', !first);
 }
@@ -1751,6 +1897,25 @@ function paintSellerChoices() {
   const box = $('sellerChoices'); box.textContent = '';
   sellers.forEach(n => box.append(el('button', { type: 'button', class: n === $('sellerName').value.trim() ? 'on' : '',
     onclick: () => { $('sellerName').value = n; paintSellerChoices(); } }, n)));
+  paintPwBox();
+}
+function paintPwBox() {
+  const name = $('sellerName').value.trim();
+  $('pwBox').classList.toggle('hidden', !needsPass(name));
+  $('pwLabel').textContent = t('pwLabel', { name: adminInfo.name || name });
+  $('pwChangeBox').classList.toggle('hidden', !(isAdmin() && isAdminSeller(name)));
+}
+async function changePass() {
+  const a = $('pwNew').value, b = $('pwNew2').value;
+  const msg = (cls, m) => { $('pwMsg').textContent = ''; $('pwMsg').append(el('div', { class: 'msg ' + cls }, m)); };
+  if (a.length < 6) { msg('bad', t('pwShort')); return; }
+  if (a !== b) { msg('bad', t('pwMismatch')); return; }
+  let r;
+  try { r = await api({ action: 'adminPass', code: settings.code, seller: settings.seller, newPass: a }); } catch (e) { msg('bad', t('pwNeedNet')); return; }
+  if (r && r.ok) { settings.pass = a; LS.set('settings', settings); $('pwNew').value = ''; $('pwNew2').value = ''; msg('good', t('pwChanged')); toast(t('pwChanged')); return; }
+  const e = (r && r.error) || 'error';
+  if (e === 'bad_pass' || e === 'locked') { passFailed(e); return; }
+  msg('bad', e === 'short_pass' ? t('pwShort') : t('cantDo', { e }));
 }
 async function saveSetup() {
   const name = $('sellerName').value.trim(), code = $('shopCode').value.trim(), link = $('apiUrl').value.trim();
@@ -1758,13 +1923,33 @@ async function saveSetup() {
   if (!name) { msg(el('div', { class: 'msg bad' }, t('typeYourName'))); return; }
   if (link && !/^https:\/\/script\.google(usercontent)?\.com\//.test(link)) { msg(el('div', { class: 'msg bad' }, t('linkErr'))); return; }
   const prev = Object.assign({}, settings);
-  settings = { seller: name, code, api: link };
+  settings = { seller: name, code, api: link, pass: '', admin: false };
   if (apiUrl()) {
     $('setupSave').disabled = true;
     const r = await loadProducts();
     $('setupSave').disabled = false;
     if (r === 'bad_code') { settings = prev; msg(el('div', { class: 'msg bad' }, t('wrongCode'))); return; }
     if (r === 'offline') toast(t('savedNoGoogle'));
+  }
+  if (needsPass(name)) {            // the full-access account: check its password with the Google Sheet
+    let pass = $('adminPass').value;
+    const same = prev.admin && prev.pass && isAdminSeller(prev.seller) && prev.code === code;
+    if (!pass && same) { settings.pass = prev.pass; settings.admin = true; }
+    else {
+      if (!pass) { settings = prev; paintPwBox(); msg(el('div', { class: 'msg bad' }, t('pwType'))); $('adminPass').focus(); return; }
+      let res;
+      $('setupSave').disabled = true;
+      try { res = await api({ action: 'adminLogin', code, seller: name, pass }); } catch (e) { res = { ok: false, error: 'offline' }; }
+      $('setupSave').disabled = false;
+      if (!res || !res.ok) {
+        const e = (res && res.error) || 'error';
+        settings = prev; paintPwBox();
+        msg(el('div', { class: 'msg bad' }, e === 'bad_pass' ? t('pwWrong') : e === 'locked' ? t('pwLocked') : e === 'offline' ? t('pwNeedNet') :
+          e === 'bad_code' ? t('wrongCode') : t('cantDo', { e })));
+        return;
+      }
+      settings.pass = pass; settings.admin = true; $('adminPass').value = '';
+    }
   }
   LS.set('settings', settings);
   if (!prev.seller) toast(t('hi', { name }));
@@ -1782,6 +1967,7 @@ async function loadProducts(code, link) {
     if (Array.isArray(res.products) && res.products.length) { products = res.products; LS.set('products', products); }
     if (Array.isArray(res.sellers)) { sellers = res.sellers; LS.set('sellers', sellers); }
     if (typeof res.shop === 'string') LS.set('shop', res.shop);
+    if (res.admin !== undefined) { adminInfo = { name: String(res.admin || ''), lock: !!res.adminLock }; LS.set('admin', adminInfo); }
     return 'ok';
   } catch (e) { return 'offline'; } finally { clearTimeout(t); }
 }
@@ -1824,6 +2010,8 @@ function linesEff() {
   return out;
 }
 function custById(id) { return customersEff().find(c => c.id === id) || null; }
+function hasInv(v) { return /[1-9]/.test(String(v === undefined || v === null ? '' : v)); }     // "", "0", "00", "-" = no bill number
+function missingInv(l) { return l.t === 'took' && l.s !== 'notebook' && !hasInv(l.inv); }   // old notebook pages had no bills
 function custLines(id) { return linesEff().filter(l => l.c === id); }
 function custStats(id, lines) {
   lines = lines || custLines(id);
@@ -1869,32 +2057,37 @@ async function loadDebts() {
   finally { clearTimeout(t); loadingDebts = false; rerenderDebts(); }
 }
 function rerenderDebts() {
-  if (view === 'v-debts') renderDebts(); else if (view === 'v-customer') renderCustomer();
+  if (view === 'v-debts') renderDebts(); else if (view === 'v-customer') renderCustomer(); else if (view === 'v-log') renderLog();
   else if (view === 'v-review') paintPay();
   if (!$('pickOverlay').classList.contains('hidden')) renderPicker();
   renderChrome();
 }
 async function flushOutbox() {
-  if (flushingOut || !outbox.length || !apiUrl()) return;
-  flushingOut = true; let sent = 0;
+  if (flushingOut || !outbox.length || !apiUrl() || waitingForPass()) return;
+  flushingOut = true; let sent = 0, dropped = 0, dropErr = '', passErr = '';
   try {
     for (const o of outbox.slice()) {
-      const body = { action: o.kind, code: settings.code };
+      const body = { action: o.kind, code: settings.code, seller: settings.seller };
       if (o.kind === 'customer') body.customer = o.data;
       if (o.kind === 'debt') body.entry = o.data;
-      if (o.kind === 'editDebt') { body.edit = o.data; body.seller = settings.seller; }
+      if (o.kind === 'editDebt') body.edit = o.data;
       let res;
       try { res = await api(body); } catch (e) { o.error = 'offline'; break; }
       if (res && res.ok) {
         outbox = outbox.filter(x => x !== o); sent++; applyLocally(o);
       } else {
         o.error = (res && res.error) || 'unknown';
+        if (o.error === 'bad_pass' || o.error === 'locked') { passErr = o.error; break; }
+        // a change to a record that was deleted meanwhile, or a change this phone may not make: it can never go through
+        if (o.kind === 'editDebt' && (o.error === 'not_found' || o.error === 'not_allowed')) { outbox = outbox.filter(x => x !== o); dropped++; dropErr = o.error; }
         if (o.error === 'bad_code' || o.error === 'busy') break;
       }
       saveOutbox(); saveDebts();
     }
   } finally { flushingOut = false; saveOutbox(); rerenderDebts(); }
-  if (sent) loadDebts();
+  if (dropped) toast(dropErr === 'not_allowed' ? t('notAllowed') : t('cantDo', { e: dropErr }));
+  if (passErr) passFailed(passErr);
+  if (sent || dropped) loadDebts();
 }
 function applyLocally(o) {   // keep the phone's copy right until the next download
   if (o.kind === 'customer') {
@@ -1934,6 +2127,7 @@ function renderDebts() {
   const fr = $('dFilters'); fr.textContent = '';
   F.forEach(([k, t]) => fr.append(el('button', { type: 'button', class: k === dFilter ? 'on' : '', onclick: () => { dFilter = k; renderDebts(); } }, t)));
   $('dSync').textContent = syncText();
+  renderNoInv();
   const q = dQuery.trim().toLowerCase();
   const list = custs.filter(c => {
     const s = st.get(c.id);
@@ -1948,6 +2142,26 @@ function renderDebts() {
   if (!custs.length) box.append(el('div', { class: 'empty' }, debts.time ? t('noCustomers') : t('connectOnce')));
   else if (!list.length) box.append(el('div', { class: 'empty' }, q ? t('noCustFound') : t('nobody')));
   list.forEach(c => box.append(custRow(c, st.get(c.id), () => openCustomer(c.id))));
+}
+
+let noInvOpen = false;
+function renderNoInv() {            // reminder for everybody: "took goods" records still without a bill number
+  const box = $('dNoInv'); box.textContent = '';
+  const L = linesEff().filter(missingInv);
+  if (!L.length) return;
+  const m = el('div', { class: 'msg warn', style: 'margin:12px 0 0' },
+    el('div', { style: 'display:flex;gap:8px;align-items:center' },
+      el('div', { style: 'flex:1;font-weight:600' }, t('noInvBanner', { n: L.length })),
+      el('button', { type: 'button', class: 'hbtn', id: 'noInvToggle', style: 'background:#fff;color:#7a4a00;flex:none',
+        onclick: () => { noInvOpen = !noInvOpen; renderNoInv(); } }, noInvOpen ? t('hideThem') : t('showThem'))));
+  if (noInvOpen) L.slice().sort((a, b) => String(b.d || '').localeCompare(String(a.d || ''))).forEach(l => {
+    const c = custById(l.c);
+    m.append(el('button', { type: 'button', class: 'ni', onclick: () => { curCust = l.c; openRecEdit(l); } },
+      el('div', { class: 'ni-main' }, el('div', { style: 'font-weight:600', dir: 'auto' }, c ? cName(c) : '?'),
+        el('div', { class: 'ni-sub', dir: 'auto' }, [dLong(l.d), l.n, l.s ? t('byX', { s: l.s }) : ''].filter(Boolean).join(' · '))),
+      el('div', { style: 'font-weight:700;white-space:nowrap' }, el('span', { class: 'num' }, money(l.took)))));
+  });
+  box.append(m);
 }
 
 /* ---- one customer's page ---- */
@@ -1976,6 +2190,9 @@ function renderCustomer() {
     const share = savedBanner.share;
     sv.append(el('div', { class: 'msg good' }, savedBanner.text,
       el('button', { type: 'button', class: 'btn ghost', style: 'margin-top:8px;padding:11px', onclick: () => shareText(share) }, t('sendReceipt'))));
+    const nl = savedBanner.noInv ? linesEff().find(x => x.id === savedBanner.noInv) : null;
+    if (nl && missingInv(nl)) sv.append(el('div', { class: 'msg warn' }, t('savedNoInv'),
+      el('button', { type: 'button', class: 'btn ghost', style: 'margin-top:8px;padding:11px', onclick: () => openRecEdit(nl) }, t('addInvNow'))));
   }
   const bb = $('cBtns'); bb.textContent = '';
   const [tk, pd] = c.type === 'supplier' ? ['gave', 'received'] : ['took', 'paid'];
@@ -1987,10 +2204,11 @@ function renderCustomer() {
   const rows = lines.map(l => { run = r2(run + num(l.took) - num(l.paid)); return [l, run]; }).reverse();   // newest first
   rows.forEach(([l, bal]) => {
     const T = DTYPES[l.t] || DTYPES.took, isTook = num(l.took) > 0;
-    const top = T.short + (l.inv ? ' · ' + t('invShort') + ' ' + l.inv : '') + (l.m && METHODS[l.m] ? ' · ' + METHODS[l.m] : '') + (l.pending ? ' ⏳' : '');
+    const top = T.short + (hasInv(l.inv) ? ' · ' + t('invShort') + ' ' + l.inv : '') + (l.m && METHODS[l.m] ? ' · ' + METHODS[l.m] : '') + (l.pending ? ' ⏳' : '');
     const sub = [dLong(l.d), l.n, l.s === 'notebook' ? t('fromNotebook') : l.s ? t('byX', { s: l.s }) : ''].filter(Boolean).join(' · ');
     cl.append(el('button', { type: 'button', class: 'dl', onclick: () => openRecEdit(l) },
-      el('div', { class: 'd-main' }, el('div', { class: 'd-top' }, top), el('div', { class: 'd-sub', dir: 'auto' }, sub)),
+      el('div', { class: 'd-main' }, el('div', { class: 'd-top' }, top, missingInv(l) ? el('span', { class: 'tagwarn' }, ' · ' + t('noInvTag')) : null),
+        el('div', { class: 'd-sub', dir: 'auto' }, sub)),
       el('div', { class: 'd-amt ' + (isTook ? 'amt-took' : 'amt-paid') }, el('span', { class: 'num' }, (isTook ? '+' : '−') + plain(isTook ? l.took : l.paid)),
         el('small', null, t('balanceW') + ' ', el('span', { class: 'num' }, plain(bal))))));
   });
@@ -2006,7 +2224,7 @@ function statementText(c) {        // customer statement as a text message – i
 
 /* ---- new record (took goods / paid) ---- */
 function openEntry(type, cid) {
-  entry = { type: type || 'took', cid: cid || '', method: 'cash', confirmDup: false };
+  entry = { type: type || 'took', cid: cid || '', method: 'cash', confirmDup: false, confirmNoInv: false };
   $('eInv').value = ''; $('eAmt').value = ''; $('eNote').value = ''; $('eDate').value = todayYmd();
   $('eErr').textContent = ''; $('eInvWarn').textContent = '';
   show('v-entry', true);
@@ -2025,14 +2243,14 @@ function paintEntry() {
   entry.type = mapType(entry.type, c);
   const tb = $('eTypes'); tb.textContent = '';
   typesFor(c).forEach(ty => tb.append(el('button', { type: 'button', class: ty === entry.type ? 'on' : '',
-    onclick: () => { entry.type = ty; entry.confirmDup = false; paintEntry(); } }, DTYPES[ty].label)));
+    onclick: () => { entry.type = ty; entry.confirmDup = false; entry.confirmNoInv = false; $('eErr').textContent = ''; paintEntry(); } }, DTYPES[ty].label)));
   const T = DTYPES[entry.type];
-  $('eInvLabel').textContent = entry.type === 'took' ? t('invReq') : entry.type === 'received' ? t('invTheir') : t('invFor');
+  $('eInvLabel').textContent = entry.type === 'took' ? t('invPlease') : entry.type === 'received' ? t('invTheir') : t('invFor');
   $('eMethodBox').classList.toggle('hidden', !T.method);
   const mb = $('eMethods'); mb.textContent = '';
   Object.keys(METHODS).forEach(k => mb.append(el('button', { type: 'button', class: k === entry.method ? 'on' : '',
     onclick: () => { entry.method = k; paintEntry(); } }, METHODS[k])));
-  $('eSave').textContent = entry.confirmDup ? t('saveAnyway') : t('save');
+  $('eSave').textContent = entry.confirmDup ? t('saveAnyway') : entry.confirmNoInv ? t('saveNoInv') : t('save');
   updateEntryPreview();
 }
 function updateEntryPreview() {
@@ -2044,7 +2262,7 @@ function updateEntryPreview() {
   $('eHow').textContent = t('balArrow', { n: plain(before) });
   $('eAfter').textContent = money(after);
   const inv = $('eInv').value.trim();
-  if (entry.type === 'took' && inv) {
+  if (entry.type === 'took' && hasInv(inv)) {
     const same = linesEff().filter(l => l.t === 'took' && String(l.inv) === inv);
     const other = same.find(l => l.c !== c.id);
     if (other) { const who = custById(other.c);
@@ -2058,9 +2276,12 @@ function saveEntry() {
   const err = m => { $('eErr').textContent = ''; $('eErr').append(el('div', { class: 'msg bad' }, m)); };
   if (!c) { err(t('chooseCust2')); return; }
   const T = DTYPES[entry.type], inv = $('eInv').value.trim(), amt = r2(Math.abs(num($('eAmt').value)));
-  if (entry.type === 'took' && !inv) { err(t('typeInv')); $('eInv').focus(); return; }
   if (!(amt > 0)) { err(t('typeAmt')); $('eAmt').focus(); return; }
-  if (entry.type === 'took' && !entry.confirmDup && linesEff().some(l => l.t === 'took' && String(l.inv) === inv)) {
+  if (entry.type === 'took' && !hasInv(inv) && !entry.confirmNoInv) {      // allowed, but remind them
+    entry.confirmNoInv = true; $('eSave').textContent = t('saveNoInv');
+    $('eErr').textContent = ''; $('eErr').append(el('div', { class: 'msg warn' }, t('noInvWarn'))); $('eInv').focus(); return;
+  }
+  if (entry.type === 'took' && hasInv(inv) && !entry.confirmDup && linesEff().some(l => l.t === 'took' && String(l.inv) === inv)) {
     entry.confirmDup = true; $('eSave').textContent = t('saveAnyway');
     err(t('dupConfirm')); return;
   }
@@ -2070,19 +2291,22 @@ function saveEntry() {
   outbox.push({ kind: 'debt', data }); saveOutbox();
   const bal = custStats(c.id).bal;
   const balFa = Math.abs(bal) < 0.005 ? 'تسویه' : (bal > 0 ? 'باقی' : 'طلب') + ': ' + plain(Math.abs(bal)) + ' ₽';
-  savedBanner = { cid: c.id, text: t('savedBanner', { type: T.short, amt: money(amt), bal: balText(bal) }),
-    share: (c.nameFa || c.name) + '\n' + dLong(d) + ' – ' + T.fa + (inv ? ' (بل ' + inv + ')' : '') + ': ' + plain(amt) + ' ₽\n' + balFa };
+  savedBanner = { cid: c.id, noInv: entry.type === 'took' && !hasInv(inv) ? data.id : null, text: t('savedBanner', { type: T.short, amt: money(amt), bal: balText(bal) }),
+    share: (c.nameFa || c.name) + '\n' + dLong(d) + ' – ' + T.fa + (hasInv(inv) ? ' (بل ' + inv + ')' : '') + ': ' + plain(amt) + ' ₽\n' + balFa };
   entry = null; curCust = c.id; viewStack = ['v-debts'];
   show('v-customer');
   toast(t('saved'));
   flushOutbox();
 }
 
-/* ---- details of one record (date, bill №, note, payment method) – the amount stays locked ---- */
+/* ---- details of one record (date, bill №, note, payment method). Only the full-access account may also change
+        the amount, the type and the customer, or delete the record. ---- */
 let rec = null;
 function openRecEdit(l) {
-  rec = { id: l.id, t: l.t, c: l.c, pending: !!l.pending, m: l.m || '', confirmDup: false, hadInv: !!String(l.inv || '').trim() };
-  $('rDate').value = l.d || ''; $('rInv').value = l.inv || ''; $('rNote').value = l.n || '';
+  const amt = num(l.took) || num(l.paid);
+  rec = { id: l.id, t: l.t, c: l.c, pending: !!l.pending, m: l.m || '', confirmDup: false, hadInv: hasInv(l.inv),
+    tOrig: l.t, cOrig: l.c, amtOrig: amt, invOrig: String(l.inv || '') };
+  $('rDate').value = l.d || ''; $('rInv').value = l.inv || ''; $('rNote').value = l.n || ''; $('rAmt').value = amt ? String(amt) : '';
   $('rErr').textContent = ''; $('rInvWarn').textContent = '';
   show('v-recedit', true);
 }
@@ -2090,14 +2314,27 @@ function paintRec() {
   if (!rec) return;
   const l = linesEff().find(x => x.id === rec.id), c = custById(rec.c);
   if (!l || !c) { back(); return; }
-  const T = DTYPES[l.t] || DTYPES.took, isTook = num(l.took) > 0;
+  const adm = isAdmin();
+  const T = DTYPES[rec.t] || DTYPES.took, isTook = num(l.took) > 0;
   const info = $('rInfo'); info.textContent = '';
   info.append(el('div', { style: 'display:flex;gap:10px;align-items:baseline' },
-      el('div', { style: 'flex:1;min-width:0' }, el('div', { style: 'font-weight:700', dir: 'auto' }, cName(c)), el('div', { class: 'hint' }, T.short)),
+      el('div', { style: 'flex:1;min-width:0' }, el('div', { style: 'font-weight:700', dir: 'auto' }, cName(custById(l.c) || c)), el('div', { class: 'hint' }, (DTYPES[l.t] || DTYPES.took).short)),
       el('div', { class: 'd-amt ' + (isTook ? 'amt-took' : 'amt-paid'), style: 'font-size:22px' }, el('span', { class: 'num' }, money(isTook ? l.took : l.paid)))),
-    el('div', { class: 'hint', style: 'margin-top:4px' }, t('amountLocked')));
-  $('rInvLabel').textContent = l.t === 'took' ? (rec.hadInv ? t('invReq') : t('invOpt')) : l.t === 'received' ? t('invTheir') : t('invFor');
-  $('rMethodBox').classList.toggle('hidden', !T.method);
+    el('div', { class: 'hint', style: 'margin-top:4px' }, adm ? t('adminEditHint') : t('amountLocked')));
+  $('rAdmin').classList.toggle('hidden', !adm);
+  $('rDel').classList.toggle('hidden', !adm);
+  if (adm) {
+    const rc = $('rCust'); rc.textContent = '';
+    rc.append(el('div', { style: 'flex:1;min-width:0' }, el('div', { style: 'font-weight:700', dir: 'auto' }, cName(c)),
+      el('div', { class: 'hint alignstart', dir: 'auto' }, cSub(c) || ' ')), el('div', { class: 'hint' }, t('change')));
+    rec.t = mapType(rec.t, c);
+    const tb = $('rTypes'); tb.textContent = '';
+    typesFor(c).forEach(ty => tb.append(el('button', { type: 'button', class: ty === rec.t ? 'on' : '',
+      onclick: () => { rec.t = ty; rec.confirmDup = false; paintRec(); } }, DTYPES[ty].label)));
+  }
+  const T2 = DTYPES[rec.t] || DTYPES.took;
+  $('rInvLabel').textContent = rec.t === 'took' ? (rec.hadInv && !adm ? t('invReq') : t('invPlease')) : rec.t === 'received' ? t('invTheir') : t('invFor');
+  $('rMethodBox').classList.toggle('hidden', !T2.method);
   const mb = $('rMethods'); mb.textContent = '';
   Object.keys(METHODS).forEach(k => mb.append(el('button', { type: 'button', class: k === rec.m ? 'on' : '',
     onclick: () => { rec.m = rec.m === k ? '' : k; paintRec(); } }, METHODS[k])));
@@ -2108,20 +2345,30 @@ function recInvWarn() {
   const w = $('rInvWarn'); w.textContent = '';
   if (!rec || rec.t !== 'took') return;
   const inv = $('rInv').value.trim();
-  if (!inv) return;
+  if (!hasInv(inv)) { w.append(el('div', { class: 'msg warn' }, t('savedNoInv'))); return; }
   const other = linesEff().find(x => x.t === 'took' && x.id !== rec.id && String(x.inv) === inv);
   if (other) { const who = custById(other.c);
     w.append(el('div', { class: 'msg warn' }, t('dupOther', { inv, name: who ? cName(who) : t('anotherCust'), amt: money(other.took), d: dLong(other.d) }))); }
 }
 function saveRec() {
   if (!rec) return;
+  const adm = isAdmin();
   const err = m => { $('rErr').textContent = ''; $('rErr').append(el('div', { class: 'msg bad' }, m)); };
   const d = $('rDate').value || '', inv = $('rInv').value.trim(), n = $('rNote').value.trim();
-  if (rec.t === 'took' && !inv && rec.hadInv) { err(t('invKeep')); $('rInv').focus(); return; }
-  if (rec.t === 'took' && inv && !rec.confirmDup && linesEff().some(x => x.t === 'took' && x.id !== rec.id && String(x.inv) === inv)) {
+  const amt = r2(Math.abs(num($('rAmt').value)));
+  if (adm && !(amt > 0)) { err(t('typeAmt')); $('rAmt').focus(); return; }
+  if (rec.t === 'took' && !hasInv(inv) && rec.hadInv && !adm) { err(t('invKeep')); $('rInv').focus(); return; }
+  if (rec.t === 'took' && hasInv(inv) && !rec.confirmDup && linesEff().some(x => x.t === 'took' && x.id !== rec.id && String(x.inv) === inv)) {
     rec.confirmDup = true; $('rSave').textContent = t('saveAnyway'); err(t('dupConfirm')); return;
   }
-  const fields = { d, inv: inv || rec.hadInv ? inv : undefined, n, m: DTYPES[rec.t] && DTYPES[rec.t].method ? rec.m : undefined };
+  const fields = { d, inv: inv !== rec.invOrig ? inv : undefined, n, m: DTYPES[rec.t] && DTYPES[rec.t].method ? rec.m : undefined };
+  if (adm) {
+    if (rec.c !== rec.cOrig) fields.c = rec.c;
+    if (rec.t !== rec.tOrig || amt !== rec.amtOrig) {
+      const col = DTYPES[rec.t].col;
+      fields.t = rec.t; fields.took = col === 'took' ? amt : 0; fields.paid = col === 'paid' ? amt : 0;
+    }
+  }
   if (rec.pending) {                       // not sent yet: just change the waiting record
     const o = outbox.find(x => x.kind === 'debt' && x.data.id === rec.id);
     if (o) { Object.keys(fields).forEach(k => { if (fields[k] !== undefined) o.data[k] = fields[k]; }); }
@@ -2130,8 +2377,34 @@ function saveRec() {
     Object.keys(fields).forEach(k => { if (fields[k] !== undefined) data[k] = fields[k]; });
     outbox.push({ kind: 'editDebt', data });
   }
+  if (fields.c && curCust === rec.cOrig) curCust = fields.c;
   saveOutbox(); savedBanner = null; rec = null;
   toast(t('detailsSaved')); back(); flushOutbox();
+}
+async function delRec() {
+  if (!rec || !isAdmin()) return;
+  const l = linesEff().find(x => x.id === rec.id), c = custById(l ? l.c : rec.c); if (!l) return;
+  if (!confirm(t('confirmDelRec', { type: (DTYPES[l.t] || DTYPES.took).short, amt: money(num(l.took) || num(l.paid)), name: c ? cName(c) : '' }))) return;
+  const id = rec.id;
+  if (rec.pending) {                       // never reached the sheet: just forget it
+    outbox = outbox.filter(o => !((o.kind === 'debt' || o.kind === 'editDebt') && o.data.id === id)); saveOutbox();
+    rec = null; toast(t('recDeleted')); back(); return;
+  }
+  $('rDel').disabled = true;
+  let r;
+  try { r = await api({ action: 'deleteDebt', code: settings.code, seller: settings.seller, id }); } catch (e) { r = { ok: false, error: 'offline' }; }
+  $('rDel').disabled = false;
+  if (r && r.ok) {
+    debts.lines = debts.lines.filter(x => x.id !== id); saveDebts();
+    outbox = outbox.filter(o => !(o.kind === 'editDebt' && o.data.id === id)); saveOutbox();
+    rec = null; savedBanner = null; toast(t('recDeleted')); back(); loadDebts(); return;
+  }
+  adminErr(r && r.error);
+}
+function adminErr(e) {             // shared error handling for the full-access actions
+  e = e || 'error';
+  if (e === 'bad_pass' || e === 'locked') { passFailed(e); return; }
+  toast(e === 'offline' ? t('noNetLater') : e === 'not_allowed' || e === 'no_admin' ? t('notAllowed') : t('cantDo', { e }));
 }
 
 /* ---- statement as a clean A4 PDF (drawn on the phone, Persian with Russian headings) ---- */
@@ -2301,6 +2574,7 @@ function openCustEdit(id, onDone) {
   $('cePhone').value = c ? c.phone || '' : ''; $('ceNote').value = c ? c.note || '' : '';
   ceType = c ? (c.type || 'customer') : 'customer'; paintCeType();
   $('ceErr').textContent = ''; $('ceSave').textContent = t('save');
+  $('ceDel').classList.toggle('hidden', !(c && isAdmin()));
   TITLES['v-custedit'] = c ? 'tt_editCust' : 'tt_newCust';
   show('v-custedit', true);
   if (!c) setTimeout(() => $('ceName').focus(), 60);
@@ -2324,6 +2598,118 @@ function saveCustEdit() {
   else if (ceEdit) back();
   else { viewStack = ['v-debts']; curCust = data.id; savedBanner = null; show('v-customer'); }
   flushOutbox();
+}
+
+async function delCust() {
+  const id = ceEdit, c = id ? custById(id) : null;
+  if (!c || !isAdmin()) return;
+  const n = custLines(id).length;
+  if (!confirm(t('confirmDelCust', { name: cName(c), n }))) return;
+  const forget = () => { outbox = outbox.filter(o => !((o.kind === 'customer' && o.data.id === id) || (o.kind === 'debt' && o.data.c === id) ||
+    (o.kind === 'editDebt' && !debts.lines.some(l => l.id === o.data.id && l.c !== id)))); saveOutbox(); };
+  const done = () => { ceEdit = null; ceReturn = null; savedBanner = null; toast(t('custDeleted')); viewStack = []; show('v-debts'); };
+  if (c.pending && !debts.customers.some(x => x.id === id)) { forget(); done(); return; }   // never reached the sheet
+  $('ceDel').disabled = true;
+  let r;
+  try { r = await api({ action: 'deleteCustomer', code: settings.code, seller: settings.seller, id }); } catch (e) { r = { ok: false, error: 'offline' }; }
+  $('ceDel').disabled = false;
+  if (r && r.ok) {
+    debts.customers = debts.customers.filter(x => x.id !== id); debts.lines = debts.lines.filter(l => l.c !== id); saveDebts();
+    forget(); done(); loadDebts(); return;
+  }
+  adminErr(r && r.error);
+}
+
+/* ---- full-access account: the log of everything ---- */
+let logData = null, logErr = '', logFilter = 'all', logQuery = '', logAsc = false, logShown = 150, loadingLog = false;
+const LOG_F = { all: () => true, debts: c => /^debt_/.test(c), cust: c => /^cust_/.test(c), sales: c => /^sale/.test(c),
+  del: c => /_del$|_restore$|cancel/.test(c), sheet: c => c === 'sheet', access: c => /^(pass|login|bad_pass)$/.test(c) };
+function openLog() { logShown = 150; show('v-log', true); loadLog(); loadDebts(); }
+async function loadLog() {
+  if (loadingLog) return;
+  loadingLog = true; logErr = '';
+  if (view === 'v-log') renderLog();
+  try {
+    const r = await api({ action: 'adminLog', code: settings.code, seller: settings.seller });
+    if (r && r.ok) logData = r.log || []; else logErr = (r && r.error) || 'error';
+  } catch (e) { logErr = 'offline'; }
+  finally { loadingLog = false; if (logErr === 'bad_pass' || logErr === 'locked') passFailed(logErr); else if (view === 'v-log') renderLog(); }
+}
+function logErrText(e) { return e === 'offline' ? t('noNetLater') : e === 'bad_pass' ? t('pwWrong') : e === 'locked' ? t('pwLocked') : t('cantDo', { e }); }
+function fieldVal(k, v) {
+  if (v === undefined || v === null || v === '') return '—';
+  if (k === 'amt') return plain(num(v));
+  if (k === 'd') return /^\d{4}-\d{2}-\d{2}$/.test(v) ? dLong(v) : String(v);
+  if (k === 't') return DTYPES[v] ? DTYPES[v].short : String(v);
+  if (k === 'm') return METHODS[v] || String(v);
+  return String(v);
+}
+function recText(L, who) {
+  const T = DTYPES[L.t] || { short: L.t };
+  return T.short + ' ' + plain(num(L.took) || num(L.paid)) + ' ₽' +
+    (hasInv(L.inv) ? ' · ' + t('invShort') + ' ' + L.inv : L.t === 'took' ? ' · ' + t('noInvTag') : '') +
+    (L.d ? ' · ' + dLong(L.d) : '') + (L.n ? ' · ' + L.n : '') + (who === 'notebook' ? ' · ' + t('fromNotebook') : '');
+}
+function logHay(x) {
+  const L = x.data && (x.data.line || (x.data.t ? x.data : null));
+  return [x.who, x.cust, x.det, x.bef, x.aft, x.what, t('lg_' + x.code), x.w, L ? recText(L) + ' ' + (num(L.took) || num(L.paid)) : ''].join(' ').toLowerCase();
+}
+function dayName(ymd) {
+  const [y, m, d] = ymd.split('-').map(Number);
+  try { return new Date(y, m - 1, d).toLocaleDateString(lang === 'fa' ? 'fa-IR' : lang === 'ru' ? 'ru-RU' : 'en-GB', { weekday: 'long' }); } catch (e) { return ''; }
+}
+function restoreBtn(action, id) {
+  return el('button', { type: 'button', class: 'btn ghost', onclick: async ev => {
+    if (!confirm(t('confirmRestore'))) return;
+    ev.target.disabled = true;
+    let r;
+    try { r = await api({ action, code: settings.code, seller: settings.seller, id }); } catch (e) { r = { ok: false, error: 'offline' }; }
+    ev.target.disabled = false;
+    if (r && r.ok) { toast(t('restored')); await loadDebts(); loadLog(); } else adminErr(r && r.error);
+  } }, t('restore'));
+}
+function logItem(x) {
+  const time = x.w.length > 10 ? x.w.slice(11, 16) : t('timeUnknown');
+  const cls = /_del$|cancel|bad_pass/.test(x.code) ? ' del' : /_add$|^sale$|_restore$/.test(x.code) ? ' add' : x.code === 'sheet' ? ' warn' : '';
+  const label = TXT['lg_' + x.code] ? t('lg_' + x.code) : x.what;
+  const n = el('div', { class: 'lg' + cls });
+  n.append(el('div', { class: 'lg-top' }, el('div', { class: 'lg-what' }, label, x.cust ? el('span', { dir: 'auto', style: 'font-weight:600' }, ' · ' + x.cust) : null),
+    el('div', { class: 'lg-time' }, time)));
+  if (x.who) n.append(el('div', { class: 'lg-sub', dir: 'auto' }, '👤 ' + (x.who === 'notebook' ? t('fromNotebook') : x.who)));
+  const L = x.data && (x.data.line || (x.data.t ? x.data : null));
+  if (L && /^debt_/.test(x.code)) n.append(el('div', { class: 'lg-det', dir: 'auto' }, recText(L, x.who)));
+  else if (/^cust_(del|restore)$/.test(x.code) && x.data && x.data.n !== undefined) n.append(el('div', { class: 'lg-det' }, t('withRecs', { n: x.data.n })));
+  else if (x.det) n.append(el('div', { class: 'lg-det', dir: 'auto' }, x.det));
+  if (x.data && x.data.to && Object.keys(x.data.to).length) {
+    const box = el('div', { class: 'lg-chg', dir: 'auto' });
+    Object.keys(x.data.to).forEach(k => box.append(el('div', null, (TXT['f_' + k] ? t('f_' + k) : k) + ': ',
+      el('span', { class: 'num' }, fieldVal(k, (x.data.from || {})[k])), ' → ', el('b', null, el('span', { class: 'num' }, fieldVal(k, x.data.to[k]))))));
+    n.append(box);
+  } else if (x.code === 'debt_edit' && x.det.indexOf(' | ') > 0) n.append(el('div', { class: 'lg-chg', dir: 'auto' }, x.det.split(' | ').slice(1).join(' | ')));
+  if (x.code === 'sheet' && (x.bef || x.aft)) n.append(el('div', { class: 'lg-chg', dir: 'auto' }, (x.bef || '—') + ' → ', el('b', null, x.aft || '—')));
+  if (x.code === 'debt_del' && x.ref && !linesEff().some(l => l.id === x.ref)) { n.append(el('div', { class: 'hint' }, t('deletedNow'))); n.append(restoreBtn('restoreDebt', x.ref)); }
+  if (x.code === 'cust_del' && x.ref && !customersEff().some(c => c.id === x.ref)) { n.append(el('div', { class: 'hint' }, t('deletedNow'))); n.append(restoreBtn('restoreCustomer', x.ref)); }
+  return n;
+}
+function renderLog() {
+  const fr = $('logFilters'); fr.textContent = '';
+  Object.keys(LOG_F).forEach(k => fr.append(el('button', { type: 'button', class: k === logFilter ? 'on' : '',
+    onclick: () => { logFilter = k; logShown = 150; renderLog(); } }, t('lf_' + k))));
+  $('logOrder').textContent = logAsc ? t('logOldest') : t('logNewest');
+  const box = $('logList'); box.textContent = '';
+  if (!logData) { $('logInfo').textContent = logErr ? logErrText(logErr) : t('logLoading'); $('logMore').classList.add('hidden'); return; }
+  const q = logQuery.trim().toLowerCase();
+  const list = logData.map((x, i) => Object.assign({ i }, x)).filter(x => LOG_F[logFilter](x.code) && (!q || logHay(x).includes(q)));
+  list.sort((a, b) => (a.w < b.w ? -1 : a.w > b.w ? 1 : a.i - b.i) * (logAsc ? 1 : -1));
+  $('logInfo').textContent = (loadingLog ? t('logLoading') + ' ' : '') + t('logCount', { n: list.length }) + (logErr ? ' · ' + logErrText(logErr) : '');
+  if (!list.length) box.append(el('div', { class: 'empty' }, t('logEmpty')));
+  let day = null;
+  list.slice(0, logShown).forEach(x => {
+    const d = x.w.slice(0, 10);
+    if (d !== day) { day = d; box.append(el('div', { class: 'lg-day' }, /^\d{4}-\d{2}-\d{2}$/.test(d) ? dayName(d) + ' ' + dLong(d) : t('dateUnknown'))); }
+    box.append(logItem(x));
+  });
+  $('logMore').classList.toggle('hidden', list.length <= logShown);
 }
 
 /* ---- choose a customer (pop-up) ---- */
@@ -2358,6 +2744,7 @@ $('cancelSaleBtn').addEventListener('click', cancelSale);
 $('setupSave').addEventListener('click', saveSetup);
 $('setupBack').addEventListener('click', back);
 $('sellerName').addEventListener('input', paintSellerChoices);
+$('adminPass').addEventListener('keydown', e => { if (e.key === 'Enter') saveSetup(); });
 let codeTimer;
 $('shopCode').addEventListener('input', () => {
   clearTimeout(codeTimer);
@@ -2407,7 +2794,16 @@ $('eSave').addEventListener('click', saveEntry);
 $('rSave').addEventListener('click', saveRec);
 $('rInv').addEventListener('input', () => { if (rec) { rec.confirmDup = false; $('rSave').textContent = t('saveDetails'); recInvWarn(); } });
 $('cPdf').addEventListener('click', sendStatementPdf);
-['eInv', 'eAmt'].forEach(id => $(id).addEventListener('input', () => { if (entry) { if (id === 'eInv') { entry.confirmDup = false; $('eSave').textContent = t('save'); } updateEntryPreview(); } }));
+$('rDel').addEventListener('click', delRec);
+$('rCust').addEventListener('click', () => openPicker(id => { if (rec) { rec.c = id; rec.confirmDup = false; paintRec(); } }));
+$('ceDel').addEventListener('click', delCust);
+$('logBtn').addEventListener('click', openLog);
+$('logSearch').addEventListener('input', e => { logQuery = e.target.value; logShown = 150; renderLog(); });
+$('logOrder').addEventListener('click', () => { logAsc = !logAsc; renderLog(); });
+$('logRefresh').addEventListener('click', () => { loadLog(); loadDebts(); });
+$('logMore').addEventListener('click', () => { logShown += 150; renderLog(); });
+$('pwChangeBtn').addEventListener('click', changePass);
+['eInv', 'eAmt'].forEach(id => $(id).addEventListener('input', () => { if (entry) { if (id === 'eInv') { entry.confirmDup = false; entry.confirmNoInv = false; $('eErr').textContent = ''; $('eSave').textContent = t('save'); } updateEntryPreview(); } }));
 $('eAmt').addEventListener('keydown', e => { if (e.key === 'Enter') saveEntry(); });
 document.querySelectorAll('#ceType button').forEach(b => b.addEventListener('click', () => { ceType = b.dataset.type; paintCeType(); }));
 $('ceSave').addEventListener('click', saveCustEdit);
@@ -2425,7 +2821,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 
 applyLang();
 if (!settings.seller) openSetup();
-else { show(home()); loadProducts().then(r => { if (r === 'ok' && view === 'v-sale') renderGrid(); }); loadDebts(); flush(); }
+else { show(home()); if (waitingForPass()) askPass(); loadProducts().then(r => { if (r === 'ok') { if (view === 'v-sale') renderGrid(); checkAdmin(); } }); loadDebts(); flush(); }
 </script>
 </body>
 </html>
