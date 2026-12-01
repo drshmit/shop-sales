@@ -149,6 +149,18 @@
   .crow .c-a small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
   .crow .plus { color: #0a7a3b; } .crow .minus { color: #b42318; } .crow .zero { color: var(--muted); }
   .crow.other { opacity: .72; }
+  .crow { cursor: pointer; font: inherit; color: inherit; }
+  .cd-head { display: flex; gap: 10px; align-items: baseline; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .cd-head .t { flex: 1; min-width: 0; font-weight: 700; font-size: 17px; }
+  .cd-head .a { font-weight: 800; font-size: 22px; white-space: nowrap; }
+  .cd-head .plus { color: #0a7a3b; } .cd-head .minus { color: #b42318; } .cd-head .zero { color: var(--muted); }
+  .cd-row { display: flex; gap: 12px; justify-content: space-between; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .cd-row:last-child { border-bottom: 0; }
+  .cd-row .k { color: var(--muted); font-size: 14px; flex: 0 0 38%; }
+  .cd-row .v { text-align: end; font-weight: 600; word-break: break-word; flex: 1; min-width: 0; }
+  .cd-good { display: flex; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .cd-good:last-child { border-bottom: 0; }
+  .cd-good .g { flex: 1; min-width: 0; } .cd-good .s { white-space: nowrap; font-weight: 600; }
   .paytag { display: inline-block; font-size: 12px; font-weight: 600; background: var(--accent-2); color: var(--accent); border-radius: 999px; padding: 1px 8px; margin-inline-start: 4px; }
   .sum2 { display: flex; gap: 10px; }
   .sum2 > div { flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
@@ -331,16 +343,24 @@
       <div class="seg" id="cxTypes"></div>
       <label class="f" for="cxAmt" data-t="amount">Amount (₽)</label>
       <input class="in" id="cxAmt" inputmode="decimal" autocomplete="off" style="font-size:22px;font-weight:700">
-      <label class="f" data-t="whatFor">What for?</label>
+      <label class="f" data-t="whatFor" id="cxCatLbl">What for?</label>
       <div class="seg" id="cxCats"></div>
       <div class="row2">
         <div><label class="f" for="cxDate" data-t="date">Date</label><input class="in" id="cxDate" type="date"></div>
         <div><label class="f" for="cxNote" data-t="note">Note</label><input class="in" id="cxNote" dir="auto" autocomplete="off" data-tp="optional" placeholder="optional"></div>
       </div>
-      <div class="linesum"><span class="how" id="cxHow"></span><span class="val num" id="cxAfter"></span></div>
+      <div class="linesum" id="cxSum"><span class="how" id="cxHow"></span><span class="val num" id="cxAfter"></span></div>
+      <div id="cxHint" class="hint hidden"></div>
       <div id="cxErr"></div>
       <button class="btn primary" id="cxSave" type="button" data-t="save">Save</button>
     </div>
+  </section>
+
+  <!-- Cash: details of one movement -->
+  <section id="v-cashdetail" class="page hidden">
+    <div class="card"><div class="cd-head" id="cdHead"></div><div id="cdRows"></div></div>
+    <div class="card hidden" id="cdGoodsBox"><h2 data-t="cd_goods">Goods</h2><div id="cdGoods"></div></div>
+    <div class="card hidden" id="cdAdmin"><h2 data-t="cd_adminTitle">Changes (full access)</h2><div id="cdTools"></div></div>
   </section>
 
   <!-- Debts: list -->
@@ -1263,6 +1283,38 @@ const TXT = {
   changeStart: ['Change start day / opening amount', 'Изменить день начала / сумму', 'تغییر روز شروع / مبلغ'],
   delCashConfirm: ['Delete this cash entry? (it stays in the sheet marked CANCELLED)', 'Удалить эту запись? (в таблице останется с пометкой CANCELLED)', 'این ثبت حذف شود؟ (در شیت با علامت CANCELLED می‌ماند)'],
   cashDeleted: ['Deleted', 'Удалено', 'حذف شد'],
+  tt_cashDetail: ['Cash details', 'Детали операции', 'جزئیات تراکنش'],
+  cd_v_sale: ['Sale', 'Продажа', 'فروش'],
+  cd_v_custpay: ['Customer paid us', 'Клиент оплатил нам', 'مشتری به ما پرداخت'],
+  cd_v_supp: ['We paid a supplier', 'Мы заплатили поставщику', 'به تأمین‌کننده پرداختیم'],
+  cd_type: ['What', 'Что', 'نوع'],
+  cd_cust: ['Customer', 'Клиент', 'مشتری'],
+  cd_inv: ['Invoice №', 'Накладная №', 'فاکتور №'],
+  cd_how: ['Paid by', 'Способ оплаты', 'روش پرداخت'],
+  cd_by: ['Entered by', 'Кто внёс', 'ثبت‌کننده'],
+  cd_entered: ['Reached the sheet', 'Записано в таблицу', 'زمان ثبت در شیت'],
+  cd_cat: ['Category', 'Статья', 'دسته'],
+  cd_effect: ['Effect on the cash', 'Влияние на наличные', 'تأثیر بر پول نقد'],
+  cd_adds: ['Adds to the cash', 'Увеличивает наличные', 'به پول نقد اضافه می‌کند'],
+  cd_takes: ['Takes from the cash', 'Уменьшает наличные', 'از پول نقد کم می‌کند'],
+  cd_none: ['No change (not paid in cash)', 'Без изменений (не наличными)', 'بدون تغییر (نقدی نیست)'],
+  cd_after: ['Cash after this', 'Наличные после этого', 'نقد پس از این'],
+  cd_goods: ['Goods', 'Товары', 'کالاها'],
+  cd_edited: ['Last changed', 'Последнее изменение', 'آخرین تغییر'],
+  cd_waiting: ['Waiting to be sent from this phone ⏳', 'Ждёт отправки с этого телефона ⏳', 'در انتظار ارسال از این گوشی ⏳'],
+  cd_adminTitle: ['Changes (full access)', 'Изменения (полный доступ)', 'تغییرات (دسترسی کامل)'],
+  cd_edit: ['Change this entry', 'Изменить запись', 'ویرایش این ثبت'],
+  cd_del: ['Delete this entry', 'Удалить запись', 'حذف این ثبت'],
+  cd_openrec: ['Open the debt record to change it', 'Открыть запись долга для изменений', 'باز کردن ثبت بدهی برای ویرایش'],
+  cd_nodebt: ['The debt record was not found – refresh the Debts page', 'Запись долга не найдена – обновите страницу «Долги»', 'ثبت بدهی پیدا نشد – صفحه بدهی‌ها را تازه کنید'],
+  cd_payhow: ['Change how it was paid', 'Изменить способ оплаты', 'تغییر روش پرداخت'],
+  cd_cancelSale: ['Cancel this sale', 'Отменить эту продажу', 'لغو این فروش'],
+  cd_cancelConfirm: ['Cancel this sale? The cash is corrected.', 'Отменить эту продажу? Наличные пересчитаются.', 'این فروش لغو شود؟ پول نقد اصلاح می‌شود.'],
+  cd_creditHint: ['Part of this sale is on credit: change it in the customer\'s debt records (Debts page).', 'Часть продажи в долг: меняйте её в записях долга клиента (страница «Долги»).', 'بخشی از این فروش قرضی است: آن را در ثبت‌های بدهی مشتری (صفحه بدهی‌ها) تغییر دهید.'],
+  cd_startHint: ['Change the start day or the opening amount', 'Изменить день начала или начальную сумму', 'تغییر روز شروع یا مبلغ اولیه'],
+  cd_payChanged: ['Payment method changed', 'Способ оплаты изменён', 'روش پرداخت تغییر کرد'],
+  cd_saleCancelled: ['Sale cancelled', 'Продажа отменена', 'فروش لغو شد'],
+  cd_fixHint: ['Correction: “Cash in” = extra cash found, “Cash out” = cash missing', 'Корректировка: «Внесли» — нашли лишние, «Расход» — недостача', 'اصلاح: «گذاشتیم» = پول اضافه، «برداشتیم» = کمبود'],
   howPaid2: ['How was it paid?', 'Чем оплачено?', 'با چه پرداخت شد؟'],
   payOnCredit: ['on credit', 'в долг', 'قرضی'],
   payPartShort: ['{paid} paid ({how}), {rest} on credit', '{paid} оплачено ({how}), {rest} в долг', '{paid} پرداخت شد ({how})، {rest} قرض'],
@@ -1672,9 +1724,9 @@ function photoBox(p, box) {
 }
 
 /* ---------- views ---------- */
-const VIEWS = ['v-sale', 'v-review', 'v-done', 'v-history', 'v-invoice', 'v-setup', 'v-debts', 'v-customer', 'v-entry', 'v-custedit', 'v-recedit', 'v-log', 'v-cash', 'v-cashentry'];
+const VIEWS = ['v-sale', 'v-review', 'v-done', 'v-history', 'v-invoice', 'v-setup', 'v-debts', 'v-customer', 'v-entry', 'v-custedit', 'v-recedit', 'v-log', 'v-cash', 'v-cashentry', 'v-cashdetail'];
 const TITLES = { 'v-sale': 'tt_sale', 'v-review': 'tt_review', 'v-done': 'tt_done', 'v-history': 'tt_history', 'v-invoice': 'tt_invoice',
-  'v-setup': 'tt_setup', 'v-debts': 'tt_debts', 'v-customer': 'tt_customer', 'v-entry': 'tt_entry', 'v-custedit': 'tt_newCust', 'v-recedit': 'tt_recEdit', 'v-log': 'tt_log', 'v-cash': 'tt_cash', 'v-cashentry': 'tt_cashEntry' };
+  'v-setup': 'tt_setup', 'v-debts': 'tt_debts', 'v-customer': 'tt_customer', 'v-entry': 'tt_entry', 'v-custedit': 'tt_newCust', 'v-recedit': 'tt_recEdit', 'v-log': 'tt_log', 'v-cash': 'tt_cash', 'v-cashentry': 'tt_cashEntry', 'v-cashdetail': 'tt_cashDetail' };
 let view = '';
 let mode = LS.get('mode', 'debts');          // which part of the app: 'debts' or 'sales'
 function home() { return mode === 'sales' ? 'v-sale' : mode === 'cash' ? 'v-cash' : 'v-debts'; }
@@ -1694,6 +1746,7 @@ function show(v, push) {
   if (v === 'v-log') renderLog();
   if (v === 'v-cash') renderCash();
   if (v === 'v-cashentry') paintCashEntry();
+  if (v === 'v-cashdetail') paintCashDetail();
   renderChrome();
   window.scrollTo(0, 0);
 }
@@ -2942,8 +2995,7 @@ function renderCash() {
   items.slice(0, cashShown).forEach(x => {
     if (x.d !== day) { day = x.d; box.append(el('div', { class: 'lg-day' }, dayName(x.d) + ' ' + dLong(x.d))); }
     const [ti, su] = cashLine(x), sign = x.dir > 0 ? '+' : x.dir < 0 ? '−' : '';
-    const canDel = admin && x.kind === 'cash' && !x.pending && x.id;
-    box.append(el(canDel ? 'button' : 'div', Object.assign({ class: 'crow' + (x.dir === 0 ? ' other' : '') }, canDel ? { type: 'button', onclick: () => deleteCash(x) } : {}),
+    box.append(el('button', { class: 'crow' + (x.dir === 0 ? ' other' : ''), type: 'button', onclick: () => openCashDetail(x) },
       el('div', { class: 'c-main' }, el('div', { class: 'c-t', dir: 'auto' }, ti + (x.pending ? ' ⏳' : '')), el('div', { class: 'c-s', dir: 'auto' }, su || ' ')),
       el('div', { class: 'c-a' }, el('span', { class: x.dir > 0 ? 'plus num' : x.dir < 0 ? 'minus num' : 'zero num' }, x.dir === 0 ? money(x.amt) : sign + ' ' + money(x.amt)),
         x.dir === 0 ? el('small', null, t('cl_notcash')) : x.pending ? null : el('small', { class: 'num' }, money(x.bal)))));
@@ -2953,7 +3005,86 @@ function renderCash() {
 async function deleteCash(x) {
   if (!confirm(t('delCashConfirm'))) return;
   let r; try { r = await api({ action: 'deleteCash', code: settings.code, seller: settings.seller, id: x.id }); } catch (e) { r = { ok: false, error: 'offline' }; }
-  if (r && r.ok) { toast(t('cashDeleted')); loadCash(); } else if (r && (r.error === 'bad_pass' || r.error === 'locked')) passFailed(r.error); else toast(r && r.error === 'offline' ? t('noNetLater') : t('cantDo', { e: (r && r.error) || 'error' }));
+  if (r && r.ok) { toast(t('cashDeleted')); if (view === 'v-cashdetail') back(); loadCash(); } else if (r && (r.error === 'bad_pass' || r.error === 'locked')) passFailed(r.error); else toast(r && r.error === 'offline' ? t('noNetLater') : t('cantDo', { e: (r && r.error) || 'error' }));
+}
+
+/* ---------- cash: details of one movement (everybody) + changes (full access) ---------- */
+let cashDet = null;
+function openCashDetail(x) { cashDet = x; show('v-cashdetail', true); }
+function stampText(st) { return st && st.length >= 16 ? dLong(st.slice(0, 10)) + ' ' + st.slice(11, 16) : ''; }
+function payText(x) {
+  const how = x.m ? METHODS[x.m] || x.m : '';
+  if (x.mode === 'credit') return t('payCredit');
+  if (x.mode === 'part') return t('payPart') + (how ? ' · ' + how : '');
+  return (x.mode === 'paid' ? t('payPaid') + ' · ' : '') + how;
+}
+function paintCashDetail() {
+  const x = cashDet; if (!x) { back(); return; }
+  const [ti] = cashLine(x), sign = x.dir > 0 ? '+ ' : x.dir < 0 ? '− ' : '';
+  $('cdHead').textContent = '';
+  $('cdHead').append(el('div', { class: 't', dir: 'auto' }, ti),
+    el('div', { class: 'a ' + (x.dir > 0 ? 'plus' : x.dir < 0 ? 'minus' : 'zero') }, el('span', { class: 'num' }, (x.dir === 0 ? '' : sign) + money(x.amt))));
+  const rows = [], add = (k, v) => { if (v !== undefined && v !== null && String(v).trim() !== '') rows.push([k, v]); };
+  if (x.kind === 'open') { add(t('cd_type'), t('cl_open')); add(t('date'), dLong(x.d)); }
+  else {
+    add(t('cd_type'), x.kind === 'sale' ? t('cd_v_sale') : x.kind === 'debt' ? t(x.t === 'gave' ? 'cd_v_supp' : 'cd_v_custpay') : t(x.t === 'in' ? 'cl_in' : x.t === 'out' ? 'cl_out' : 'cl_fix'));
+    if (x.kind === 'cash') add(t('cd_cat'), catLabel(x.cat));
+    add(t('cd_cust'), x.cust);
+    if (hasInv(x.inv)) add(t('cd_inv'), x.inv);
+    if (x.kind === 'sale' || x.kind === 'debt') add(t('cd_how'), x.kind === 'sale' ? payText(x) : (x.m ? METHODS[x.m] || x.m : ''));
+    add(t('date'), dLong(x.d) + (x.kind === 'sale' && x.time ? ' ' + x.time : ''));
+    add(t('cd_by'), x.who);
+    add(t('note'), x.n);
+    add(t('cd_entered'), stampText(x.rcv));
+    add(t('cd_edited'), x.ed);
+    add(t('cd_effect'), x.dir > 0 ? t('cd_adds') : x.dir < 0 ? t('cd_takes') : t('cd_none'));
+  }
+  if (!x.pending && x.bal !== undefined) add(t('cd_after'), money(x.bal));
+  const box = $('cdRows'); box.textContent = '';
+  rows.forEach(([k, v]) => box.append(el('div', { class: 'cd-row' }, el('span', { class: 'k' }, k), el('span', { class: 'v', dir: 'auto' }, String(v)))));
+  if (x.pending) box.append(el('div', { class: 'msg warn', style: 'margin-top:8px' }, t('cd_waiting')));
+  const gb = $('cdGoods'); gb.textContent = '';
+  const goods = x.kind === 'sale' && x.ln ? x.ln : [];
+  goods.forEach(g => gb.append(el('div', { class: 'cd-good' }, el('div', { class: 'g', dir: 'auto' }, g[0] + (g[1] ? ' · ' + g[1] : '') + (g[2] ? ' × ' + g[2] : '')), el('div', { class: 's num' }, money(g[3])))));
+  $('cdGoodsBox').classList.toggle('hidden', !goods.length);
+  // full access: change things
+  const tl = $('cdTools'); tl.textContent = '';
+  const adm = isAdmin() && !x.pending;
+  if (adm && x.kind === 'cash') {
+    tl.append(el('button', { class: 'btn primary', type: 'button', onclick: () => openCashEdit(x) }, t('cd_edit')),
+      el('button', { class: 'btn danger', type: 'button', onclick: () => deleteCash(x) }, t('cd_del')));
+  } else if (adm && x.kind === 'debt') {
+    tl.append(el('button', { class: 'btn primary', type: 'button', onclick: () => {
+      const l = (debts.lines || []).find(z => z.id === x.id);
+      if (!l) { toast(t('cd_nodebt')); return; }
+      openRecEdit(l); } }, t('cd_openrec')));
+  } else if (adm && x.kind === 'sale') {
+    if (x.mode === 'paid') {
+      tl.append(el('label', { class: 'f' }, t('cd_payhow')));
+      const sg = el('div', { class: 'seg' });
+      ['cash', 'card', 'transfer'].forEach(m => sg.append(el('button', { type: 'button', class: x.m === m ? 'on' : '', onclick: () => salePayChange(x, m) }, METHODS[m] || m)));
+      tl.append(sg, el('button', { class: 'btn danger', type: 'button', onclick: () => cancelCashSale(x) }, t('cd_cancelSale')));
+    } else tl.append(el('div', { class: 'hint' }, t('cd_creditHint')));
+  } else if (adm && x.kind === 'open') {
+    tl.append(el('button', { class: 'btn primary', type: 'button', onclick: () => { cashSetupOpen = true; viewStack = []; show('v-cash'); } }, t('cd_startHint')));
+  }
+  $('cdAdmin').classList.toggle('hidden', !tl.childNodes.length);
+}
+async function salePayChange(x, m) {
+  if (x.m === m) return;
+  const r = await cashAdminCall({ action: 'salePay', saleId: String(x.id).replace(/^sale-/, ''), method: m }, () => t('cd_payChanged'));
+  if (r) { viewStack = []; show('v-cash'); }
+}
+async function cancelCashSale(x) {
+  if (!confirm(t('cd_cancelConfirm'))) return;
+  let r; try { r = await api({ action: 'cancel', code: settings.code, seller: settings.seller, saleId: String(x.id).replace(/^sale-/, '') }); } catch (e) { r = { ok: false, error: 'offline' }; }
+  if (r && r.ok) { toast(t('cd_saleCancelled')); viewStack = []; show('v-cash'); loadCash(); }
+  else toast(r && r.error === 'offline' ? t('noNetLater') : t('cantDo', { e: (r && r.error) || 'error' }));
+}
+function openCashEdit(x) {
+  cashE = { t: x.t === 'fix' ? (x.dir > 0 ? 'in' : 'out') : x.t, cat: x.cat || '', editId: x.id, fix: x.t === 'fix' };
+  $('cxAmt').value = String(x.amt); $('cxNote').value = x.n || ''; $('cxDate').value = x.d || todayYmd(); $('cxErr').textContent = '';
+  show('v-cashentry', true);
 }
 let cashSetupOpen = false;
 async function cashAdminCall(body, okText) {
@@ -2976,7 +3107,7 @@ async function cashCountSave() {
 }
 function openCashEntry(type) {
   if (!cashStart()) { toast(t('ceNeedStart')); return; }
-  cashE = { t: type, cat: '' };
+  cashE = { t: type, cat: '' };   // (a new entry – not an edit)
   $('cxAmt').value = ''; $('cxNote').value = ''; $('cxDate').value = todayYmd(); $('cxErr').textContent = '';
   show('v-cashentry', true); setTimeout(() => $('cxAmt').focus(), 80);
 }
@@ -2989,6 +3120,10 @@ function paintCashEntry() {
   CASH_CATS[cashE.t].forEach(([k, en]) => cb.append(el('button', { type: 'button', class: cashE.cat === en ? 'on' : '',
     onclick: () => { cashE.cat = cashE.cat === en ? '' : en; paintCashEntry(); } }, t('cat_' + k))));
   const now = cashNow(), amt = Math.abs(num($('cxAmt').value));
+  const ed = !!cashE.editId;
+  $('cxSum').classList.toggle('hidden', ed);
+  $('cxCats').classList.toggle('hidden', !!cashE.fix); $('cxCatLbl').classList.toggle('hidden', !!cashE.fix);
+  $('cxHint').classList.toggle('hidden', !cashE.fix); $('cxHint').textContent = cashE.fix ? t('cd_fixHint') : '';
   $('cxHow').textContent = t('ceBalArrow', { n: plain(now || 0) });
   $('cxAfter').textContent = money(r2((now || 0) + (cashE.t === 'in' ? amt : -amt)));
 }
@@ -2996,6 +3131,11 @@ function saveCashEntry() {
   if (!cashE) return;
   const amt = r2(Math.abs(num($('cxAmt').value)));
   if (!(amt > 0)) { $('cxErr').textContent = ''; $('cxErr').append(el('div', { class: 'msg bad' }, t('typeAmt'))); $('cxAmt').focus(); return; }
+  if (cashE.editId) {                       // full access: change an entry that is already in the sheet
+    const e = cashE, edit = { id: e.editId, t: e.fix ? 'fix' : e.t, amount: e.fix && e.t === 'out' ? -amt : amt, cat: e.fix ? '' : e.cat, n: $('cxNote').value.trim(), d: $('cxDate').value || todayYmd() };
+    cashAdminCall({ action: 'editCash', edit }, () => t('detailsSaved')).then(r => { if (r) { cashE = null; viewStack = []; show('v-cash'); } });
+    return;
+  }
   const data = { id: uid(), t: cashE.t, amount: amt, cat: cashE.cat, n: $('cxNote').value.trim(), d: $('cxDate').value || todayYmd(), createdAt: new Date().toISOString() };
   outbox.push({ kind: 'cash', data }); saveOutbox();
   cashE = null; viewStack = []; mode = 'cash'; LS.set('mode', 'cash'); show('v-cash'); toast(t('saved')); flushOutbox();

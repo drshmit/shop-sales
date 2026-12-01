@@ -171,7 +171,16 @@ The **Cash** tab (and the green bar at the top of Debts and Sales) shows the cas
 
 **Starting it (once, Matin only):** open **Cash**, type the cash that is in the shop and the day it starts, tap **Start**. Everything dated before that day is ignored, so older sales and notebook payments do not count.
 
-**Counting the cash (Matin only):** type what you counted and tap **Set to counted amount**. The app adds a correction entry for the difference (for example −250) and writes it in the Log. Matin can also tap a **Cash in / Cash out** entry to delete it (it stays in the **Cash** sheet marked CANCELLED).
+**Counting the cash (Matin only):** type what you counted and tap **Set to counted amount**. The app adds a correction entry for the difference (for example −250) and writes it in the Log.
+
+**Details of every row (everybody):** tap any row of the cash list to see what it is, the amount, date and time, customer, invoice, how it was paid, who entered it, the note, the goods of a sale, whether it adds to or takes from the cash, and the cash after it.
+
+**Changes (Matin only, shown at the bottom of the details):**
+- a **Cash in / Cash out** entry: **Change this entry** (amount, type, category, date, note) or **Delete this entry** (it stays in the **Cash** sheet marked CANCELLED); the sheet's **Edited** column and the Log show who changed what
+- a **correction** made by counting: change its amount (it keeps its sign) or note
+- a **customer / supplier payment**: **Open the debt record** goes to the normal debt edit screen
+- a **fully paid sale**: change **Cash / Card / Transfer** (the cash follows) or **Cancel this sale**
+- the **start** row: change the start day or opening amount
 
 **On the sale screen** choose **Paid / On credit / Part paid** and then **Cash / Card / Transfer**. The history, the invoice and the Sales sheet show how each sale was paid. Sales made before this update have no payment method and are not counted in the cash.
 
