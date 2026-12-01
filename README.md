@@ -51,7 +51,7 @@ The script comes as two files because one very long file got damaged when it was
 4. Go back to the sheet. You now have three tabs:
    - **Sales**: the phones write here. Don't change the column order.
    - **Products**: the product list the phones show. You can change prices here.
-   - **Settings**: the **shop code** (give it to the sellers), the **next invoice number** (starts at 110), **Sellers**, where you write the names separated by commas, for example `Elaheh, Taher, Mirza`, and **Shop name**, which is printed at the top of the PDF statements (phones pick it up the next time the app is opened).
+   - **Settings**: the **shop code** (give it to the sellers), the **next invoice number** (starts at 110), **Sellers**, where you write the names separated by commas, for example `Matin, Reza, Nasim`, and **Shop name**, which is printed at the top of the PDF statements (phones pick it up the next time the app is opened).
 5. In Apps Script, click **Deploy → New deployment**, then the gear icon → **Web app**.
    - Execute as: **Me**
    - Who has access: **Anyone**
