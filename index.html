@@ -2190,9 +2190,6 @@ function renderCustomer() {
     const share = savedBanner.share;
     sv.append(el('div', { class: 'msg good' }, savedBanner.text,
       el('button', { type: 'button', class: 'btn ghost', style: 'margin-top:8px;padding:11px', onclick: () => shareText(share) }, t('sendReceipt'))));
-    const nl = savedBanner.noInv ? linesEff().find(x => x.id === savedBanner.noInv) : null;
-    if (nl && missingInv(nl)) sv.append(el('div', { class: 'msg warn' }, t('savedNoInv'),
-      el('button', { type: 'button', class: 'btn ghost', style: 'margin-top:8px;padding:11px', onclick: () => openRecEdit(nl) }, t('addInvNow'))));
   }
   const bb = $('cBtns'); bb.textContent = '';
   const [tk, pd] = c.type === 'supplier' ? ['gave', 'received'] : ['took', 'paid'];
@@ -2207,7 +2204,7 @@ function renderCustomer() {
     const top = T.short + (hasInv(l.inv) ? ' · ' + t('invShort') + ' ' + l.inv : '') + (l.m && METHODS[l.m] ? ' · ' + METHODS[l.m] : '') + (l.pending ? ' ⏳' : '');
     const sub = [dLong(l.d), l.n, l.s === 'notebook' ? t('fromNotebook') : l.s ? t('byX', { s: l.s }) : ''].filter(Boolean).join(' · ');
     cl.append(el('button', { type: 'button', class: 'dl', onclick: () => openRecEdit(l) },
-      el('div', { class: 'd-main' }, el('div', { class: 'd-top' }, top, missingInv(l) ? el('span', { class: 'tagwarn' }, ' · ' + t('noInvTag')) : null),
+      el('div', { class: 'd-main' }, el('div', { class: 'd-top' }, top, null),
         el('div', { class: 'd-sub', dir: 'auto' }, sub)),
       el('div', { class: 'd-amt ' + (isTook ? 'amt-took' : 'amt-paid') }, el('span', { class: 'num' }, (isTook ? '+' : '−') + plain(isTook ? l.took : l.paid)),
         el('small', null, t('balanceW') + ' ', el('span', { class: 'num' }, plain(bal))))));
@@ -2277,10 +2274,6 @@ function saveEntry() {
   if (!c) { err(t('chooseCust2')); return; }
   const T = DTYPES[entry.type], inv = $('eInv').value.trim(), amt = r2(Math.abs(num($('eAmt').value)));
   if (!(amt > 0)) { err(t('typeAmt')); $('eAmt').focus(); return; }
-  if (entry.type === 'took' && !hasInv(inv) && !entry.confirmNoInv) {      // allowed, but remind them
-    entry.confirmNoInv = true; $('eSave').textContent = t('saveNoInv');
-    $('eErr').textContent = ''; $('eErr').append(el('div', { class: 'msg warn' }, t('noInvWarn'))); $('eInv').focus(); return;
-  }
   if (entry.type === 'took' && hasInv(inv) && !entry.confirmDup && linesEff().some(l => l.t === 'took' && String(l.inv) === inv)) {
     entry.confirmDup = true; $('eSave').textContent = t('saveAnyway');
     err(t('dupConfirm')); return;
@@ -2345,7 +2338,7 @@ function recInvWarn() {
   const w = $('rInvWarn'); w.textContent = '';
   if (!rec || rec.t !== 'took') return;
   const inv = $('rInv').value.trim();
-  if (!hasInv(inv)) { w.append(el('div', { class: 'msg warn' }, t('savedNoInv'))); return; }
+  if (!hasInv(inv)) return;      // a missing bill № is only reminded on the customers page
   const other = linesEff().find(x => x.t === 'took' && x.id !== rec.id && String(x.inv) === inv);
   if (other) { const who = custById(other.c);
     w.append(el('div', { class: 'msg warn' }, t('dupOther', { inv, name: who ? cName(who) : t('anotherCust'), amt: money(other.took), d: dLong(other.d) }))); }
@@ -2647,7 +2640,7 @@ function fieldVal(k, v) {
 function recText(L, who) {
   const T = DTYPES[L.t] || { short: L.t };
   return T.short + ' ' + plain(num(L.took) || num(L.paid)) + ' ₽' +
-    (hasInv(L.inv) ? ' · ' + t('invShort') + ' ' + L.inv : L.t === 'took' ? ' · ' + t('noInvTag') : '') +
+    (hasInv(L.inv) ? ' · ' + t('invShort') + ' ' + L.inv : '') +
     (L.d ? ' · ' + dLong(L.d) : '') + (L.n ? ' · ' + L.n : '') + (who === 'notebook' ? ' · ' + t('fromNotebook') : '');
 }
 function logHay(x) {
