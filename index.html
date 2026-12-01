@@ -135,6 +135,21 @@
   .modes { display: flex; gap: 6px; padding: 8px 12px; background: var(--bg); border-bottom: 1px solid var(--line); }
   .modes button { flex: 1; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 9px; font-weight: 600; font-size: 15px; }
   .modes button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .cashbar { display: flex; justify-content: space-between; align-items: center; width: calc(100% - 24px); margin: 8px 12px 0; border: 1px solid var(--line);
+    background: var(--accent-2); color: var(--accent); border-radius: 12px; padding: 10px 14px; font-size: 15px; font-weight: 700; }
+  .cashbig { text-align: center; padding: 18px 12px; }
+  .cashbig .k { font-size: 14px; color: var(--muted); }
+  .cashbig .v { font-size: 34px; font-weight: 800; color: var(--accent); margin: 4px 0; }
+  .cashbig .v.neg { color: #b42318; }
+  .crow { display: flex; gap: 10px; align-items: center; padding: 10px 4px; border-bottom: 1px solid var(--line); text-align: start; width: 100%; background: none; border-left: 0; border-right: 0; border-top: 0; }
+  .crow .c-main { flex: 1; min-width: 0; }
+  .crow .c-t { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .crow .c-s { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .crow .c-a { text-align: end; font-weight: 700; white-space: nowrap; }
+  .crow .c-a small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
+  .crow .plus { color: #0a7a3b; } .crow .minus { color: #b42318; } .crow .zero { color: var(--muted); }
+  .crow.other { opacity: .72; }
+  .paytag { display: inline-block; font-size: 12px; font-weight: 600; background: var(--accent-2); color: var(--accent); border-radius: 999px; padding: 1px 8px; margin-inline-start: 4px; }
   .sum2 { display: flex; gap: 10px; }
   .sum2 > div { flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
   .sum2 .k { font-size: 13px; color: var(--muted); }
@@ -201,7 +216,8 @@
     <button class="hbtn" id="sellerBtn" type="button"></button>
     <button class="hbtn" id="historyBtn" type="button" data-t="history">History</button>
   </header>
-  <nav class="modes" id="modes"><button type="button" id="modeDebts" data-t="modeDebts">Debts</button><button type="button" id="modeSales" data-t="modeSales">Sales</button></nav>
+  <nav class="modes" id="modes"><button type="button" id="modeDebts" data-t="modeDebts">Debts</button><button type="button" id="modeSales" data-t="modeSales">Sales</button><button type="button" id="modeCash" data-t="modeCash">Cash</button></nav>
+  <button type="button" class="cashbar hidden" id="cashBar"></button>
   </div>
 
   <!-- Pick products -->
@@ -232,6 +248,7 @@
     <div class="card">
       <h2 data-t="payment">Payment</h2>
       <div class="seg" id="payModes"><button type="button" data-pay="paid" data-t="payPaid">Paid</button><button type="button" data-pay="credit" data-t="payCredit">On credit</button><button type="button" data-pay="part" data-t="payPart">Part paid</button></div>
+      <div id="payMethodBox"><label class="f" data-t="howPaid2">How was it paid?</label><div class="seg" id="payMethods"></div></div>
       <div id="payCreditBox" class="hidden">
         <label class="f" data-t="whoseDebt">Whose debt? (it goes on his debt page)</label>
         <button type="button" class="chosen" id="payCust"></button>
@@ -272,6 +289,58 @@
       <button class="btn ghost" id="invBackBtn" type="button" data-t="back2">Back</button>
     </div>
     <button class="btn danger" id="cancelSaleBtn" type="button" data-t="cancelSale">Cancel this sale</button>
+  </section>
+
+  <!-- Cash in the shop -->
+  <section id="v-cash" class="page hidden">
+    <div class="card cashbig"><div class="k" data-t="cashNow">Cash in the shop now</div><div class="v num" id="cashVal"></div><div class="hint" id="cashSince"></div></div>
+    <div class="bigbtns" id="cashBtns">
+      <button type="button" class="b-paid" id="cashInBtn" data-t="cashInBtn">+ Cash in</button>
+      <button type="button" class="b-took" id="cashOutBtn" data-t="cashOutBtn">− Cash out</button>
+    </div>
+    <div id="cashNote"></div>
+    <div id="cashAdmin" class="card hidden">
+      <div id="cashCountBox">
+        <h2 data-t="countTitle">Count the cash</h2>
+        <div class="hint" data-t="countHint">Count the money in the till and type the total. The balance is corrected and the difference is written in the log.</div>
+        <label class="f" for="cashCounted" data-t="countLabel">Cash counted now (₽)</label>
+        <input class="in" id="cashCounted" inputmode="decimal" autocomplete="off">
+        <button class="btn primary" id="cashCountBtn" type="button" data-t="countBtn">Set to counted amount</button>
+        <button class="btn ghost" id="cashChangeStart" type="button" data-t="changeStart">Change start day / opening amount</button>
+      </div>
+      <div id="cashStartBox" class="hidden">
+        <h2 data-t="startTitle">Start the cash book</h2>
+        <div class="hint" data-t="startHint">Count the cash in the shop and choose the day the cash book starts. Records before that day are ignored.</div>
+        <div class="row2">
+          <div><label class="f" for="cashStartD" data-t="startDate">Start day</label><input class="in" id="cashStartD" type="date"></div>
+          <div><label class="f" for="cashStartA" data-t="startAmt">Cash in shop (₽)</label><input class="in" id="cashStartA" inputmode="decimal" autocomplete="off"></div>
+        </div>
+        <button class="btn primary" id="cashStartBtn" type="button" data-t="startBtn">Start</button>
+      </div>
+    </div>
+    <div class="chipsrow" id="cashFilters"></div>
+    <div class="hint" style="margin:0 2px 8px;display:flex;gap:8px;align-items:center"><span id="cashInfo" style="flex:1"></span>
+      <button type="button" class="hbtn" id="cashRefresh" style="background:var(--accent-2);color:var(--accent)">↻</button></div>
+    <div id="cashList"></div>
+    <button class="btn ghost hidden" id="cashMore" type="button" data-t="showMore">Show more</button>
+  </section>
+
+  <!-- Cash: put in / take out -->
+  <section id="v-cashentry" class="page hidden">
+    <div class="card">
+      <div class="seg" id="cxTypes"></div>
+      <label class="f" for="cxAmt" data-t="amount">Amount (₽)</label>
+      <input class="in" id="cxAmt" inputmode="decimal" autocomplete="off" style="font-size:22px;font-weight:700">
+      <label class="f" data-t="whatFor">What for?</label>
+      <div class="seg" id="cxCats"></div>
+      <div class="row2">
+        <div><label class="f" for="cxDate" data-t="date">Date</label><input class="in" id="cxDate" type="date"></div>
+        <div><label class="f" for="cxNote" data-t="note">Note</label><input class="in" id="cxNote" dir="auto" autocomplete="off" data-tp="optional" placeholder="optional"></div>
+      </div>
+      <div class="linesum"><span class="how" id="cxHow"></span><span class="val num" id="cxAfter"></span></div>
+      <div id="cxErr"></div>
+      <button class="btn primary" id="cxSave" type="button" data-t="save">Save</button>
+    </div>
   </section>
 
   <!-- Debts: list -->
@@ -1131,9 +1200,10 @@ let settings = LS.get('settings', { seller: '', code: '', api: '' });   // + pas
 let adminInfo = LS.get('admin', { name: '', lock: false });           // who has full access, and whether a password is set
 let products = LS.get('products', null) || FALLBACK_PRODUCTS;
 let sellers = LS.get('sellers', []);
-const emptyCart = () => ({ lines: [], customer: '', discount: '', note: '', pay: { mode: 'paid', customerId: '', paidNow: '' } });
+const emptyCart = () => ({ lines: [], customer: '', discount: '', note: '', pay: { mode: 'paid', method: 'cash', customerId: '', paidNow: '' } });
 let cart = LS.get('cart', null) || emptyCart();
-if (!cart.pay) cart.pay = { mode: 'paid', customerId: '', paidNow: '' };
+if (!cart.pay) cart.pay = { mode: 'paid', method: 'cash', customerId: '', paidNow: '' };
+if (!cart.pay.method) cart.pay.method = 'cash';
 let sales = LS.get('sales', []);            // newest first; status: pending | sent | cancelled
 
 /* ---------- languages: [English, Русский, فارسی] ---------- */
@@ -1145,6 +1215,58 @@ const TXT = {
   notSentN: ['⏳ {n} not sent', '⏳ {n} не отправлено', '⏳ {n} ارسال نشده'],
   back: ['‹ Back', '‹ Назад', '› بازگشت'],
   back2: ['Back', 'Назад', 'بازگشت'],
+  modeCash: ['Cash', 'Касса', 'صندوق'],
+  tt_cash: ['Cash in the shop', 'Наличные в магазине', 'پول نقد مغازه'],
+  tt_cashEntry: ['Cash movement', 'Движение наличных', 'ثبت نقد'],
+  cashBar: ['💵 Cash in the shop: {amt}', '💵 Наличные в магазине: {amt}', '💵 پول نقد مغازه: {amt}'],
+  cashBarNo: ['💵 Cash: not started yet', '💵 Касса: ещё не начата', '💵 صندوق: هنوز شروع نشده'],
+  cashNow: ['Cash in the shop now', 'Наличные в магазине сейчас', 'پول نقد مغازه الان'],
+  cashSince: ['Counted from {d} (opening {a})', 'Считается с {d} (на начало {a})', 'از {d} حساب می‌شود (شروع {a})'],
+  cashInBtn: ['+ Cash in', '+ Внесли', '+ پول گذاشتیم'],
+  cashOutBtn: ['− Cash out', '− Взяли / потратили', '− پول برداشتیم'],
+  cashFAll: ['Cash movements', 'Движение наличных', 'حرکت نقد'],
+  cashFAny: ['All payments', 'Все оплаты', 'همه پرداخت‌ها'],
+  cashNotStarted: ['The cash book has not been started yet. The accountant starts it by entering the cash that is in the shop.', 'Касса ещё не начата. Бухгалтер запускает её, указав наличные, которые сейчас в магазине.', 'صندوق هنوز شروع نشده. حسابدار با وارد کردن پول نقد موجود در مغازه آن را شروع می‌کند.'],
+  cashEmpty: ['Nothing yet.', 'Пока ничего.', 'هنوز چیزی نیست.'],
+  cashUpdated: ['Updated {t}', 'Обновлено {t}', 'به‌روز شد {t}'],
+  cl_open: ['Cash at the start', 'Наличные на начало', 'پول نقد در شروع'],
+  cl_sale: ['Sale № {n}', 'Продажа № {n}', 'فروش № {n}'],
+  cl_cust: ['Payment from {c}', 'Оплата от {c}', 'پرداخت از {c}'],
+  cl_supp: ['Paid to {c}', 'Оплата поставщику {c}', 'پرداخت به {c}'],
+  cl_in: ['Cash put in', 'Внесли наличные', 'پول گذاشته شد'],
+  cl_out: ['Cash taken out', 'Расход наличных', 'پول برداشته شد'],
+  cl_fix: ['Correction after counting', 'Корректировка после пересчёта', 'اصلاح پس از شمارش'],
+  cl_notcash: ['not cash', 'не наличные', 'غیرنقد'],
+  whatFor: ['What for?', 'На что?', 'برای چه؟'],
+  cat_sup: ['Supplier / goods', 'Поставщик / товар', 'تامین‌کننده / کالا'],
+  cat_rent: ['Rent', 'Аренда', 'اجاره'],
+  cat_wage: ['Wages', 'Зарплата', 'حقوق'],
+  cat_transp: ['Transport', 'Транспорт', 'حمل‌ونقل'],
+  cat_other: ['Other', 'Другое', 'دیگر'],
+  cat_own: ['Owner money', 'Деньги владельца', 'پول مالک'],
+  cat_change: ['Change / float', 'Разменные', 'خرد / پول خرد'],
+  ceIn: ['Cash in', 'Внесли', 'گذاشتیم'],
+  ceOut: ['Cash out', 'Расход', 'برداشتیم'],
+  ceBalArrow: ['Cash now {n} →', 'Сейчас {n} →', 'الان {n} →'],
+  ceNeedStart: ['The cash book is not started yet.', 'Касса ещё не начата.', 'صندوق هنوز شروع نشده.'],
+  countTitle: ['Count the cash', 'Пересчёт наличных', 'شمارش پول نقد'],
+  countHint: ['Count the money in the till and type the total. The balance is corrected and the difference is written in the log.', 'Пересчитайте деньги в кассе и введите сумму. Баланс исправится, разница попадёт в журнал.', 'پول صندوق را بشمارید و جمع را بنویسید. موجودی اصلاح می‌شود و تفاوت در گزارش ثبت می‌شود.'],
+  countLabel: ['Cash counted now (₽)', 'Сейчас в кассе (₽)', 'پول نقد شمارش‌شده (₽)'],
+  countBtn: ['Set to counted amount', 'Установить пересчитанную сумму', 'ثبت مبلغ شمارش‌شده'],
+  countDone: ['Balance set to {amt}. Difference: {diff}', 'Баланс: {amt}. Разница: {diff}', 'موجودی {amt} شد. تفاوت: {diff}'],
+  countNoDiff: ['none', 'нет', 'ندارد'],
+  startTitle: ['Start the cash book', 'Запуск кассы', 'شروع صندوق'],
+  startHint: ['Count the cash in the shop and choose the day the cash book starts. Records before that day are ignored.', 'Пересчитайте наличные в магазине и выберите день начала. Записи до этого дня не учитываются.', 'پول نقد مغازه را بشمارید و روز شروع را انتخاب کنید. رکوردهای قبل از آن روز حساب نمی‌شوند.'],
+  startDate: ['Start day', 'День начала', 'روز شروع'],
+  startAmt: ['Cash in shop (₽)', 'Наличные (₽)', 'پول نقد (₽)'],
+  startBtn: ['Start', 'Начать', 'شروع'],
+  changeStart: ['Change start day / opening amount', 'Изменить день начала / сумму', 'تغییر روز شروع / مبلغ'],
+  delCashConfirm: ['Delete this cash entry? (it stays in the sheet marked CANCELLED)', 'Удалить эту запись? (в таблице останется с пометкой CANCELLED)', 'این ثبت حذف شود؟ (در شیت با علامت CANCELLED می‌ماند)'],
+  cashDeleted: ['Deleted', 'Удалено', 'حذف شد'],
+  howPaid2: ['How was it paid?', 'Чем оплачено?', 'با چه پرداخت شد؟'],
+  payOnCredit: ['on credit', 'в долг', 'قرضی'],
+  payPartShort: ['{paid} paid ({how}), {rest} on credit', '{paid} оплачено ({how}), {rest} в долг', '{paid} پرداخت شد ({how})، {rest} قرض'],
+  payLine: ['Payment: {how}', 'Оплата: {how}', 'پرداخت: {how}'],
   modeDebts: ['Debts', 'Долги', 'قرض‌ها'],
   modeSales: ['Sales', 'Продажи', 'فروش'],
   tt_sale: ['New sale', 'Новая продажа', 'فروش جدید'],
@@ -1363,6 +1485,7 @@ const TXT = {
   anotherCust: ['another customer', 'другого клиента', 'مشتری دیگر'],
   chooseCust2: ['Choose the customer.', 'Выберите клиента.', 'مشتری را انتخاب کنید.'],
   typeInv: ['Type the sale invoice number (from the накладная).', 'Введите номер накладной.', 'شماره بل فروش (از накладная) را بنویسید.'],
+  typeDate: ['Choose the date.', 'Выберите дату.', 'تاریخ را انتخاب کنید.'],
   typeAmt: ['Type the amount.', 'Введите сумму.', 'مبلغ را بنویسید.'],
   dupConfirm: ['This invoice number is already used – please check it. If it is right, tap "Save anyway".', 'Этот номер накладной уже использован – проверьте. Если всё верно, нажмите «Всё равно сохранить».', 'این شماره بل قبلاً استفاده شده – لطفاً بررسی کنید. اگر درست است، «باز هم ثبت کن» را بزنید.'],
   savedBanner: ['Saved ✓ {type} {amt}. {bal}. ', 'Сохранено ✓ {type} {amt}. {bal}. ', 'ثبت شد ✓ {type} {amt}. {bal}. '],
@@ -1549,13 +1672,13 @@ function photoBox(p, box) {
 }
 
 /* ---------- views ---------- */
-const VIEWS = ['v-sale', 'v-review', 'v-done', 'v-history', 'v-invoice', 'v-setup', 'v-debts', 'v-customer', 'v-entry', 'v-custedit', 'v-recedit', 'v-log'];
+const VIEWS = ['v-sale', 'v-review', 'v-done', 'v-history', 'v-invoice', 'v-setup', 'v-debts', 'v-customer', 'v-entry', 'v-custedit', 'v-recedit', 'v-log', 'v-cash', 'v-cashentry'];
 const TITLES = { 'v-sale': 'tt_sale', 'v-review': 'tt_review', 'v-done': 'tt_done', 'v-history': 'tt_history', 'v-invoice': 'tt_invoice',
-  'v-setup': 'tt_setup', 'v-debts': 'tt_debts', 'v-customer': 'tt_customer', 'v-entry': 'tt_entry', 'v-custedit': 'tt_newCust', 'v-recedit': 'tt_recEdit', 'v-log': 'tt_log' };
+  'v-setup': 'tt_setup', 'v-debts': 'tt_debts', 'v-customer': 'tt_customer', 'v-entry': 'tt_entry', 'v-custedit': 'tt_newCust', 'v-recedit': 'tt_recEdit', 'v-log': 'tt_log', 'v-cash': 'tt_cash', 'v-cashentry': 'tt_cashEntry' };
 let view = '';
 let mode = LS.get('mode', 'debts');          // which part of the app: 'debts' or 'sales'
-function home() { return mode === 'sales' ? 'v-sale' : 'v-debts'; }
-function setMode(m) { mode = m; LS.set('mode', m); viewStack = []; show(home()); if (m === 'debts') { loadDebts(); flushOutbox(); } }
+function home() { return mode === 'sales' ? 'v-sale' : mode === 'cash' ? 'v-cash' : 'v-debts'; }
+function setMode(m) { mode = m; LS.set('mode', m); viewStack = []; show(home()); if (m === 'debts') { loadDebts(); flushOutbox(); } else loadCash(); }
 function show(v, push) {
   if (push && view && view !== v) viewStack.push(view);
   view = v;
@@ -1569,6 +1692,8 @@ function show(v, push) {
   if (v === 'v-entry' && entry) paintEntry();
   if (v === 'v-recedit' && rec) paintRec();
   if (v === 'v-log') renderLog();
+  if (v === 'v-cash') renderCash();
+  if (v === 'v-cashentry') paintCashEntry();
   renderChrome();
   window.scrollTo(0, 0);
 }
@@ -1590,6 +1715,10 @@ function renderChrome() {
   $('modes').classList.toggle('hidden', view === 'v-setup');
   $('modeDebts').classList.toggle('on', mode === 'debts');
   $('modeSales').classList.toggle('on', mode === 'sales');
+  $('modeCash').classList.toggle('on', mode === 'cash');
+  const bar = $('cashBar'), now = cashNow();
+  bar.classList.toggle('hidden', !((view === 'v-debts' || view === 'v-sale') && settings.seller));
+  bar.textContent = now === null ? t('cashBarNo') : t('cashBar', { amt: money(now) });
 }
 
 /* ---------- product grid ---------- */
@@ -1689,6 +1818,10 @@ function paintPay() {
   const p = cart.pay;
   document.querySelectorAll('#payModes button').forEach(b => b.classList.toggle('on', b.dataset.pay === p.mode));
   $('payCreditBox').classList.toggle('hidden', p.mode === 'paid');
+  $('payMethodBox').classList.toggle('hidden', p.mode === 'credit');
+  const pm = $('payMethods'); pm.textContent = '';
+  ['cash', 'card', 'transfer'].forEach(k => pm.append(el('button', { type: 'button', class: k === p.method ? 'on' : '',
+    onclick: () => { cart.pay.method = k; saveCart(); paintPay(); } }, METHODS[k])));
   $('payPartBox').classList.toggle('hidden', p.mode !== 'part');
   const c = p.customerId ? custById(p.customerId) : null;
   const pc = $('payCust'); pc.textContent = '';
@@ -1720,7 +1853,9 @@ function sendSale() {
   const sale = { id: uid(), createdAt: new Date().toISOString(), seller: settings.seller,
     customer: (cart.customer || '').trim() || (pc ? pc.name + (pc.code ? ' ' + pc.code : '') : ''),
     discount: Math.abs(num(cart.discount)), note: (cart.note || '').trim(),
-    payment: pay.mode === 'paid' ? { mode: 'paid' } : { mode: pay.mode, customerId: pay.customerId, paidNow: num(pay.paidNow) },
+    payment: pay.mode === 'paid' ? { mode: 'paid', method: pay.method || 'cash' }
+      : pay.mode === 'credit' ? { mode: 'credit', customerId: pay.customerId, paidNow: 0 }
+      : { mode: 'part', method: pay.method || 'cash', customerId: pay.customerId, paidNow: num(pay.paidNow) },
     lines: cart.lines.map(l => Object.assign({}, l)), status: 'pending', invoice: null };
   sales.unshift(sale); saveSales();
   cart = emptyCart(); saveCart();
@@ -1749,7 +1884,16 @@ function paintDone() {
   }
 }
 
+// how a sale was paid, in words: "Cash", "Card", "On credit", "500 ₽ paid (Cash), 700 ₽ on credit"; '' for sales made before payment methods existed
+function payHow(s) {
+  const p = s.payment; if (!p) return '';
+  const meth = METHODS[p.method || 'cash'] || p.method;
+  if (p.mode === 'credit') return t('payCredit');
+  if (p.mode === 'part') return t('payPartShort', { paid: money(num(p.paidNow)), how: meth, rest: money(r2(saleTotal(s) - num(p.paidNow))) });
+  return meth;
+}
 function creditInfo(s) {
+  if (s.payment && s.payment.mode === 'paid') return ' · ' + payHow(s);
   if (!s.payment || s.payment.mode === 'paid') return '';
   const c = custById(s.payment.customerId);
   return t('onCreditInfo', { name: c ? cName(c) : '?' }) + (s.payment.mode === 'part' ? t('paidNowInfo', { amt: money(s.payment.paidNow) }) : '');
@@ -1807,7 +1951,7 @@ async function flush() {
     flushing = false; saveSales(); paintDone(); renderChrome();
     if (view === 'v-history') renderHistory();
     if (view === 'v-invoice' && invSale) renderInvoice(invSale);
-    if (creditSent) loadDebts();
+    if (creditSent) loadDebts(); else loadCash();
   }
 }
 
@@ -1824,7 +1968,8 @@ function renderHistory() {
     list.append(el('button', { type: 'button', class: 'sale-row', onclick: () => { renderInvoice(s); show('v-invoice', true); } },
       el('div', { class: 's-main' },
         el('div', { class: 's-top' }, (s.invoice ? '№ ' + s.invoice : t('noNumber')) + ' · ' + money(saleTotal(s))),
-        el('div', { class: 's-sub' }, dt(s.createdAt) + (s.customer ? ' · ' + s.customer : '') + ' · ' + t('nProducts', { n: s.lines.length }))),
+        el('div', { class: 's-sub' }, dt(s.createdAt) + (s.customer ? ' · ' + s.customer : '') + ' · ' + t('nProducts', { n: s.lines.length }) +
+          (s.payment ? ' · ' + (s.payment.mode === 'part' ? t('payPart') + ' (' + METHODS[s.payment.method || 'cash'] + ')' : payHow(s)) : ''))),
       el('span', { class: 'status ' + st[0] }, st[1])));
   });
 }
@@ -1843,17 +1988,23 @@ function renderInvoice(s) {
   box.append(el('div', { class: 'inv' },
     el('div', { class: 'ih' }, el('span', null, 'НАКЛАДНАЯ № ' + (s.invoice || '…')), el('span', null, new Date(s.createdAt).toLocaleDateString('ru-RU'))),
     el('div', { class: 'meta' }, t('custSeller', { c: s.customer || '—', s: s.seller })),
+    s.payment ? el('div', { class: 'meta', style: 'font-weight:600' }, t('payLine', { how: payHow(s) })) : null,
     el('table', null, el('thead', null, el('tr', null, el('th', null, t('thProduct')), el('th', { class: 'n' }, t('thQty')),
       el('th', { class: 'n' }, t('thPer')), el('th', { class: 'n' }, t('thPrice')), el('th', { class: 'n' }, t('thSum')))), tb),
     el('div', { class: 'meta' }, el('span', { class: 'status ' + st[0] }, st[1]), s.note ? ' · ' + s.note : '')));
   $('cancelSaleBtn').classList.toggle('hidden', s.status === 'cancelled');
+}
+function payRu(s) {
+  const p = s.payment; if (!p) return '';
+  const M = { cash: 'наличными', card: 'картой', transfer: 'переводом' }, m = M[p.method || 'cash'] || p.method;
+  return '\nОплата: ' + (p.mode === 'credit' ? 'в долг' : p.mode === 'part' ? plain(num(p.paidNow)) + ' ₽ ' + m + ', остаток ' + plain(saleTotal(s) - num(p.paidNow)) + ' ₽ в долг' : m);
 }
 function invoiceText(s) {
   const rows = s.lines.map(l => '• ' + l.name + ' ' + l.size + (l.variant ? ' – ' + l.variant : '') + ': ' +
     (l.basis === 'each' ? plain(l.qty) + '×' + plain(l.per) + '×' + plain(l.price) : plain(l.qty) + '×' + plain(l.price)) + ' = ' + plain(lineSum(l)));
   if (num(s.discount)) rows.push('• Скидка: −' + plain(Math.abs(num(s.discount))));
   return 'Накладная № ' + (s.invoice || '…') + ' от ' + new Date(s.createdAt).toLocaleDateString('ru-RU') +
-    (s.customer ? '\nКому: ' + s.customer : '') + '\n' + rows.join('\n') + '\nИТОГО: ' + plain(saleTotal(s)) + ' ₽';
+    (s.customer ? '\nКому: ' + s.customer : '') + '\n' + rows.join('\n') + '\nИТОГО: ' + plain(saleTotal(s)) + ' ₽' + payRu(s);
 }
 async function shareInvoice() { return shareText(invoiceText(invSale)); }
 async function shareText(text) {
@@ -2054,11 +2205,12 @@ async function loadDebts() {
     if (res.ok) { debts = { customers: res.customers || [], lines: res.lines || [], time: res.time }; saveDebts(); debtsLoadError = ''; }
     else debtsLoadError = res.error || 'error';
   } catch (e) { debtsLoadError = 'offline'; }
-  finally { clearTimeout(t); loadingDebts = false; rerenderDebts(); }
+  finally { clearTimeout(t); loadingDebts = false; rerenderDebts(); loadCash(); }
 }
 function rerenderDebts() {
   if (view === 'v-debts') renderDebts(); else if (view === 'v-customer') renderCustomer(); else if (view === 'v-log') renderLog();
   else if (view === 'v-review') paintPay();
+  else if (view === 'v-cash') renderCash();
   if (!$('pickOverlay').classList.contains('hidden')) renderPicker();
   renderChrome();
 }
@@ -2071,6 +2223,7 @@ async function flushOutbox() {
       if (o.kind === 'customer') body.customer = o.data;
       if (o.kind === 'debt') body.entry = o.data;
       if (o.kind === 'editDebt') body.edit = o.data;
+      if (o.kind === 'cash') body.cash = o.data;
       let res;
       try { res = await api(body); } catch (e) { o.error = 'offline'; break; }
       if (res && res.ok) {
@@ -2079,7 +2232,7 @@ async function flushOutbox() {
         o.error = (res && res.error) || 'unknown';
         if (o.error === 'bad_pass' || o.error === 'locked') { passErr = o.error; break; }
         // a change to a record that was deleted meanwhile, or a change this phone may not make: it can never go through
-        if (o.kind === 'editDebt' && (o.error === 'not_found' || o.error === 'not_allowed')) { outbox = outbox.filter(x => x !== o); dropped++; dropErr = o.error; }
+        if ((o.kind === 'editDebt' && (o.error === 'not_found' || o.error === 'not_allowed')) || (o.kind === 'cash' && (o.error === 'cash_not_started' || o.error === 'bad_entry' || o.error === 'no_amount'))) { outbox = outbox.filter(x => x !== o); dropped++; dropErr = o.error; }
         if (o.error === 'bad_code' || o.error === 'busy') break;
       }
       saveOutbox(); saveDebts();
@@ -2717,6 +2870,137 @@ function renderPicker() {
   list.slice(0, 80).forEach(c => box.append(custRow(c, custStats(c.id), () => { const cb = pickCb; closePicker(); if (cb) cb(c.id); })));
 }
 
+/* ---------- cash in the shop ---------- */
+let cashData = LS.get('cash', { started: null });     // from the sheet: balance + every cash / card / transfer movement since the start day
+let cashErr = '', loadingCash = false, cashFilter = 'cash', cashShown = 60, cashE = null;
+const CASH_CATS = { out: [['sup', 'Supplier'], ['rent', 'Rent'], ['wage', 'Wages'], ['transp', 'Transport'], ['other', 'Other']],
+                    in: [['own', 'Owner money'], ['change', 'Change / float'], ['other', 'Other']] };
+function catLabel(raw) { for (const k of ['out', 'in']) { const f = CASH_CATS[k].find(c => c[1] === raw); if (f) return t('cat_' + f[0]); } return raw || ''; }
+function ymdLocal(iso) { const d = new Date(iso); return isNaN(d) ? todayYmd() : d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function cashStart() { return cashData && cashData.started ? cashData.start : ''; }
+// what this phone has made but the sheet has not got yet: waiting cash entries, debt records paid in cash, sales paid in cash
+function cashPending() {
+  const st = cashStart(), list = []; let delta = 0;
+  if (!st) return { delta: 0, list };
+  outbox.forEach(o => {
+    if (o.kind === 'cash' && o.data.d >= st) { delta += (o.data.t === 'in' ? 1 : -1) * num(o.data.amount); list.push(o.data); }
+    if (o.kind === 'debt' && o.data.d >= st && o.data.m === 'cash') { if (o.data.t === 'paid') delta += num(o.data.paid); if (o.data.t === 'gave') delta -= num(o.data.took); }
+  });
+  sales.forEach(s => {
+    if (s.status !== 'pending' || !s.payment || ymdLocal(s.createdAt) < st || (s.payment.method || 'cash') !== 'cash') return;
+    if (s.payment.mode === 'paid') delta += saleTotal(s);
+    if (s.payment.mode === 'part') delta += num(s.payment.paidNow);
+  });
+  return { delta: r2(delta), list };
+}
+function cashNow() { return cashStart() ? r2(num(cashData.balance) + cashPending().delta) : null; }
+async function loadCash() {
+  if (!apiUrl() || loadingCash) return;
+  loadingCash = true;
+  const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 20000);
+  try {
+    const u = apiUrl() + (apiUrl().includes('?') ? '&' : '?') + 'action=cash&code=' + encodeURIComponent(settings.code || '');
+    const res = await (await fetch(u, { signal: ctl.signal })).json();
+    if (res.ok) { cashData = res.started ? { started: true, start: res.start, opening: res.opening, balance: res.balance, items: res.items || [], time: res.time } : { started: false, time: res.time };
+      LS.set('cash', cashData); cashErr = ''; }
+    else cashErr = res.error || 'error';
+  } catch (e) { cashErr = 'offline'; }
+  finally { clearTimeout(tm); loadingCash = false; if (view === 'v-cash') renderCash(); renderChrome(); }
+}
+function cashLine(x) {   // title + subtitle of one row
+  const how = x.m ? METHODS[x.m] || x.m : '';
+  if (x.kind === 'open') return [t('cl_open'), ''];
+  if (x.kind === 'sale') return [t('cl_sale', { n: x.inv }) + (x.cust ? ' · ' + x.cust : ''),
+    x.mode === 'credit' ? t('payCredit') : x.mode === 'part' ? t('payPart') : how];
+  if (x.kind === 'debt') return [t(x.t === 'gave' ? 'cl_supp' : 'cl_cust', { c: x.cust }) + (hasInv(x.inv) ? ' · ' + t('invShort') + ' ' + x.inv : ''), [how, x.n].filter(Boolean).join(' · ')];
+  return [t(x.t === 'in' ? 'cl_in' : x.t === 'out' ? 'cl_out' : 'cl_fix') + (x.cat ? ' · ' + catLabel(x.cat) : ''), x.n || ''];
+}
+function renderCash() {
+  const st = cashStart(), now = cashNow(), admin = isAdmin();
+  const v = $('cashVal'); v.textContent = now === null ? '—' : money(now); v.classList.toggle('neg', now !== null && now < 0);
+  $('cashSince').textContent = st ? t('cashSince', { d: dLong(st), a: money(num(cashData.opening)) }) : '';
+  $('cashBtns').classList.toggle('hidden', !st);
+  $('cashNote').textContent = '';
+  if (!st) $('cashNote').append(el('div', { class: 'msg warn' }, admin ? t('startHint') : t('cashNotStarted')));
+  $('cashAdmin').classList.toggle('hidden', !admin);
+  const setupOpen = admin && (!st || cashSetupOpen);
+  $('cashStartBox').classList.toggle('hidden', !setupOpen);
+  $('cashCountBox').classList.toggle('hidden', !st || setupOpen);
+  if (setupOpen && !$('cashStartD').value) $('cashStartD').value = st || todayYmd();
+  const fb = $('cashFilters'); fb.textContent = '';
+  [['cash', 'cashFAll'], ['all', 'cashFAny']].forEach(([k, key]) => fb.append(el('button', { type: 'button', class: cashFilter === k ? 'on' : '',
+    onclick: () => { cashFilter = k; cashShown = 60; renderCash(); } }, t(key))));
+  fb.classList.toggle('hidden', !st);
+  $('cashInfo').textContent = (cashData.time ? t('cashUpdated', { t: cashData.time.slice(5).replace('-', '.').replace(/^(\d\d)\.(\d\d) /, '$2.$1 ') }) : '') +
+    (cashErr ? ' · ' + (cashErr === 'offline' ? t('noNetLater') : t('cantDo', { e: cashErr })) : '') + (loadingCash ? ' ⏳' : '');
+  const box = $('cashList'); box.textContent = '';
+  if (!st) { $('cashMore').classList.add('hidden'); return; }
+  const items = (cashData.items || []).filter(x => cashFilter === 'all' || x.dir !== 0).slice().reverse();
+  cashPending().list.slice().reverse().forEach(d => items.unshift({ id: d.id, kind: 'cash', t: d.t, d: d.d, amt: num(d.amount), dir: d.t === 'in' ? 1 : -1, cat: d.cat, n: d.n, pending: true }));
+  if (!items.length) box.append(el('div', { class: 'empty' }, t('cashEmpty')));
+  let day = null;
+  items.slice(0, cashShown).forEach(x => {
+    if (x.d !== day) { day = x.d; box.append(el('div', { class: 'lg-day' }, dayName(x.d) + ' ' + dLong(x.d))); }
+    const [ti, su] = cashLine(x), sign = x.dir > 0 ? '+' : x.dir < 0 ? '−' : '';
+    const canDel = admin && x.kind === 'cash' && !x.pending && x.id;
+    box.append(el(canDel ? 'button' : 'div', Object.assign({ class: 'crow' + (x.dir === 0 ? ' other' : '') }, canDel ? { type: 'button', onclick: () => deleteCash(x) } : {}),
+      el('div', { class: 'c-main' }, el('div', { class: 'c-t', dir: 'auto' }, ti + (x.pending ? ' ⏳' : '')), el('div', { class: 'c-s', dir: 'auto' }, su || ' ')),
+      el('div', { class: 'c-a' }, el('span', { class: x.dir > 0 ? 'plus num' : x.dir < 0 ? 'minus num' : 'zero num' }, x.dir === 0 ? money(x.amt) : sign + ' ' + money(x.amt)),
+        x.dir === 0 ? el('small', null, t('cl_notcash')) : x.pending ? null : el('small', { class: 'num' }, money(x.bal)))));
+  });
+  $('cashMore').classList.toggle('hidden', items.length <= cashShown);
+}
+async function deleteCash(x) {
+  if (!confirm(t('delCashConfirm'))) return;
+  let r; try { r = await api({ action: 'deleteCash', code: settings.code, seller: settings.seller, id: x.id }); } catch (e) { r = { ok: false, error: 'offline' }; }
+  if (r && r.ok) { toast(t('cashDeleted')); loadCash(); } else if (r && (r.error === 'bad_pass' || r.error === 'locked')) passFailed(r.error); else toast(r && r.error === 'offline' ? t('noNetLater') : t('cantDo', { e: (r && r.error) || 'error' }));
+}
+let cashSetupOpen = false;
+async function cashAdminCall(body, okText) {
+  let r; try { r = await api(Object.assign({ code: settings.code, seller: settings.seller }, body)); } catch (e) { r = { ok: false, error: 'offline' }; }
+  if (r && r.ok) { toast(okText ? okText(r) : t('saved')); await loadCash(); return r; }
+  if (r && (r.error === 'bad_pass' || r.error === 'locked')) passFailed(r.error);
+  else toast(r && r.error === 'offline' ? t('noNetLater') : t('cantDo', { e: (r && r.error) || 'error' }));
+  return null;
+}
+async function cashStartSave() {
+  const d = $('cashStartD').value, a = $('cashStartA').value.trim();
+  if (!d) { toast(t('typeDate')); return; }
+  if (a === '' || !isFinite(num(a))) { toast(t('typeAmt')); $('cashStartA').focus(); return; }
+  if (await cashAdminCall({ action: 'cashOpen', d, amount: num(a) })) { cashSetupOpen = false; $('cashStartA').value = ''; renderCash(); }
+}
+async function cashCountSave() {
+  const a = $('cashCounted').value.trim();
+  if (a === '' || !isFinite(num(a))) { toast(t('typeAmt')); $('cashCounted').focus(); return; }
+  if (await cashAdminCall({ action: 'cashCount', amount: num(a) }, r => t('countDone', { amt: money(r.balance), diff: Math.abs(r.diff) < 0.005 ? t('countNoDiff') : (r.diff > 0 ? '+' : '−') + ' ' + money(Math.abs(r.diff)) }))) $('cashCounted').value = '';
+}
+function openCashEntry(type) {
+  if (!cashStart()) { toast(t('ceNeedStart')); return; }
+  cashE = { t: type, cat: '' };
+  $('cxAmt').value = ''; $('cxNote').value = ''; $('cxDate').value = todayYmd(); $('cxErr').textContent = '';
+  show('v-cashentry', true); setTimeout(() => $('cxAmt').focus(), 80);
+}
+function paintCashEntry() {
+  if (!cashE) return;
+  const tb = $('cxTypes'); tb.textContent = '';
+  [['out', 'ceOut'], ['in', 'ceIn']].forEach(([k, key]) => tb.append(el('button', { type: 'button', class: cashE.t === k ? 'on' : '',
+    onclick: () => { cashE.t = k; cashE.cat = ''; paintCashEntry(); } }, t(key))));
+  const cb = $('cxCats'); cb.textContent = '';
+  CASH_CATS[cashE.t].forEach(([k, en]) => cb.append(el('button', { type: 'button', class: cashE.cat === en ? 'on' : '',
+    onclick: () => { cashE.cat = cashE.cat === en ? '' : en; paintCashEntry(); } }, t('cat_' + k))));
+  const now = cashNow(), amt = Math.abs(num($('cxAmt').value));
+  $('cxHow').textContent = t('ceBalArrow', { n: plain(now || 0) });
+  $('cxAfter').textContent = money(r2((now || 0) + (cashE.t === 'in' ? amt : -amt)));
+}
+function saveCashEntry() {
+  if (!cashE) return;
+  const amt = r2(Math.abs(num($('cxAmt').value)));
+  if (!(amt > 0)) { $('cxErr').textContent = ''; $('cxErr').append(el('div', { class: 'msg bad' }, t('typeAmt'))); $('cxAmt').focus(); return; }
+  const data = { id: uid(), t: cashE.t, amount: amt, cat: cashE.cat, n: $('cxNote').value.trim(), d: $('cxDate').value || todayYmd(), createdAt: new Date().toISOString() };
+  outbox.push({ kind: 'cash', data }); saveOutbox();
+  cashE = null; viewStack = []; mode = 'cash'; LS.set('mode', 'cash'); show('v-cash'); toast(t('saved')); flushOutbox();
+}
+
 /* ---------- wire up ---------- */
 $('search').addEventListener('input', e => { query = e.target.value; renderGrid(); });
 $('cartBtn').addEventListener('click', () => show('v-review', true));
@@ -2770,6 +3054,17 @@ $('backBtn').addEventListener('click', back);
 document.querySelectorAll('#langSeg button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 $('modeDebts').addEventListener('click', () => setMode('debts'));
 $('modeSales').addEventListener('click', () => setMode('sales'));
+$('modeCash').addEventListener('click', () => setMode('cash'));
+$('cashBar').addEventListener('click', () => setMode('cash'));
+$('cashInBtn').addEventListener('click', () => openCashEntry('in'));
+$('cashOutBtn').addEventListener('click', () => openCashEntry('out'));
+$('cxSave').addEventListener('click', saveCashEntry);
+$('cxAmt').addEventListener('input', paintCashEntry);
+$('cashRefresh').addEventListener('click', () => { flushOutbox(); loadCash(); });
+$('cashMore').addEventListener('click', () => { cashShown += 60; renderCash(); });
+$('cashStartBtn').addEventListener('click', cashStartSave);
+$('cashCountBtn').addEventListener('click', cashCountSave);
+$('cashChangeStart').addEventListener('click', () => { cashSetupOpen = true; $('cashStartD').value = cashStart() || todayYmd(); $('cashStartA').value = ''; renderCash(); });
 document.querySelectorAll('#payModes button').forEach(b => b.addEventListener('click', () => { cart.pay.mode = b.dataset.pay; saveCart(); paintPay(); }));
 $('payCust').addEventListener('click', () => openPicker(id => {
   cart.pay.customerId = id; const c = custById(id);

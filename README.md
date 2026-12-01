@@ -161,8 +161,24 @@ The Log starts the first time the new script runs. Older history is rebuilt from
 **Debts sheet columns:** Date · Customer ID · Customer · Type (took / paid / discount / received / gave) · Invoice № · Took (+) · Paid (−) · Method · Note · Seller · Status · Entry ID · Page in book · Received · Edited.
 Balance of a customer = sum of *Took* − sum of *Paid* over rows whose Status is OK. To bring it into Excel, use the **Debts** or **Balances** link from section D.
 
+## Cash in the shop
+
+The **Cash** tab (and the green bar at the top of Debts and Sales) shows the cash that is in the shop now. Everybody sees it. The app never stores a separate balance; it works it out every time:
+
+- **+** sales paid in **Cash**, customer payments with method **Cash**, and **+ Cash in** entries
+- **−** payments to suppliers with method **Cash** (**We paid / he took**) and **− Cash out** entries (supplier, rent, wages, transport, other)
+- Card, transfer and credit sales are listed under **All payments** (marked "not cash") but do not change the cash.
+
+**Starting it (once, Matin only):** open **Cash**, type the cash that is in the shop and the day it starts, tap **Start**. Everything dated before that day is ignored, so older sales and notebook payments do not count.
+
+**Counting the cash (Matin only):** type what you counted and tap **Set to counted amount**. The app adds a correction entry for the difference (for example −250) and writes it in the Log. Matin can also tap a **Cash in / Cash out** entry to delete it (it stays in the **Cash** sheet marked CANCELLED).
+
+**On the sale screen** choose **Paid / On credit / Part paid** and then **Cash / Card / Transfer**. The history, the invoice and the Sales sheet show how each sale was paid. Sales made before this update have no payment method and are not counted in the cash.
+
+Sheet side: a **Cash** tab (Date · Type in/out/fix · Amount · Category · Note · Seller · Status · Entry ID · Received) and two Settings rows, **Cash start date** and **Cash opening balance**, are created by the app by itself.
+
 ## Sales sheet columns
 
-Invoice № · Date · Time · Seller · Customer · Product · Stock item · Group · Qty · Per unit · Pieces / kg · Price · Price basis · Sum · Status · Note · Sale ID · Received
+Invoice № · Date · Time · Seller · Customer · Product · Stock item · Group · Qty · Per unit · Pieces / kg · Price · Price basis · Sum · Status · Note · Sale ID · Received · Payment (paid / credit / part) · Paid by (cash / card / transfer)
 
 The **Stock item** names are the same as on the *Stock* sheet of receipts.xlsx, so app sales can be counted with the same formulas.
