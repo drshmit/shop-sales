@@ -1974,6 +1974,9 @@ const TXT = {
   sh_stage3: ['Kazakhstan – Aktau (customs, unloading, QR)', 'Казахстан – Актау (таможня, разгрузка, QR)', 'قزاقستان – آکتائو (گمرک، تخلیه، کیوآرکد)'],
   sh_stage4: ['To Moscow – 3 trucks', 'В Москву – 3 машины', 'تا مسکو – ۳ ماشین'],
   sh_stage5: ['Food City costs', 'Расходы Фуд Сити', 'هزینه‌های فود سیتی'],
+  sh_stageC1: ['Iraq / Iran → border (1 truck)', 'Ирак/Иран → граница (1 машина)', 'عراق/ایران ← مرز (۱ ماشین)'],
+  sh_stageC2: ['No wagon – the single car goes straight on', 'Без вагона – одна машина едет дальше', 'بدون واگن – ماشین مستقیم ادامه می‌دهد'],
+  sh_stageC4: ['To Moscow – the car', 'В Москву – машина', 'تا مسکو – ماشین'],
   sh_stS0: ['Iraq', 'Ирак', 'عراق'],
   sh_stS1: ['To Incheh Borun', 'До Инче-Борун', 'تا اینچه برون'],
   sh_stS2: ['Wagon', 'Вагон', 'واگن'],
@@ -4273,7 +4276,7 @@ function shStageCard(s, c, i) {
   const card = el('div', { class: 'shstage' + (n ? '' : ' blank'), id: 'shst' + i });
   card.append(el('button', { type: 'button', class: 'hd', onclick: () => { shOpen[key] = !open; paintShipDetail(); } },
     el('span', { class: 'ic', style: 'box-shadow: inset 0 -3px 0 ' + SH_COL[i + 1] }, SH_ICON[i]),
-    el('span', { class: 'm' }, el('b', { dir: 'auto' }, t('sh_stage' + i)), el('small', null, n ? t('sh_costsN', { n }) : t('sh_stageEmpty'))),
+    el('span', { class: 'm' }, el('b', { dir: 'auto' }, num(s.cars) === 1 && (i === 1 || i === 2 || i === 4) ? t('sh_stageC' + i) : t('sh_stage' + i)), el('small', null, n ? t('sh_costsN', { n }) : t('sh_stageEmpty'))),
     el('span', { class: 'tt num' }, n ? usd(c.stage[i]) : '—', n && c.cartons ? el('small', null, usd(c.stage[i] / c.cartons) + ' / ' + t('sh_cartonWord')) : null)));
   if (open) {
     const bd = el('div', { class: 'bd' });
