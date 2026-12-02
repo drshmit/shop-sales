@@ -200,6 +200,23 @@ The 4th button at the top, **Costs**, is for money the shop spends: rent, wages,
 - In the Cash page, **− Cash out** is now for suppliers, taking money to the bank / safe, and other things. A button there sends rent, wages, food… to the Costs page instead.
 - Everybody can add costs. They go to the **Costs** tab of the Google Sheet (the same kinds as the Excel *Costs* tab). If the phone has no internet, the cost waits on the phone (⏳) and is sent later.
 
+## Shipments (full access only)
+
+The 5th button, **Shipments**, is only for the accountant (the admin account with its password) – sellers do not see it, and the server refuses to send it to them. It is the app version of the Excel *Shipments* sheet: every shipment from abroad, every cost on the way, and the **REAL cost of every carton**.
+
+- **Top cards:** how many shipments are still on the way, their real cost in US $, and what is not paid yet (route costs + dinar still owed to the seller).
+- **Shipment cards:** a little train moves along the route *Bought → Loaded → On the way → At customs → In Moscow → In stock*; under it the real cost per carton, cartons, total cost, a colour bar of what the price is made of, and warnings (⚠ missing rate, ⏳ unpaid, "N stages empty").
+- **Open a shipment:** the big number is the real cost per carton = bought price + route costs ÷ all cartons (the same rule as Excel: every cost is shared equally over every carton). Tap a step of the route to move the shipment on (saved with today's date).
+- **How the price builds up:** one bar and a list: goods, then each of the 6 stages (Iraq, to Incheh Borun, wagon, Kazakhstan, to Moscow, Food City) with $ and %. Empty stages are marked "not filled yet" – tap one to jump to it.
+- **Six stage cards:** each lists its costs (amount in USD / dinar / rubles, "whole shipment" or "each car" × cars, paid or not). Quick buttons (Customs, Unloading & loading, QR codes, Wagon fare…) open the form already filled; the form shows live what the cost adds to every carton.
+- **Goods:** each line shows bought $ + route $ = REAL $ per carton, in ₽ (needs the rubles-per-$ rate) and per piece. Changing a cost or adding cartons recalculates everything at once.
+- **Money in dinar:** goods + Iraq costs in dinar, what was paid, what is still owed.
+- **Selling-price helper:** pick +10 … +40 % and see what to sell each product at (per carton and per piece, in ₽).
+- **Real price list** (second tab): every product of every shipment, newest first – "what does Cola REALLY cost us?". Search by name.
+- **Share the cost table** sends / copies a plain-text table of the shipment.
+- Rates (dinar per $, rubles per $), dates, the wagon number, notes: **Change the shipment**. Deleted shipments, costs and goods stay in the sheet marked CANCELLED, and every change has a line in the Log.
+- Needs the new Code.gs: it makes the tabs **Shipments**, **Ship costs** and **Ship goods** in the Google Sheet by itself.
+
 ## Sales sheet columns
 
 Invoice № · Date · Time · Seller · Customer · Product · Stock item · Group · Qty · Per unit · Pieces / kg · Price · Price basis · Sum · Status · Note · Sale ID · Received · Payment (paid / credit / part) · Paid by (cash / card / transfer)

@@ -262,6 +262,93 @@
   .tagwarn { color: #9a5b00; font-weight: 700; }
   .ni { display: flex; gap: 8px; width: 100%; text-align: start; background: #fff; border: 1px solid #f5d48c; border-radius: 10px; padding: 9px 10px; margin-top: 6px; }
   .ni .ni-main { flex: 1; min-width: 0; } .ni .ni-sub { color: var(--muted); font-size: 13px; }
+  /* ---- shipments ---- */
+  .modes { overflow-x: auto; scrollbar-width: none; } .modes::-webkit-scrollbar { display: none; }
+  .modes button { flex: 1 0 auto; padding: 9px 10px; white-space: nowrap; }
+  .shsum { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .shsum > div { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px 10px 9px; }
+  .shsum .k { font-size: 11.5px; color: var(--muted); line-height: 1.2; min-height: 28px; }
+  .shsum .v { font-size: 19px; font-weight: 800; margin-top: 2px; letter-spacing: -.3px; }
+  .shsum .s { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+  .shsum .warnv { color: var(--warn); }
+  .shcard { display: block; width: 100%; text-align: start; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 13px 13px 12px; margin-bottom: 10px; }
+  .shcard:active { background: #f3f7f6; }
+  .shcard .tp { display: flex; gap: 8px; align-items: flex-start; }
+  .shcard .nm { flex: 1; font-weight: 700; font-size: 16.5px; line-height: 1.25; }
+  .shcard .sb { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .shpill { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: var(--accent-2); color: var(--accent); white-space: nowrap; }
+  .shpill.done { background: #e4f3e8; color: var(--good); } .shpill.early { background: #eef0f6; color: #46506b; } .shpill.cust { background: #fdf1de; color: #8a5a00; }
+  .shtrack { position: relative; display: flex; justify-content: space-between; align-items: center; margin: 14px 6px 6px; height: 22px; }
+  .shtrack::before { content: ""; position: absolute; inset-inline: 0; top: 50%; height: 4px; margin-top: -2px; background: var(--line); border-radius: 4px; }
+  .shtrack .fill { position: absolute; inset-inline-start: 0; top: 50%; height: 4px; margin-top: -2px; background: var(--accent); border-radius: 4px; }
+  .shtrack .n { position: relative; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid var(--line); z-index: 1; padding: 0; }
+  .shtrack .n.on { border-color: var(--accent); background: var(--accent); }
+  .shtrack .n.cur { width: 28px; height: 28px; border: 2px solid var(--accent); background: #fff; font-size: 15px; line-height: 24px; text-align: center; box-shadow: 0 2px 8px rgba(15,95,88,.28); }
+  .shtrack.big { height: 40px; margin: 18px 14px 4px; } .shtrack.big .n { width: 16px; height: 16px; } .shtrack.big .n.cur { width: 40px; height: 40px; font-size: 21px; line-height: 36px; }
+  .shsteps { display: flex; justify-content: space-between; gap: 2px; margin: 0 -2px; }
+  .shsteps button { flex: 1; background: none; border: 0; font-size: 10.5px; color: var(--muted); line-height: 1.15; padding: 6px 1px; border-radius: 8px; min-height: 40px; }
+  .shsteps button.on { color: var(--ink); font-weight: 600; } .shsteps button.cur { color: var(--accent); font-weight: 800; background: var(--accent-2); }
+  .shwhere { font-size: 13px; color: var(--ink); margin: 6px 2px 0; }
+  .shmet { display: flex; align-items: flex-end; gap: 10px; margin-top: 10px; }
+  .shmet .big { font-size: 22px; font-weight: 800; letter-spacing: -.4px; line-height: 1; }
+  .shmet .l { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+  .shmet > div { flex: 1; } .shmet > div:last-child { text-align: end; }
+  .shbar { display: flex; gap: 2px; height: 14px; margin-top: 11px; }
+  .shbar i { display: block; min-width: 3px; border-radius: 3px; } .shbar.tall { height: 22px; }
+  .shbadges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .shbadges span { font-size: 11.5px; padding: 3px 8px; border-radius: 8px; background: #f3f4f2; color: var(--muted); }
+  .shbadges .w { background: #fdf1de; color: #8a5a00; } .shbadges .g { background: #e4f3e8; color: var(--good); }
+  .shd-hero { background: linear-gradient(160deg, #0f5f58, #1b7f75); color: #fff; border: 0; }
+  .shd-hero .nm { font-size: 19px; font-weight: 800; line-height: 1.2; } .shd-hero .sb { opacity: .85; font-size: 13px; margin-top: 3px; }
+  .shd-hero .lbl { font-size: 11.5px; letter-spacing: .5px; text-transform: uppercase; opacity: .8; margin-top: 14px; }
+  .shd-hero .real.num, .shd-hero .eq.num { display: block; }
+  .shd-hero .real { font-size: 38px; font-weight: 800; letter-spacing: -1px; line-height: 1.05; }
+  .shd-hero .eq { font-size: 13px; opacity: .92; margin-top: 3px; }
+  .shd-hero .row4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.22); }
+  .shd-hero .row4 b { display: block; font-size: 15px; } .shd-hero .row4 span { font-size: 11px; opacity: .8; }
+  .shdays { display: inline-block; margin-top: 8px; font-size: 12px; background: rgba(255,255,255,.18); border-radius: 99px; padding: 3px 10px; }
+  .shleg { margin-top: 10px; }
+  .shleg button { display: flex; width: 100%; align-items: center; gap: 9px; background: none; border: 0; padding: 7px 2px; text-align: start; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .shleg button:last-child { border-bottom: 0; }
+  .shleg .dot { width: 12px; height: 12px; border-radius: 4px; flex: none; } .shleg .dot.none { background: #fff !important; border: 2px solid #c5ccc9; }
+  .shleg .t { flex: 1; } .shleg .t small { display: block; color: var(--muted); font-size: 11.5px; }
+  .shleg .a { font-weight: 700; } .shleg .p { width: 38px; text-align: end; color: var(--muted); font-size: 12px; }
+  .shstage { border: 1px solid var(--line); background: #fff; border-radius: 14px; margin-bottom: 8px; overflow: hidden; }
+  .shstage.blank { border-style: dashed; background: #fbfcfb; }
+  .shstage > button.hd { display: flex; width: 100%; align-items: center; gap: 10px; background: none; border: 0; padding: 11px 12px; text-align: start; }
+  .shstage .ic { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; background: var(--accent-2); flex: none; }
+  .shstage .m { flex: 1; min-width: 0; } .shstage .m b { display: block; font-size: 14px; line-height: 1.25; } .shstage .m small { color: var(--muted); font-size: 12px; }
+  .shstage .tt { font-weight: 800; text-align: end; font-size: 15px; } .shstage .tt small { display: block; font-weight: 500; color: var(--muted); font-size: 11px; }
+  .shstage .bd { padding: 0 12px 11px; }
+  .shcost { display: flex; width: 100%; align-items: center; gap: 8px; background: none; border: 0; border-top: 1px solid var(--line); padding: 9px 0; text-align: start; }
+  .shcost .m { flex: 1; min-width: 0; font-size: 14px; } .shcost .m small { display: block; color: var(--muted); font-size: 12px; }
+  .shcost .a { text-align: end; font-weight: 700; font-size: 14px; } .shcost .a small { display: block; color: var(--muted); font-weight: 500; font-size: 11.5px; }
+  .shchip { font-size: 11px; padding: 2px 7px; border-radius: 99px; background: #e4f3e8; color: var(--good); font-weight: 700; white-space: nowrap; } .shchip.no { background: #fdf1de; color: #8a5a00; }
+  .shquick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .shquick button { border: 1px dashed var(--accent); color: var(--accent); background: #fff; border-radius: 99px; padding: 6px 11px; font-size: 13px; font-weight: 600; }
+  .shgood { display: block; width: 100%; text-align: start; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px; margin-bottom: 8px; }
+  .shgood .t { font-weight: 700; font-size: 15px; } .shgood .t small { font-weight: 400; color: var(--muted); }
+  .shgood .s { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .shgood .c3 { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 6px; margin-top: 8px; }
+  .shgood .c3 div { background: #f5f6f4; border-radius: 9px; padding: 6px 8px; font-size: 11px; color: var(--muted); } .shgood .c3 div b { display: block; font-size: 15px; color: var(--ink); margin-top: 1px; }
+  .shgood .c3 div.r { background: var(--accent-2); } .shgood .c3 div.r b { color: var(--accent); }
+  .shgood .xs { font-size: 12.5px; color: var(--muted); margin-top: 7px; }
+  .shtot { display: flex; justify-content: space-between; padding: 8px 4px 2px; font-weight: 700; font-size: 14px; }
+  .shdin { display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; font-size: 14px; } .shdin b { text-align: end; } .shdin .big { font-size: 16px; }
+  .shdin .ok { color: var(--good); } .shdin .no { color: var(--bad); }
+  .shmarg { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+  .shmarg button { border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 7px 13px; font-weight: 700; font-size: 14px; } .shmarg button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .shprice { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 14px; } .shprice .m { flex: 1; min-width: 0; } .shprice .a { text-align: end; font-weight: 800; } .shprice small { display: block; color: var(--muted); font-size: 11.5px; font-weight: 500; }
+  .shpl { margin-bottom: 8px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 4px 12px; }
+  .shpl .h { font-weight: 700; padding: 8px 0 4px; } .shpl .h small { font-weight: 400; color: var(--muted); }
+  .shpl .r { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 13.5px; width: 100%; background: none; border-left: 0; border-right: 0; border-bottom: 0; text-align: start; } .shpl .r .m { flex: 1; min-width: 0; } .shpl .r .a { text-align: end; font-weight: 800; } .shpl .r .a small { display: block; font-weight: 500; color: var(--muted); font-size: 11.5px; }
+  .shpl .r.new .a { color: var(--accent); }
+  .shprev { background: var(--accent-2); border-radius: 12px; padding: 10px 12px; margin: 12px 0 4px; font-size: 14px; } .shprev b { font-size: 17px; }
+  .shgrid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .shgrid3 button { border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 8px 4px; font-size: 11.5px; font-weight: 600; line-height: 1.2; min-height: 66px; }
+  .shgrid3 button .e { display: block; font-size: 20px; margin-bottom: 2px; } .shgrid3 button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  textarea.in { min-height: 70px; resize: vertical; }
+  #spAdd { background: var(--accent-2); color: var(--accent); margin: 2px 0 8px; }
 </style>
 </head>
 <body>
@@ -275,7 +362,7 @@
     <button class="hbtn" id="sellerBtn" type="button"></button>
     <button class="hbtn" id="historyBtn" type="button" data-t="history">History</button>
   </header>
-  <nav class="modes" id="modes"><button type="button" id="modeDebts" data-t="modeDebts">Debts</button><button type="button" id="modeSales" data-t="modeSales">Sales</button><button type="button" id="modeCash" data-t="modeCash">Cash</button><button type="button" id="modeCosts" data-t="modeCosts">Costs</button></nav>
+  <nav class="modes" id="modes"><button type="button" id="modeDebts" data-t="modeDebts">Debts</button><button type="button" id="modeSales" data-t="modeSales">Sales</button><button type="button" id="modeCash" data-t="modeCash">Cash</button><button type="button" id="modeCosts" data-t="modeCosts">Costs</button><button type="button" id="modeShips" class="hidden" data-t="modeShips">Shipments</button></nav>
   <button type="button" class="cashbar hidden" id="cashBar"></button>
   </div>
 
@@ -460,6 +547,116 @@
   <section id="v-costdetail" class="page hidden">
     <div class="card"><div class="cd-head" id="kdHead"></div><div id="kdRows"></div></div>
     <div class="card" id="kdToolsBox"><div id="kdTools"></div></div>
+  </section>
+
+  <!-- Shipments (admin only) -->
+  <section id="v-ships" class="page hidden">
+    <div class="shsum" id="spSum"></div>
+    <div class="seg" id="spTabs" style="margin-bottom:10px"></div>
+    <div id="spShipsBox">
+      <button type="button" class="coadd" id="spAdd" data-t="sh_new">+ New shipment</button>
+      <div class="hint" style="margin:0 2px 8px;display:flex;gap:8px;align-items:center"><span id="spInfo" style="flex:1"></span>
+        <button type="button" class="hbtn" id="spRefresh" style="background:var(--accent-2);color:var(--accent)">↻</button></div>
+      <div id="spList"></div>
+    </div>
+    <div id="spGoodsBox" class="hidden">
+      <input class="search" id="spSearch" type="search" data-tp="sh_searchPh" placeholder="Search a product…" autocomplete="off" style="margin:0 0 4px;width:100%">
+      <div class="hint" id="spGoodsHint" style="margin:0 2px 8px"></div>
+      <div id="spGoodsList"></div>
+    </div>
+  </section>
+
+  <!-- Shipment: everything about one -->
+  <section id="v-shipdetail" class="page hidden">
+    <div id="sdBody"></div>
+  </section>
+
+  <!-- Shipment: create / change -->
+  <section id="v-shipedit" class="page hidden">
+    <div class="card">
+      <label class="f" for="spName" data-t="sh_f_name">Name</label>
+      <input class="in" id="spName" dir="auto" autocomplete="off" data-tp="sh_f_namePh" placeholder="e.g. Iraq – wagon 31">
+      <div class="row2">
+        <div><label class="f" for="spFrom" data-t="sh_f_from">From</label><input class="in" id="spFrom" dir="auto" autocomplete="off" list="spFromList"><datalist id="spFromList"><option value="Iraq"><option value="Iran"><option value="Turkey"><option value="Kazakhstan"></datalist></div>
+        <div><label class="f" for="spSeller" data-t="sh_f_seller">Bought from</label><input class="in" id="spSeller" dir="auto" autocomplete="off"></div>
+      </div>
+      <label class="f" for="spWagon" data-t="sh_f_wagon">Wagon № / trucks №</label>
+      <input class="in" id="spWagon" dir="auto" autocomplete="off">
+      <label class="f" data-t="sh_f_cars">Cars (1 wagon = 3 cars)</label>
+      <div class="seg" id="spCars"></div>
+      <label class="f" data-t="sh_f_status">Where is it on the route?</label>
+      <div class="shgrid3" id="spStat"></div>
+      <label class="f" for="spWhere" data-t="sh_f_where">Where now (place)</label>
+      <input class="in" id="spWhere" dir="auto" autocomplete="off">
+      <div class="row2">
+        <div><label class="f" for="spBd" data-t="sh_f_buy">Purchase date</label><input class="in" id="spBd" type="date"></div>
+        <div><label class="f" for="spSd" data-t="sh_f_sd">Status date</label><input class="in" id="spSd" type="date"></div>
+      </div>
+      <label class="f" for="spEta" data-t="sh_f_eta">Expected arrival</label>
+      <input class="in" id="spEta" type="date">
+      <div class="row2">
+        <div><label class="f" for="spIqd" data-t="sh_f_iqd">Dinar per 1 US $</label><input class="in" id="spIqd" inputmode="decimal" autocomplete="off"></div>
+        <div><label class="f" for="spRub" data-t="sh_f_rub">Rubles per 1 US $</label><input class="in" id="spRub" inputmode="decimal" autocomplete="off"></div>
+      </div>
+      <label class="f" for="spPaid" data-t="sh_f_paid">Paid for the goods so far (dinar)</label>
+      <input class="in" id="spPaid" inputmode="decimal" autocomplete="off">
+      <label class="f" for="spDet" data-t="sh_f_det">Details</label>
+      <textarea class="in" id="spDet" dir="auto"></textarea>
+      <label class="f" for="spNotes" data-t="sh_f_notes">Notes / questions</label>
+      <textarea class="in" id="spNotes" dir="auto"></textarea>
+      <div id="spErr"></div>
+      <button class="btn primary" id="spSave" type="button" data-t="save">Save</button>
+    </div>
+  </section>
+
+  <!-- Shipment: one cost on the way -->
+  <section id="v-shipcost" class="page hidden">
+    <div class="card">
+      <label class="f" data-t="sh_c_stage">Which part of the route?</label>
+      <div class="shgrid3" id="spcStage"></div>
+      <label class="f" for="spcName" data-t="sh_c_name">What is it</label>
+      <input class="in" id="spcName" dir="auto" autocomplete="off" data-tp="sh_c_namePh" placeholder="e.g. Customs in Kazakhstan">
+      <div class="shquick" id="spcQuick"></div>
+      <div class="row2" style="margin-top:6px">
+        <div><label class="f" for="spcAmt" data-t="amount2">Amount</label><input class="in" id="spcAmt" inputmode="decimal" autocomplete="off" style="font-size:22px;font-weight:700"></div>
+        <div><label class="f" data-t="sh_c_cur">Currency</label><div class="seg" id="spcCur"></div></div>
+      </div>
+      <label class="f" data-t="sh_c_per">Is the amount for…</label>
+      <div class="seg" id="spcPer"></div>
+      <label class="f" data-t="sh_c_paid">Paid?</label>
+      <div class="seg" id="spcPaid"></div>
+      <div class="row2">
+        <div><label class="f" for="spcPd" data-t="sh_c_pd">Paid on</label><input class="in" id="spcPd" type="date"></div>
+        <div><label class="f" for="spcNote" data-t="note">Note</label><input class="in" id="spcNote" dir="auto" autocomplete="off" data-tp="optional" placeholder="optional"></div>
+      </div>
+      <div class="shprev" id="spcPrev"></div>
+      <div id="spcErr"></div>
+      <button class="btn primary" id="spcSave" type="button" data-t="save">Save</button>
+      <button class="btn danger hidden" id="spcDel" type="button" data-t="cd_del">Delete</button>
+    </div>
+  </section>
+
+  <!-- Shipment: goods line -->
+  <section id="v-shipgood" class="page hidden">
+    <div class="card">
+      <label class="f" for="spgName" data-t="sh_g_name">Product</label>
+      <input class="in" id="spgName" dir="auto" autocomplete="off" list="spgNames" data-tp="sh_g_namePh" placeholder="e.g. Cola glass 250 ml">
+      <datalist id="spgNames"></datalist>
+      <label class="f" for="spgFa" data-t="sh_g_fa">As written on the paper (any language)</label>
+      <input class="in" id="spgFa" dir="auto" autocomplete="off" data-tp="optional" placeholder="optional">
+      <div class="row2">
+        <div><label class="f" for="spgQty" data-t="sh_g_qty">Cartons</label><input class="in" id="spgQty" inputmode="decimal" autocomplete="off" style="font-size:22px;font-weight:700"></div>
+        <div><label class="f" for="spgPcs" data-t="sh_g_pcs">Pieces per carton</label><input class="in" id="spgPcs" inputmode="decimal" autocomplete="off" data-tp="optional" placeholder="optional"></div>
+      </div>
+      <div class="row2">
+        <div><label class="f" for="spgPrice" data-t="sh_g_price">Price per carton</label><input class="in" id="spgPrice" inputmode="decimal" autocomplete="off" style="font-size:22px;font-weight:700"></div>
+        <div><label class="f" data-t="sh_c_cur">Currency</label><div class="seg" id="spgCur"></div></div>
+      </div>
+      <div class="shprev" id="spgPrev"></div>
+      <div id="spgErr"></div>
+      <button class="btn primary" id="spgSave" type="button" data-t="save">Save</button>
+      <button class="btn danger hidden" id="spgDel" type="button" data-t="cd_del">Delete</button>
+    </div>
   </section>
 
   <!-- Debts: list -->
@@ -1739,6 +1936,173 @@ const TXT = {
   ld_paid: ['paid to us {a}', 'оплатили нам {a}', 'به ما پرداخت شد {a}'],
   ld_took: ['new debts {a}', 'новые долги {a}', 'بدهی جدید {a}'],
   modeCosts: ['Costs', 'Расходы', 'هزینه‌ها'],
+  modeShips: ['Shipments', 'Поставки', 'محموله‌ها'],
+  tt_ships: ['Shipments', 'Поставки', 'محموله‌ها'],
+  tt_shipDetail: ['Shipment', 'Поставка', 'محموله'],
+  tt_shipNew: ['New shipment', 'Новая поставка', 'محموله جدید'],
+  tt_shipEdit: ['Change shipment', 'Изменить поставку', 'ویرایش محموله'],
+  tt_shipCost: ['Cost on the way', 'Расход в пути', 'هزینه مسیر'],
+  tt_shipGood: ['Goods in the shipment', 'Товар в поставке', 'کالای محموله'],
+  amount2: ['Amount', 'Сумма', 'مبلغ'],
+  sh_tabShips: ['Shipments', 'Поставки', 'محموله‌ها'],
+  sh_tabGoods: ['Real price list', 'Реальная себестоимость', 'قیمت تمام‌شده'],
+  sh_onWay: ['On the way', 'В пути', 'در راه'],
+  sh_cartonsN: ['{n} cartons', '{n} коробок', '{n} کارتن'],
+  sh_realOnWay: ['Real cost of what is on the way', 'Реальная стоимость товара в пути', 'قیمت واقعی کالای در راه'],
+  sh_goodsPlusRoute: ['goods + all route costs', 'товар + все расходы в пути', 'کالا + همه هزینه‌های مسیر'],
+  sh_unpaid: ['Not paid yet', 'Ещё не оплачено', 'هنوز پرداخت نشده'],
+  sh_unpaidSplit: ['route {r} · goods {g}', 'путь {r} · товар {g}', 'مسیر {r} · کالا {g}'],
+  sh_nothingOwed: ['nothing owed', 'долгов нет', 'بدهی نیست'],
+  sh_new: ['+ New shipment', '+ Новая поставка', '+ محموله جدید'],
+  sh_empty: ['No shipments yet. Tap “New shipment”.', 'Поставок пока нет. Нажмите «Новая поставка».', 'هنوز محموله‌ای نیست. «محموله جدید» را بزنید.'],
+  sh_shipsN: ['{n} shipment(s)', 'Поставок: {n}', '{n} محموله'],
+  sh_oldScript: ['the Google script is old – paste the new Code.gs', 'скрипт Google старый – вставьте новый Code.gs', 'اسکریپت گوگل قدیمی است – Code.gs جدید را بگذارید'],
+  sh_searchPh: ['Search a product…', 'Поиск товара…', 'جستجوی کالا…'],
+  sh_pl_hint: ['What each product REALLY costs us – newest shipment first. Tap to open it.', 'Сколько товар РЕАЛЬНО нам стоит – новые поставки сверху. Нажмите, чтобы открыть.', 'قیمت واقعی هر کالا برای ما – جدیدترین محموله بالا. برای باز کردن بزنید.'],
+  sh_pl_empty: ['No goods yet – add goods inside a shipment.', 'Товаров пока нет – добавьте товар внутри поставки.', 'هنوز کالایی نیست – داخل یک محموله کالا اضافه کنید.'],
+  sh_cartonWord: ['carton', 'коробка', 'کارتن'],
+  sh_pieceWord: ['piece', 'шт.', 'عدد'],
+  sh_st0: ['Bought', 'Куплено', 'خریداری شد'],
+  sh_st1: ['Loaded', 'Погружено', 'بارگیری شد'],
+  sh_st2: ['On the way', 'В пути', 'در راه'],
+  sh_st3: ['At customs', 'На таможне', 'در گمرک'],
+  sh_st4: ['In Moscow', 'В Москве', 'در مسکو'],
+  sh_st5: ['In stock', 'На складе', 'در انبار'],
+  sh_stage0: ['In Iraq (foam, workers, expenses)', 'В Ираке (пена, рабочие, расходы)', 'در عراق (فوم، کارگر، مصرف)'],
+  sh_stage1: ['Iraq / Iran → Incheh Borun (3 trucks)', 'Ирак/Иран → Инче-Борун (3 машины)', 'عراق/ایران ← اینچه برون (۳ ماشین)'],
+  sh_stage2: ['Incheh Borun – 3 trucks into 1 wagon', 'Инче-Борун – 3 машины в 1 вагон', 'اینچه برون – ۳ ماشین در ۱ واگن'],
+  sh_stage3: ['Kazakhstan – Aktau (customs, unloading, QR)', 'Казахстан – Актау (таможня, разгрузка, QR)', 'قزاقستان – آکتائو (گمرک، تخلیه، کیوآرکد)'],
+  sh_stage4: ['To Moscow – 3 trucks', 'В Москву – 3 машины', 'تا مسکو – ۳ ماشین'],
+  sh_stage5: ['Food City costs', 'Расходы Фуд Сити', 'هزینه‌های فود سیتی'],
+  sh_stS0: ['Iraq', 'Ирак', 'عراق'],
+  sh_stS1: ['To Incheh Borun', 'До Инче-Борун', 'تا اینچه برون'],
+  sh_stS2: ['Wagon', 'Вагон', 'واگن'],
+  sh_stS3: ['Kazakhstan', 'Казахстан', 'قزاقستان'],
+  sh_stS4: ['To Moscow', 'В Москву', 'تا مسکو'],
+  sh_stS5: ['Food City', 'Фуд Сити', 'فود سیتی'],
+  sh_goodsShort: ['Goods', 'Товар', 'کالا'],
+  sh_routeShort: ['Route', 'Путь', 'مسیر'],
+  sh_p_foam: ['Foam', 'Пена', 'فوم'],
+  sh_p_workers: ['Workers', 'Рабочие', 'کارگر'],
+  sh_p_iraqexp: ['Iraq expenses', 'Расходы в Ираке', 'مصرف عراق'],
+  sh_p_trucks1: ['Trucks to Incheh Borun', 'Машины до Инче-Борун', 'ماشین‌ها تا اینچه برون'],
+  sh_p_loadwagon: ['Loading trucks into the wagon', 'Погрузка машин в вагон', 'بارگیری ماشین‌ها در واگن'],
+  sh_p_wagon: ['Wagon (rail) fare', 'Фрахт вагона', 'کرایه واگن'],
+  sh_p_customs: ['Customs (گمرک)', 'Таможня', 'گمرک'],
+  sh_p_unload: ['Unloading & loading', 'Разгрузка и погрузка', 'تخلیه و بارگیری'],
+  sh_p_qr: ['QR codes', 'QR-коды', 'کیوآرکد'],
+  sh_p_trucks2: ['Trucks to Moscow', 'Машины до Москвы', 'ماشین‌ها تا مسکو'],
+  sh_p_foodcity: ['Food City costs', 'Расходы Фуд Сити', 'هزینه فود سیتی'],
+  sh_otherCost: ['other cost', 'другой расход', 'هزینه دیگر'],
+  sh_realPC: ['REAL cost per carton', 'РЕАЛЬНАЯ цена коробки', 'قیمت واقعی هر کارتن'],
+  sh_cartons: ['cartons', 'коробок', 'کارتن'],
+  sh_totalCost: ['total real cost', 'всего реально', 'جمع واقعی'],
+  sh_rateMissingShort: ['no rate for {c}', 'нет курса {c}', 'نرخ {c} نیست'],
+  sh_routeUnpaid: ['route {a} not paid', 'путь {a} не оплачен', 'مسیر {a} پرداخت نشده'],
+  sh_goodsUnpaid: ['goods {a} still owed', 'за товар должны {a}', 'بدهی کالا {a}'],
+  sh_allPaidShort: ['all paid', 'всё оплачено', 'همه پرداخت شده'],
+  sh_emptyStages: ['{n} stages empty', 'пустых этапов: {n}', '{n} مرحله خالی'],
+  sh_gone: ['This shipment is not here any more.', 'Этой поставки больше нет.', 'این محموله دیگر نیست.'],
+  sh_fromX: ['from {x}', 'из: {x}', 'از {x}'],
+  sh_eq: ['bought {b} + route {r}', 'закупка {b} + путь {r}', 'خرید {b} + مسیر {r}'],
+  sh_addGoodsFirst: ['Add the goods to see the real price.', 'Добавьте товар, чтобы увидеть реальную цену.', 'کالا را اضافه کنید تا قیمت واقعی دیده شود.'],
+  sh_daysN: ['day {n} on the road', '{n}-й день в пути', 'روز {n} در مسیر'],
+  sh_daysTotal: ['took {n} days', 'ушло {n} дн.', '{n} روز طول کشید'],
+  sh_rateMissing: ['⚠ No rate for {c} yet – those amounts are NOT counted. Type the rate.', '⚠ Нет курса для {c} – эти суммы пока НЕ учтены. Введите курс.', '⚠ نرخ {c} هنوز نیست – این مبلغ‌ها حساب نشده‌اند. نرخ را بنویسید.'],
+  sh_setRates: ['Type the rates', 'Ввести курсы', 'نوشتن نرخ‌ها'],
+  sh_route: ['The route – tap a step to move the shipment', 'Маршрут – нажмите шаг, чтобы двинуть поставку', 'مسیر – برای جابه‌جایی محموله یک مرحله را بزنید'],
+  sh_etaX: ['expected {d}', 'ожидается {d}', 'پیش‌بینی رسیدن {d}'],
+  sh_tapStep: ['Tapping a step saves it with today’s date.', 'Нажатие на шаг сохраняет его с сегодняшней датой.', 'زدن یک مرحله آن را با تاریخ امروز ثبت می‌کند.'],
+  sh_buildUp: ['How the price of one carton builds up', 'Из чего складывается цена одной коробки', 'قیمت یک کارتن از چه چیزهایی ساخته می‌شود'],
+  sh_notFilled: ['not filled yet', 'ещё не заполнено', 'هنوز پر نشده'],
+  sh_splitRule: ['All route costs are shared equally over every carton. Tap a part to jump to it.', 'Все расходы в пути делятся поровну на каждую коробку. Нажмите на часть, чтобы перейти.', 'همه هزینه‌های مسیر مساوی بین همه کارتن‌ها تقسیم می‌شود. برای رفتن به هر بخش آن را بزنید.'],
+  sh_stagesTitle: ['Costs on the way – every stage', 'Расходы в пути – по этапам', 'هزینه‌های مسیر – مرحله به مرحله'],
+  sh_costsN: ['{n} cost(s)', 'Расходов: {n}', '{n} هزینه'],
+  sh_stageEmpty: ['empty – waiting for the numbers', 'пусто – ждём цифры', 'خالی – منتظر عددها'],
+  sh_carsWord: ['cars', 'машин', 'ماشین'],
+  sh_paid: ['paid', 'оплачено', 'پرداخت شد'],
+  sh_notPaid: ['not paid', 'не оплачено', 'پرداخت نشده'],
+  sh_goodsTitle: ['Goods and their REAL price', 'Товар и его РЕАЛЬНАЯ цена', 'کالاها و قیمت واقعی آن‌ها'],
+  sh_noGoods: ['No goods added yet.', 'Товар ещё не добавлен.', 'هنوز کالایی اضافه نشده.'],
+  sh_bought: ['bought', 'закупка', 'خرید'],
+  sh_plusRoute: ['+ route', '+ путь', '+ مسیر'],
+  sh_realShort: ['REAL', 'РЕАЛЬНО', 'واقعی'],
+  sh_total: ['Total', 'Итого', 'جمع'],
+  sh_addGoods: ['+ Add goods', '+ Добавить товар', '+ افزودن کالا'],
+  sh_dinarTitle: ['Money in dinar (goods + Iraq costs)', 'Деньги в динарах (товар + расходы в Ираке)', 'پول به دینار (کالا + هزینه‌های عراق)'],
+  sh_due: ['We have to pay', 'Нужно заплатить', 'باید بپردازیم'],
+  sh_paidIqd: ['Paid so far', 'Уже заплачено', 'تا الان پرداخت شده'],
+  sh_stillOwe: ['Still to pay', 'Осталось заплатить', 'مانده برای پرداخت'],
+  sh_allPaid: ['Everything is paid', 'Всё оплачено', 'همه پرداخت شده'],
+  sh_margin: ['Selling-price helper', 'Помощник по цене продажи', 'کمک برای قیمت فروش'],
+  sh_marginHint: ['Add this much on top of the real cost to see what to sell at (in ₽).', 'Сколько добавить к реальной цене – увидите, по чём продавать (в ₽).', 'چند درصد روی قیمت واقعی بگذارید تا قیمت فروش (به ₽) را ببینید.'],
+  sh_needRub: ['Type the rubles per $ to see prices in ₽.', 'Введите рубли за $, чтобы видеть цены в ₽.', 'نرخ روبل به دلار را بنویسید تا قیمت‌ها به ₽ دیده شود.'],
+  sh_costX: ['costs us {a}', 'нам стоит {a}', 'قیمت واقعی {a}'],
+  sh_sellCarton: ['sell per carton', 'продавать за коробку', 'فروش هر کارتن'],
+  sh_info: ['About this shipment', 'Об этой поставке', 'درباره این محموله'],
+  sh_edit: ['Change the shipment', 'Изменить поставку', 'ویرایش محموله'],
+  sh_share: ['Share the cost table', 'Отправить таблицу себестоимости', 'ارسال جدول قیمت تمام‌شده'],
+  sh_copied: ['Copied', 'Скопировано', 'کپی شد'],
+  sh_del: ['Delete this shipment', 'Удалить эту поставку', 'حذف این محموله'],
+  sh_delConfirm: ['Delete “{n}” with all its costs and goods?', 'Удалить «{n}» со всеми расходами и товаром?', '«{n}» با همه هزینه‌ها و کالاهایش حذف شود؟'],
+  sh_delCostConfirm: ['Delete this cost?', 'Удалить этот расход?', 'این هزینه حذف شود؟'],
+  sh_delGoodConfirm: ['Delete this goods line?', 'Удалить эту строку товара?', 'این ردیف کالا حذف شود؟'],
+  sh_movedTo: ['Moved to: {s}', 'Статус: {s}', 'مرحله: {s}'],
+  sh_f_name: ['Name', 'Название', 'نام'],
+  sh_f_namePh: ['e.g. Iraq – wagon 31', 'напр. Ирак – вагон 31', 'مثلاً عراق – واگن ۳۱'],
+  sh_f_from: ['From', 'Откуда', 'از کجا'],
+  sh_f_seller: ['Bought from', 'У кого купили', 'از چه کسی خریدیم'],
+  sh_f_wagon: ['Wagon № / trucks №', 'Вагон № / машины №', 'شماره واگن / ماشین‌ها'],
+  sh_f_cars: ['Cars (1 wagon = 3 cars)', 'Машин (1 вагон = 3 машины)', 'تعداد ماشین (۱ واگن = ۳ ماشین)'],
+  sh_carsN: ['{n} cars', '{n} маш.', '{n} ماشین'],
+  sh_f_status: ['Where is it on the route?', 'Где на маршруте?', 'در کجای مسیر است؟'],
+  sh_f_where: ['Where now (place)', 'Где сейчас (место)', 'الان کجاست (مکان)'],
+  sh_f_buy: ['Purchase date', 'Дата покупки', 'تاریخ خرید'],
+  sh_f_sd: ['Status date', 'Дата статуса', 'تاریخ این مرحله'],
+  sh_f_eta: ['Expected arrival', 'Ожидаемое прибытие', 'رسیدن پیش‌بینی‌شده'],
+  sh_f_iqd: ['Dinar per 1 US $', 'Динаров за 1 $', 'دینار برای ۱ دلار'],
+  sh_f_rub: ['Rubles per 1 US $', 'Рублей за 1 $', 'روبل برای ۱ دلار'],
+  sh_f_paid: ['Paid for the goods so far (dinar)', 'Уже заплачено за товар (динар)', 'تا الان برای کالا پرداخت شده (دینار)'],
+  sh_f_det: ['Details', 'Детали', 'جزئیات'],
+  sh_f_notes: ['Notes / questions', 'Заметки / вопросы', 'یادداشت / سؤال‌ها'],
+  sh_err_name: ['Type a name for the shipment.', 'Введите название поставки.', 'برای محموله یک نام بنویسید.'],
+  sh_err_product: ['Type the product name.', 'Введите название товара.', 'نام کالا را بنویسید.'],
+  sh_err_qty: ['Type how many cartons.', 'Введите количество коробок.', 'تعداد کارتن را بنویسید.'],
+  sh_err_price: ['Type the price per carton.', 'Введите цену за коробку.', 'قیمت هر کارتن را بنویسید.'],
+  sh_c_stage: ['Which part of the route?', 'Какой этап маршрута?', 'کدام مرحله از مسیر؟'],
+  sh_c_name: ['What is it', 'Что это', 'این چیست'],
+  sh_c_namePh: ['e.g. Customs in Kazakhstan', 'напр. Таможня в Казахстане', 'مثلاً گمرک در قزاقستان'],
+  sh_c_cur: ['Currency', 'Валюта', 'ارز'],
+  sh_dinar: ['dinar', 'динар', 'دینار'],
+  sh_c_per: ['Is the amount for…', 'Сумма указана за…', 'این مبلغ برای…'],
+  sh_perShip: ['the whole shipment', 'всю поставку', 'کل محموله'],
+  sh_perCarN: ['each car (× {n})', 'каждую машину (× {n})', 'هر ماشین (× {n})'],
+  sh_c_paid: ['Paid?', 'Оплачено?', 'پرداخت شده؟'],
+  sh_c_pd: ['Paid on', 'Дата оплаты', 'تاریخ پرداخت'],
+  sh_c_prev: ['In US $:', 'В долларах:', 'به دلار:'],
+  sh_c_prevPC: ['{a} more on every carton', '+{a} к каждой коробке', '{a} به هر کارتن اضافه می‌شود'],
+  sh_c_prevEmpty: ['Type the amount to see what it adds to every carton.', 'Введите сумму – увидите, сколько это добавит к каждой коробке.', 'مبلغ را بنویسید تا ببینید به هر کارتن چقدر اضافه می‌شود.'],
+  sh_g_name: ['Product', 'Товар', 'کالا'],
+  sh_g_namePh: ['e.g. Cola glass 250 ml', 'напр. Кола стекло 250 мл', 'مثلاً کولا شیشه ۲۵۰ میل'],
+  sh_g_fa: ['As written on the paper (any language)', 'Как написано в документе (любой язык)', 'همان‌طور که روی کاغذ نوشته (هر زبانی)'],
+  sh_g_qty: ['Cartons', 'Коробок', 'تعداد کارتن'],
+  sh_g_pcs: ['Pieces per carton', 'Штук в коробке', 'تعداد در کارتن'],
+  sh_g_price: ['Price per carton', 'Цена за коробку', 'قیمت هر کارتن'],
+  sh_g_sum: ['Line total:', 'Сумма строки:', 'جمع ردیف:'],
+  sh_g_prevEmpty: ['Type the cartons and the price to see the real price.', 'Введите коробки и цену – увидите реальную цену.', 'تعداد و قیمت را بنویسید تا قیمت واقعی دیده شود.'],
+  ls_ship_add: ['Shipment started', 'Новая поставка', 'محموله جدید'],
+  ls_ship_edit: ['Shipment changed', 'Поставка изменена', 'محموله تغییر کرد'],
+  ls_ship_status: ['Shipment moved on', 'Поставка продвинулась', 'محموله به مرحله بعد رفت'],
+  ls_ship_del: ['Shipment deleted', 'Поставка удалена', 'محموله حذف شد'],
+  ls_ship_restore: ['Shipment brought back', 'Поставка возвращена', 'محموله برگردانده شد'],
+  ls_shipc_add: ['Shipment cost added', 'Добавлен расход поставки', 'هزینه محموله ثبت شد'],
+  ls_shipc_edit: ['Shipment cost changed', 'Расход поставки изменён', 'هزینه محموله تغییر کرد'],
+  ls_shipc_del: ['Shipment cost deleted', 'Расход поставки удалён', 'هزینه محموله حذف شد'],
+  ls_shipc_restore: ['Shipment cost brought back', 'Расход поставки возвращён', 'هزینه محموله برگردانده شد'],
+  ls_shipg_add: ['Shipment goods added', 'Добавлен товар поставки', 'کالای محموله ثبت شد'],
+  ls_shipg_edit: ['Shipment goods changed', 'Товар поставки изменён', 'کالای محموله تغییر کرد'],
+  ls_shipg_del: ['Shipment goods deleted', 'Товар поставки удалён', 'کالای محموله حذف شد'],
+  ls_shipg_restore: ['Shipment goods brought back', 'Товар поставки возвращён', 'کالای محموله برگردانده شد'],
   tt_costs: ['Shop costs', 'Расходы магазина', 'هزینه‌های مغازه'],
   tt_costEntry: ['New cost', 'Новый расход', 'هزینه جدید'],
   tt_costEdit: ['Change cost', 'Изменить расход', 'تغییر هزینه'],
@@ -1944,13 +2308,13 @@ function photoBox(p, box) {
 }
 
 /* ---------- views ---------- */
-const VIEWS = ['v-sale', 'v-review', 'v-done', 'v-history', 'v-invoice', 'v-setup', 'v-debts', 'v-customer', 'v-entry', 'v-custedit', 'v-recedit', 'v-log', 'v-cash', 'v-cashentry', 'v-cashdetail', 'v-costs', 'v-costentry', 'v-costdetail'];
+const VIEWS = ['v-sale', 'v-review', 'v-done', 'v-history', 'v-invoice', 'v-setup', 'v-debts', 'v-customer', 'v-entry', 'v-custedit', 'v-recedit', 'v-log', 'v-cash', 'v-cashentry', 'v-cashdetail', 'v-costs', 'v-costentry', 'v-costdetail', 'v-ships', 'v-shipdetail', 'v-shipedit', 'v-shipcost', 'v-shipgood'];
 const TITLES = { 'v-sale': 'tt_sale', 'v-review': 'tt_review', 'v-done': 'tt_done', 'v-history': 'tt_history', 'v-invoice': 'tt_invoice',
-  'v-setup': 'tt_setup', 'v-debts': 'tt_debts', 'v-customer': 'tt_customer', 'v-entry': 'tt_entry', 'v-custedit': 'tt_newCust', 'v-recedit': 'tt_recEdit', 'v-log': 'tt_log', 'v-cash': 'tt_cash', 'v-cashentry': 'tt_cashEntry', 'v-cashdetail': 'tt_cashDetail', 'v-costs': 'tt_costs', 'v-costentry': 'tt_costEntry', 'v-costdetail': 'tt_costDetail' };
+  'v-setup': 'tt_setup', 'v-debts': 'tt_debts', 'v-customer': 'tt_customer', 'v-entry': 'tt_entry', 'v-custedit': 'tt_newCust', 'v-recedit': 'tt_recEdit', 'v-log': 'tt_log', 'v-cash': 'tt_cash', 'v-cashentry': 'tt_cashEntry', 'v-cashdetail': 'tt_cashDetail', 'v-costs': 'tt_costs', 'v-costentry': 'tt_costEntry', 'v-costdetail': 'tt_costDetail', 'v-ships': 'tt_ships', 'v-shipdetail': 'tt_shipDetail', 'v-shipedit': 'tt_shipEdit', 'v-shipcost': 'tt_shipCost', 'v-shipgood': 'tt_shipGood' };
 let view = '';
 let mode = LS.get('mode', 'debts');          // which part of the app: 'debts' or 'sales'
-function home() { return mode === 'sales' ? 'v-sale' : mode === 'cash' ? 'v-cash' : mode === 'costs' ? 'v-costs' : 'v-debts'; }
-function setMode(m) { mode = m; LS.set('mode', m); viewStack = []; show(home()); if (m === 'debts') { loadDebts(); flushOutbox(); } else if (m === 'costs') { flushOutbox(); loadCosts(); loadCash(); } else loadCash(); }
+function home() { return mode === 'sales' ? 'v-sale' : mode === 'cash' ? 'v-cash' : mode === 'costs' ? 'v-costs' : mode === 'ships' && isAdmin() ? 'v-ships' : 'v-debts'; }
+function setMode(m) { mode = m; LS.set('mode', m); viewStack = []; show(home()); if (m === 'debts') { loadDebts(); flushOutbox(); } else if (m === 'costs') { flushOutbox(); loadCosts(); loadCash(); } else if (m === 'ships') loadShips(); else loadCash(); }
 function show(v, push) {
   if (push && view && view !== v) viewStack.push(view);
   view = v;
@@ -1970,6 +2334,11 @@ function show(v, push) {
   if (v === 'v-costs') renderCosts();
   if (v === 'v-costentry') paintCostEntry();
   if (v === 'v-costdetail') paintCostDetail();
+  if (v === 'v-ships') renderShips();
+  if (v === 'v-shipdetail') paintShipDetail();
+  if (v === 'v-shipedit') paintShipEdit();
+  if (v === 'v-shipcost') paintShipCost();
+  if (v === 'v-shipgood') paintShipGood();
   renderChrome();
   window.scrollTo(0, 0);
 }
@@ -1993,6 +2362,8 @@ function renderChrome() {
   $('modeSales').classList.toggle('on', mode === 'sales');
   $('modeCash').classList.toggle('on', mode === 'cash');
   $('modeCosts').classList.toggle('on', mode === 'costs');
+  $('modeShips').classList.toggle('hidden', !isAdmin());
+  $('modeShips').classList.toggle('on', mode === 'ships' && isAdmin());
   const bar = $('cashBar'), now = cashNow();
   bar.classList.toggle('hidden', !((view === 'v-debts' || view === 'v-sale') && settings.seller));
   bar.textContent = now === null ? t('cashBarNo') : t('cashBar', { amt: money(now) });
@@ -3649,6 +4020,438 @@ function saveCostEntry() {
   show('v-costs'); toast(t('saved')); flushOutbox();
 }
 
+/* ---------- shipments (admin only) ---------- */
+const SH_ICON = ['🏭', '🚚', '🚂', '🛃', '🚛', '🏬'];
+const SH_COL = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2'];   // goods, then the 6 stages (validated categorical order)
+// quick-add names per stage: [text saved in the sheet, i18n key of its label, default "per"]
+const SH_PRESET = [
+  [['Foam', 'sh_p_foam', 'ship'], ['Workers', 'sh_p_workers', 'ship'], ['Iraq expenses', 'sh_p_iraqexp', 'ship']],
+  [['Trucks Iraq/Iran → Incheh Borun', 'sh_p_trucks1', 'car']],
+  [['Loading the 3 trucks into the wagon', 'sh_p_loadwagon', 'ship'], ['Wagon (rail) fare', 'sh_p_wagon', 'ship']],
+  [['Customs in Kazakhstan', 'sh_p_customs', 'ship'], ['Unloading & loading', 'sh_p_unload', 'ship'], ['QR codes', 'sh_p_qr', 'ship']],
+  [['Trucks → Moscow', 'sh_p_trucks2', 'car']],
+  [['Food City costs', 'sh_p_foodcity', 'ship']]];
+let shipData = LS.get('ships', { ships: null }), shipErr = '', loadingShips = false, shipTab = 'ships', shipSel = '', spQuery = '';
+let shOpen = {}, shMargin = LS.get('shMargin', 20), shE = null, scE = null, sgE = null;
+const SH_CURS = ['USD', 'IQD', 'RUB'];
+function shShips() { return shipData.ships || []; }
+function curShip() { return shShips().find(s => s.id === shipSel) || null; }
+function shNum(n, d) { return r2(n).toLocaleString('en-US', { minimumFractionDigits: d === undefined ? 0 : d, maximumFractionDigits: d === undefined ? 2 : d }); }
+function usd(n) { return '$' + shNum(n, Math.abs(n) >= 1000 ? 0 : 2); }
+function rub0(n) { return shNum(n, Math.abs(n) >= 100 ? 0 : 2) + ' ₽'; }
+function kids(n, ...c) { c.forEach(x => { if (x !== null && x !== undefined && x !== false) n.append(x); }); return n; }
+function curTxt(a, c) { return c === 'USD' ? '$' + shNum(a) : c === 'RUB' ? shNum(a) + ' ₽' : shNum(a) + ' ' + t('sh_dinar'); }
+function shRate(s, c) { return c === 'USD' ? 1 : c === 'IQD' ? num(s.iqd) : c === 'RUB' ? num(s.rub) : 0; }
+function shUsd(s, amt, c) { const r = shRate(s, c); return r > 0 ? amt / r : null; }
+function shCostUsd(s, x) { return shUsd(s, num(x.amt) * (x.per === 'car' ? num(s.cars) : 1), x.cur); }
+function shCalc(s) {
+  const c = { cartons: 0, goodsUsd: 0, stage: [0, 0, 0, 0, 0, 0], stageN: [0, 0, 0, 0, 0, 0], costsUsd: 0, unpaidUsd: 0, missing: [], iqdGoods: 0, iqdCosts: 0 };
+  const miss = k => { if (!c.missing.includes(k)) c.missing.push(k); };
+  (s.goods || []).forEach(g => {
+    c.cartons += num(g.qty);
+    const u = shUsd(s, num(g.qty) * num(g.price), g.cur); if (u === null) miss(g.cur); else c.goodsUsd += u;
+    if (g.cur === 'IQD') c.iqdGoods += num(g.qty) * num(g.price);
+  });
+  (s.costs || []).forEach(x => {
+    c.stageN[x.stage]++;
+    const u = shCostUsd(s, x); if (u === null) { miss(x.cur); return; }
+    c.stage[x.stage] += u; c.costsUsd += u; if (!x.paid) c.unpaidUsd += u;
+    if (x.cur === 'IQD') c.iqdCosts += num(x.amt) * (x.per === 'car' ? num(s.cars) : 1);
+  });
+  c.boughtPC = c.cartons ? c.goodsUsd / c.cartons : 0; c.costPC = c.cartons ? c.costsUsd / c.cartons : 0;
+  c.realPC = c.boughtPC + c.costPC; c.totalUsd = c.goodsUsd + c.costsUsd;
+  c.due = c.iqdGoods + c.iqdCosts; c.owe = c.due - num(s.paid);
+  c.oweUsd = num(s.iqd) > 0 && c.owe > 0 ? c.owe / num(s.iqd) : 0;
+  c.rubPC = num(s.rub) > 0 ? c.realPC * num(s.rub) : 0;
+  return c;
+}
+function shLine(s, c, g) {     // one goods line: bought / + route / REAL, per carton, in $ and ₽, per piece
+  const b = shUsd(s, num(g.price), g.cur), real = b === null ? null : b + c.costPC, pcs = num(g.pcs);
+  return { bought: b, route: c.costPC, real, rub: real !== null && num(s.rub) > 0 ? real * num(s.rub) : null, piece: real !== null && pcs > 0 ? real / pcs : null,
+    pieceRub: real !== null && pcs > 0 && num(s.rub) > 0 ? real / pcs * num(s.rub) : null };
+}
+function shStatusPill(s) { return el('span', { class: 'shpill ' + (s.st >= 5 ? 'done' : s.st === 3 ? 'cust' : s.st === 0 ? 'early' : '') }, t('sh_st' + s.st)); }
+function shBar(parts, cls) {    // parts = [[value, colour, title]]  -> stacked bar, 2px gaps
+  const tot = parts.reduce((a, p) => a + p[0], 0);
+  return el('div', { class: 'shbar ' + (cls || '') }, ...parts.filter(p => p[0] > 0 && tot > 0).map(p => el('i', { style: 'flex:' + (p[0] / tot * 1000).toFixed(1) + ' 1 0;background:' + p[1], title: p[2] })));
+}
+function shParts(s, c) {         // price build-up per carton: goods + every stage
+  const p = [[c.boughtPC, SH_COL[0], t('sh_goodsShort') + ' ' + usd(c.boughtPC)]];
+  c.stage.forEach((v, i) => p.push([c.cartons ? v / c.cartons : 0, SH_COL[i + 1], t('sh_stS' + i) + ' ' + usd(c.cartons ? v / c.cartons : 0)]));
+  return p;
+}
+function shDays(s) {
+  if (!s.bd) return 0;
+  const end = s.st >= 5 && s.sd ? s.sd : todayYmd(), n = Math.round((new Date(end + 'T12:00:00') - new Date(s.bd + 'T12:00:00')) / 864e5);
+  return n >= 0 ? n + 1 : 0;
+}
+async function loadShips() {
+  if (!apiUrl() || loadingShips || !isAdmin()) return;
+  loadingShips = true; shRepaint();
+  let r; try { r = await api({ action: 'ships', code: settings.code, seller: settings.seller }); } catch (e) { r = { ok: false, error: 'offline' }; }
+  loadingShips = false;
+  if (r && r.ok) { shipData = { ships: r.ships || [], time: r.time }; LS.set('ships', shipData); shipErr = ''; }
+  else if (r && (r.error === 'bad_pass' || r.error === 'locked')) { passFailed(r.error); return; }
+  else shipErr = r && r.error === 'unknown_action' ? 'old_script' : (r && r.error) || 'error';
+  shRepaint();
+}
+function shRepaint() { if (view === 'v-ships') renderShips(); else if (view === 'v-shipdetail') paintShipDetail(); }
+async function shCall(body) {
+  let r; try { r = await api(Object.assign({ code: settings.code, seller: settings.seller }, body)); } catch (e) { r = { ok: false, error: 'offline' }; }
+  if (r && r.ok) return true;
+  if (r && (r.error === 'bad_pass' || r.error === 'locked')) passFailed(r.error);
+  else toast(r && r.error === 'offline' ? t('noNetLater') : t('cantDo', { e: (r && r.error) || 'error' }));
+  return false;
+}
+function shBody(s) { return { id: s.id, name: s.name, frm: s.frm, seller: s.seller, wagon: s.wagon, cars: s.cars, st: s.st, where: s.where, sd: s.sd, bd: s.bd, eta: s.eta, iqd: s.iqd, rub: s.rub, paid: s.paid, det: s.det, notes: s.notes }; }
+
+/* the list */
+function renderShips() {
+  const all = shShips(), tabs = $('spTabs'); tabs.textContent = '';
+  [['ships', 'sh_tabShips'], ['goods', 'sh_tabGoods']].forEach(([k, key]) => tabs.append(el('button', { type: 'button', class: shipTab === k ? 'on' : '', onclick: () => { shipTab = k; renderShips(); } }, t(key))));
+  $('spShipsBox').classList.toggle('hidden', shipTab !== 'ships'); $('spGoodsBox').classList.toggle('hidden', shipTab !== 'goods');
+  // headline numbers: what is still on the way
+  const way = all.filter(s => s.st < 5), calc = new Map(all.map(s => [s.id, shCalc(s)]));
+  const cart = way.reduce((a, s) => a + calc.get(s.id).cartons, 0), real = way.reduce((a, s) => a + calc.get(s.id).totalUsd, 0);
+  const unpaidRoute = all.reduce((a, s) => a + calc.get(s.id).unpaidUsd, 0), unpaidGoods = all.reduce((a, s) => a + calc.get(s.id).oweUsd, 0);
+  const sum = $('spSum'); sum.textContent = '';
+  sum.append(el('div', null, el('div', { class: 'k' }, t('sh_onWay')), el('div', { class: 'v num' }, String(way.length)), el('div', { class: 's' }, t('sh_cartonsN', { n: shNum(cart) }))),
+    el('div', null, el('div', { class: 'k' }, t('sh_realOnWay')), el('div', { class: 'v num' }, usd(real)), el('div', { class: 's' }, t('sh_goodsPlusRoute'))),
+    el('div', null, el('div', { class: 'k' }, t('sh_unpaid')), el('div', { class: 'v num ' + (unpaidRoute + unpaidGoods > 0 ? 'warnv' : '') }, usd(unpaidRoute + unpaidGoods)),
+      el('div', { class: 's' }, unpaidRoute + unpaidGoods > 0 ? t('sh_unpaidSplit', { r: usd(unpaidRoute), g: usd(unpaidGoods) }) : t('sh_nothingOwed'))));
+  const info = shipErr === 'old_script' ? t('sh_oldScript') : shipErr ? (shipErr === 'offline' ? t('noNetLater') : t('cantDo', { e: shipErr })) : '';
+  $('spInfo').textContent = (shipData.ships === null && !shipErr ? t('logLoading') : t('sh_shipsN', { n: all.length })) + (info ? ' · ' + info : '') + (loadingShips ? ' ⏳' : '');
+  if (shipTab === 'goods') { renderShipGoods(all, calc); return; }
+  const box = $('spList'); box.textContent = '';
+  if (!all.length) box.append(el('div', { class: 'empty' }, shipData.ships === null ? '' : t('sh_empty')));
+  all.slice().sort((a, b) => (a.st >= 5) - (b.st >= 5) || (b.bd || '').localeCompare(a.bd || '')).forEach(s => box.append(shCard(s, calc.get(s.id))));
+}
+function shTrack(s, big) {
+  const tr = el('div', { class: 'shtrack' + (big ? ' big' : '') });
+  tr.append(el('i', { class: 'fill', style: 'width:' + (s.st / 5 * 100) + '%' }));
+  for (let i = 0; i < 6; i++) tr.append(el('span', { class: 'n' + (i <= s.st ? ' on' : '') + (i === s.st ? ' cur' : '') }, i === s.st ? (s.st >= 5 ? '✅' : '🚂') : ''));
+  return tr;
+}
+function shCard(s, c) {
+  const badges = [];
+  if (c.missing.length) badges.push(el('span', { class: 'w' }, '⚠ ' + t('sh_rateMissingShort', { c: c.missing.join(', ') })));
+  if (c.unpaidUsd > 0) badges.push(el('span', { class: 'w' }, '⏳ ' + t('sh_routeUnpaid', { a: usd(c.unpaidUsd) })));
+  if (c.oweUsd > 0) badges.push(el('span', { class: 'w' }, '⏳ ' + t('sh_goodsUnpaid', { a: usd(c.oweUsd) })));
+  if (!badges.length && c.cartons) badges.push(el('span', { class: 'g' }, '✔ ' + t('sh_allPaidShort')));
+  const empties = c.stageN.filter(n => !n).length;
+  if (empties && s.st < 5) badges.push(el('span', null, t('sh_emptyStages', { n: empties })));
+  return el('button', { type: 'button', class: 'shcard', onclick: () => { shipSel = s.id; show('v-shipdetail', true); loadShips(); } },
+    el('div', { class: 'tp' }, el('div', { style: 'flex:1;min-width:0' }, el('div', { class: 'nm', dir: 'auto' }, s.name),
+      el('div', { class: 'sb', dir: 'auto' }, [s.wagon, s.seller].filter(Boolean).join(' · '))), shStatusPill(s)),
+    shTrack(s, false),
+    el('div', { class: 'shwhere', dir: 'auto' }, '📍 ' + (s.where || t('sh_st' + s.st)) + (s.sd ? ' · ' + dLong(s.sd) : '')),
+    el('div', { class: 'shmet' },
+      el('div', null, el('div', { class: 'big num' }, c.cartons ? usd(c.realPC) : '—'), el('div', { class: 'l' }, t('sh_realPC'))),
+      el('div', null, el('div', { class: 'big num', style: 'font-size:17px' }, shNum(c.cartons)), el('div', { class: 'l' }, t('sh_cartons'))),
+      el('div', null, el('div', { class: 'big num', style: 'font-size:17px' }, usd(c.totalUsd)), el('div', { class: 'l' }, t('sh_totalCost')))),
+    c.cartons ? shBar(shParts(s, c)) : null,
+    badges.length ? el('div', { class: 'shbadges' }, ...badges) : null);
+}
+/* all goods of all shipments: "what does this product REALLY cost us?" */
+function renderShipGoods(all, calc) {
+  const q = spQuery.trim().toLowerCase(), by = new Map();
+  all.forEach(s => { const c = calc.get(s.id); (s.goods || []).forEach(g => {
+    const key = (g.name || g.fa).trim().toLowerCase(); if (!key) return;
+    if (!by.has(key)) by.set(key, { name: g.name || g.fa, rows: [] });
+    by.get(key).rows.push({ s, c, g, l: shLine(s, c, g) });
+  }); });
+  const list = [...by.values()].filter(x => !q || (x.name + ' ' + x.rows.map(r => r.g.fa + ' ' + r.s.name).join(' ')).toLowerCase().includes(q)).sort((a, b) => a.name.localeCompare(b.name));
+  $('spGoodsHint').textContent = list.length ? t('sh_pl_hint') : t('sh_pl_empty');
+  const box = $('spGoodsList'); box.textContent = '';
+  list.forEach(x => {
+    x.rows.sort((a, b) => (b.s.bd || '').localeCompare(a.s.bd || ''));
+    const card = el('div', { class: 'shpl' }, el('div', { class: 'h', dir: 'auto' }, x.name, x.rows[0].g.fa && x.rows[0].g.fa !== x.name ? el('small', null, ' · ' + x.rows[0].g.fa) : null));
+    x.rows.forEach((r, i) => card.append(el('button', { type: 'button', class: 'r' + (i === 0 ? ' new' : ''), onclick: () => { shipSel = r.s.id; show('v-shipdetail', true); } },
+      el('div', { class: 'm' }, el('div', { dir: 'auto' }, r.s.name), el('small', { style: 'color:var(--muted)' }, t('sh_st' + r.s.st) + (r.s.bd ? ' · ' + dLong(r.s.bd) : ''))),
+      el('div', { class: 'a num' }, r.l.real === null ? '?' : usd(r.l.real) + ' ', el('small', null,
+        [r.l.rub !== null ? rub0(r.l.rub) + ' / ' + t('sh_cartonWord') : '', r.l.piece !== null ? usd(r.l.piece) + (r.l.pieceRub !== null ? ' = ' + rub0(r.l.pieceRub) : '') + ' / ' + t('sh_pieceWord') : ''].filter(Boolean).join(' · '))))));
+    box.append(card);
+  });
+}
+
+/* one shipment */
+function paintShipDetail() {
+  const s = curShip(), body = $('sdBody'); body.textContent = '';
+  if (!s) { body.append(el('div', { class: 'empty' }, shipData.ships === null ? t('logLoading') : t('sh_gone'))); return; }
+  const c = shCalc(s), days = shDays(s);
+  // hero
+  const hero = el('div', { class: 'card shd-hero' },
+    el('div', { class: 'nm', dir: 'auto' }, s.name), el('div', { class: 'sb', dir: 'auto' }, [s.frm ? t('sh_fromX', { x: s.frm }) : '', s.wagon, s.seller].filter(Boolean).join(' · ')),
+    el('div', { class: 'lbl' }, t('sh_realPC')),
+    el('div', { class: 'real num' }, c.cartons ? usd(c.realPC) : '—'),
+    c.cartons ? el('div', { class: 'eq' }, t('sh_bought') + ' ', el('bdi', { class: 'num' }, usd(c.boughtPC)), ' + ' + t('sh_routeShort').toLowerCase() + ' ', el('bdi', { class: 'num' }, usd(c.costPC)), c.rubPC ? el('bdi', { class: 'num' }, ' · ≈ ' + rub0(c.rubPC)) : null) : el('div', { class: 'eq' }, t('sh_addGoodsFirst')),
+    days ? el('span', { class: 'shdays' }, s.st >= 5 ? t('sh_daysTotal', { n: days }) : t('sh_daysN', { n: days })) : null,
+    el('div', { class: 'row4' }, ...[[shNum(c.cartons), t('sh_cartons')], [usd(c.goodsUsd), t('sh_goodsShort')], [usd(c.costsUsd), t('sh_routeShort')], [usd(c.totalUsd), t('sh_totalCost')]]
+      .map(([v, l]) => el('div', null, el('b', { class: 'num' }, v), el('span', null, l)))));
+  body.append(hero);
+  if (c.missing.length) body.append(el('div', { class: 'msg warn', style: 'margin-bottom:10px' }, t('sh_rateMissing', { c: c.missing.join(', ') }) + ' ',
+    el('button', { type: 'button', class: 'btn ghost', style: 'margin-top:6px', onclick: () => openShipEdit(s, 'rate') }, t('sh_setRates'))));
+  // route
+  const rt = el('div', { class: 'card' }, el('h2', null, t('sh_route')));
+  rt.append(shTrack(s, true));
+  const steps = el('div', { class: 'shsteps' });
+  for (let i = 0; i < 6; i++) steps.append(el('button', { type: 'button', class: (i <= s.st ? 'on ' : '') + (i === s.st ? 'cur' : ''), onclick: () => shSetStatus(s, i) }, t('sh_st' + i)));
+  kids(rt, steps, el('div', { class: 'shwhere', dir: 'auto' }, '📍 ' + (s.where || '—') + (s.sd ? ' · ' + dLong(s.sd) : '')),
+    s.eta && s.st < 5 ? el('div', { class: 'shwhere' }, '🗓 ' + t('sh_etaX', { d: dLong(s.eta) })) : null, el('div', { class: 'hint', style: 'margin-top:6px' }, t('sh_tapStep')));
+  body.append(rt);
+  // price build-up
+  if (c.cartons) {
+    const bu = el('div', { class: 'card' }, el('h2', null, t('sh_buildUp')), shBar(shParts(s, c), 'tall'));
+    const leg = el('div', { class: 'shleg' });
+    const rowsL = [[0, t('sh_goodsShort'), c.boughtPC, 'g']];
+    for (let i = 0; i < 6; i++) rowsL.push([i + 1, t('sh_stS' + i), c.stage[i] / c.cartons, i]);
+    rowsL.forEach(([ci, label, v, ref]) => {
+      const empty = ref !== 'g' && !c.stageN[ref];
+      leg.append(el('button', { type: 'button', onclick: () => { if (ref !== 'g') { shOpen[s.id + ':' + ref] = true; paintShipDetail(); setTimeout(() => { const e = document.getElementById('shst' + ref); e && e.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 30); } } },
+        el('span', { class: 'dot' + (empty ? ' none' : ''), style: 'background:' + SH_COL[ci] }),
+        el('span', { class: 't' }, label, empty ? el('small', null, t('sh_notFilled')) : null),
+        el('span', { class: 'a num' }, empty ? '—' : usd(v)), el('span', { class: 'p num' }, !empty && c.realPC ? (v / c.realPC < 0.01 ? '<1%' : Math.round(v / c.realPC * 100) + '%') : '')));
+    });
+    bu.append(leg, el('div', { class: 'hint', style: 'margin-top:6px' }, t('sh_splitRule')));
+    body.append(bu);
+  }
+  // the six stages
+  body.append(el('h2', { style: 'margin:14px 2px 8px' }, t('sh_stagesTitle')));
+  for (let i = 0; i < 6; i++) body.append(shStageCard(s, c, i));
+  // goods
+  const gd = el('div', { class: 'card' }, el('h2', null, t('sh_goodsTitle')));
+  if (!s.goods.length) gd.append(el('div', { class: 'empty', style: 'padding:10px' }, t('sh_noGoods')));
+  s.goods.forEach(g => {
+    const l = shLine(s, c, g), sub = [];
+    if (l.rub !== null) sub.push('≈ ' + rub0(l.rub) + ' / ' + t('sh_cartonWord'));
+    if (l.piece !== null) sub.push(usd(l.piece) + (l.pieceRub !== null ? ' = ' + rub0(l.pieceRub) : '') + ' / ' + t('sh_pieceWord') + ' (' + shNum(num(g.pcs)) + ')');
+    gd.append(el('button', { type: 'button', class: 'shgood', onclick: () => openShipGood(g) },
+      el('div', { class: 't', dir: 'auto' }, g.name, g.fa && g.fa !== g.name ? el('small', null, ' · ' + g.fa) : null),
+      el('div', { class: 's num' }, shNum(num(g.qty)) + ' × ' + curTxt(num(g.price), g.cur) + ' = ' + curTxt(num(g.qty) * num(g.price), g.cur)),
+      el('div', { class: 'c3' }, el('div', null, t('sh_bought'), el('b', { class: 'num' }, l.bought === null ? '?' : usd(l.bought))),
+        el('div', null, t('sh_plusRoute'), el('b', { class: 'num' }, usd(l.route))),
+        el('div', { class: 'r' }, t('sh_realShort'), el('b', { class: 'num' }, l.real === null ? '?' : usd(l.real)))),
+      sub.length ? el('div', { class: 'xs num' }, sub.join(' · ')) : null));
+  });
+  if (s.goods.length) gd.append(el('div', { class: 'shtot num' }, el('span', null, t('sh_total') + ' · ' + shNum(c.cartons) + ' ' + t('sh_cartons')), el('span', null, usd(c.goodsUsd) + ' → ' + usd(c.totalUsd))));
+  gd.append(el('button', { type: 'button', class: 'btn ghost', style: 'margin-top:8px', onclick: () => openShipGood(null) }, t('sh_addGoods')));
+  body.append(gd);
+  // money in dinar
+  if (c.due > 0 || num(s.paid) > 0) {
+    const ok = c.owe <= 0;
+    body.append(el('div', { class: 'card' }, el('h2', null, t('sh_dinarTitle')), el('div', { class: 'shdin num' },
+      el('span', null, t('sh_due')), el('b', null, shNum(c.due)), el('span', null, t('sh_paidIqd')), el('b', null, shNum(num(s.paid))),
+      el('span', null, ok ? t('sh_allPaid') : t('sh_stillOwe')), el('b', { class: ok ? 'ok big' : 'no big' }, ok ? '✔' : shNum(c.owe) + (num(s.iqd) > 0 ? ' ≈ ' + usd(c.oweUsd) : '')))));
+  }
+  // selling price helper
+  if (s.goods.length) {
+    const mc = el('div', { class: 'card' }, el('h2', null, t('sh_margin')), el('div', { class: 'hint' }, t('sh_marginHint')));
+    const chips = el('div', { class: 'shmarg' });
+    [10, 15, 20, 25, 30, 40].forEach(m => chips.append(el('button', { type: 'button', class: shMargin === m ? 'on' : '', onclick: () => { shMargin = m; LS.set('shMargin', m); paintShipDetail(); } }, '+' + m + '%')));
+    mc.append(chips);
+    if (!(num(s.rub) > 0)) mc.append(el('div', { class: 'msg warn' }, t('sh_needRub') + ' ', el('button', { type: 'button', class: 'btn ghost', style: 'margin-top:6px', onclick: () => openShipEdit(s, 'rate') }, t('sh_setRates'))));
+    s.goods.forEach(g => {
+      const l = shLine(s, c, g); if (l.rub === null) return;
+      const p = l.rub * (1 + shMargin / 100), pp = l.pieceRub === null ? null : l.pieceRub * (1 + shMargin / 100);
+      mc.append(el('div', { class: 'shprice' }, el('div', { class: 'm', dir: 'auto' }, g.name, el('small', { class: 'num' }, t('sh_costX', { a: rub0(l.rub) }))),
+        el('div', { class: 'a num' }, rub0(p), el('small', null, t('sh_sellCarton') + (pp !== null ? ' · ' + rub0(pp) + ' / ' + t('sh_pieceWord') : '')))));
+    });
+    body.append(mc);
+  }
+  // info
+  const rows = [], add = (k, v) => { if (v !== undefined && v !== null && String(v).trim() !== '') rows.push([k, v]); };
+  add(t('sh_f_from'), s.frm); add(t('sh_f_seller'), s.seller); add(t('sh_f_wagon'), s.wagon); add(t('sh_f_cars'), s.cars);
+  add(t('sh_f_buy'), s.bd ? dLong(s.bd) : ''); add(t('sh_f_eta'), s.eta ? dLong(s.eta) : '');
+  add(t('sh_f_iqd'), s.iqd ? shNum(s.iqd, 2) : ''); add(t('sh_f_rub'), s.rub ? shNum(s.rub, 2) : '');
+  add(t('sh_f_det'), s.det); add(t('sh_f_notes'), s.notes); add(t('cd_entered'), stampText(s.rcv)); add(t('cd_edited'), s.ed);
+  const info = el('div', { class: 'card' }, el('h2', null, t('sh_info')));
+  rows.forEach(([k, v]) => info.append(el('div', { class: 'cd-row' }, el('span', { class: 'k' }, k), el('span', { class: 'v', dir: 'auto' }, String(v)))));
+  info.append(el('button', { type: 'button', class: 'btn primary', style: 'margin-top:10px', onclick: () => openShipEdit(s) }, t('sh_edit')),
+    el('button', { type: 'button', class: 'btn ghost', onclick: () => shShare(s) }, '📤 ' + t('sh_share')),
+    el('button', { type: 'button', class: 'btn danger', onclick: () => shDeleteShip(s) }, t('sh_del')));
+  body.append(info);
+}
+function shStageCard(s, c, i) {
+  const n = c.stageN[i], key = s.id + ':' + i, open = shOpen[key] === undefined ? true : shOpen[key];
+  const costs = s.costs.filter(x => x.stage === i);
+  const card = el('div', { class: 'shstage' + (n ? '' : ' blank'), id: 'shst' + i });
+  card.append(el('button', { type: 'button', class: 'hd', onclick: () => { shOpen[key] = !open; paintShipDetail(); } },
+    el('span', { class: 'ic', style: 'box-shadow: inset 0 -3px 0 ' + SH_COL[i + 1] }, SH_ICON[i]),
+    el('span', { class: 'm' }, el('b', { dir: 'auto' }, t('sh_stage' + i)), el('small', null, n ? t('sh_costsN', { n }) : t('sh_stageEmpty'))),
+    el('span', { class: 'tt num' }, n ? usd(c.stage[i]) : '—', n && c.cartons ? el('small', null, usd(c.stage[i] / c.cartons) + ' / ' + t('sh_cartonWord')) : null)));
+  if (open) {
+    const bd = el('div', { class: 'bd' });
+    costs.forEach(x => {
+      const u = shCostUsd(s, x);
+      bd.append(el('button', { type: 'button', class: 'shcost', onclick: () => openShipCost(x) },
+        el('span', { class: 'm', dir: 'auto' }, x.name, el('small', { class: 'num' }, curTxt(num(x.amt), x.cur) + (x.per === 'car' ? ' × ' + s.cars + ' ' + t('sh_carsWord') : '') + (x.n ? ' · ' + x.n : ''))),
+        el('span', { class: 'a num' }, u === null ? '?' : usd(u), el('small', null, el('span', { class: 'shchip' + (x.paid ? '' : ' no') }, x.paid ? '✔ ' + t('sh_paid') : '⏳ ' + t('sh_notPaid'))))));
+    });
+    const used = new Set(costs.map(x => x.name.toLowerCase())), q = el('div', { class: 'shquick' });
+    SH_PRESET[i].filter(p => !used.has(p[0].toLowerCase())).forEach(p => q.append(el('button', { type: 'button', onclick: () => openShipCost(null, { stage: i, name: p[0], per: p[2] }) }, '+ ' + t(p[1]))));
+    q.append(el('button', { type: 'button', onclick: () => openShipCost(null, { stage: i }) }, '+ ' + t('sh_otherCost')));
+    bd.append(q); card.append(bd);
+  }
+  return card;
+}
+async function shSetStatus(s, i) {
+  if (s.st === i) return;
+  const was = { st: s.st, sd: s.sd }; s.st = i; s.sd = todayYmd(); paintShipDetail();
+  if (await shCall({ action: 'shipSave', ship: shBody(s) })) { toast(t('sh_movedTo', { s: t('sh_st' + i) })); LS.set('ships', shipData); loadShips(); }
+  else { s.st = was.st; s.sd = was.sd; paintShipDetail(); }
+}
+async function shDeleteShip(s) {
+  if (!confirm(t('sh_delConfirm', { n: s.name }))) return;
+  if (await shCall({ action: 'shipDel', kind: 'ship', id: s.id })) { toast(t('cashDeleted')); shipData.ships = shShips().filter(z => z.id !== s.id); LS.set('ships', shipData); viewStack = []; show('v-ships'); loadShips(); }
+}
+function shText(s) {
+  const c = shCalc(s), L = [s.name + (s.wagon ? ' (' + s.wagon + ')' : ''), t('sh_st' + s.st) + (s.where ? ' · ' + s.where : ''), ''];
+  s.goods.forEach(g => { const l = shLine(s, c, g); L.push('• ' + g.name + ': ' + shNum(num(g.qty)) + ' × ' + curTxt(num(g.price), g.cur) + ' → ' + (l.real === null ? '?' : usd(l.real) + (l.rub !== null ? ' = ' + rub0(l.rub) : '') + ' / ' + t('sh_cartonWord'))); });
+  L.push('', t('sh_realPC') + ': ' + usd(c.realPC) + (c.rubPC ? ' = ' + rub0(c.rubPC) : ''));
+  for (let i = 0; i < 6; i++) if (c.stageN[i]) L.push(t('sh_stS' + i) + ': ' + usd(c.stage[i]));
+  L.push(t('sh_total') + ': ' + usd(c.totalUsd) + ' · ' + shNum(c.cartons) + ' ' + t('sh_cartons'));
+  return L.join('\n');
+}
+async function shShare(s) {
+  const txt = shText(s);
+  try { if (navigator.share) { await navigator.share({ text: txt }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(txt); toast(t('sh_copied')); } catch (e) { prompt(t('sh_share'), txt); }
+}
+
+/* create / change a shipment */
+function openShipEdit(s, focus) {
+  const last = shShips().slice().sort((a, b) => (b.bd || '').localeCompare(a.bd || ''))[0] || {};
+  shE = s ? { id: s.id, st: s.st, cars: s.cars } : { id: '', st: 0, cars: 3 };
+  const v = s || { name: '', frm: 'Iraq', seller: '', wagon: '', where: '', bd: todayYmd(), sd: todayYmd(), eta: '', iqd: last.iqd || '', rub: last.rub || '', paid: '', det: '', notes: '' };
+  [['spName', v.name], ['spFrom', v.frm], ['spSeller', v.seller], ['spWagon', v.wagon], ['spWhere', v.where], ['spBd', v.bd], ['spSd', v.sd], ['spEta', v.eta],
+    ['spIqd', v.iqd || ''], ['spRub', v.rub || ''], ['spPaid', v.paid || ''], ['spDet', v.det], ['spNotes', v.notes]].forEach(([id, val]) => { $(id).value = val === undefined || val === null ? '' : String(val); });
+  $('spErr').textContent = ''; TITLES['v-shipedit'] = s ? 'tt_shipEdit' : 'tt_shipNew';
+  show('v-shipedit', true);
+  if (focus === 'rate') setTimeout(() => { const e = num(shipSel && curShip() && curShip().iqd) > 0 ? $('spRub') : $('spIqd'); e.focus(); e.scrollIntoView({ block: 'center' }); }, 120);
+}
+function paintShipEdit() {
+  if (!shE) return;
+  const cs = $('spCars'); cs.textContent = '';
+  [1, 2, 3, 6].forEach(n => cs.append(el('button', { type: 'button', class: shE.cars === n ? 'on' : '', onclick: () => { shE.cars = n; paintShipEdit(); } }, t('sh_carsN', { n }))));
+  if (![1, 2, 3, 6].includes(shE.cars)) cs.append(el('button', { type: 'button', class: 'on' }, t('sh_carsN', { n: shE.cars })));
+  const st = $('spStat'); st.textContent = '';
+  for (let i = 0; i < 6; i++) st.append(el('button', { type: 'button', class: shE.st === i ? 'on' : '', onclick: () => { if (shE.st !== i) $('spSd').value = todayYmd(); shE.st = i; paintShipEdit(); } }, el('span', { class: 'e' }, i === 5 ? '✅' : ['🛒', '📦', '🚂', '🛃', '🚛'][i]), t('sh_st' + i)));
+}
+async function saveShipEdit() {
+  if (!shE) return;
+  const err = m => { $('spErr').textContent = ''; $('spErr').append(el('div', { class: 'msg bad' }, t(m))); };
+  const name = $('spName').value.trim(); if (!name) { err('sh_err_name'); $('spName').focus(); return; }
+  const o = { id: shE.id || uid(), name, frm: $('spFrom').value.trim(), seller: $('spSeller').value.trim(), wagon: $('spWagon').value.trim(), cars: shE.cars, st: shE.st,
+    where: $('spWhere').value.trim(), sd: $('spSd').value, bd: $('spBd').value, eta: $('spEta').value, iqd: num($('spIqd').value), rub: num($('spRub').value),
+    paid: num($('spPaid').value), det: $('spDet').value.trim(), notes: $('spNotes').value.trim() };
+  $('spSave').disabled = true;
+  const ok = await shCall({ action: 'shipSave', ship: o });
+  $('spSave').disabled = false; if (!ok) return;
+  toast(t('detailsSaved'));
+  const ex = shShips().find(z => z.id === o.id);
+  if (ex) Object.assign(ex, o); else { shipData.ships = shShips().concat([Object.assign({ costs: [], goods: [] }, o)]); shipSel = o.id; }
+  LS.set('ships', shipData); const was = shE; shE = null;
+  if (!was.id) { viewStack = ['v-ships']; show('v-shipdetail'); } else back();
+  loadShips();
+}
+
+/* a cost on the way */
+function openShipCost(x, preset) {
+  const s = curShip(); if (!s) return;
+  const p = preset || {};
+  const stg = x ? x.stage : p.stage === undefined ? 0 : p.stage;
+  scE = { id: x ? x.id : '', stage: stg, cur: x ? x.cur : stg === 0 ? 'IQD' : 'USD', per: x ? x.per : p.per || 'ship', paid: x ? !!x.paid : false };
+  $('spcAmt').value = x ? String(x.amt) : ''; $('spcName').value = x ? x.name : p.name || ''; $('spcPd').value = x ? x.pd || '' : '';
+  $('spcNote').value = x ? x.n || '' : ''; $('spcErr').textContent = '';
+  $('spcDel').classList.toggle('hidden', !x);
+  TITLES['v-shipcost'] = 'tt_shipCost';
+  show('v-shipcost', true); if (!x) setTimeout(() => ((p.name ? $('spcAmt') : $('spcName'))).focus(), 80);
+}
+function shCostDraft() {
+  const s = curShip(); if (!s || !scE) return null;
+  return { id: scE.id || '_new', stage: scE.stage, name: $('spcName').value.trim(), amt: num($('spcAmt').value), cur: scE.cur, per: scE.per, paid: scE.paid };
+}
+function paintShipCost() {
+  const s = curShip(); if (!s || !scE) return;
+  const sg = $('spcStage'); sg.textContent = '';
+  for (let i = 0; i < 6; i++) sg.append(el('button', { type: 'button', class: scE.stage === i ? 'on' : '', onclick: () => { scE.stage = i; paintShipCost(); } }, el('span', { class: 'e' }, SH_ICON[i]), t('sh_stS' + i)));
+  const seg = (id, items, cur, set) => { const b = $(id); b.textContent = ''; items.forEach(([k, label]) => b.append(el('button', { type: 'button', class: cur === k ? 'on' : '', onclick: () => { set(k); paintShipCost(); } }, label))); };
+  seg('spcCur', SH_CURS.map(k => [k, k === 'IQD' ? t('sh_dinar') : k === 'USD' ? '$' : '₽']), scE.cur, k => { scE.cur = k; });
+  seg('spcPer', [['ship', t('sh_perShip')], ['car', t('sh_perCarN', { n: s.cars })]], scE.per, k => { scE.per = k; });
+  seg('spcPaid', [[true, '✔ ' + t('sh_paid')], [false, '⏳ ' + t('sh_notPaid')]], scE.paid, k => { scE.paid = k; });
+  const q = $('spcQuick'); q.textContent = '';
+  SH_PRESET[scE.stage].forEach(p => q.append(el('button', { type: 'button', onclick: () => { $('spcName').value = p[0]; scE.per = p[2]; paintShipCost(); } }, t(p[1]))));
+  const d = shCostDraft(), u = shCostUsd(s, d), prev = $('spcPrev');
+  if (!(d.amt > 0)) prev.textContent = t('sh_c_prevEmpty');
+  else if (u === null) prev.textContent = t('sh_rateMissing', { c: scE.cur });
+  else {
+    const others = shCalc(Object.assign({}, s, { costs: s.costs.filter(z => z.id !== scE.id) })), cart = others.cartons;
+    prev.textContent = ''; kids(prev, el('span', null, t('sh_c_prev') + ' '), el('b', { class: 'num' }, usd(u)),
+      cart ? el('span', null, ' · ' + t('sh_c_prevPC', { a: usd(u / cart) })) : null, scE.per === 'car' ? el('div', { class: 'hint num' }, shNum(d.amt) + ' × ' + s.cars + ' ' + t('sh_carsWord')) : null);
+  }
+}
+async function saveShipCost() {
+  const s = curShip(); if (!s || !scE) return;
+  const err = m => { $('spcErr').textContent = ''; $('spcErr').append(el('div', { class: 'msg bad' }, t(m))); };
+  const d = shCostDraft(); if (!(d.amt > 0)) { err('typeAmt'); $('spcAmt').focus(); return; }
+  if (!d.name) d.name = t('sh_stS' + d.stage);
+  const o = { id: scE.id || uid(), ship: s.id, stage: d.stage, name: d.name, amt: d.amt, cur: d.cur, per: d.per, paid: d.paid, pd: $('spcPd').value || (d.paid ? todayYmd() : ''), n: $('spcNote').value.trim() };
+  $('spcSave').disabled = true; const ok = await shCall({ action: 'shipCostSave', cost: o }); $('spcSave').disabled = false; if (!ok) return;
+  toast(t('detailsSaved'));
+  const ex = s.costs.find(z => z.id === o.id); if (ex) Object.assign(ex, o); else s.costs.push(o);
+  LS.set('ships', shipData); shOpen[s.id + ':' + o.stage] = true; scE = null; back(); loadShips();
+}
+async function deleteShipCost() {
+  const s = curShip(); if (!s || !scE || !scE.id) return;
+  if (!confirm(t('sh_delCostConfirm'))) return;
+  if (await shCall({ action: 'shipDel', kind: 'cost', id: scE.id })) { s.costs = s.costs.filter(z => z.id !== scE.id); LS.set('ships', shipData); toast(t('cashDeleted')); scE = null; back(); loadShips(); }
+}
+
+/* a goods line */
+function openShipGood(g) {
+  const s = curShip(); if (!s) return;
+  const last = s.goods.slice(-1)[0] || {};
+  sgE = { id: g ? g.id : '', cur: g ? g.cur : last.cur || 'IQD' };
+  $('spgName').value = g ? g.name : ''; $('spgFa').value = g ? g.fa : ''; $('spgQty').value = g ? String(g.qty) : ''; $('spgPrice').value = g ? String(g.price) : '';
+  $('spgPcs').value = g ? (g.pcs ? String(g.pcs) : '') : last.pcs ? String(last.pcs) : ''; $('spgErr').textContent = '';
+  $('spgDel').classList.toggle('hidden', !g);
+  const dl = $('spgNames'); dl.textContent = '';
+  [...new Set(shShips().flatMap(z => z.goods.map(x => x.name)).filter(Boolean))].forEach(n => dl.append(el('option', { value: n })));
+  TITLES['v-shipgood'] = 'tt_shipGood'; show('v-shipgood', true); if (!g) setTimeout(() => $('spgName').focus(), 80);
+}
+function paintShipGood() {
+  const s = curShip(); if (!s || !sgE) return;
+  const b = $('spgCur'); b.textContent = '';
+  SH_CURS.forEach(k => b.append(el('button', { type: 'button', class: sgE.cur === k ? 'on' : '', onclick: () => { sgE.cur = k; paintShipGood(); } }, k === 'IQD' ? t('sh_dinar') : k === 'USD' ? '$' : '₽')));
+  // a try-out copy of the shipment with this line in it: the share of the route costs per carton changes with the cartons
+  const qty = num($('spgQty').value), price = num($('spgPrice').value), pcs = num($('spgPcs').value), prev = $('spgPrev');
+  if (!(qty > 0) || !(price > 0)) { prev.textContent = t('sh_g_prevEmpty'); return; }
+  const g = { id: sgE.id || '_new', name: 'x', fa: '', qty, price, cur: sgE.cur, pcs };
+  const tmp = Object.assign({}, s, { goods: s.goods.filter(z => z.id !== sgE.id).concat([g]) }), c = shCalc(tmp), l = shLine(tmp, c, g);
+  if (l.bought === null) { prev.textContent = t('sh_rateMissing', { c: sgE.cur }); return; }
+  prev.textContent = ''; kids(prev, el('div', null, t('sh_g_sum') + ' ', el('b', { class: 'num' }, curTxt(qty * price, sgE.cur)), sgE.cur !== 'USD' ? el('span', { class: 'num' }, ' = ' + usd(qty * price / shRate(s, sgE.cur))) : null),
+    el('div', { class: 'num' }, t('sh_realShort') + ': ', el('b', null, usd(l.real)), ' (' + usd(l.bought) + ' + ' + usd(l.route) + ')', l.rub !== null ? ' = ' + rub0(l.rub) : ''),
+    l.piece !== null ? el('div', { class: 'num' }, usd(l.piece) + (l.pieceRub !== null ? ' = ' + rub0(l.pieceRub) : '') + ' / ' + t('sh_pieceWord')) : null);
+}
+async function saveShipGood() {
+  const s = curShip(); if (!s || !sgE) return;
+  const err = m => { $('spgErr').textContent = ''; $('spgErr').append(el('div', { class: 'msg bad' }, t(m))); };
+  const name = $('spgName').value.trim(), fa = $('spgFa').value.trim(), qty = num($('spgQty').value), price = num($('spgPrice').value);
+  if (!name && !fa) { err('sh_err_product'); $('spgName').focus(); return; }
+  if (!(qty > 0)) { err('sh_err_qty'); $('spgQty').focus(); return; }
+  if (!(price > 0)) { err('sh_err_price'); $('spgPrice').focus(); return; }
+  const o = { id: sgE.id || uid(), ship: s.id, name: name || fa, fa, qty, price, cur: sgE.cur, pcs: num($('spgPcs').value) };
+  $('spgSave').disabled = true; const ok = await shCall({ action: 'shipGoodSave', good: o }); $('spgSave').disabled = false; if (!ok) return;
+  toast(t('detailsSaved'));
+  const ex = s.goods.find(z => z.id === o.id); if (ex) Object.assign(ex, o); else s.goods.push(o);
+  LS.set('ships', shipData); sgE = null; back(); loadShips();
+}
+async function deleteShipGood() {
+  const s = curShip(); if (!s || !sgE || !sgE.id) return;
+  if (!confirm(t('sh_delGoodConfirm'))) return;
+  if (await shCall({ action: 'shipDel', kind: 'good', id: sgE.id })) { s.goods = s.goods.filter(z => z.id !== sgE.id); LS.set('ships', shipData); toast(t('cashDeleted')); sgE = null; back(); loadShips(); }
+}
+
 /* ---------- wire up ---------- */
 $('search').addEventListener('input', e => { query = e.target.value; renderGrid(); });
 $('cartBtn').addEventListener('click', () => show('v-review', true));
@@ -3713,6 +4516,15 @@ $('cashMore').addEventListener('click', () => { cashShown += 60; renderCash(); }
 $('cashStartBtn').addEventListener('click', cashStartSave);
 $('cashCountBtn').addEventListener('click', cashCountSave);
 $('modeCosts').addEventListener('click', () => setMode('costs'));
+$('modeShips').addEventListener('click', () => setMode('ships'));
+$('spAdd').addEventListener('click', () => openShipEdit(null));
+$('spRefresh').addEventListener('click', () => loadShips());
+$('spSearch').addEventListener('input', e => { spQuery = e.target.value; renderShips(); });
+$('spSave').addEventListener('click', saveShipEdit);
+$('spcSave').addEventListener('click', saveShipCost); $('spcDel').addEventListener('click', deleteShipCost);
+$('spgSave').addEventListener('click', saveShipGood); $('spgDel').addEventListener('click', deleteShipGood);
+['spcAmt', 'spcName'].forEach(id => $(id).addEventListener('input', () => paintShipCost()));
+['spgQty', 'spgPrice', 'spgPcs'].forEach(id => $(id).addEventListener('input', () => paintShipGood()));
 $('coAdd').addEventListener('click', () => openCostEntry());
 $('coPrev').addEventListener('click', () => { coMonth = shiftMonth(coMonth === 'all' ? ymNow() : coMonth, -1); LS.set('coMonth', coMonth); coShown = 80; renderCosts(); });
 $('coNext').addEventListener('click', () => { coMonth = shiftMonth(coMonth === 'all' ? ymNow() : coMonth, 1); LS.set('coMonth', coMonth); coShown = 80; renderCosts(); });
