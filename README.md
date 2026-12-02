@@ -188,11 +188,11 @@ Sheet side: a **Cash** tab (Date · Type in/out/fix · Amount · Category · Not
 
 ## Shop costs
 
-The 4th button at the top, **Costs**, is for money the shop spends: rent, wages, food and tea, transport, bags, repairs, market fees and so on. **Nasim's personal withdrawals** have their own kind and are kept apart: they are not counted in the shop costs.
+The 4th button at the top, **Costs**, is for money the shop spends: rent, wages, food and tea, transport, bags, repairs, market fees and so on. **Nasim's personal withdrawals** have their own kind (a purple-tagged bar) and are counted in the shop costs total.
 
 - **Top card:** the shop costs of one month (‹ › change the month; tap the month name for *All months*), and under it how they were paid (cash in the shop, Nasim's own money, card, transfer…).
 - **By kind:** one bar per kind, biggest first. Tap a bar to see only those costs; tap ✕ to see all again.
-- **Purple card:** Nasim's personal withdrawals for the month.
+- Nasim's personal withdrawals are one of the bars by kind, and are inside the total.
 - **List:** grouped by day, with the day's total. Search finds what for, paid to, amount or who.
 - **+ Add a cost:** type the amount, tap the kind (big buttons with pictures), optionally what for / paid to / note, choose **Paid from** and the day (Today / Yesterday buttons). Earlier costs of the same kind show as quick buttons (for example *Lunch · 500*) – one tap fills the form.
 - Tap a cost to see it. **↻ Add the same again** copies it for today (handy for rent and wages). The accountant can **Change** or **Delete** it; deleted costs can be brought back from the Log.

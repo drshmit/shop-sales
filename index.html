@@ -2115,7 +2115,7 @@ const TXT = {
   co_count: ['{n} cost(s)', 'Расходов: {n}', '{n} هزینه'],
   co_empty: ['No costs in this month.', 'В этом месяце расходов нет.', 'در این ماه هزینه‌ای نیست.'],
   co_allTime: ['All months', 'Все месяцы', 'همه ماه‌ها'],
-  co_ownerHint: ['Kept apart – not counted in the shop costs', 'Отдельно – не входит в расходы магазина', 'جداگانه – جزو هزینه‌های مغازه حساب نمی‌شود'],
+  co_ownerHint: ['Nasim\'s own withdrawal – counted in the shop costs', 'Личный расход Насима – входит в расходы магазина', 'برداشت شخصی نسیم – جزو هزینه‌های مغازه حساب می‌شود'],
   co_notShop: ['not a shop cost', 'не расход магазина', 'هزینه مغازه نیست'],
   co_cat: ['What kind of cost?', 'Вид расхода', 'نوع هزینه'],
   co_what: ['What for', 'На что', 'برای چه'],
@@ -3870,8 +3870,8 @@ function renderCosts() {
   $('coPrev').disabled = coMonth === 'all' || coMonth <= first;
   $('coNext').disabled = coMonth === 'all' || coMonth >= last;
   const inMonth = all.filter(x => coMonth === 'all' || (x.d || '').slice(0, 7) === coMonth);
-  const shop = inMonth.filter(x => !isOwnerCost(x)), owner = inMonth.filter(isOwnerCost);
-  const tot = r2(shop.reduce((a, x) => a + num(x.amt), 0)), otot = r2(owner.reduce((a, x) => a + num(x.amt), 0));
+  const shop = inMonth;   // Nasim's own withdrawals now count in the shop costs
+  const tot = r2(shop.reduce((a, x) => a + num(x.amt), 0));
   $('coTotal').textContent = money(tot);
   const by = {}; shop.forEach(x => { const k = x.from || ''; by[k] = r2((by[k] || 0) + num(x.amt)); });
   const sp = $('coSplit'); sp.textContent = '';
@@ -3886,11 +3886,7 @@ function renderCosts() {
       el('span', { class: 'p' }, tot ? (cats[k] / tot < 0.01 ? '<1%' : Math.round(cats[k] / tot * 100) + '%') : '')),
     el('div', { class: 't' }, el('i', { style: 'width:' + (max ? Math.max(2, cats[k] / max * 100) : 0) + '%' })))));
   bars.classList.toggle('hidden', !keys.length);
-  // Nasim's own withdrawals: apart
-  const ob = $('coOwner'); ob.textContent = '';
-  if (owner.length) ob.append(el('button', { type: 'button', class: 'coowner' + (coCat === OWNER_CAT ? ' on' : ''), onclick: () => { coCat = coCat === OWNER_CAT ? '' : OWNER_CAT; coShown = 80; renderCosts(); } },
-    el('div', { class: 'ico' }, '👤'), el('div', { class: 'm' }, el('div', { class: 'k' }, t('cc_owner')), el('div', { class: 's' }, t('co_ownerHint'))),
-    el('div', { class: 'a num' }, money(otot))));
+  $('coOwner').textContent = '';
   const fb = $('coFilterBox'); fb.textContent = '';
   if (coCat) fb.append(el('div', { class: 'cofilter' }, el('span', null, costIcon(coCat)), el('b', null, costCatLabel(coCat)),
     el('button', { type: 'button', onclick: () => { coCat = ''; renderCosts(); } }, '✕ ' + t('co_showAll'))));
@@ -3907,7 +3903,7 @@ function renderCosts() {
   list.slice(0, coShown).forEach(x => {
     if (x.d !== day) {
       day = x.d;
-      const dsum = r2(list.filter(z => z.d === day && !isOwnerCost(z)).reduce((a, z) => a + num(z.amt), 0));
+      const dsum = r2(list.filter(z => z.d === day).reduce((a, z) => a + num(z.amt), 0));
       box.append(el('div', { class: 'lg-day', style: 'display:flex' }, el('span', { style: 'flex:1' }, day ? dayName(day) + ' ' + dLong(day) : t('dateUnknown')),
         dsum ? el('span', { class: 'num', style: 'color:var(--muted);font-weight:600' }, '− ' + money(dsum)) : null));
     }
@@ -3918,7 +3914,7 @@ function renderCosts() {
 function costRow(x) {
   const sub = [costCatLabel(x.cat), x.to, COST_FROM_ICON[x.from || ''] + ' ' + (x.from ? t('cf_' + x.from) : t('cf_none'))].filter(Boolean);
   if (x.who) sub.push('👤 ' + x.who);
-  return el('button', { class: 'crow' + (isOwnerCost(x) ? ' other' : ''), type: 'button', onclick: () => openCostDetail(x) },
+  return el('button', { class: 'crow', type: 'button', onclick: () => openCostDetail(x) },
     el('div', { class: 'ico' }, costIcon(x.cat)),
     el('div', { class: 'c-main' }, el('div', { class: 'c-t', dir: 'auto' }, (x.what || costCatLabel(x.cat)) + (x.pending ? ' ⏳' : '')), el('div', { class: 'c-s', dir: 'auto' }, sub.join(' · '))),
     el('div', { class: 'c-a' }, el('span', { class: 'minus num' }, '− ' + money(x.amt))));
@@ -3931,7 +3927,7 @@ function paintCostDetail() {
   $('kdHead').append(el('div', { class: 't', dir: 'auto' }, costIcon(fresh.cat) + ' ' + (fresh.what || costCatLabel(fresh.cat))),
     el('div', { class: 'a minus' }, el('span', { class: 'num' }, '− ' + money(fresh.amt))));
   const rows = [], add = (k, v) => { if (v !== undefined && v !== null && String(v).trim() !== '') rows.push([k, v]); };
-  add(t('co_cat'), costCatLabel(fresh.cat) + (isOwnerCost(fresh) ? ' · ' + t('co_notShop') : ''));
+  add(t('co_cat'), costCatLabel(fresh.cat) + '');
   add(t('co_what'), fresh.what); add(t('co_to'), fresh.to);
   add(t('co_from'), COST_FROM_ICON[fresh.from || ''] + ' ' + (fresh.from ? t('cf_' + fresh.from) : t('cf_none')));
   add(t('date'), fresh.d ? dayName(fresh.d) + ' ' + dLong(fresh.d) : '');
