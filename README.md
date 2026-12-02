@@ -186,6 +186,20 @@ The **Cash** tab (and the green bar at the top of Debts and Sales) shows the cas
 
 Sheet side: a **Cash** tab (Date · Type in/out/fix · Amount · Category · Note · Seller · Status · Entry ID · Received) and two Settings rows, **Cash start date** and **Cash opening balance**, are created by the app by itself.
 
+## Shop costs
+
+The 4th button at the top, **Costs**, is for money the shop spends: rent, wages, food and tea, transport, bags, repairs, market fees and so on. **Nasim's personal withdrawals** have their own kind and are kept apart: they are not counted in the shop costs.
+
+- **Top card:** the shop costs of one month (‹ › change the month; tap the month name for *All months*), and under it how they were paid (cash in the shop, Nasim's own money, card, transfer…).
+- **By kind:** one bar per kind, biggest first. Tap a bar to see only those costs; tap ✕ to see all again.
+- **Purple card:** Nasim's personal withdrawals for the month.
+- **List:** grouped by day, with the day's total. Search finds what for, paid to, amount or who.
+- **+ Add a cost:** type the amount, tap the kind (big buttons with pictures), optionally what for / paid to / note, choose **Paid from** and the day (Today / Yesterday buttons). Earlier costs of the same kind show as quick buttons (for example *Lunch · 500*) – one tap fills the form.
+- Tap a cost to see it. **↻ Add the same again** copies it for today (handy for rent and wages). The accountant can **Change** or **Delete** it; deleted costs can be brought back from the Log.
+- **Paid from = Cash in the shop** also takes the money out of the cash book (from the cash start day). Other ways do not change the cash.
+- In the Cash page, **− Cash out** is now for suppliers, taking money to the bank / safe, and other things. A button there sends rent, wages, food… to the Costs page instead.
+- Everybody can add costs. They go to the **Costs** tab of the Google Sheet (the same kinds as the Excel *Costs* tab). If the phone has no internet, the cost waits on the phone (⏳) and is sent later.
+
 ## Sales sheet columns
 
 Invoice № · Date · Time · Seller · Customer · Product · Stock item · Group · Qty · Per unit · Pieces / kg · Price · Price basis · Sum · Status · Note · Sale ID · Received · Payment (paid / credit / part) · Paid by (cash / card / transfer)

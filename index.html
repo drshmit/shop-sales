@@ -138,6 +138,43 @@
   .cashbar { display: flex; justify-content: space-between; align-items: center; width: calc(100% - 24px); margin: 8px 12px 0; border: 1px solid var(--line);
     background: var(--accent-2); color: var(--accent); border-radius: 12px; padding: 10px 14px; font-size: 15px; font-weight: 700; }
   .cashbig { text-align: center; padding: 18px 12px; }
+  .cohead { padding: 14px 12px; }
+  .monthnav { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .monthnav button { border: 1px solid var(--line); background: #fff; border-radius: 10px; width: 42px; height: 38px; font-size: 20px; font-weight: 700; color: var(--accent); }
+  .monthnav button:disabled { opacity: .35; }
+  .monthnav .m { flex: 1; text-align: center; font-weight: 700; font-size: 17px; border: 0; background: none; width: auto; }
+  .cohead .k { text-align: center; font-size: 14px; color: var(--muted); }
+  .cohead .v { text-align: center; font-size: 32px; font-weight: 800; color: #b42318; margin: 2px 0 4px; }
+  .cosplit { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 4px; }
+  .cosplit span { font-size: 13px; background: var(--accent-2); color: var(--accent); border-radius: 999px; padding: 3px 10px; }
+  .coadd { width: 100%; border: 0; border-radius: 14px; padding: 16px; font-size: 17px; font-weight: 700; background: #fdecea; color: var(--bad); margin: 12px 0; }
+  .cobars { padding: 6px 12px; }
+  .cobar { display: block; width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 9px 2px; text-align: start; font: inherit; color: inherit; cursor: pointer; }
+  .cobar:last-child { border-bottom: 0; }
+  .cobar .r { display: flex; gap: 8px; align-items: baseline; }
+  .cobar .l { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cobar .a { font-weight: 700; white-space: nowrap; }
+  .cobar .p { font-size: 12px; color: var(--muted); width: 34px; text-align: end; }
+  .cobar .t { height: 6px; background: #f1f1f1; border-radius: 4px; margin-top: 5px; overflow: hidden; }
+  .cobar .t i { display: block; height: 100%; background: #e9837a; border-radius: 4px; }
+  .cobar.on { background: #fff6f5; }
+  .cobar.on .l { color: var(--bad); }
+  .coowner { display: flex; gap: 10px; align-items: center; width: 100%; text-align: start; font: inherit; color: inherit; background: #f3f0fa; border: 1px solid #ddd5ef; border-radius: 14px; padding: 12px; margin: 10px 0; cursor: pointer; }
+  .coowner.on { outline: 2px solid #6b4fb0; }
+  .coowner .m { flex: 1; min-width: 0; } .coowner .k { font-weight: 700; color: #4b3a80; } .coowner .s { font-size: 12px; color: var(--muted); }
+  .coowner .a { font-weight: 800; color: #4b3a80; white-space: nowrap; }
+  .cofilter { display: flex; align-items: center; gap: 8px; margin: 8px 0; padding: 8px 12px; background: #fff6f5; border-radius: 10px; font-size: 14px; }
+  .cofilter b { flex: 1; } .cofilter button { border: 0; background: none; color: var(--bad); font-weight: 700; font-size: 14px; }
+  .ico { width: 34px; height: 34px; flex: none; border-radius: 10px; background: #f5f2f1; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .catgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .catgrid button { border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 9px 4px 8px; font-size: 12.5px; font-weight: 600; line-height: 1.2; min-height: 64px; }
+  .catgrid button .e { display: block; font-size: 21px; margin-bottom: 3px; }
+  .catgrid button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .catgrid button.owner { background: #f3f0fa; border-color: #ddd5ef; } .catgrid button.owner.on { background: #6b4fb0; color: #fff; border-color: #6b4fb0; }
+  .quick { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 8px; }
+  .quick button { border: 1px dashed #c9d2cf; background: #fafcfb; border-radius: 999px; padding: 6px 11px; font-size: 13px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .daychips { display: flex; gap: 6px; margin-top: 6px; } .daychips button { flex: 1; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px; font-size: 13px; }
+  .daychips button.on { background: var(--accent-2); color: var(--accent); border-color: var(--accent); font-weight: 700; }
   .cashbig .k { font-size: 14px; color: var(--muted); }
   .cashbig .v { font-size: 34px; font-weight: 800; color: var(--accent); margin: 4px 0; }
   .cashbig .v.neg { color: #b42318; }
@@ -238,7 +275,7 @@
     <button class="hbtn" id="sellerBtn" type="button"></button>
     <button class="hbtn" id="historyBtn" type="button" data-t="history">History</button>
   </header>
-  <nav class="modes" id="modes"><button type="button" id="modeDebts" data-t="modeDebts">Debts</button><button type="button" id="modeSales" data-t="modeSales">Sales</button><button type="button" id="modeCash" data-t="modeCash">Cash</button></nav>
+  <nav class="modes" id="modes"><button type="button" id="modeDebts" data-t="modeDebts">Debts</button><button type="button" id="modeSales" data-t="modeSales">Sales</button><button type="button" id="modeCash" data-t="modeCash">Cash</button><button type="button" id="modeCosts" data-t="modeCosts">Costs</button></nav>
   <button type="button" class="cashbar hidden" id="cashBar"></button>
   </div>
 
@@ -361,6 +398,7 @@
       </div>
       <div class="linesum" id="cxSum"><span class="how" id="cxHow"></span><span class="val num" id="cxAfter"></span></div>
       <div id="cxHint" class="hint hidden"></div>
+      <button type="button" class="btn ghost hidden" id="cxToCost" data-t="cx_toCost">Rent, wages, food…? Record it as a shop cost →</button>
       <div id="cxErr"></div>
       <button class="btn primary" id="cxSave" type="button" data-t="save">Save</button>
     </div>
@@ -371,6 +409,57 @@
     <div class="card"><div class="cd-head" id="cdHead"></div><div id="cdRows"></div></div>
     <div class="card hidden" id="cdGoodsBox"><h2 data-t="cd_goods">Goods</h2><div id="cdGoods"></div></div>
     <div class="card hidden" id="cdAdmin"><h2 data-t="cd_adminTitle">Changes (full access)</h2><div id="cdTools"></div></div>
+  </section>
+
+  <!-- Shop costs -->
+  <section id="v-costs" class="page hidden">
+    <div class="card cohead">
+      <div class="monthnav"><button type="button" id="coPrev" aria-label="previous month">‹</button><button type="button" class="m" id="coMonth"></button><button type="button" id="coNext" aria-label="next month">›</button></div>
+      <div class="k" data-t="co_total">Shop costs</div>
+      <div class="v num" id="coTotal"></div>
+      <div class="cosplit" id="coSplit"></div>
+    </div>
+    <button type="button" class="coadd" id="coAdd" data-t="co_add">+ Add a cost</button>
+    <div class="card cobars hidden" id="coBars"></div>
+    <div id="coOwner"></div>
+    <div id="coFilterBox"></div>
+    <input class="search" id="coSearch" type="search" data-tp="co_searchPh" placeholder="Search: what for, paid to, amount…" autocomplete="off" style="margin:0 0 8px;width:100%">
+    <div class="hint" style="margin:0 2px 8px;display:flex;gap:8px;align-items:center"><span id="coInfo" style="flex:1"></span>
+      <button type="button" class="hbtn" id="coRefresh" style="background:var(--accent-2);color:var(--accent)">↻</button></div>
+    <div id="coList"></div>
+    <button class="btn ghost hidden" id="coMore" type="button" data-t="showMore">Show more</button>
+  </section>
+
+  <!-- Shop costs: add / change -->
+  <section id="v-costentry" class="page hidden">
+    <div class="card">
+      <label class="f" for="ceAmt" data-t="amount">Amount (₽)</label>
+      <input class="in" id="ceAmt" inputmode="decimal" autocomplete="off" style="font-size:24px;font-weight:700">
+      <label class="f" data-t="co_cat">What kind of cost?</label>
+      <div class="catgrid" id="ceCats"></div>
+      <label class="f" for="ceWhat" data-t="co_what">What for</label>
+      <input class="in" id="ceWhat" dir="auto" autocomplete="off" list="ceWhatList" data-tp="co_whatPh" placeholder="e.g. lunch, lamps, December rent">
+      <datalist id="ceWhatList"></datalist>
+      <div class="quick" id="ceQuick"></div>
+      <label class="f" data-t="co_from">Paid from</label>
+      <div class="seg" id="ceFrom"></div>
+      <div class="row2">
+        <div><label class="f" for="ceDate" data-t="date">Date</label><input class="in" id="ceDate" type="date"><div class="daychips" id="ceDays"></div></div>
+        <div><label class="f" for="ceTo" data-t="co_to">Paid to</label><input class="in" id="ceTo" dir="auto" autocomplete="off" list="ceToList" data-tp="optional" placeholder="optional"><datalist id="ceToList"></datalist></div>
+      </div>
+      <label class="f" for="kxNote" data-t="note">Note</label>
+      <input class="in" id="kxNote" dir="auto" autocomplete="off" data-tp="optional" placeholder="optional">
+      <div class="linesum hidden" id="ceCash"><span class="how" id="ceCashHow"></span><span class="val num" id="ceCashAfter"></span></div>
+      <div id="ceHint" class="hint"></div>
+      <div id="kxErr"></div>
+      <button class="btn primary" id="kxSave" type="button" data-t="save">Save</button>
+    </div>
+  </section>
+
+  <!-- Shop costs: one cost -->
+  <section id="v-costdetail" class="page hidden">
+    <div class="card"><div class="cd-head" id="kdHead"></div><div id="kdRows"></div></div>
+    <div class="card" id="kdToolsBox"><div id="kdTools"></div></div>
   </section>
 
   <!-- Debts: list -->
@@ -1649,6 +1738,88 @@ const TXT = {
   ld_sales: ['{n} sales · {a}', 'Продаж: {n} · {a}', '{n} فروش · {a}'],
   ld_paid: ['paid to us {a}', 'оплатили нам {a}', 'به ما پرداخت شد {a}'],
   ld_took: ['new debts {a}', 'новые долги {a}', 'بدهی جدید {a}'],
+  modeCosts: ['Costs', 'Расходы', 'هزینه‌ها'],
+  tt_costs: ['Shop costs', 'Расходы магазина', 'هزینه‌های مغازه'],
+  tt_costEntry: ['New cost', 'Новый расход', 'هزینه جدید'],
+  tt_costEdit: ['Change cost', 'Изменить расход', 'تغییر هزینه'],
+  tt_costDetail: ['Cost details', 'Детали расхода', 'جزئیات هزینه'],
+  co_total: ['Shop costs', 'Расходы магазина', 'هزینه‌های مغازه'],
+  co_add: ['+ Add a cost', '+ Добавить расход', '+ ثبت هزینه'],
+  co_byCat: ['By kind – tap to see the list', 'По видам – нажмите, чтобы увидеть список', 'بر اساس نوع – برای دیدن لیست بزنید'],
+  co_showAll: ['show all', 'показать всё', 'نمایش همه'],
+  co_searchPh: ['Search: what for, paid to, amount…', 'Поиск: на что, кому, сумма…', 'جستجو: برای چه، به چه کسی، مبلغ…'],
+  co_count: ['{n} cost(s)', 'Расходов: {n}', '{n} هزینه'],
+  co_empty: ['No costs in this month.', 'В этом месяце расходов нет.', 'در این ماه هزینه‌ای نیست.'],
+  co_allTime: ['All months', 'Все месяцы', 'همه ماه‌ها'],
+  co_ownerHint: ['Kept apart – not counted in the shop costs', 'Отдельно – не входит в расходы магазина', 'جداگانه – جزو هزینه‌های مغازه حساب نمی‌شود'],
+  co_notShop: ['not a shop cost', 'не расход магазина', 'هزینه مغازه نیست'],
+  co_cat: ['What kind of cost?', 'Вид расхода', 'نوع هزینه'],
+  co_what: ['What for', 'На что', 'برای چه'],
+  co_whatPh: ['e.g. lunch, lamps, December rent', 'напр. обед, лампы, аренда за декабрь', 'مثلاً ناهار، لامپ، اجاره دسامبر'],
+  co_to: ['Paid to', 'Кому', 'به چه کسی'],
+  co_from: ['Paid from', 'Чем оплачено', 'از کجا پرداخت شد'],
+  co_pickCat: ['Choose what kind of cost it is.', 'Выберите вид расхода.', 'نوع هزینه را انتخاب کنید.'],
+  co_again: ['↻ Add the same again', '↻ Добавить такой же', '↻ دوباره همین را ثبت کن'],
+  co_delConfirm: ['Delete this cost? (it stays in the sheet marked CANCELLED; you can bring it back from the Log)', 'Удалить этот расход? (в таблице останется с пометкой CANCELLED; можно вернуть из журнала)', 'این هزینه حذف شود؟ (در شیت با علامت CANCELLED می‌ماند و از گزارش قابل برگشت است)'],
+  co_delPending: ['Remove (not sent yet)', 'Убрать (ещё не отправлено)', 'حذف (هنوز ارسال نشده)'],
+  co_delPendingConfirm: ['Remove this cost from the phone? It has not been sent yet.', 'Убрать этот расход с телефона? Он ещё не отправлен.', 'این هزینه از گوشی حذف شود؟ هنوز ارسال نشده.'],
+  co_onlyAdmin: ['Only the full-access account can change or delete it.', 'Изменить или удалить может только аккаунт с полным доступом.', 'فقط حساب دسترسی کامل می‌تواند آن را تغییر دهد یا حذف کند.'],
+  co_beforeCash: ['Before the cash book started – not in the cash', 'До начала кассы – не учитывается в кассе', 'قبل از شروع صندوق – در صندوق حساب نمی‌شود'],
+  co_cashNotStarted: ['The cash book is not started, so this does not change the cash.', 'Касса не начата, поэтому наличные не меняются.', 'صندوق شروع نشده، پس پول نقد تغییر نمی‌کند.'],
+  co_oldScript: ['the Google script is old – paste the new Code.gs and deploy', 'скрипт Google устарел – вставьте новый Code.gs и разверните', 'اسکریپت گوگل قدیمی است – Code.gs جدید را بگذارید و Deploy کنید'],
+  cd_openCost: ['Open in Costs', 'Открыть в расходах', 'باز کردن در هزینه‌ها'],
+  cl_cost: ['Shop cost', 'Расход магазина', 'هزینه مغازه'],
+  cx_toCost: ['Rent, wages, food…? Record it as a shop cost →', 'Аренда, зарплата, еда…? Запишите как расход магазина →', 'اجاره، حقوق، غذا…؟ به‌عنوان هزینه مغازه ثبت کنید ←'],
+  cat_bank: ['To the bank / safe', 'В банк / сейф', 'به بانک / گاوصندوق'],
+  cf_cash: ['Cash in the shop', 'Наличные из кассы', 'نقد از صندوق'],
+  cf_card: ['Card', 'Карта', 'کارت'],
+  cf_transfer: ['Transfer', 'Перевод', 'انتقال'],
+  cf_owner: ['Nasim\'s own money', 'Деньги Насима', 'پول شخصی نسیم'],
+  cf_hashem: ['Exchange (Hashem)', 'Обмен (Хашем)', 'صرافی (هاشم)'],
+  cf_other: ['Other', 'Другое', 'سایر'],
+  cf_none: ['not written', 'не указано', 'نوشته نشده'],
+  cc_food: ['Food & tea', 'Еда и чай', 'غذا و چای'],
+  cc_rent: ['Rent', 'Аренда', 'اجاره'],
+  cc_wage: ['Wages', 'Зарплата', 'حقوق'],
+  cc_transp: ['Transport', 'Транспорт', 'حمل‌ونقل'],
+  cc_load: ['Loading', 'Грузчики', 'باربری'],
+  cc_supp: ['Supplies', 'Расходники', 'لوازم مصرفی'],
+  cc_repair: ['Repairs, equipment', 'Ремонт, оборудование', 'تعمیر و تجهیزات'],
+  cc_market: ['Market fees, pass', 'Рынок, пропуск', 'بازار و پروپوسک'],
+  cc_util: ['Electricity, water', 'Свет, вода', 'برق و آب'],
+  cc_phone: ['Phone, internet', 'Телефон, интернет', 'تلفن و اینترنت'],
+  cc_store: ['Warehouse', 'Склад', 'انبار'],
+  cc_ship: ['Shipping from abroad', 'Доставка из-за границы', 'حمل از خارج'],
+  cc_customs: ['Customs, papers', 'Таможня, документы', 'گمرک و اسناد'],
+  cc_bankfee: ['Bank / exchange fees', 'Комиссии банка', 'کارمزد بانک'],
+  cc_other: ['Other', 'Другое', 'سایر'],
+  cc_owner: ['Nasim\'s personal withdrawals', 'Личные расходы Насима', 'برداشت شخصی نسیم'],
+  ls_cost_add: ['Shop cost', 'Расход магазина', 'هزینه مغازه'],
+  ls_cost_edit: ['Shop cost changed', 'Расход изменён', 'هزینه تغییر کرد'],
+  ls_cost_del: ['Shop cost deleted', 'Расход удалён', 'هزینه حذف شد'],
+  ls_cost_restore: ['Shop cost brought back', 'Расход возвращён', 'هزینه برگردانده شد'],
+  lg_cost_add: ['Shop cost added', 'Добавлен расход', 'هزینه ثبت شد'],
+  lg_cost_edit: ['Shop cost changed', 'Расход изменён', 'هزینه تغییر کرد'],
+  lg_cost_del: ['Shop cost deleted', 'Расход удалён', 'هزینه حذف شد'],
+  lg_cost_restore: ['Shop cost brought back', 'Расход возвращён', 'هزینه برگردانده شد'],
+  f_cat: ['Kind', 'Вид', 'نوع'],
+  f_to: ['Paid to', 'Кому', 'به چه کسی'],
+  f_from: ['Paid from', 'Чем оплачено', 'از کجا'],
+  f_note: ['Note', 'Заметка', 'یادداشت'],
+  today: ['Today', 'Сегодня', 'امروز'],
+  yesterday: ['Yesterday', 'Вчера', 'دیروز'],
+  mon1: ['January', 'Январь', 'ژانویه'],
+  mon2: ['February', 'Февраль', 'فوریه'],
+  mon3: ['March', 'Март', 'مارس'],
+  mon4: ['April', 'Апрель', 'آوریل'],
+  mon5: ['May', 'Май', 'مه'],
+  mon6: ['June', 'Июнь', 'ژوئن'],
+  mon7: ['July', 'Июль', 'ژوئیه'],
+  mon8: ['August', 'Август', 'اوت'],
+  mon9: ['September', 'Сентябрь', 'سپتامبر'],
+  mon10: ['October', 'Октябрь', 'اکتبر'],
+  mon11: ['November', 'Ноябрь', 'نوامبر'],
+  mon12: ['December', 'Декабрь', 'دسامبر'],
   logNewest: ['Newest first', 'Сначала новые', 'اول جدیدترین'],
   logOldest: ['Oldest first', 'Сначала старые', 'اول قدیمی‌ترین'],
   logCount: ['{n} event(s)', 'Событий: {n}', '{n} رویداد'],
@@ -1773,13 +1944,13 @@ function photoBox(p, box) {
 }
 
 /* ---------- views ---------- */
-const VIEWS = ['v-sale', 'v-review', 'v-done', 'v-history', 'v-invoice', 'v-setup', 'v-debts', 'v-customer', 'v-entry', 'v-custedit', 'v-recedit', 'v-log', 'v-cash', 'v-cashentry', 'v-cashdetail'];
+const VIEWS = ['v-sale', 'v-review', 'v-done', 'v-history', 'v-invoice', 'v-setup', 'v-debts', 'v-customer', 'v-entry', 'v-custedit', 'v-recedit', 'v-log', 'v-cash', 'v-cashentry', 'v-cashdetail', 'v-costs', 'v-costentry', 'v-costdetail'];
 const TITLES = { 'v-sale': 'tt_sale', 'v-review': 'tt_review', 'v-done': 'tt_done', 'v-history': 'tt_history', 'v-invoice': 'tt_invoice',
-  'v-setup': 'tt_setup', 'v-debts': 'tt_debts', 'v-customer': 'tt_customer', 'v-entry': 'tt_entry', 'v-custedit': 'tt_newCust', 'v-recedit': 'tt_recEdit', 'v-log': 'tt_log', 'v-cash': 'tt_cash', 'v-cashentry': 'tt_cashEntry', 'v-cashdetail': 'tt_cashDetail' };
+  'v-setup': 'tt_setup', 'v-debts': 'tt_debts', 'v-customer': 'tt_customer', 'v-entry': 'tt_entry', 'v-custedit': 'tt_newCust', 'v-recedit': 'tt_recEdit', 'v-log': 'tt_log', 'v-cash': 'tt_cash', 'v-cashentry': 'tt_cashEntry', 'v-cashdetail': 'tt_cashDetail', 'v-costs': 'tt_costs', 'v-costentry': 'tt_costEntry', 'v-costdetail': 'tt_costDetail' };
 let view = '';
 let mode = LS.get('mode', 'debts');          // which part of the app: 'debts' or 'sales'
-function home() { return mode === 'sales' ? 'v-sale' : mode === 'cash' ? 'v-cash' : 'v-debts'; }
-function setMode(m) { mode = m; LS.set('mode', m); viewStack = []; show(home()); if (m === 'debts') { loadDebts(); flushOutbox(); } else loadCash(); }
+function home() { return mode === 'sales' ? 'v-sale' : mode === 'cash' ? 'v-cash' : mode === 'costs' ? 'v-costs' : 'v-debts'; }
+function setMode(m) { mode = m; LS.set('mode', m); viewStack = []; show(home()); if (m === 'debts') { loadDebts(); flushOutbox(); } else if (m === 'costs') { flushOutbox(); loadCosts(); loadCash(); } else loadCash(); }
 function show(v, push) {
   if (push && view && view !== v) viewStack.push(view);
   view = v;
@@ -1796,6 +1967,9 @@ function show(v, push) {
   if (v === 'v-cash') renderCash();
   if (v === 'v-cashentry') paintCashEntry();
   if (v === 'v-cashdetail') paintCashDetail();
+  if (v === 'v-costs') renderCosts();
+  if (v === 'v-costentry') paintCostEntry();
+  if (v === 'v-costdetail') paintCostDetail();
   renderChrome();
   window.scrollTo(0, 0);
 }
@@ -1818,6 +1992,7 @@ function renderChrome() {
   $('modeDebts').classList.toggle('on', mode === 'debts');
   $('modeSales').classList.toggle('on', mode === 'sales');
   $('modeCash').classList.toggle('on', mode === 'cash');
+  $('modeCosts').classList.toggle('on', mode === 'costs');
   const bar = $('cashBar'), now = cashNow();
   bar.classList.toggle('hidden', !((view === 'v-debts' || view === 'v-sale') && settings.seller));
   bar.textContent = now === null ? t('cashBarNo') : t('cashBar', { amt: money(now) });
@@ -2313,12 +2488,13 @@ function rerenderDebts() {
   if (view === 'v-debts') renderDebts(); else if (view === 'v-customer') renderCustomer(); else if (view === 'v-log') renderLog();
   else if (view === 'v-review') paintPay();
   else if (view === 'v-cash') renderCash();
+  else if (view === 'v-costs') renderCosts();
   if (!$('pickOverlay').classList.contains('hidden')) renderPicker();
   renderChrome();
 }
 async function flushOutbox() {
   if (flushingOut || !outbox.length || !apiUrl() || waitingForPass()) return;
-  flushingOut = true; let sent = 0, dropped = 0, dropErr = '', passErr = '';
+  flushingOut = true; let sent = 0, dropped = 0, dropErr = '', passErr = ''; const outboxHad = { cost: outbox.some(o => o.kind === 'cost') };
   try {
     for (const o of outbox.slice()) {
       const body = { action: o.kind, code: settings.code, seller: settings.seller };
@@ -2326,6 +2502,7 @@ async function flushOutbox() {
       if (o.kind === 'debt') body.entry = o.data;
       if (o.kind === 'editDebt') body.edit = o.data;
       if (o.kind === 'cash') body.cash = o.data;
+      if (o.kind === 'cost') body.cost = o.data;
       let res;
       try { res = await api(body); } catch (e) { o.error = 'offline'; break; }
       if (res && res.ok) {
@@ -2334,7 +2511,7 @@ async function flushOutbox() {
         o.error = (res && res.error) || 'unknown';
         if (o.error === 'bad_pass' || o.error === 'locked') { passErr = o.error; break; }
         // a change to a record that was deleted meanwhile, or a change this phone may not make: it can never go through
-        if ((o.kind === 'editDebt' && (o.error === 'not_found' || o.error === 'not_allowed')) || (o.kind === 'cash' && (o.error === 'cash_not_started' || o.error === 'bad_entry' || o.error === 'no_amount'))) { outbox = outbox.filter(x => x !== o); dropped++; dropErr = o.error; }
+        if ((o.kind === 'editDebt' && (o.error === 'not_found' || o.error === 'not_allowed')) || (o.kind === 'cash' && (o.error === 'cash_not_started' || o.error === 'bad_entry' || o.error === 'no_amount')) || (o.kind === 'cost' && (o.error === 'bad_entry' || o.error === 'no_amount' || o.error === 'bad_date'))) { outbox = outbox.filter(x => x !== o); dropped++; dropErr = o.error; }
         if (o.error === 'bad_code' || o.error === 'busy') break;
       }
       saveOutbox(); saveDebts();
@@ -2342,7 +2519,7 @@ async function flushOutbox() {
   } finally { flushingOut = false; saveOutbox(); rerenderDebts(); }
   if (dropped) toast(dropErr === 'not_allowed' ? t('notAllowed') : t('cantDo', { e: dropErr }));
   if (passErr) passFailed(passErr);
-  if (sent || dropped) loadDebts();
+  if (sent || dropped) { loadDebts(); if (outboxHad.cost) { loadCosts(); loadCash(); } }
 }
 function applyLocally(o) {   // keep the phone's copy right until the next download
   if (o.kind === 'customer') {
@@ -2873,11 +3050,11 @@ let logData = null, logErr = '', logFilter = 'all', logQuery = '', logAsc = fals
 // quiet entries (logins, passwords, system notes, the old paper-notebook import) are kept apart under "Other"
 function logQuiet(x) { return /^(login|pass|bad_pass|note)$/.test(x.code) || x.who === 'notebook' || x.who === 'system'; }
 const LOG_F = { all: x => !logQuiet(x),
-  money: x => !logQuiet(x) && /^(sale|debt_add|cash_in|cash_out)$/.test(x.code),
+  money: x => !logQuiet(x) && /^(sale|debt_add|cash_in|cash_out|cost_add)$/.test(x.code),
   check: x => !logQuiet(x) && /(_edit|_del|_restore|cancel|cash_count|cash_open|sale_pay)/.test(x.code) || x.code === 'sheet',
   cust: x => !logQuiet(x) && /^cust_/.test(x.code),
   other: x => logQuiet(x) };
-function openLog() { logShown = 150; show('v-log', true); loadLog(); loadDebts(); }
+function openLog() { logShown = 150; show('v-log', true); loadLog(); loadDebts(); loadCosts(); }
 async function loadLog() {
   if (loadingLog) return;
   loadingLog = true; logErr = '';
@@ -2895,6 +3072,8 @@ function fieldVal(k, v) {
   if (k === 'd') return /^\d{4}-\d{2}-\d{2}$/.test(v) ? dLong(v) : String(v);
   if (k === 't') return DTYPES[v] ? DTYPES[v].short : String(v);
   if (k === 'm') return METHODS[v] || String(v);
+  if (k === 'from') return TXT['cf_' + v] ? t('cf_' + v) : String(v);
+  if (k === 'cat') return costCatLabel(String(v));
   return String(v);
 }
 function recText(L, who) {
@@ -2918,7 +3097,7 @@ function restoreBtn(action, id) {
     let r;
     try { r = await api({ action, code: settings.code, seller: settings.seller, id }); } catch (e) { r = { ok: false, error: 'offline' }; }
     ev.target.disabled = false;
-    if (r && r.ok) { toast(t('restored')); await loadDebts(); loadLog(); } else adminErr(r && r.error);
+    if (r && r.ok) { toast(t('restored')); if (action === 'restoreCost') { await loadCosts(); loadCash(); } else await loadDebts(); loadLog(); } else adminErr(r && r.error);
   } }, t('restore'));
 }
 function logItem(x) {
@@ -2941,6 +3120,7 @@ function logItem(x) {
   } else if (x.code === 'debt_edit' && x.det.indexOf(' | ') > 0) n.append(el('div', { class: 'lg-chg', dir: 'auto' }, x.det.split(' | ').slice(1).join(' | ')));
   if (x.code === 'sheet' && (x.bef || x.aft)) n.append(el('div', { class: 'lg-chg', dir: 'auto' }, (x.bef || '—') + ' → ', el('b', null, x.aft || '—')));
   if (x.code === 'debt_del' && x.ref && !linesEff().some(l => l.id === x.ref)) { n.append(el('div', { class: 'hint' }, t('deletedNow'))); n.append(restoreBtn('restoreDebt', x.ref)); }
+  if (x.code === 'cost_del' && x.ref && costData.items && !costData.items.some(c => c.id === x.ref)) { n.append(el('div', { class: 'hint' }, t('deletedNow'))); n.append(restoreBtn('restoreCost', x.ref)); }
   if (x.code === 'cust_del' && x.ref && !customersEff().some(c => c.id === x.ref)) { n.append(el('div', { class: 'hint' }, t('deletedNow'))); n.append(restoreBtn('restoreCustomer', x.ref)); }
   return n;
 }
@@ -2968,6 +3148,11 @@ function logLine(x) {          // plain-words sentence, amount, tone and a short
   } else if (x.code === 'cash_count') { const d = x.data ? num(x.data.diff) : 0; text = t('ls_cash_count'); amt = Math.abs(d); sign = d > 0 ? 1 : d < 0 ? -1 : 0; if (!d) sub.push(t('countNoDiff')); }
   else if (x.code === 'cash_open') { text = t('ls_cash_open'); amt = x.data ? num(x.data.amt) : 0; }
   else if (/^cash_/.test(x.code) || x.code === 'sale_pay') { text = t('ls_' + x.code); amt = first(/(-?[\d.]+)/); sub.push(det.split(' | ')[0]); }
+  else if (/^cost_/.test(x.code)) {
+    const D = x.data || {}; amt = num(D.amt) || first(/^Cost ([\d.]+)/); sign = x.code === 'cost_add' ? -1 : 0;
+    text = t('ls_' + x.code) + ' · ' + costCatLabel(D.cat || ((/^Cost [\d.]+, ([^,]+)/.exec(det) || [])[1] || ''));
+    if (D.what) sub.push(D.what); if (D.from) sub.push(COST_FROM_ICON[D.from] + ' ' + t('cf_' + D.from));
+  }
   else if (/^cust_/.test(x.code)) { text = t('ls_' + x.code, { c }); if (det && x.code === 'cust_add') sub.push(det); }
   else if (x.code === 'sheet') { text = t('ls_sheet') + (c ? ' · ' + c : ''); if (x.bef || x.aft) sub.push((x.bef || '—') + ' → ' + (x.aft || '—')); }
   else text = TXT['ls_' + x.code] ? t('ls_' + x.code) : (TXT['lg_' + x.code] ? t('lg_' + x.code) : x.what) + (c ? ' · ' + c : '');
@@ -3041,9 +3226,10 @@ function renderPicker() {
 /* ---------- cash in the shop ---------- */
 let cashData = LS.get('cash', { started: null });     // from the sheet: balance + every cash / card / transfer movement since the start day
 let cashErr = '', loadingCash = false, cashFilter = 'cash', cashShown = 60, cashE = null;
-const CASH_CATS = { out: [['sup', 'Supplier'], ['rent', 'Rent'], ['wage', 'Wages'], ['transp', 'Transport'], ['other', 'Other']],
+const CASH_CATS = { out: [['sup', 'Supplier'], ['bank', 'To the bank / safe'], ['other', 'Other']],
+                    old: [['rent', 'Rent'], ['wage', 'Wages'], ['transp', 'Transport']],
                     in: [['own', 'Owner money'], ['change', 'Change / float'], ['other', 'Other']] };
-function catLabel(raw) { for (const k of ['out', 'in']) { const f = CASH_CATS[k].find(c => c[1] === raw); if (f) return t('cat_' + f[0]); } return raw || ''; }
+function catLabel(raw) { for (const k of ['out', 'in', 'old']) { const f = CASH_CATS[k].find(c => c[1] === raw); if (f) return t('cat_' + f[0]); } return raw || ''; }
 function ymdLocal(iso) { const d = new Date(iso); return isNaN(d) ? todayYmd() : d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 function cashStart() { return cashData && cashData.started ? cashData.start : ''; }
 // what this phone has made but the sheet has not got yet: waiting cash entries, debt records paid in cash, sales paid in cash
@@ -3052,6 +3238,7 @@ function cashPending() {
   if (!st) return { delta: 0, list };
   outbox.forEach(o => {
     if (o.kind === 'cash' && o.data.d >= st) { delta += (o.data.t === 'in' ? 1 : -1) * num(o.data.amount); list.push(o.data); }
+    if (o.kind === 'cost' && o.data.from === 'cash' && o.data.d >= st) { delta -= num(o.data.amount); list.push(Object.assign({ cost: true }, o.data)); }
     if (o.kind === 'debt' && o.data.d >= st && o.data.m === 'cash') { if (o.data.t === 'paid') delta += num(o.data.paid); if (o.data.t === 'gave') delta -= num(o.data.took); }
   });
   sales.forEach(s => {
@@ -3081,6 +3268,7 @@ function cashLine(x) {   // title + subtitle of one row
   if (x.kind === 'sale') return [t('cl_sale', { n: x.inv }) + (x.cust ? ' · ' + x.cust : ''),
     x.mode === 'credit' ? t('payCredit') : x.mode === 'part' ? t('payPart') : how];
   if (x.kind === 'debt') return [t(x.t === 'gave' ? 'cl_supp' : 'cl_cust', { c: x.cust }) + (hasInv(x.inv) ? ' · ' + t('invShort') + ' ' + x.inv : ''), [how, x.n].filter(Boolean).join(' · ')];
+  if (x.kind === 'cost') return [t('cl_cost') + ' · ' + costCatLabel(x.cat), [x.n, x.to].filter(Boolean).join(' · ')];
   return [t(x.t === 'in' ? 'cl_in' : x.t === 'out' ? 'cl_out' : 'cl_fix') + (x.cat ? ' · ' + catLabel(x.cat) : ''), x.n || ''];
 }
 function renderCash() {
@@ -3104,7 +3292,8 @@ function renderCash() {
   const box = $('cashList'); box.textContent = '';
   if (!st) { $('cashMore').classList.add('hidden'); return; }
   const items = (cashData.items || []).filter(x => cashFilter === 'all' || x.dir !== 0).slice().reverse();
-  cashPending().list.slice().reverse().forEach(d => items.unshift({ id: d.id, kind: 'cash', t: d.t, d: d.d, amt: num(d.amount), dir: d.t === 'in' ? 1 : -1, cat: d.cat, n: d.n, pending: true }));
+  cashPending().list.slice().reverse().forEach(d => items.unshift(d.cost ? { id: d.id, kind: 'cost', d: d.d, amt: num(d.amount), dir: -1, cat: d.cat, n: d.what, to: d.to, note: d.n, pending: true }
+    : { id: d.id, kind: 'cash', t: d.t, d: d.d, amt: num(d.amount), dir: d.t === 'in' ? 1 : -1, cat: d.cat, n: d.n, pending: true }));
   if (!items.length) box.append(el('div', { class: 'empty' }, t('cashEmpty')));
   let day = null;
   items.slice(0, cashShown).forEach(x => {
@@ -3142,14 +3331,15 @@ function paintCashDetail() {
   const rows = [], add = (k, v) => { if (v !== undefined && v !== null && String(v).trim() !== '') rows.push([k, v]); };
   if (x.kind === 'open') { add(t('cd_type'), t('cl_open')); add(t('date'), dLong(x.d)); }
   else {
-    add(t('cd_type'), x.kind === 'sale' ? t('cd_v_sale') : x.kind === 'debt' ? t(x.t === 'gave' ? 'cd_v_supp' : 'cd_v_custpay') : t(x.t === 'in' ? 'cl_in' : x.t === 'out' ? 'cl_out' : 'cl_fix'));
+    add(t('cd_type'), x.kind === 'sale' ? t('cd_v_sale') : x.kind === 'debt' ? t(x.t === 'gave' ? 'cd_v_supp' : 'cd_v_custpay') : x.kind === 'cost' ? t('cl_cost') : t(x.t === 'in' ? 'cl_in' : x.t === 'out' ? 'cl_out' : 'cl_fix'));
+    if (x.kind === 'cost') { add(t('co_cat'), costCatLabel(x.cat)); add(t('co_what'), x.n); add(t('co_to'), x.to); }
     if (x.kind === 'cash') add(t('cd_cat'), catLabel(x.cat));
     add(t('cd_cust'), x.cust);
     if (hasInv(x.inv)) add(t('cd_inv'), x.inv);
     if (x.kind === 'sale' || x.kind === 'debt') add(t('cd_how'), x.kind === 'sale' ? payText(x) : (x.m ? METHODS[x.m] || x.m : ''));
     add(t('date'), dLong(x.d) + (x.kind === 'sale' && x.time ? ' ' + x.time : ''));
     add(t('cd_by'), x.who);
-    add(t('note'), x.n);
+    add(t('note'), x.kind === 'cost' ? x.note : x.n);
     add(t('cd_entered'), stampText(x.rcv));
     add(t('cd_edited'), x.ed);
     add(t('cd_effect'), x.dir > 0 ? t('cd_adds') : x.dir < 0 ? t('cd_takes') : t('cd_none'));
@@ -3180,6 +3370,8 @@ function paintCashDetail() {
       ['cash', 'card', 'transfer'].forEach(m => sg.append(el('button', { type: 'button', class: x.m === m ? 'on' : '', onclick: () => salePayChange(x, m) }, METHODS[m] || m)));
       tl.append(sg, el('button', { class: 'btn danger', type: 'button', onclick: () => cancelCashSale(x) }, t('cd_cancelSale')));
     } else tl.append(el('div', { class: 'hint' }, t('cd_creditHint')));
+  } else if (x.kind === 'cost' && !x.pending) {
+    tl.append(el('button', { class: 'btn primary', type: 'button', onclick: () => { const c = (costData.items || []).find(z => z.id === x.id); if (c) openCostDetail(c); else { mode = 'costs'; LS.set('mode', 'costs'); viewStack = []; show('v-costs'); loadCosts(); } } }, t('cd_openCost')));
   } else if (adm && x.kind === 'open') {
     tl.append(el('button', { class: 'btn primary', type: 'button', onclick: () => { cashSetupOpen = true; viewStack = []; show('v-cash'); } }, t('cd_startHint')));
   }
@@ -3239,6 +3431,7 @@ function paintCashEntry() {
   $('cxSum').classList.toggle('hidden', ed);
   $('cxCats').classList.toggle('hidden', !!cashE.fix); $('cxCatLbl').classList.toggle('hidden', !!cashE.fix);
   $('cxHint').classList.toggle('hidden', !cashE.fix); $('cxHint').textContent = cashE.fix ? t('cd_fixHint') : '';
+  $('cxToCost').classList.toggle('hidden', ed || cashE.t !== 'out');
   $('cxHow').textContent = t('ceBalArrow', { n: plain(now || 0) });
   $('cxAfter').textContent = money(r2((now || 0) + (cashE.t === 'in' ? amt : -amt)));
 }
@@ -3254,6 +3447,206 @@ function saveCashEntry() {
   const data = { id: uid(), t: cashE.t, amount: amt, cat: cashE.cat, n: $('cxNote').value.trim(), d: $('cxDate').value || todayYmd(), createdAt: new Date().toISOString() };
   outbox.push({ kind: 'cash', data }); saveOutbox();
   cashE = null; viewStack = []; mode = 'cash'; LS.set('mode', 'cash'); show('v-cash'); toast(t('saved')); flushOutbox();
+}
+
+/* ---------- shop costs ---------- */
+// key, icon, the words written in the sheet (the same as the Excel "Costs" tab)
+const COST_CATS = [['food', '🍵', 'Food & tea for staff'], ['rent', '🏠', 'Rent (аренда)'], ['wage', '👷', 'Wages (зарплата)'],
+  ['transp', '🚚', 'Transport / delivery in Moscow'], ['load', '📦', 'Loading / unloading (грузчики)'], ['supp', '🧹', 'Supplies (stationery, cleaning, bags)'],
+  ['repair', '🔧', 'Repairs & equipment'], ['market', '🎫', 'Market fees, passes & security'], ['util', '💡', 'Utilities (electricity & water)'],
+  ['phone', '📱', 'Phone & internet'], ['store', '🏬', 'Warehouse / storage'], ['ship', '🚢', 'Shipping from Iraq / abroad'],
+  ['customs', '📄', 'Customs & paperwork (таможня)'], ['bankfee', '🏦', 'Bank / exchange fees'], ['other', '➕', 'Other'],
+  ['owner', '👤', 'Nasim – personal withdrawals']];
+const OWNER_CAT = 'Nasim – personal withdrawals';
+const COST_FROM_KEYS = ['cash', 'card', 'transfer', 'owner', 'hashem', 'other'];
+const COST_FROM_ICON = { cash: '💵', card: '💳', transfer: '🔁', owner: '👤', hashem: '💱', other: '•', '': '·' };
+function costCat(raw) { return COST_CATS.find(c => c[2] === raw) || COST_CATS.find(c => String(raw).toLowerCase().startsWith(c[2].toLowerCase().split(' ')[0])) || null; }
+function costCatLabel(raw) { const c = costCat(raw); return c ? t('cc_' + c[0]) : (raw || t('cc_other')); }
+function costIcon(raw) { const c = costCat(raw); return c ? c[1] : '➕'; }
+function isOwnerCost(x) { return x.cat === OWNER_CAT; }
+let costData = LS.get('costs', { items: null }), costErr = '', loadingCosts = false, coShown = 80, coCat = '', coQuery = '', coE = null, costDet = null;
+let coMonth = LS.get('coMonth', '');   // 'YYYY-MM', or 'all'
+function ymNow() { return todayYmd().slice(0, 7); }
+async function loadCosts() {
+  if (!apiUrl() || loadingCosts) return;
+  loadingCosts = true; if (view === 'v-costs') renderCosts();
+  const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 20000);
+  try {
+    const u = apiUrl() + (apiUrl().includes('?') ? '&' : '?') + 'action=costs&code=' + encodeURIComponent(settings.code || '');
+    const res = await (await fetch(u, { signal: ctl.signal })).json();
+    if (res.ok) { costData = { items: res.items || [], time: res.time }; LS.set('costs', costData); costErr = ''; }
+    else costErr = res.error === 'unknown_action' ? 'old_script' : (res.error || 'error');
+  } catch (e) { costErr = 'offline'; }
+  finally { clearTimeout(tm); loadingCosts = false; if (view === 'v-costs') renderCosts(); if (view === 'v-costdetail') paintCostDetail(); }
+}
+function costsAll() {   // the sheet's costs + the ones waiting on this phone
+  const list = (costData.items || []).slice();
+  outbox.forEach(o => { if (o.kind === 'cost') list.push({ id: o.data.id, d: o.data.d, cat: o.data.cat, what: o.data.what, to: o.data.to, amt: num(o.data.amount),
+    from: o.data.from, n: o.data.n, who: settings.seller, pending: true }); });
+  return list;
+}
+function monthName(ym) {
+  if (ym === 'all') return t('co_allTime');
+  const [y, m] = ym.split('-').map(Number);
+  return (TXT['mon' + m] ? t('mon' + m) : m) + ' ' + y;
+}
+function shiftMonth(ym, n) { let [y, m] = ym.split('-').map(Number); m += n; while (m < 1) { m += 12; y--; } while (m > 12) { m -= 12; y++; } return y + '-' + String(m).padStart(2, '0'); }
+function renderCosts() {
+  if (!coMonth) coMonth = ymNow();
+  const all = costsAll(), months = [...new Set(all.map(x => (x.d || '').slice(0, 7)).filter(Boolean))].sort();
+  const first = months[0] || ymNow(), last = ymNow() > (months[months.length - 1] || '') ? ymNow() : months[months.length - 1];
+  $('coMonth').textContent = monthName(coMonth) + ' ▾';
+  $('coPrev').disabled = coMonth === 'all' || coMonth <= first;
+  $('coNext').disabled = coMonth === 'all' || coMonth >= last;
+  const inMonth = all.filter(x => coMonth === 'all' || (x.d || '').slice(0, 7) === coMonth);
+  const shop = inMonth.filter(x => !isOwnerCost(x)), owner = inMonth.filter(isOwnerCost);
+  const tot = r2(shop.reduce((a, x) => a + num(x.amt), 0)), otot = r2(owner.reduce((a, x) => a + num(x.amt), 0));
+  $('coTotal').textContent = money(tot);
+  const by = {}; shop.forEach(x => { const k = x.from || ''; by[k] = r2((by[k] || 0) + num(x.amt)); });
+  const sp = $('coSplit'); sp.textContent = '';
+  Object.keys(by).sort((a, b) => by[b] - by[a]).forEach(k => sp.append(el('span', null, COST_FROM_ICON[k] + ' ' + (k ? t('cf_' + k) : t('cf_none')) + ' ', el('b', { class: 'num' }, money(by[k])))));
+  // by category
+  const cats = {}; shop.forEach(x => { cats[x.cat] = r2((cats[x.cat] || 0) + num(x.amt)); });
+  const keys = Object.keys(cats).sort((a, b) => cats[b] - cats[a]), max = keys.length ? cats[keys[0]] : 0;
+  const bars = $('coBars'); bars.textContent = '';
+  bars.append(el('div', { class: 'k', style: 'font-size:13px;color:var(--muted);padding:4px 2px' }, t('co_byCat')));
+  keys.forEach(k => bars.append(el('button', { type: 'button', class: 'cobar' + (coCat === k ? ' on' : ''), onclick: () => { coCat = coCat === k ? '' : k; coShown = 80; renderCosts(); } },
+    el('div', { class: 'r' }, el('span', null, costIcon(k)), el('span', { class: 'l' }, costCatLabel(k)), el('span', { class: 'a num' }, money(cats[k])),
+      el('span', { class: 'p' }, tot ? (cats[k] / tot < 0.01 ? '<1%' : Math.round(cats[k] / tot * 100) + '%') : '')),
+    el('div', { class: 't' }, el('i', { style: 'width:' + (max ? Math.max(2, cats[k] / max * 100) : 0) + '%' })))));
+  bars.classList.toggle('hidden', !keys.length);
+  // Nasim's own withdrawals: apart
+  const ob = $('coOwner'); ob.textContent = '';
+  if (owner.length) ob.append(el('button', { type: 'button', class: 'coowner' + (coCat === OWNER_CAT ? ' on' : ''), onclick: () => { coCat = coCat === OWNER_CAT ? '' : OWNER_CAT; coShown = 80; renderCosts(); } },
+    el('div', { class: 'ico' }, '👤'), el('div', { class: 'm' }, el('div', { class: 'k' }, t('cc_owner')), el('div', { class: 's' }, t('co_ownerHint'))),
+    el('div', { class: 'a num' }, money(otot))));
+  const fb = $('coFilterBox'); fb.textContent = '';
+  if (coCat) fb.append(el('div', { class: 'cofilter' }, el('span', null, costIcon(coCat)), el('b', null, costCatLabel(coCat)),
+    el('button', { type: 'button', onclick: () => { coCat = ''; renderCosts(); } }, '✕ ' + t('co_showAll'))));
+  // list
+  const q = coQuery.trim().toLowerCase();
+  const list = inMonth.filter(x => (!coCat || x.cat === coCat) &&
+    (!q || [x.what, x.to, x.n, x.who, costCatLabel(x.cat), x.cat, String(x.amt), plain(num(x.amt))].join(' ').toLowerCase().includes(q)))
+    .sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : (b.pending ? 1 : 0) - (a.pending ? 1 : 0)));
+  const info = costErr === 'old_script' ? t('co_oldScript') : costErr ? (costErr === 'offline' ? t('noNetLater') : t('cantDo', { e: costErr })) : '';
+  $('coInfo').textContent = (costData.items === null && !costErr ? t('logLoading') : t('co_count', { n: list.length })) + (info ? ' · ' + info : '') + (loadingCosts ? ' ⏳' : '');
+  const box = $('coList'); box.textContent = '';
+  if (!list.length) box.append(el('div', { class: 'empty' }, costData.items === null ? '' : t('co_empty')));
+  let day = null;
+  list.slice(0, coShown).forEach(x => {
+    if (x.d !== day) {
+      day = x.d;
+      const dsum = r2(list.filter(z => z.d === day && !isOwnerCost(z)).reduce((a, z) => a + num(z.amt), 0));
+      box.append(el('div', { class: 'lg-day', style: 'display:flex' }, el('span', { style: 'flex:1' }, day ? dayName(day) + ' ' + dLong(day) : t('dateUnknown')),
+        dsum ? el('span', { class: 'num', style: 'color:var(--muted);font-weight:600' }, '− ' + money(dsum)) : null));
+    }
+    box.append(costRow(x));
+  });
+  $('coMore').classList.toggle('hidden', list.length <= coShown);
+}
+function costRow(x) {
+  const sub = [costCatLabel(x.cat), x.to, COST_FROM_ICON[x.from || ''] + ' ' + (x.from ? t('cf_' + x.from) : t('cf_none'))].filter(Boolean);
+  if (x.who) sub.push('👤 ' + x.who);
+  return el('button', { class: 'crow' + (isOwnerCost(x) ? ' other' : ''), type: 'button', onclick: () => openCostDetail(x) },
+    el('div', { class: 'ico' }, costIcon(x.cat)),
+    el('div', { class: 'c-main' }, el('div', { class: 'c-t', dir: 'auto' }, (x.what || costCatLabel(x.cat)) + (x.pending ? ' ⏳' : '')), el('div', { class: 'c-s', dir: 'auto' }, sub.join(' · '))),
+    el('div', { class: 'c-a' }, el('span', { class: 'minus num' }, '− ' + money(x.amt))));
+}
+function openCostDetail(x) { costDet = x; show('v-costdetail', true); }
+function paintCostDetail() {
+  const x = costDet; if (!x) { back(); return; }
+  const fresh = x.pending ? x : (costData.items || []).find(z => z.id === x.id) || x; costDet = fresh;
+  $('kdHead').textContent = '';
+  $('kdHead').append(el('div', { class: 't', dir: 'auto' }, costIcon(fresh.cat) + ' ' + (fresh.what || costCatLabel(fresh.cat))),
+    el('div', { class: 'a minus' }, el('span', { class: 'num' }, '− ' + money(fresh.amt))));
+  const rows = [], add = (k, v) => { if (v !== undefined && v !== null && String(v).trim() !== '') rows.push([k, v]); };
+  add(t('co_cat'), costCatLabel(fresh.cat) + (isOwnerCost(fresh) ? ' · ' + t('co_notShop') : ''));
+  add(t('co_what'), fresh.what); add(t('co_to'), fresh.to);
+  add(t('co_from'), COST_FROM_ICON[fresh.from || ''] + ' ' + (fresh.from ? t('cf_' + fresh.from) : t('cf_none')));
+  add(t('date'), fresh.d ? dayName(fresh.d) + ' ' + dLong(fresh.d) : '');
+  add(t('cd_by'), fresh.who); add(t('note'), fresh.n);
+  add(t('cd_entered'), stampText(fresh.rcv)); add(t('cd_edited'), fresh.ed);
+  const st = cashStart();
+  add(t('cd_effect'), fresh.from === 'cash' ? (st && fresh.d >= st ? t('cd_takes') : t('co_beforeCash')) : t('cd_none'));
+  const box = $('kdRows'); box.textContent = '';
+  rows.forEach(([k, v]) => box.append(el('div', { class: 'cd-row' }, el('span', { class: 'k' }, k), el('span', { class: 'v', dir: 'auto' }, String(v)))));
+  if (fresh.pending) box.append(el('div', { class: 'msg warn', style: 'margin-top:8px' }, t('cd_waiting')));
+  const tl = $('kdTools'); tl.textContent = '';
+  tl.append(el('button', { class: 'btn ghost', type: 'button', onclick: () => openCostEntry(null, fresh) }, t('co_again')));
+  if (fresh.pending) tl.append(el('button', { class: 'btn danger', type: 'button', onclick: () => {
+    if (!confirm(t('co_delPendingConfirm'))) return;
+    outbox = outbox.filter(o => !(o.kind === 'cost' && o.data.id === fresh.id)); saveOutbox(); toast(t('cashDeleted')); back(); } }, t('co_delPending')));
+  else if (isAdmin()) {
+    tl.append(el('h2', { style: 'margin-top:14px' }, t('cd_adminTitle')),
+      el('button', { class: 'btn primary', type: 'button', onclick: () => openCostEntry(fresh) }, t('cd_edit')),
+      el('button', { class: 'btn danger', type: 'button', onclick: () => deleteCost(fresh) }, t('cd_del')));
+  } else tl.append(el('div', { class: 'hint', style: 'margin-top:8px' }, t('co_onlyAdmin')));
+}
+async function deleteCost(x) {
+  if (!confirm(t('co_delConfirm'))) return;
+  let r; try { r = await api({ action: 'deleteCost', code: settings.code, seller: settings.seller, id: x.id }); } catch (e) { r = { ok: false, error: 'offline' }; }
+  if (r && r.ok) { toast(t('cashDeleted')); costData.items = (costData.items || []).filter(z => z.id !== x.id); viewStack = []; show('v-costs'); loadCosts(); loadCash(); }
+  else if (r && (r.error === 'bad_pass' || r.error === 'locked')) passFailed(r.error);
+  else toast(r && r.error === 'offline' ? t('noNetLater') : t('cantDo', { e: (r && r.error) || 'error' }));
+}
+// edit = a cost to change (full access); copy = make a new one like it (today)
+function openCostEntry(edit, copy, preset) {
+  const src = edit || copy || {};
+  coE = { editId: edit ? edit.id : '', cat: src.cat || (coCat && !edit && !copy ? coCat : ''), from: src.from || (preset && preset.from) || 'cash' };
+  $('ceAmt').value = src.amt ? String(src.amt) : (preset && preset.amount ? String(preset.amount) : '');
+  $('ceWhat').value = src.what || ''; $('ceTo').value = src.to || ''; $('kxNote').value = edit ? (src.n || '') : (preset && preset.n) || '';
+  $('ceDate').value = edit ? (src.d || todayYmd()) : (preset && preset.d) || todayYmd(); $('kxErr').textContent = '';
+  TITLES['v-costentry'] = edit ? 'tt_costEdit' : 'tt_costEntry';
+  show('v-costentry', true); if (!edit && !src.amt) setTimeout(() => $('ceAmt').focus(), 80);
+}
+function paintCostEntry() {
+  if (!coE) return;
+  const cb = $('ceCats'); cb.textContent = '';
+  COST_CATS.forEach(([k, ic, en]) => cb.append(el('button', { type: 'button', class: (coE.cat === en ? 'on' : '') + (k === 'owner' ? ' owner' : ''),
+    onclick: () => { coE.cat = coE.cat === en ? '' : en; paintCostEntry(); } }, el('span', { class: 'e' }, ic), t('cc_' + k))));
+  const fb = $('ceFrom'); fb.textContent = '';
+  COST_FROM_KEYS.forEach(k => fb.append(el('button', { type: 'button', class: coE.from === k ? 'on' : '', onclick: () => { coE.from = k; paintCostEntry(); } }, COST_FROM_ICON[k] + ' ' + t('cf_' + k))));
+  const d = $('ceDate').value, dc = $('ceDays'); dc.textContent = '';
+  const y = (() => { const x = new Date(); x.setDate(x.getDate() - 1); return ymdLocal(x.toISOString()); })();
+  [[todayYmd(), 'today'], [y, 'yesterday']].forEach(([v, key]) => dc.append(el('button', { type: 'button', class: d === v ? 'on' : '', onclick: () => { $('ceDate').value = v; paintCostEntry(); } }, t(key))));
+  // suggestions from earlier costs of this kind
+  const past = costsAll().filter(x => !coE.cat || x.cat === coE.cat).sort((a, b) => (a.d < b.d ? 1 : -1));
+  const seen = new Set(), quick = [];
+  past.forEach(x => { const k = (x.what || '').trim(); if (k && !seen.has(k.toLowerCase()) && quick.length < 6) { seen.add(k.toLowerCase()); quick.push(x); } });
+  const qb = $('ceQuick'); qb.textContent = '';
+  if (!coE.editId) quick.forEach(x => qb.append(el('button', { type: 'button', dir: 'auto', onclick: () => {
+    $('ceWhat').value = x.what; if (!$('ceTo').value) $('ceTo').value = x.to || '';
+    if (!$('ceAmt').value) $('ceAmt').value = String(x.amt); if (!coE.cat) coE.cat = x.cat; paintCostEntry(); } }, x.what + ' · ' + plain(num(x.amt)))));
+  const wl = $('ceWhatList'); wl.textContent = ''; [...seen].length && past.forEach(x => { if (x.what) wl.append(el('option', { value: x.what })); });
+  const tl = $('ceToList'); tl.textContent = ''; [...new Set(costsAll().map(x => x.to).filter(Boolean))].forEach(v => tl.append(el('option', { value: v })));
+  // effect on the cash
+  const st = cashStart(), now = cashNow(), amt = Math.abs(num($('ceAmt').value)), inCash = coE.from === 'cash' && st && d >= st && !coE.editId;
+  $('ceCash').classList.toggle('hidden', !inCash);
+  if (inCash) { $('ceCashHow').textContent = t('ceBalArrow', { n: plain(now || 0) }); $('ceCashAfter').textContent = money(r2((now || 0) - amt)); }
+  $('ceHint').textContent = coE.cat === OWNER_CAT ? t('co_ownerHint') : coE.from === 'cash' && st && d < st ? t('co_beforeCash') : coE.from === 'cash' && !st ? t('co_cashNotStarted') : '';
+}
+function saveCostEntry() {
+  if (!coE) return;
+  const amt = r2(Math.abs(num($('ceAmt').value))), err = m => { $('kxErr').textContent = ''; $('kxErr').append(el('div', { class: 'msg bad' }, t(m))); };
+  if (!(amt > 0)) { err('typeAmt'); $('ceAmt').focus(); return; }
+  if (!coE.cat) { err('co_pickCat'); return; }
+  const d = $('ceDate').value || todayYmd();
+  const data = { amount: amt, cat: coE.cat, what: $('ceWhat').value.trim(), to: $('ceTo').value.trim(), from: coE.from, n: $('kxNote').value.trim(), d };
+  if (coE.editId) {
+    const id = coE.editId;
+    (async () => {
+      let r; try { r = await api({ action: 'editCost', code: settings.code, seller: settings.seller, edit: Object.assign({ id }, data) }); } catch (e) { r = { ok: false, error: 'offline' }; }
+      if (r && r.ok) { toast(t('detailsSaved')); const c = (costData.items || []).find(z => z.id === id); if (c) Object.assign(c, data, { amt }); coE = null; viewStack = []; show('v-costs'); loadCosts(); loadCash(); }
+      else if (r && (r.error === 'bad_pass' || r.error === 'locked')) passFailed(r.error);
+      else toast(r && r.error === 'offline' ? t('noNetLater') : t('cantDo', { e: (r && r.error) || 'error' }));
+    })();
+    return;
+  }
+  data.id = uid(); data.createdAt = new Date().toISOString();
+  outbox.push({ kind: 'cost', data }); saveOutbox();
+  coE = null; mode = 'costs'; LS.set('mode', 'costs'); viewStack = [];
+  if (d.slice(0, 7) !== coMonth && coMonth !== 'all') { coMonth = d.slice(0, 7); LS.set('coMonth', coMonth); }
+  show('v-costs'); toast(t('saved')); flushOutbox();
 }
 
 /* ---------- wire up ---------- */
@@ -3319,6 +3712,18 @@ $('cashRefresh').addEventListener('click', () => { flushOutbox(); loadCash(); })
 $('cashMore').addEventListener('click', () => { cashShown += 60; renderCash(); });
 $('cashStartBtn').addEventListener('click', cashStartSave);
 $('cashCountBtn').addEventListener('click', cashCountSave);
+$('modeCosts').addEventListener('click', () => setMode('costs'));
+$('coAdd').addEventListener('click', () => openCostEntry());
+$('coPrev').addEventListener('click', () => { coMonth = shiftMonth(coMonth === 'all' ? ymNow() : coMonth, -1); LS.set('coMonth', coMonth); coShown = 80; renderCosts(); });
+$('coNext').addEventListener('click', () => { coMonth = shiftMonth(coMonth === 'all' ? ymNow() : coMonth, 1); LS.set('coMonth', coMonth); coShown = 80; renderCosts(); });
+$('coMonth').addEventListener('click', () => { coMonth = coMonth === 'all' ? ymNow() : 'all'; LS.set('coMonth', coMonth); coShown = 80; renderCosts(); });
+$('coSearch').addEventListener('input', e => { coQuery = e.target.value; coShown = 80; renderCosts(); });
+$('coRefresh').addEventListener('click', () => { flushOutbox(); loadCosts(); loadCash(); });
+$('coMore').addEventListener('click', () => { coShown += 80; renderCosts(); });
+$('kxSave').addEventListener('click', saveCostEntry);
+['ceAmt', 'ceDate'].forEach(id => $(id).addEventListener('input', paintCostEntry));
+$('cxToCost').addEventListener('click', () => { const a = $('cxAmt').value, n = $('cxNote').value, d = $('cxDate').value; cashE = null; viewStack = []; mode = 'costs'; LS.set('mode', 'costs');
+  show('v-costs'); openCostEntry(null, null, { from: 'cash', amount: a, n, d }); });
 $('cashChangeStart').addEventListener('click', () => { cashSetupOpen = true; $('cashStartD').value = cashStart() || todayYmd(); $('cashStartA').value = ''; renderCash(); });
 document.querySelectorAll('#payModes button').forEach(b => b.addEventListener('click', () => { cart.pay.mode = b.dataset.pay; saveCart(); paintPay(); }));
 $('payCust').addEventListener('click', () => openPicker(id => {
@@ -3365,7 +3770,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 
 applyLang();
 if (!settings.seller) openSetup();
-else { show(home()); if (waitingForPass()) askPass(); loadProducts().then(r => { if (r === 'ok') { if (view === 'v-sale') renderGrid(); checkAdmin(); } }); loadDebts(); flush(); }
+else { show(home()); if (waitingForPass()) askPass(); loadProducts().then(r => { if (r === 'ok') { if (view === 'v-sale') renderGrid(); checkAdmin(); } }); loadDebts(); flush(); if (mode === 'costs') loadCosts(); }
 </script>
 </body>
 </html>
