@@ -135,6 +135,8 @@
   .modes { display: flex; gap: 6px; padding: 8px 12px; background: var(--bg); border-bottom: 1px solid var(--line); }
   .modes button { flex: 1; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 9px; font-weight: 600; font-size: 15px; }
   .modes button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .warnbar { margin: 8px 12px 0; padding: 10px 12px; border: 1px solid #e0a3a0; background: #fdecea; color: #a12622; border-radius: 12px; font-size: 13px; line-height: 1.45; }
+  .warnbar b { display: block; margin-bottom: 4px; }
   .cashbar { display: flex; justify-content: space-between; align-items: center; width: calc(100% - 24px); margin: 8px 12px 0; border: 1px solid var(--line);
     background: var(--accent-2); color: var(--accent); border-radius: 12px; padding: 10px 14px; font-size: 15px; font-weight: 700; }
   .cashbig { text-align: center; padding: 18px 12px; }
@@ -364,6 +366,7 @@
   </header>
   <nav class="modes" id="modes"><button type="button" id="modeDebts" data-t="modeDebts">Debts</button><button type="button" id="modeSales" data-t="modeSales">Sales</button><button type="button" id="modeCash" data-t="modeCash">Cash</button><button type="button" id="modeCosts" data-t="modeCosts">Costs</button><button type="button" id="modeShips" class="hidden" data-t="modeShips">Shipments</button></nav>
   <button type="button" class="cashbar hidden" id="cashBar"></button>
+  <div class="warnbar hidden" id="warnBar" role="alert"></div>
   </div>
 
   <!-- Pick products -->
@@ -2118,6 +2121,7 @@ const TXT = {
   co_count: ['{n} cost(s)', 'Расходов: {n}', '{n} هزینه'],
   co_empty: ['No costs in this month.', 'В этом месяце расходов нет.', 'در این ماه هزینه‌ای نیست.'],
   co_allTime: ['All months', 'Все месяцы', 'همه ماه‌ها'],
+  warnRows: ['⚠ Some rows in the Google Sheet are NOT counted – fix the cell in the Sheet:', '⚠ Некоторые строки в Google-таблице НЕ учтены – исправьте ячейку в таблице:', '⚠ بعضی ردیف‌های Google Sheet حساب نمی‌شوند – سلول را در شیت درست کنید:'],
   co_ownerHint: ['Nasim\'s own withdrawal – counted in the shop costs', 'Личный расход Насима – входит в расходы магазина', 'برداشت شخصی نسیم – جزو هزینه‌های مغازه حساب می‌شود'],
   co_notShop: ['not a shop cost', 'не расход магазина', 'هزینه مغازه نیست'],
   co_cat: ['What kind of cost?', 'Вид расхода', 'نوع هزینه'],
@@ -2567,13 +2571,23 @@ function checkAdmin() {             // after the product list (with the admin in
   renderChrome();
   if (waitingForPass()) askPass();
 }
+// Rows in the Google Sheet that the app cannot use (e.g. a date it cannot read) are never dropped silently.
+function showWarn(j) {
+  const bar = $('warnBar'); if (!bar || !j || !Array.isArray(j.warn)) return;
+  bar.classList.toggle('hidden', !j.warn.length);
+  bar.textContent = '';
+  if (!j.warn.length) return;
+  bar.append(el('b', {}, t('warnRows')), ...j.warn.slice(0, 6).map(w => el('div', {}, '• ' + w)));
+}
 async function api(body) {
   if (settings.pass && body.pass === undefined) body.pass = settings.pass;
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 25000);
   try {
     // No custom headers: keeps it a "simple" request that Google accepts from any site.
     const r = await fetch(apiUrl(), { method: 'POST', body: JSON.stringify(body), signal: ctl.signal, redirect: 'follow' });
-    return await r.json();
+    const j = await r.json();
+    showWarn(j);
+    return j;
   } finally { clearTimeout(t); }
 }
 async function flush() {
@@ -2852,7 +2866,7 @@ async function loadDebts() {
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 20000);
   try {
     const u = apiUrl() + (apiUrl().includes('?') ? '&' : '?') + 'action=debts&code=' + encodeURIComponent(settings.code || '');
-    const res = await (await fetch(u, { signal: ctl.signal })).json();
+    const res = await (await fetch(u, { signal: ctl.signal })).json(); showWarn(res);
     if (res.ok) { debts = { customers: res.customers || [], lines: res.lines || [], time: res.time }; saveDebts(); debtsLoadError = ''; }
     else debtsLoadError = res.error || 'error';
   } catch (e) { debtsLoadError = 'offline'; }
@@ -3629,7 +3643,7 @@ async function loadCash() {
   const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 20000);
   try {
     const u = apiUrl() + (apiUrl().includes('?') ? '&' : '?') + 'action=cash&code=' + encodeURIComponent(settings.code || '');
-    const res = await (await fetch(u, { signal: ctl.signal })).json();
+    const res = await (await fetch(u, { signal: ctl.signal })).json(); showWarn(res);
     if (res.ok) { cashData = res.started ? { started: true, start: res.start, opening: res.opening, balance: res.balance, items: res.items || [], time: res.time } : { started: false, time: res.time };
       LS.set('cash', cashData); cashErr = ''; }
     else cashErr = res.error || 'error';
@@ -3847,7 +3861,7 @@ async function loadCosts() {
   const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 20000);
   try {
     const u = apiUrl() + (apiUrl().includes('?') ? '&' : '?') + 'action=costs&code=' + encodeURIComponent(settings.code || '');
-    const res = await (await fetch(u, { signal: ctl.signal })).json();
+    const res = await (await fetch(u, { signal: ctl.signal })).json(); showWarn(res);
     if (res.ok) { costData = { items: res.items || [], time: res.time }; LS.set('costs', costData); costErr = ''; }
     else costErr = res.error === 'unknown_action' ? 'old_script' : (res.error || 'error');
   } catch (e) { costErr = 'offline'; }
