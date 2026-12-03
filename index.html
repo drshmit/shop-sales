@@ -351,6 +351,31 @@
   .shgrid3 button .e { display: block; font-size: 20px; margin-bottom: 2px; } .shgrid3 button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
   textarea.in { min-height: 70px; resize: vertical; }
   #spAdd { background: var(--accent-2); color: var(--accent); margin: 2px 0 8px; }
+  /* sales records, purchases, inventory */
+  .hxsalebar { display: flex; gap: 8px; padding: 8px 12px 0; }
+  .hxsalebar button { flex: 1; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 9px; font-weight: 700; font-size: 15px; color: var(--accent); }
+  .hxadd { width: 100%; border: 0; border-radius: 14px; padding: 13px; font-size: 16px; font-weight: 700; background: var(--accent-2); color: var(--accent); margin: 2px 0 10px; }
+  .warnv { color: var(--warn); }
+  .hpill { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+  .hpill.paid { background: #e4f3e8; color: var(--good); } .hpill.credit { background: #fdecea; color: var(--bad); }
+  .hpill.part { background: #fdf1de; color: #8a5a00; } .hpill.void { background: #eef0f2; color: var(--muted); }
+  .hxflags { margin-top: 3px; display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 12px; color: var(--warn); }
+  .hxmr { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .hxmr .ic { width: 26px; text-align: center; font-size: 18px; } .hxmr .tx { flex: 1; min-width: 0; font-weight: 600; }
+  .hxmr .am { font-weight: 800; white-space: nowrap; } .hxmr.good .am { color: var(--good); } .hxmr.bad .am { color: var(--bad); }
+  .hxsub { margin: 6px 0 0; padding-inline-start: 36px; }
+  .hxkv { display: flex; gap: 10px; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .hxkv:last-child { border-bottom: 0; } .hxkv .k { color: var(--muted); } .hxkv .v { text-align: end; font-weight: 600; min-width: 0; }
+  .hxgone { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; color: var(--muted); }
+  .hxline { border-bottom: 1px solid var(--line); padding-bottom: 6px; } .hxline:last-of-type { border-bottom: 0; }
+  .hxline .dl { border-bottom: 0; padding-bottom: 4px; } .hxline.off .d-main, .hxline.off .d-amt { opacity: .6; }
+  .hxq { font-size: 12px; color: var(--warn); margin-top: 2px; text-align: start; }
+  .hxchip { border: 0; background: var(--accent-2); color: var(--accent); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700; }
+  .hxchip.bad { background: #fdecea; color: var(--bad); }
+  .hxtotrow { display: flex; justify-content: space-between; padding: 8px 0 0; font-size: 15px; }
+  .hxbar { height: 12px; border-radius: 99px; background: #e8ebe6; overflow: hidden; margin-bottom: 6px; }
+  .hxbar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; } .hxbar.over i { background: var(--warn); }
+  .dl .d-amt .num.warnv { color: var(--warn); }
 </style>
 </head>
 <body>
@@ -364,13 +389,14 @@
     <button class="hbtn" id="sellerBtn" type="button"></button>
     <button class="hbtn" id="historyBtn" type="button" data-t="history">History</button>
   </header>
-  <nav class="modes" id="modes"><button type="button" id="modeDebts" data-t="modeDebts">Debts</button><button type="button" id="modeSales" data-t="modeSales">Sales</button><button type="button" id="modeCash" data-t="modeCash">Cash</button><button type="button" id="modeCosts" data-t="modeCosts">Costs</button><button type="button" id="modeShips" class="hidden" data-t="modeShips">Shipments</button></nav>
+  <nav class="modes" id="modes"><button type="button" id="modeDebts" data-t="modeDebts">Debts</button><button type="button" id="modeSales" data-t="modeSales">Sales</button><button type="button" id="modeCash" data-t="modeCash">Cash</button><button type="button" id="modeCosts" data-t="modeCosts">Costs</button><button type="button" id="modeBuys" class="hidden" data-t="modeBuys">Purchases</button><button type="button" id="modeShips" class="hidden" data-t="modeShips">Shipments</button></nav>
   <button type="button" class="cashbar hidden" id="cashBar"></button>
   <div class="warnbar hidden" id="warnBar" role="alert"></div>
   </div>
 
   <!-- Pick products -->
   <section id="v-sale" class="hidden">
+    <div class="hxsalebar hidden" id="hxSaleBar"><button type="button" id="hxOpenRecs">📒 <span data-t="hx_openRecs">Records</span></button><button type="button" id="hxOpenStock">📦 <span data-t="hx_openStock">Inventory</span></button></div>
     <div class="tabs" id="tabs"></div>
     <input class="search" id="search" type="search" data-tp="searchProduct" placeholder="Search product…" autocomplete="off">
     <div class="grid" id="grid"></div>
@@ -752,6 +778,207 @@
       <div id="ceErr"></div>
       <button class="btn primary" id="ceSave" type="button" data-t="save">Save</button>
       <button class="btn danger hidden" id="ceDel" type="button" data-t="delCust">Delete this customer</button>
+    </div>
+  </section>
+
+  <!-- ===== sales records, purchases and inventory (admin only) ===== -->
+  <section id="v-hxrecs" class="page hidden">
+    <div class="shsum" id="hxrSum"></div>
+    <div class="card hidden" id="hxrImport"></div>
+    <button type="button" class="hxadd" id="hxrNew" data-t="hx_newRec">+ New record</button>
+    <input class="search" id="hxrSearch" type="search" data-tp="hx_searchRec" placeholder="Search number, customer, product…" autocomplete="off" style="margin:0 0 4px;width:100%">
+    <div class="chipsrow" id="hxrFilters"></div>
+    <div class="hint" style="margin:0 2px 8px;display:flex;gap:8px;align-items:center"><span id="hxrInfo" style="flex:1"></span>
+      <button type="button" class="hbtn" id="hxrRefresh" style="background:var(--accent-2);color:var(--accent)">↻</button></div>
+    <div id="hxrList"></div>
+    <button type="button" class="btn ghost hidden" id="hxrMore" data-t="hx_more">Show more</button>
+  </section>
+
+  <section id="v-hxrec" class="page hidden"><div id="hxrBody"></div></section>
+
+  <section id="v-hxrecedit" class="page hidden">
+    <div class="card">
+      <div class="row2">
+        <div><label class="f" for="hxeDoc" data-t="hx_f_doc">Record №</label><input class="in" id="hxeDoc" dir="auto" autocomplete="off"></div>
+        <div><label class="f" for="hxeDate" data-t="hx_f_date">Date</label><input class="in" id="hxeDate" type="date"></div>
+      </div>
+      <label class="f" for="hxeCust" data-t="hx_f_cust">Customer (as written on the paper)</label>
+      <input class="in" id="hxeCust" dir="auto" autocomplete="off">
+      <label class="f" for="hxeWr" data-t="hx_f_written">Total written on the paper</label>
+      <input class="in" id="hxeWr" inputmode="decimal" autocomplete="off">
+      <label class="f" data-t="hx_f_state">What is this record?</label>
+      <div class="seg" id="hxeState"></div>
+      <div id="hxePayBox">
+        <label class="f" data-t="hx_f_pay">How was it paid?</label>
+        <div class="seg" id="hxePay"></div>
+      </div>
+      <div id="hxeMethBox"><label class="f" data-t="hx_f_meth">Paid with</label><div class="seg" id="hxeMeth"></div></div>
+      <div id="hxePaidBox"><label class="f" for="hxePaid" data-t="hx_f_paidNow">Paid at the sale</label><input class="in" id="hxePaid" inputmode="decimal" autocomplete="off"></div>
+      <div id="hxeDebtBox">
+        <label class="f" for="hxeDebt" data-t="hx_f_debt">Went on debt</label><input class="in" id="hxeDebt" inputmode="decimal" autocomplete="off">
+        <label class="f" for="hxePage" data-t="hx_f_page">Debt page (customer)</label>
+        <input class="in" id="hxePage" dir="auto" autocomplete="off" list="hxePageList"><datalist id="hxePageList"></datalist>
+        <div class="hint" id="hxePageInfo"></div>
+      </div>
+      <label class="f" for="hxePhoto" data-t="hx_f_photo">Photo of the paper (file name)</label>
+      <input class="in" id="hxePhoto" dir="auto" autocomplete="off">
+      <label class="f" for="hxeWarn" data-t="hx_f_warn">Question / warning</label>
+      <textarea class="in" id="hxeWarn" dir="auto"></textarea>
+      <label class="f" for="hxeNote" data-t="hx_f_note">Note</label>
+      <textarea class="in" id="hxeNote" dir="auto"></textarea>
+      <div class="hint" id="hxeCounted"></div>
+      <div id="hxeErr"></div>
+      <button class="btn primary" id="hxeSave" type="button" data-t="save">Save</button>
+      <button class="btn danger hidden" id="hxeDel" type="button" data-t="hx_delRec">Delete this record</button>
+    </div>
+  </section>
+
+  <section id="v-hxline" class="page hidden">
+    <div class="card">
+      <label class="f" for="hxlProd" data-t="hx_f_prodWritten">Product (as written)</label>
+      <input class="in" id="hxlProd" dir="auto" autocomplete="off">
+      <label class="f" for="hxlItem" data-t="hx_f_item">Stock product (links to inventory)</label>
+      <input class="in" id="hxlItem" dir="auto" autocomplete="off" list="hxItemList"><datalist id="hxItemList"></datalist>
+      <div class="hint" id="hxlItemInfo"></div>
+      <div id="hxlUnitBox"><label class="f" data-t="hx_f_unit">Counted in</label><div class="seg" id="hxlUnit"></div></div>
+      <div class="row2">
+        <div id="hxlQtyBox"><label class="f" for="hxlQty" data-t="hx_f_qty">Quantity</label><input class="in" id="hxlQty" inputmode="decimal" autocomplete="off"></div>
+        <div id="hxlPcsBox"><label class="f" for="hxlPcs" data-t="hx_f_pcsCase">Pieces per case</label><input class="in" id="hxlPcs" inputmode="decimal" autocomplete="off"></div>
+      </div>
+      <div id="hxlPriceBox"><label class="f" for="hxlPrice" data-t="hx_f_price">Price (per case / kg / piece as sold)</label><input class="in" id="hxlPrice" inputmode="decimal" autocomplete="off"></div>
+      <label class="f" for="hxlSum" data-t="hx_f_sum">Sum</label>
+      <input class="in" id="hxlSum" inputmode="decimal" autocomplete="off">
+      <div class="hint" id="hxlPrev"></div>
+      <label class="f" data-t="hx_f_counted">Count it in the sales and the inventory?</label>
+      <div class="seg" id="hxlCnt"></div>
+      <label class="f" for="hxlQt" data-t="hx_f_qtyWritten">Quantity as written on the paper</label>
+      <input class="in" id="hxlQt" dir="auto" autocomplete="off">
+      <label class="f" for="hxlQs" data-t="hx_f_question">Question / assumption</label>
+      <textarea class="in" id="hxlQs" dir="auto"></textarea>
+      <label class="f" for="hxlNote" data-t="hx_f_note">Note</label>
+      <textarea class="in" id="hxlNote" dir="auto"></textarea>
+      <div id="hxlErr"></div>
+      <button class="btn primary" id="hxlSave" type="button" data-t="save">Save</button>
+      <button class="btn danger hidden" id="hxlDel" type="button" data-t="hx_delLine">Delete this line</button>
+    </div>
+  </section>
+
+  <section id="v-hxbuys" class="page hidden">
+    <div class="shsum" id="hxbSum"></div>
+    <div class="hint hidden" id="hxbUsd" style="margin:-4px 2px 10px"></div>
+    <div class="card hidden" id="hxbImport"></div>
+    <div style="display:flex;gap:8px">
+      <button type="button" class="hxadd" id="hxbNew" data-t="hx_newBuy" style="flex:1">+ New purchase</button>
+      <button type="button" class="hxadd" id="hxbStock" style="flex:1">📦 <span data-t="hx_openStock">Inventory</span></button>
+    </div>
+    <input class="search" id="hxbSearch" type="search" data-tp="hx_searchBuy" placeholder="Search supplier, product…" autocomplete="off" style="margin:0 0 4px;width:100%">
+    <div class="chipsrow" id="hxbFilters"></div>
+    <div class="hint" style="margin:0 2px 8px;display:flex;gap:8px;align-items:center"><span id="hxbInfo" style="flex:1"></span>
+      <button type="button" class="hbtn" id="hxbRefresh" style="background:var(--accent-2);color:var(--accent)">↻</button></div>
+    <div id="hxbList"></div>
+    <button type="button" class="btn ghost hidden" id="hxbMore" data-t="hx_more">Show more</button>
+  </section>
+
+  <section id="v-hxbuy" class="page hidden"><div id="hxbBody"></div></section>
+
+  <section id="v-hxbuyedit" class="page hidden">
+    <div class="card">
+      <div class="row2">
+        <div><label class="f" for="hxbDoc" data-t="hx_f_buyDoc">Receipt № / name</label><input class="in" id="hxbDoc" dir="auto" autocomplete="off"></div>
+        <div><label class="f" for="hxbDate" data-t="hx_f_date">Date</label><input class="in" id="hxbDate" type="date"></div>
+      </div>
+      <label class="f" for="hxbSup" data-t="hx_f_sup">Supplier</label>
+      <input class="in" id="hxbSup" dir="auto" autocomplete="off">
+      <label class="f" for="hxbFull" data-t="hx_f_supFull">Supplier – full name / address</label>
+      <textarea class="in" id="hxbFull" dir="auto"></textarea>
+      <label class="f" for="hxbBuyer" data-t="hx_f_buyer">Bought by</label>
+      <input class="in" id="hxbBuyer" dir="auto" autocomplete="off">
+      <label class="f" data-t="hx_f_cur">Currency</label>
+      <div class="seg" id="hxbCur"></div>
+      <div class="row2">
+        <div><label class="f" for="hxbTot" data-t="hx_f_total">Total</label><input class="in" id="hxbTot" inputmode="decimal" autocomplete="off"></div>
+        <div><label class="f" for="hxbPaid" data-t="hx_f_paidP">Paid so far</label><input class="in" id="hxbPaid" inputmode="decimal" autocomplete="off"></div>
+      </div>
+      <div class="hint" id="hxbOwe"></div>
+      <label class="f" for="hxbPage" data-t="hx_f_supPage">Debt page (supplier)</label>
+      <input class="in" id="hxbPage" dir="auto" autocomplete="off" list="hxbPageList"><datalist id="hxbPageList"></datalist>
+      <div class="hint" id="hxbPageInfo"></div>
+      <label class="f" for="hxbHow" data-t="hx_f_how">How it was paid</label>
+      <textarea class="in" id="hxbHow" dir="auto"></textarea>
+      <label class="f" for="hxbKnown" data-t="hx_f_known">How the total is known</label>
+      <textarea class="in" id="hxbKnown" dir="auto"></textarea>
+      <label class="f" for="hxbDn" data-t="hx_f_dateNote">Date note</label>
+      <input class="in" id="hxbDn" dir="auto" autocomplete="off">
+      <label class="f" for="hxbNotes" data-t="hx_f_note">Note</label>
+      <textarea class="in" id="hxbNotes" dir="auto"></textarea>
+      <div class="hint" id="hxbLinesInfo"></div>
+      <div id="hxbErr"></div>
+      <button class="btn primary" id="hxbSave" type="button" data-t="save">Save</button>
+      <button class="btn danger hidden" id="hxbDel" type="button" data-t="hx_delBuy">Delete this purchase</button>
+    </div>
+  </section>
+
+  <section id="v-hxbline" class="page hidden">
+    <div class="card">
+      <label class="f" for="hxmProd" data-t="hx_f_prod">Product</label>
+      <input class="in" id="hxmProd" dir="auto" autocomplete="off">
+      <div class="row2">
+        <div><label class="f" for="hxmSize" data-t="hx_f_size">Size</label><input class="in" id="hxmSize" dir="auto" autocomplete="off"></div>
+        <div><label class="f" for="hxmVar" data-t="hx_f_variant">Variant</label><input class="in" id="hxmVar" dir="auto" autocomplete="off"></div>
+      </div>
+      <label class="f" for="hxmItem" data-t="hx_f_item">Stock product (links to inventory)</label>
+      <input class="in" id="hxmItem" dir="auto" autocomplete="off" list="hxItemList2"><datalist id="hxItemList2"></datalist>
+      <div class="hint" id="hxmItemInfo"></div>
+      <div class="row2">
+        <div><label class="f" for="hxmQty" data-t="hx_f_qtyB">Quantity (cases / kg)</label><input class="in" id="hxmQty" inputmode="decimal" autocomplete="off"></div>
+        <div><label class="f" for="hxmUp" data-t="hx_f_unitPcs">Pieces in one</label><input class="in" id="hxmUp" inputmode="decimal" autocomplete="off"></div>
+      </div>
+      <label class="f" for="hxmPrice" data-t="hx_f_priceB">Price</label>
+      <input class="in" id="hxmPrice" inputmode="decimal" autocomplete="off">
+      <label class="f" for="hxmSum" data-t="hx_f_sum">Sum</label>
+      <input class="in" id="hxmSum" inputmode="decimal" autocomplete="off">
+      <div class="hint" id="hxmPrev"></div>
+      <label class="f" for="hxmPcs" data-t="hx_f_pcsTotal">Pieces / kg in total</label>
+      <input class="in" id="hxmPcs" inputmode="decimal" autocomplete="off">
+      <label class="f" for="hxmDs" data-t="hx_f_desc">Description</label>
+      <textarea class="in" id="hxmDs" dir="auto"></textarea>
+      <label class="f" for="hxmBs" data-t="hx_f_basis">How the sum was worked out</label>
+      <input class="in" id="hxmBs" dir="auto" autocomplete="off">
+      <div id="hxmErr"></div>
+      <button class="btn primary" id="hxmSave" type="button" data-t="save">Save</button>
+      <button class="btn danger hidden" id="hxmDel" type="button" data-t="hx_delLine">Delete this line</button>
+    </div>
+  </section>
+
+  <section id="v-hxstock" class="page hidden">
+    <div class="shsum" id="hxsSum"></div>
+    <div class="card hidden" id="hxsImport"></div>
+    <button type="button" class="hxadd" id="hxsNew" data-t="hx_newItem">+ New product</button>
+    <input class="search" id="hxsSearch" type="search" data-tp="hx_searchItem" placeholder="Search product…" autocomplete="off" style="margin:0 0 4px;width:100%">
+    <div class="chipsrow" id="hxsFilters"></div>
+    <div class="hint" style="margin:0 2px 8px;display:flex;gap:8px;align-items:center"><span id="hxsInfo" style="flex:1"></span>
+      <button type="button" class="hbtn" id="hxsRefresh" style="background:var(--accent-2);color:var(--accent)">↻</button></div>
+    <div id="hxsList"></div>
+  </section>
+
+  <section id="v-hxitem" class="page hidden"><div id="hxiBody"></div></section>
+
+  <section id="v-hxitemedit" class="page hidden">
+    <div class="card">
+      <label class="f" for="hxiName" data-t="hx_f_itemName">Product name</label>
+      <input class="in" id="hxiName" dir="auto" autocomplete="off">
+      <div class="hint" id="hxiNameNote" data-t="hx_nameNote">The name links purchases and sales, so it cannot be renamed. Use “also called” for other spellings.</div>
+      <label class="f" for="hxiGroup" data-t="hx_f_group">Group (brand)</label>
+      <input class="in" id="hxiGroup" dir="auto" autocomplete="off" list="hxiGroupList"><datalist id="hxiGroupList"></datalist>
+      <label class="f" data-t="hx_f_itemUnit">Counted in</label>
+      <div class="seg" id="hxiUnit"></div>
+      <div id="hxiPcsBox"><label class="f" for="hxiPcs" data-t="hx_f_pcsCase">Pieces per case</label><input class="in" id="hxiPcs" inputmode="numeric" autocomplete="off"></div>
+      <label class="f" for="hxiAlias" data-t="hx_f_alias">Also called (separate with commas)</label>
+      <input class="in" id="hxiAlias" dir="auto" autocomplete="off">
+      <label class="f" for="hxiNote" data-t="hx_f_note">Note</label>
+      <textarea class="in" id="hxiNote" dir="auto"></textarea>
+      <div id="hxiErr"></div>
+      <button class="btn primary" id="hxiSave" type="button" data-t="save">Save</button>
     </div>
   </section>
 
@@ -2217,7 +2444,318 @@ const TXT = {
   lg_bad_pass: ['Wrong password', 'Неверный пароль', 'رمز اشتباه'],
   lg_note: ['Note', 'Заметка', 'یادداشت'],
   f_amt: ['Amount', 'Сумма', 'مبلغ'], f_inv: ['Bill №', 'Накладная №', 'شماره بل'], f_d: ['Date', 'Дата', 'تاریخ'],
-  f_n: ['Details', 'Подробности', 'جزئیات'], f_m: ['Paid by', 'Оплата', 'روش پرداخت'], f_t: ['Type', 'Тип', 'نوع'], f_c: ['Customer', 'Клиент', 'مشتری']
+  f_n: ['Details', 'Подробности', 'جزئیات'], f_m: ['Paid by', 'Оплата', 'روش پرداخت'], f_t: ['Type', 'Тип', 'نوع'], f_c: ['Customer', 'Клиент', 'مشتری'],
+  /* ---- sales records, purchases, inventory ---- */
+  modeBuys: ['Purchases', 'Закупки', 'خریدها'],
+  tt_hxrecs: ['Sales records', 'Записи продаж', 'سوابق فروش'],
+  tt_hxrec: ['Sales record', 'Запись продажи', 'برگهٔ فروش'],
+  tt_hxrecEdit: ['Change record', 'Изменить запись', 'ویرایش برگه'],
+  tt_hxrecNew: ['New record', 'Новая запись', 'برگهٔ جدید'],
+  tt_hxline: ['Product line', 'Строка товара', 'ردیف کالا'],
+  tt_hxlineNew: ['New product line', 'Новая строка товара', 'ردیف جدید کالا'],
+  tt_hxbuys: ['Purchases', 'Закупки', 'خریدها'],
+  tt_hxbuy: ['Purchase', 'Закупка', 'خرید'],
+  tt_hxbuyEdit: ['Change purchase', 'Изменить закупку', 'ویرایش خرید'],
+  tt_hxbuyNew: ['New purchase', 'Новая закупка', 'خرید جدید'],
+  tt_hxbline: ['Purchased product', 'Купленный товар', 'کالای خریداری‌شده'],
+  tt_hxblineNew: ['New purchased product', 'Новый купленный товар', 'کالای جدید خرید'],
+  tt_hxstock: ['Inventory', 'Склад', 'انبار'],
+  tt_hxitem: ['Product', 'Товар', 'کالا'],
+  tt_hxitemEdit: ['Change product', 'Изменить товар', 'ویرایش کالا'],
+  tt_hxitemNew: ['New product', 'Новый товар', 'کالای جدید'],
+  hx_openRecs: ['Records', 'Записи', 'سوابق'],
+  hx_openStock: ['Inventory', 'Склад', 'انبار'],
+  hx_newRec: ['+ New record', '+ Новая запись', '+ برگهٔ جدید'],
+  hx_newBuy: ['+ New purchase', '+ Новая закупка', '+ خرید جدید'],
+  hx_newItem: ['+ New product', '+ Новый товар', '+ کالای جدید'],
+  hx_searchRec: ['Search number, customer, product…', 'Поиск: номер, клиент, товар…', 'جستجو: شماره، مشتری، کالا…'],
+  hx_searchBuy: ['Search supplier, product…', 'Поиск: поставщик, товар…', 'جستجو: فروشنده، کالا…'],
+  hx_searchItem: ['Search product…', 'Поиск товара…', 'جستجوی کالا…'],
+  hx_more: ['Show more', 'Показать ещё', 'نمایش بیشتر'],
+  hx_nShown: ['{n} records', 'Записей: {n}', '{n} برگه'],
+  hx_nShownP: ['{n} purchases', 'Закупок: {n}', '{n} خرید'],
+  hx_nProducts: ['{n} products', 'Товаров: {n}', '{n} کالا'],
+  hx_noRecords: ['No records here.', 'Здесь нет записей.', 'برگه‌ای نیست.'],
+  hx_noPurch: ['No purchases here.', 'Здесь нет закупок.', 'خریدی نیست.'],
+  hx_noProducts: ['No products here.', 'Здесь нет товаров.', 'کالایی نیست.'],
+  hx_nothingDeleted: ['Nothing deleted.', 'Ничего не удалено.', 'چیزی حذف نشده.'],
+  hx_notFound: ['Not found – it may be deleted, or the list is still loading.', 'Не найдено – возможно удалено, или список ещё грузится.', 'پیدا نشد – شاید حذف شده یا فهرست هنوز بارگیری می‌شود.'],
+  hx_sold: ['Sold (counted)', 'Продано (учтено)', 'فروش (حساب‌شده)'],
+  hx_nRecords: ['{n} records', '{n} записей', '{n} برگه'],
+  hx_paidAtSale: ['Paid at the sale', 'Оплачено сразу', 'پرداخت هنگام فروش'],
+  hx_paidSub: ['cash / card / transfer', 'наличные / карта / перевод', 'نقد / کارت / انتقال'],
+  hx_onCredit: ['On credit', 'В долг', 'نسیه'],
+  hx_onCreditSub: ['went on debt pages', 'записано в долги', 'در صفحه‌های بدهی ثبت شد'],
+  hx_notPlaced: ['{a} is on no debt page', '{a} не записано в долги', '{a} در هیچ صفحهٔ بدهی نیست'],
+  hx_rf_all: ['All', 'Все', 'همه'],
+  hx_rf_paid: ['Paid', 'Оплачено', 'پرداخت‌شده'],
+  hx_rf_credit: ['On credit', 'В долг', 'نسیه'],
+  hx_rf_part: ['Part paid', 'Частично', 'بخشی'],
+  hx_rf_check: ['⚠ To check', '⚠ Проверить', '⚠ بررسی'],
+  hx_rf_void: ['Not counted', 'Не учтены', 'حساب‌نشده'],
+  hx_rf_gone: ['Deleted', 'Удалённые', 'حذف‌شده'],
+  hx_st_ok: ['Normal', 'Обычная', 'عادی'],
+  hx_st_cancelled: ['Cancelled', 'Отменена', 'لغو شده'],
+  hx_st_ignored: ['Ignored (mistake)', 'Игнор (ошибка)', 'نادیده (اشتباه)'],
+  hx_st_removed: ['Removed – goods returned', 'Удалена – товар возвращён', 'حذف – کالا برگشت'],
+  hx_st_empty: ['Empty form', 'Пустой бланк', 'برگهٔ خالی'],
+  hx_st_nophoto: ['No photo yet', 'Фото нет', 'عکس نیست'],
+  hx_stText_ok: ['Normal record.', 'Обычная запись.', 'برگهٔ عادی.'],
+  hx_stText_cancelled: ['Cancelled – nothing in it is counted.', 'Отменена – ничего из неё не учитывается.', 'لغو شده – هیچ‌چیز آن حساب نمی‌شود.'],
+  hx_stText_ignored: ['Ignored because it was a mistake – nothing is counted.', 'Игнорируется как ошибка – ничего не учитывается.', 'به‌عنوان اشتباه نادیده گرفته شد – چیزی حساب نمی‌شود.'],
+  hx_stText_removed: ['Removed – the goods were returned, nothing is counted.', 'Удалена – товар возвращён, ничего не учитывается.', 'حذف شد – کالا برگشت، چیزی حساب نمی‌شود.'],
+  hx_stText_empty: ['Empty form (customer written, no goods) – nothing is counted.', 'Пустой бланк (клиент записан, товара нет) – ничего не учитывается.', 'برگهٔ خالی (مشتری نوشته شده ولی کالایی نیست) – چیزی حساب نمی‌شود.'],
+  hx_stText_nophoto: ['No photo of this paper yet, so it has no lines. Nothing is counted.', 'Фото этой бумаги пока нет, строк нет. Ничего не учитывается.', 'هنوز عکس این برگه نیست، پس ردیفی ندارد. چیزی حساب نمی‌شود.'],
+  hx_f_diff: ['Total differs', 'Сумма не сходится', 'مجموع نمی‌خواند'],
+  hx_f_unrec: ['Debt does not add up', 'Долг не сходится', 'بدهی نمی‌خواند'],
+  hx_f_nopage: ['No debt page', 'Нет страницы долга', 'صفحهٔ بدهی نیست'],
+  hx_f_nolines: ['No products', 'Нет товаров', 'کالایی نیست'],
+  hx_f_nodate: ['No date', 'Нет даты', 'تاریخ ندارد'],
+  hx_f_qcheck: ['Quantity to check', 'Проверить кол-во', 'تعداد بررسی شود'],
+  hx_ft_diff: ['The lines add up to a different amount than the total written on the paper (difference {a}).', 'Строки дают другую сумму, чем итог на бумаге (разница {a}).', 'جمع ردیف‌ها با مجموع نوشته‌شده روی برگه فرق دارد (تفاوت {a}).'],
+  hx_ft_unrec: ['{a} of this record is neither paid nor on a debt page – the money cannot be traced.', '{a} из этой записи не оплачено и не записано в долг – деньги не отследить.', '{a} از این برگه نه پرداخت شده نه در بدهی ثبت شده – ردی از پول نیست.'],
+  hx_ft_nopage: ['It is on credit, but no debt page is named.', 'Продано в долг, но страница долга не указана.', 'نسیه است ولی صفحهٔ بدهی مشخص نشده.'],
+  hx_ft_nolines: ['This record has no product lines yet.', 'У этой записи ещё нет строк товара.', 'این برگه هنوز ردیف کالا ندارد.'],
+  hx_ft_nodate: ['No date is set.', 'Дата не указана.', 'تاریخ ثبت نشده.'],
+  hx_ft_qcheck: ['A line has a quantity question – open the line.', 'В какой-то строке вопрос о количестве – откройте строку.', 'در یک ردیف دربارهٔ تعداد سؤال هست – ردیف را باز کنید.'],
+  hx_recNo: ['Record {n}', 'Запись {n}', 'برگه {n}'],
+  hx_nLines: ['{n} lines', 'Строк: {n}', '{n} ردیف'],
+  hx_nLine1: ['1 line', '1 строка', '1 ردیف'],
+  hx_credit: ['On credit', 'В долг', 'نسیه'],
+  hx_onCreditTo: ['on credit to {c}', 'в долг: {c}', 'نسیه برای {c}'],
+  hx_partTo: ['paid {a}, rest on credit to {c}', 'оплачено {a}, остальное в долг: {c}', '{a} پرداخت شد، بقیه نسیه برای {c}'],
+  hx_noCust: ['no customer written', 'клиент не указан', 'مشتری نوشته نشده'],
+  hx_noSupplier: ['no supplier', 'нет поставщика', 'فروشنده نیست'],
+  hx_isDeleted: ['This record is deleted. It stays in the sheet and is not counted anywhere.', 'Запись удалена. Она остаётся в таблице и нигде не учитывается.', 'این برگه حذف شده. در جدول می‌ماند ولی هیچ‌جا حساب نمی‌شود.'],
+  hx_counted: ['Counted', 'Учтено', 'حساب‌شده'],
+  hx_written: ['Written on paper', 'На бумаге', 'روی برگه'],
+  hx_writtenSub: ['total', 'итог', 'مجموع'],
+  hx_diff: ['Difference', 'Разница', 'تفاوت'],
+  hx_money: ['Where the money went', 'Куда ушли деньги', 'پول کجا رفت'],
+  hx_paidBy: ['Paid – {m}', 'Оплачено – {m}', 'پرداخت – {m}'],
+  hx_cashNotStarted: ['The Cash book is not started yet.', 'Кассовая книга ещё не начата.', 'دفتر صندوق هنوز شروع نشده.'],
+  hx_notInCash: ['Not in the Cash book: it only takes sales made in the app and entries typed there. If this money went into the till, add it as a cash entry.', 'Нет в Кассе: туда попадают только продажи из приложения и записи, введённые там. Если деньги легли в кассу – добавьте запись в Кассе.', 'در دفتر صندوق نیست: آنجا فقط فروش‌های برنامه و ثبت‌های خود صندوق می‌آید. اگر این پول در صندوق رفته، در صندوق ثبت کنید.'],
+  hx_beforeCash: ['From before the Cash book started ({d}) – not a movement in it.', 'До начала Кассы ({d}) – в ней не отражено.', 'مربوط به قبل از شروع دفتر صندوق ({d}) است – در آن نیست.'],
+  hx_onDebtOf: ['On the debt of {c}', 'В долг на {c}', 'بدهی {c}'],
+  hx_debtFound: ['found on the debt page: {a} on {d}', 'найдено на странице долга: {a}, {d}', 'در صفحهٔ بدهی پیدا شد: {a} در {d}'],
+  hx_debtNoRec: ['No line with this bill number on that page – open it and check.', 'На этой странице нет строки с таким номером – откройте и проверьте.', 'در آن صفحه ردیفی با این شماره نیست – باز کنید و بررسی کنید.'],
+  hx_debtFoundP: ['found on the supplier page: {a} on {d}', 'найдено на странице поставщика: {a}, {d}', 'در صفحهٔ فروشنده پیدا شد: {a} در {d}'],
+  hx_debtNoRecP: ['No line with this receipt number on that page – open it and check.', 'На этой странице нет строки с таким номером чека – откройте и проверьте.', 'در آن صفحه ردیفی با این شمارهٔ رسید نیست – باز کنید و بررسی کنید.'],
+  hx_balNow: ['Balance now', 'Баланс сейчас', 'مانده اکنون'],
+  hx_openPage: ['Open page: {c}', 'Открыть страницу: {c}', 'باز کردن صفحه: {c}'],
+  hx_noPageNamed: ['No debt page called “{c}”', 'Нет страницы долга «{c}»', 'صفحهٔ بدهی «{c}» وجود ندارد'],
+  hx_notPlacedRow: ['Neither paid nor on a debt page', 'Не оплачено и не записано в долг', 'نه پرداخت شده نه در بدهی ثبت شده'],
+  hx_products: ['Products', 'Товары', 'کالاها'],
+  hx_noLines: ['No lines yet.', 'Строк пока нет.', 'هنوز ردیفی نیست.'],
+  hx_addLine: ['+ Add a line', '+ Добавить строку', '+ افزودن ردیف'],
+  hx_deletedLines: ['{n} deleted line(s):', 'Удалённых строк: {n}:', '{n} ردیف حذف‌شده:'],
+  hx_notCounted: ['not counted', 'не учтено', 'حساب نمی‌شود'],
+  hx_pcs: ['pcs', 'шт', 'عدد'],
+  hx_noSuchItem: ['No product with this name in the inventory.', 'Такого товара нет на складе.', 'چنین کالایی در انبار نیست.'],
+  hx_details: ['Details', 'Подробности', 'جزئیات'],
+  hx_photo: ['Photo', 'Фото', 'عکس'],
+  hx_note: ['Note', 'Заметка', 'یادداشت'],
+  hx_moneyNote: ['Money note (from Excel)', 'Заметка о деньгах (из Excel)', 'یادداشت پول (از اکسل)'],
+  hx_edited: ['Last changed', 'Изменено', 'آخرین تغییر'],
+  hx_added: ['Added', 'Добавлено', 'افزوده شده'],
+  hx_delRec: ['Delete this record', 'Удалить эту запись', 'حذف این برگه'],
+  hx_delRecConfirm: ['Delete record {n}? It stays in the sheet marked CANCELLED and can be brought back.', 'Удалить запись {n}? Она останется в таблице с пометкой CANCELLED, её можно вернуть.', 'برگه {n} حذف شود؟ در جدول با نشان CANCELLED می‌ماند و برمی‌گردد.'],
+  hx_delLine: ['Delete this line', 'Удалить эту строку', 'حذف این ردیف'],
+  hx_delLineConfirm: ['Delete this line? It can be brought back.', 'Удалить эту строку? Её можно вернуть.', 'این ردیف حذف شود؟ برمی‌گردد.'],
+  hx_f_doc: ['Record №', '№ записи', 'شمارهٔ برگه'],
+  hx_f_date: ['Date', 'Дата', 'تاریخ'],
+  hx_f_cust: ['Customer (as written on the paper)', 'Клиент (как написано)', 'مشتری (طبق نوشتهٔ برگه)'],
+  hx_f_written: ['Total written on the paper', 'Итог на бумаге', 'مجموع نوشته‌شده روی برگه'],
+  hx_f_state: ['What is this record?', 'Что это за запись?', 'این برگه چیست؟'],
+  hx_f_pay: ['How was it paid?', 'Как оплачено?', 'چگونه پرداخت شد؟'],
+  hx_f_meth: ['Paid with', 'Чем оплачено', 'با چه پرداخت شد'],
+  hx_f_paidNow: ['Paid at the sale', 'Оплачено сразу', 'پرداخت هنگام فروش'],
+  hx_f_debt: ['Went on debt', 'Записано в долг', 'به بدهی رفت'],
+  hx_f_page: ['Debt page (customer)', 'Страница долга (клиент)', 'صفحهٔ بدهی (مشتری)'],
+  hx_f_photo: ['Photo of the paper (file name)', 'Фото бумаги (имя файла)', 'عکس برگه (نام فایل)'],
+  hx_f_warn: ['Question / warning', 'Вопрос / предупреждение', 'سؤال / هشدار'],
+  hx_f_note: ['Note', 'Заметка', 'یادداشت'],
+  hx_linesTotal: ['The lines add up to {a}.', 'Строки в сумме: {a}.', 'جمع ردیف‌ها: {a}.'],
+  hx_addLinesAfter: ['Save first, then add the product lines.', 'Сначала сохраните, потом добавьте строки товара.', 'اول ذخیره کنید، بعد ردیف‌های کالا را اضافه کنید.'],
+  hx_f_prodWritten: ['Product (as written)', 'Товар (как написано)', 'کالا (طبق نوشته)'],
+  hx_f_item: ['Stock product (links to inventory)', 'Товар на складе (связь со складом)', 'کالای انبار (پیوند به انبار)'],
+  hx_f_unit: ['Counted in', 'Считается в', 'شمارش بر حسب'],
+  hx_f_qty: ['Quantity', 'Количество', 'تعداد'],
+  hx_f_pcsCase: ['Pieces per case', 'Штук в ящике', 'تعداد در هر کارتن'],
+  hx_f_price: ['Price (per case / kg / piece as sold)', 'Цена (за ящик / кг / штуку, как продано)', 'قیمت (هر کارتن / کیلو / عدد)'],
+  hx_f_sum: ['Sum', 'Сумма', 'مبلغ'],
+  hx_f_counted: ['Count it in the sales and the inventory?', 'Учитывать в продажах и на складе?', 'در فروش و انبار حساب شود؟'],
+  hx_cntYes: ['Yes, count it', 'Да, учитывать', 'بله، حساب شود'],
+  hx_cntNo: ['No, leave it out', 'Нет, не учитывать', 'نه، حساب نشود'],
+  hx_f_qtyWritten: ['Quantity as written on the paper', 'Количество как на бумаге', 'تعداد طبق نوشتهٔ برگه'],
+  hx_f_question: ['Question / assumption', 'Вопрос / предположение', 'سؤال / فرض'],
+  hx_u_case: ['case', 'ящик', 'کارتن'],
+  hx_u_kg: ['kg', 'кг', 'کیلو'],
+  hx_u_bottle: ['bottle', 'бутылка', 'بطری'],
+  hx_u_pack: ['pack', 'пачка', 'بسته'],
+  hx_u_adjBtn: ['Adjustment', 'Корректировка', 'تعدیل'],
+  hx_u_adjTxt: ['adjustment (no quantity)', 'корректировка (без количества)', 'تعدیل (بدون تعداد)'],
+  hx_un_case: ['cases', 'ящ.', 'کارتن'],
+  hx_un_kg: ['kg', 'кг', 'کیلو'],
+  hx_un_bottle: ['bottles', 'бут.', 'بطری'],
+  hx_un_pack: ['packs', 'пач.', 'بسته'],
+  hx_perCase: ['{n} per case', '{n} шт в ящике', '{n} عدد در کارتن'],
+  hx_prevPcs: ['{a} × {p} = {n} pieces', '{a} × {p} = {n} шт', '{a} × {p} = {n} عدد'],
+  hx_prevDiff: ['Quantity × price = {c}, but the sum says {s}.', 'Кол-во × цена = {c}, а в сумме {s}.', 'تعداد × قیمت = {c} ولی مبلغ {s} است.'],
+  hx_useCalc: ['Use it', 'Взять', 'استفاده'],
+  hx_createItem: ['Create this product', 'Создать этот товар', 'ساخت این کالا'],
+  hx_err_no_doc: ['Write the number.', 'Укажите номер.', 'شماره را بنویسید.'],
+  hx_err_bad_date: ['The date is not valid.', 'Дата неверна.', 'تاریخ درست نیست.'],
+  hx_err_no_debt: ['Write how much went on debt (and for part paid, how much was paid).', 'Укажите сумму долга (и при частичной оплате – сколько оплачено).', 'مبلغ بدهی را بنویسید (و در پرداخت بخشی، مقدار پرداخت‌شده را).'],
+  hx_err_no_page: ['Choose the debt page (customer).', 'Выберите страницу долга (клиента).', 'صفحهٔ بدهی (مشتری) را انتخاب کنید.'],
+  hx_err_bad_amount: ['The amount is not a number.', 'Сумма – не число.', 'مبلغ عدد نیست.'],
+  hx_err_cancelled: ['This one is deleted – bring it back first.', 'Это удалено – сначала верните.', 'این حذف شده – اول برگردانید.'],
+  hx_err_not_found: ['Not found.', 'Не найдено.', 'پیدا نشد.'],
+  hx_err_no_amount: ['Write the sum.', 'Укажите сумму.', 'مبلغ را بنویسید.'],
+  hx_err_bad_item: ['This product is not in the inventory list.', 'Этого товара нет в списке склада.', 'این کالا در فهرست انبار نیست.'],
+  hx_err_bad_entry: ['Something is missing – try again.', 'Чего-то не хватает – попробуйте ещё раз.', 'چیزی کم است – دوباره تلاش کنید.'],
+  hx_err_paid_over: ['Paid is more than the total.', 'Оплачено больше, чем итог.', 'پرداخت از مجموع بیشتر است.'],
+  hx_err_no_name: ['Write the product name.', 'Укажите название товара.', 'نام کالا را بنویسید.'],
+  hx_err_no_pcs: ['Write the pieces per case.', 'Укажите штук в ящике.', 'تعداد در کارتن را بنویسید.'],
+  hx_err_exists: ['A product with this name already exists.', 'Товар с таким названием уже есть.', 'کالایی با این نام هست.'],
+  hx_err_in_use: ['This product is still used by purchases or sales – remove it there first.', 'Товар ещё используется в закупках или продажах – сначала уберите его там.', 'این کالا هنوز در خرید یا فروش استفاده شده – اول از آنجا بردارید.'],
+  hx_err_no_product: ['Write the product or choose a stock product.', 'Укажите товар или выберите товар склада.', 'کالا را بنویسید یا کالای انبار را انتخاب کنید.'],
+  hx_err_bad_qty: ['The quantity is not a number.', 'Количество – не число.', 'تعداد عدد نیست.'],
+  hx_bought: ['Bought', 'Закуплено', 'خرید شده'],
+  hx_nPurch: ['{n} purchases', '{n} закупок', '{n} خرید'],
+  hx_paidSoFar: ['Paid so far', 'Оплачено', 'پرداخت‌شده'],
+  hx_paidSoFarSub: ['to suppliers', 'поставщикам', 'به فروشنده‌ها'],
+  hx_weOwe: ['We owe', 'Мы должны', 'بدهی ما'],
+  hx_weOweSub: ['still unpaid', 'ещё не оплачено', 'هنوز پرداخت نشده'],
+  hx_usdNote: ['Not in the totals above: purchases in US dollars, {a} $ in total.', 'Не входит в суммы выше: закупки в долларах, всего {a} $.', 'در مجموع‌های بالا نیست: خریدهای دلاری، جمعاً {a} دلار.'],
+  hx_bf_all: ['All', 'Все', 'همه'],
+  hx_bf_unpaid: ['Not paid', 'Не оплачены', 'پرداخت‌نشده'],
+  hx_bf_part: ['Part paid', 'Частично', 'بخشی'],
+  hx_bf_paid: ['Paid', 'Оплачены', 'پرداخت‌شده'],
+  hx_bf_check: ['⚠ To check', '⚠ Проверить', '⚠ بررسی'],
+  hx_bf_gone: ['Deleted', 'Удалённые', 'حذف‌شده'],
+  hx_bfl_sumdiff: ['Lines ≠ total', 'Строки ≠ итог', 'ردیف‌ها ≠ مجموع'],
+  hx_bfl_nolines: ['No products', 'Нет товаров', 'کالایی نیست'],
+  hx_bfl_nodate: ['No date', 'Нет даты', 'تاریخ ندارد'],
+  hx_bfl_nopage: ['Owed, no debt page', 'Долг без страницы', 'بدهی بدون صفحه'],
+  hx_bfl_noitem: ['Product not linked', 'Товар не связан', 'کالا وصل نیست'],
+  hx_bft_sumdiff: ['The lines add up to {a}, but the purchase total is {b}.', 'Строки в сумме дают {a}, а итог закупки {b}.', 'جمع ردیف‌ها {a} است ولی مجموع خرید {b}.'],
+  hx_bft_nolines: ['No product lines yet, so nothing from this purchase is in the inventory.', 'Строк товара пока нет, поэтому на складе ничего из этой закупки нет.', 'هنوز ردیف کالا نیست، پس چیزی از این خرید در انبار نیست.'],
+  hx_bft_nodate: ['No date is set.', 'Дата не указана.', 'تاریخ ثبت نشده.'],
+  hx_bft_nopage: ['We still owe money on it, but no debt page is named.', 'Мы ещё должны по ней, но страница долга не указана.', 'هنوز بدهکاریم ولی صفحهٔ بدهی مشخص نشده.'],
+  hx_bft_noitem: ['A line is not linked to an inventory product, so it is not counted in stock.', 'Строка не связана с товаром склада, поэтому не учитывается в остатке.', 'یک ردیف به کالای انبار وصل نیست، پس در موجودی حساب نمی‌شود.'],
+  hx_unpaid: ['Not paid', 'Не оплачено', 'پرداخت‌نشده'],
+  hx_partOwe: ['paid {a}, owe {o}', 'оплачено {a}, должны {o}', 'پرداخت {a}، بدهی {o}'],
+  hx_owedAll: ['owe {a}', 'должны {a}', 'بدهی {a}'],
+  hx_buyNo: ['Purchase {n}', 'Закупка {n}', 'خرید {n}'],
+  hx_isDeletedP: ['This purchase is deleted. It stays in the sheet and is not counted anywhere.', 'Закупка удалена. Она остаётся в таблице и нигде не учитывается.', 'این خرید حذف شده. در جدول می‌ماند ولی هیچ‌جا حساب نمی‌شود.'],
+  hx_isDeletedI: ['This product is deleted.', 'Этот товар удалён.', 'این کالا حذف شده.'],
+  hx_setTotal: ['Set total = {a}', 'Итог = {a}', 'مجموع = {a}'],
+  hx_setTotalConfirm: ['Change the purchase total to {a} (the sum of the lines)?', 'Изменить итог закупки на {a} (сумма строк)?', 'مجموع خرید به {a} (جمع ردیف‌ها) تغییر کند؟'],
+  hx_total: ['Total', 'Итого', 'مجموع'],
+  hx_paidP: ['Paid', 'Оплачено', 'پرداخت‌شده'],
+  hx_paidTo: ['Paid to {s}', 'Оплачено: {s}', 'پرداخت به {s}'],
+  hx_stillOwed: ['Still owed to {s}', 'Ещё должны: {s}', 'هنوز بدهکاریم به {s}'],
+  hx_nothingPaid: ['Nothing paid yet.', 'Пока ничего не оплачено.', 'هنوز چیزی پرداخت نشده.'],
+  hx_linesTotalShort: ['Lines total', 'Сумма строк', 'جمع ردیف‌ها'],
+  hx_supFull: ['Supplier (full)', 'Поставщик (полностью)', 'فروشنده (کامل)'],
+  hx_buyer: ['Bought by', 'Покупатель', 'خریدار'],
+  hx_dateNote: ['About the date', 'О дате', 'دربارهٔ تاریخ'],
+  hx_delBuy: ['Delete this purchase', 'Удалить эту закупку', 'حذف این خرید'],
+  hx_delBuyConfirm: ['Delete purchase {n}? It stays in the sheet marked CANCELLED and can be brought back.', 'Удалить закупку {n}? Она останется в таблице с пометкой CANCELLED, её можно вернуть.', 'خرید {n} حذف شود؟ در جدول با نشان CANCELLED می‌ماند و برمی‌گردد.'],
+  hx_rub: ['rubles', 'рубли', 'روبل'],
+  hx_f_buyDoc: ['Receipt № / name', '№ чека / название', 'شمارهٔ رسید / نام'],
+  hx_f_sup: ['Supplier', 'Поставщик', 'فروشنده'],
+  hx_f_supFull: ['Supplier – full name / address', 'Поставщик – полное имя / адрес', 'فروشنده – نام کامل / نشانی'],
+  hx_f_buyer: ['Bought by', 'Кто покупал', 'خریدار'],
+  hx_f_cur: ['Currency', 'Валюта', 'واحد پول'],
+  hx_f_total: ['Total', 'Итого', 'مجموع'],
+  hx_f_paidP: ['Paid so far', 'Оплачено', 'پرداخت‌شده تاکنون'],
+  hx_f_supPage: ['Debt page (supplier)', 'Страница долга (поставщик)', 'صفحهٔ بدهی (فروشنده)'],
+  hx_f_how: ['How it was paid', 'Как оплачено', 'نحوهٔ پرداخت'],
+  hx_f_known: ['How the total is known', 'Откуда известен итог', 'مجموع از کجا معلوم است'],
+  hx_f_dateNote: ['Date note', 'Заметка о дате', 'یادداشت تاریخ'],
+  hx_f_prod: ['Product', 'Товар', 'کالا'],
+  hx_f_size: ['Size', 'Размер', 'اندازه'],
+  hx_f_variant: ['Variant', 'Вариант', 'نوع'],
+  hx_f_qtyB: ['Quantity (cases / kg)', 'Количество (ящики / кг)', 'تعداد (کارتن / کیلو)'],
+  hx_f_unitPcs: ['Pieces in one', 'Штук в одном', 'تعداد در هر واحد'],
+  hx_f_priceB: ['Price (per case / kg / piece)', 'Цена (за ящик / кг / штуку)', 'قیمت (هر کارتن / کیلو / عدد)'],
+  hx_f_pcsTotal: ['Pieces / kg in total', 'Штук / кг всего', 'تعداد / کیلوی کل'],
+  hx_f_desc: ['Description', 'Описание', 'توضیح'],
+  hx_f_basis: ['How the sum was worked out', 'Как посчитана сумма', 'مبلغ چگونه حساب شد'],
+  hx_calcQP: ['Quantity × price = {a}.', 'Количество × цена = {a}.', 'تعداد × قیمت = {a}.'],
+  hx_calcQUP: ['Quantity × pieces × price = {a} (price per piece).', 'Количество × штук × цена = {a} (цена за штуку).', 'تعداد × عدد × قیمت = {a} (قیمت هر عدد).'],
+  hx_calcDiffP: ['Quantity × price = {a}, but the sum says {s}.', 'Количество × цена = {a}, а сумма {s}.', 'تعداد × قیمت = {a} ولی مبلغ {s} است.'],
+  hx_calcOrP: ['Or quantity × pieces × price = {b}.', 'Или количество × штук × цена = {b}.', 'یا تعداد × عدد × قیمت = {b}.'],
+  hx_inStockN: ['In stock', 'В наличии', 'موجود'],
+  hx_ofProducts: ['of {n} products', 'из {n} товаров', 'از {n} کالا'],
+  hx_valueCost: ['Value at cost', 'Стоимость по закупке', 'ارزش به قیمت خرید'],
+  hx_valueCostSub: ['of what is in stock', 'того, что на складе', 'موجودی انبار'],
+  hx_toCheck: ['To check', 'Проверить', 'بررسی'],
+  hx_sf_all: ['All', 'Все', 'همه'],
+  hx_sf_in: ['In stock', 'В наличии', 'موجود'],
+  hx_sf_out: ['Sold out', 'Распродано', 'تمام‌شده'],
+  hx_sf_check: ['⚠ To check', '⚠ Проверить', '⚠ بررسی'],
+  hx_sf_none: ['No movement', 'Без движения', 'بدون حرکت'],
+  hx_ss_in: ['in stock', 'в наличии', 'موجود'],
+  hx_ss_out: ['sold out', 'распродано', 'تمام شده'],
+  hx_ss_check: ['CHECK', 'ПРОВЕРИТЬ', 'بررسی'],
+  hx_ss_nobuy: ['no purchase yet', 'закупки нет', 'خرید ثبت نشده'],
+  hx_ss_none: ['–', '–', '–'],
+  hx_noGroup: ['No group', 'Без группы', 'بدون گروه'],
+  hx_boughtSold: ['bought {b} · sold {s} {u}', 'куплено {b} · продано {s} {u}', 'خرید {b} · فروش {s} {u}'],
+  hx_alsoCalled: ['Also called', 'Также называется', 'نام‌های دیگر'],
+  hx_stNobuy: ['Sold, but no purchase is recorded for it – add the purchase.', 'Продано, но закупки нет – добавьте закупку.', 'فروخته شده ولی خریدی ثبت نشده – خرید را اضافه کنید.'],
+  hx_stCheck: ['More was sold than bought ({a} {u} too many). A purchase is missing, or a sale was counted twice.', 'Продано больше, чем куплено (лишних {a} {u}). Нет закупки или продажа посчитана дважды.', 'بیشتر از خرید فروخته شده ({a} {u} اضافه). یا خریدی ثبت نشده یا فروشی دو بار حساب شده.'],
+  hx_boughtK: ['Bought', 'Куплено', 'خرید'],
+  hx_soldK: ['Sold', 'Продано', 'فروش'],
+  hx_inStockK: ['In stock', 'Остаток', 'موجودی'],
+  hx_ofAppSold: ['{a} from the app', '{a} из приложения', '{a} از برنامه'],
+  hx_soldPct: ['{p}% of what was bought has been sold.', 'Продано {p}% от купленного.', '{p}٪ از آنچه خریده شده فروخته شده.'],
+  hx_avgCost: ['Average cost per {u}', 'Средняя закупка за {u}', 'میانگین قیمت خرید هر {u}'],
+  hx_revenue: ['Sales so far', 'Выручка', 'فروش تاکنون'],
+  hx_profitEst: ['Estimated profit', 'Примерная прибыль', 'سود تقریبی'],
+  hx_profitNote: ['Sales minus the average purchase cost of what was sold. Only an estimate.', 'Выручка минус средняя закупочная стоимость проданного. Только оценка.', 'فروش منهای میانگین قیمت خرید کالای فروخته‌شده. فقط تخمین است.'],
+  hx_whoBuys: ['Who buys it', 'Кто покупает', 'چه کسی می‌خرد'],
+  hx_tabSold: ['Sold ({n})', 'Продано ({n})', 'فروش ({n})'],
+  hx_tabBought: ['Bought ({n})', 'Куплено ({n})', 'خرید ({n})'],
+  hx_noBought: ['No purchase recorded.', 'Закупок нет.', 'خریدی ثبت نشده.'],
+  hx_noSold: ['No sale recorded.', 'Продаж нет.', 'فروشی ثبت نشده.'],
+  hx_appSale: ['App sale', 'Продажа в приложении', 'فروش برنامه'],
+  hx_delItem: ['Delete this product', 'Удалить этот товар', 'حذف این کالا'],
+  hx_delItemConfirm: ['Delete product {n}? It can be brought back.', 'Удалить товар {n}? Его можно вернуть.', 'کالای {n} حذف شود؟ برمی‌گردد.'],
+  hx_f_itemName: ['Product name', 'Название товара', 'نام کالا'],
+  hx_nameNote: ['The name links purchases and sales, so it cannot be renamed. Use “also called” for other spellings.', 'Название связывает закупки и продажи, поэтому его нельзя менять. Другие написания – в «Также называется».', 'نام، خرید و فروش را به هم وصل می‌کند و تغییر نمی‌کند. برای نوشته‌های دیگر از «نام‌های دیگر» استفاده کنید.'],
+  hx_f_group: ['Group (brand)', 'Группа (бренд)', 'گروه (برند)'],
+  hx_f_itemUnit: ['Counted in', 'Считается в', 'شمارش بر حسب'],
+  hx_f_alias: ['Also called (separate with commas)', 'Другие названия (через запятую)', 'نام‌های دیگر (با کاما جدا کنید)'],
+  hx_importTitle: ['Bring in the paper records and purchases', 'Загрузить бумажные записи и закупки', 'آوردن برگه‌ها و خریدها'],
+  hx_importText: ['The sales papers, the purchases and the product list typed from the receipts are ready. This copies them into the sheet once; after that you can change everything here.', 'Бумажные продажи, закупки и список товаров из чеков готовы. Это один раз копирует их в таблицу, дальше всё можно менять здесь.', 'برگه‌های فروش، خریدها و فهرست کالا که از رسیدها تایپ شده آماده‌اند. این کار یک بار آن‌ها را در جدول می‌ریزد؛ بعد از آن همه‌چیز را همین‌جا می‌توانید تغییر دهید.'],
+  hx_importBtn: ['Import from Excel data', 'Загрузить из данных Excel', 'وارد کردن از داده‌های اکسل'],
+  hx_imported: ['Imported', 'Загружено', 'وارد شد'],
+  hx_noData: ['The script has no Excel data – paste Data.gs too.', 'В скрипте нет данных Excel – вставьте и Data.gs.', 'اسکریپت داده‌های اکسل را ندارد – Data.gs را هم بگذارید.'],
+  lg_inv_add: ['Sales record added', 'Запись продажи добавлена', 'برگهٔ فروش اضافه شد'],
+  lg_inv_edit: ['Sales record changed', 'Запись продажи изменена', 'برگهٔ فروش تغییر کرد'],
+  lg_inv_del: ['Sales record deleted', 'Запись продажи удалена', 'برگهٔ فروش حذف شد'],
+  lg_inv_restore: ['Sales record brought back', 'Запись продажи возвращена', 'برگهٔ فروش برگردانده شد'],
+  lg_invl_add: ['Sales record line added', 'Строка записи продажи добавлена', 'ردیف برگهٔ فروش اضافه شد'],
+  lg_invl_edit: ['Sales record line changed', 'Строка записи продажи изменена', 'ردیف برگهٔ فروش تغییر کرد'],
+  lg_invl_del: ['Sales record line deleted', 'Строка записи продажи удалена', 'ردیف برگهٔ فروش حذف شد'],
+  lg_invl_restore: ['Sales record line brought back', 'Строка записи продажи возвращена', 'ردیف برگهٔ فروش برگردانده شد'],
+  lg_buy_add: ['Purchase added', 'Закупка добавлена', 'خرید اضافه شد'],
+  lg_buy_edit: ['Purchase changed', 'Закупка изменена', 'خرید تغییر کرد'],
+  lg_buy_del: ['Purchase deleted', 'Закупка удалена', 'خرید حذف شد'],
+  lg_buy_restore: ['Purchase brought back', 'Закупка возвращена', 'خرید برگردانده شد'],
+  lg_buyl_add: ['Purchase line added', 'Строка закупки добавлена', 'ردیف خرید اضافه شد'],
+  lg_buyl_edit: ['Purchase line changed', 'Строка закупки изменена', 'ردیف خرید تغییر کرد'],
+  lg_buyl_del: ['Purchase line deleted', 'Строка закупки удалена', 'ردیف خرید حذف شد'],
+  lg_buyl_restore: ['Purchase line brought back', 'Строка закупки возвращена', 'ردیف خرید برگردانده شد'],
+  lg_item_add: ['Stock product added', 'Товар склада добавлена', 'کالای انبار اضافه شد'],
+  lg_item_edit: ['Stock product changed', 'Товар склада изменена', 'کالای انبار تغییر کرد'],
+  lg_item_del: ['Stock product deleted', 'Товар склада удалена', 'کالای انبار حذف شد'],
+  lg_item_restore: ['Stock product brought back', 'Товар склада возвращена', 'کالای انبار برگردانده شد'],
+  lg_hist_import: ['Sales and purchases imported from Excel', 'Продажи и закупки загружены из Excel', 'فروش و خرید از اکسل وارد شد'],
 };
 // units: English [one, many], Russian short, Russian "how many" form, Persian
 const UNITS = {
@@ -2318,10 +2856,12 @@ function photoBox(p, box) {
 const VIEWS = ['v-sale', 'v-review', 'v-done', 'v-history', 'v-invoice', 'v-setup', 'v-debts', 'v-customer', 'v-entry', 'v-custedit', 'v-recedit', 'v-log', 'v-cash', 'v-cashentry', 'v-cashdetail', 'v-costs', 'v-costentry', 'v-costdetail', 'v-ships', 'v-shipdetail', 'v-shipedit', 'v-shipcost', 'v-shipgood'];
 const TITLES = { 'v-sale': 'tt_sale', 'v-review': 'tt_review', 'v-done': 'tt_done', 'v-history': 'tt_history', 'v-invoice': 'tt_invoice',
   'v-setup': 'tt_setup', 'v-debts': 'tt_debts', 'v-customer': 'tt_customer', 'v-entry': 'tt_entry', 'v-custedit': 'tt_newCust', 'v-recedit': 'tt_recEdit', 'v-log': 'tt_log', 'v-cash': 'tt_cash', 'v-cashentry': 'tt_cashEntry', 'v-cashdetail': 'tt_cashDetail', 'v-costs': 'tt_costs', 'v-costentry': 'tt_costEntry', 'v-costdetail': 'tt_costDetail', 'v-ships': 'tt_ships', 'v-shipdetail': 'tt_shipDetail', 'v-shipedit': 'tt_shipEdit', 'v-shipcost': 'tt_shipCost', 'v-shipgood': 'tt_shipGood' };
+VIEWS.push('v-hxrecs', 'v-hxrec', 'v-hxrecedit', 'v-hxline', 'v-hxbuys', 'v-hxbuy', 'v-hxbuyedit', 'v-hxbline', 'v-hxstock', 'v-hxitem', 'v-hxitemedit');
+Object.assign(TITLES, { 'v-hxrecs': 'tt_hxrecs', 'v-hxrec': 'tt_hxrec', 'v-hxrecedit': 'tt_hxrecEdit', 'v-hxline': 'tt_hxline', 'v-hxbuys': 'tt_hxbuys', 'v-hxbuy': 'tt_hxbuy', 'v-hxbuyedit': 'tt_hxbuyEdit', 'v-hxbline': 'tt_hxbline', 'v-hxstock': 'tt_hxstock', 'v-hxitem': 'tt_hxitem', 'v-hxitemedit': 'tt_hxitemEdit' });
 let view = '';
 let mode = LS.get('mode', 'debts');          // which part of the app: 'debts' or 'sales'
-function home() { return mode === 'sales' ? 'v-sale' : mode === 'cash' ? 'v-cash' : mode === 'costs' ? 'v-costs' : mode === 'ships' && isAdmin() ? 'v-ships' : 'v-debts'; }
-function setMode(m) { mode = m; LS.set('mode', m); viewStack = []; show(home()); if (m === 'debts') { loadDebts(); flushOutbox(); } else if (m === 'costs') { flushOutbox(); loadCosts(); loadCash(); } else if (m === 'ships') loadShips(); else loadCash(); }
+function home() { return mode === 'sales' ? 'v-sale' : mode === 'cash' ? 'v-cash' : mode === 'costs' ? 'v-costs' : mode === 'ships' && isAdmin() ? 'v-ships' : mode === 'buys' && isAdmin() ? 'v-hxbuys' : 'v-debts'; }
+function setMode(m) { mode = m; LS.set('mode', m); viewStack = []; show(home()); if (m === 'debts') { loadDebts(); flushOutbox(); } else if (m === 'costs') { flushOutbox(); loadCosts(); loadCash(); } else if (m === 'ships') loadShips(); else if (m === 'buys') loadHist(); else loadCash(); }
 function show(v, push) {
   if (push && view && view !== v) viewStack.push(view);
   view = v;
@@ -2346,6 +2886,7 @@ function show(v, push) {
   if (v === 'v-shipedit') paintShipEdit();
   if (v === 'v-shipcost') paintShipCost();
   if (v === 'v-shipgood') paintShipGood();
+  if (v.startsWith('v-hx')) hxPaint(v);
   renderChrome();
   window.scrollTo(0, 0);
 }
@@ -2371,6 +2912,9 @@ function renderChrome() {
   $('modeCosts').classList.toggle('on', mode === 'costs');
   $('modeShips').classList.toggle('hidden', !isAdmin());
   $('modeShips').classList.toggle('on', mode === 'ships' && isAdmin());
+  $('modeBuys').classList.toggle('hidden', !isAdmin());
+  $('modeBuys').classList.toggle('on', mode === 'buys' && isAdmin());
+  $('hxSaleBar').classList.toggle('hidden', !isAdmin());
   const bar = $('cashBar'), now = cashNow();
   bar.classList.toggle('hidden', !((view === 'v-debts' || view === 'v-sale') && settings.seller));
   bar.textContent = now === null ? t('cashBarNo') : t('cashBar', { amt: money(now) });
@@ -4464,6 +5008,886 @@ async function deleteShipGood() {
   if (!confirm(t('sh_delGoodConfirm'))) return;
   if (await shCall({ action: 'shipDel', kind: 'good', id: sgE.id })) { s.goods = s.goods.filter(z => z.id !== sgE.id); LS.set('ships', shipData); toast(t('cashDeleted')); sgE = null; back(); loadShips(); }
 }
+
+
+/* ---------- sales records, purchases and inventory (admin only) ---------- */
+// Data comes from five Google Sheet tabs (see Code.gs). Everything here is computed from them, nothing is stored twice:
+//   stock of a product = bought (purchase lines) - sold (record lines counted + sales made in the app).
+let hxData = LS.get('hist', { invoices: null }), hxErr = '', hxLoading = false, hxCache = null;
+let rcQuery = '', rcFilter = 'all', rcShown = 120, rcSel = '', rcE = null, lnE = null;
+let bsQuery = '', bsFilter = 'all', bsShown = 120, bySel = '', byE = null, blE = null;
+let stQuery = '', stFilter = 'all', stSel = '', stTab = 'sold', itE = null;
+const HX_STATES = ['ok', 'cancelled', 'ignored', 'removed', 'empty', 'nophoto'], HX_PAYS = ['paid', 'credit', 'part', 'none'];
+const HX_UNITS = ['case', 'kg', 'bottle', 'pack'];
+
+function hx() {
+  if (hxCache && hxCache.src === hxData) return hxCache;
+  const d = hxData, c = { src: d, items: [], item: new Map(), alias: new Map(), inv: new Map(), il: new Map(), buy: new Map(), bl: new Map() };
+  (d.items || []).forEach(it => {
+    c.items.push(it);
+    if (it.x) return;
+    c.item.set(it.n.toLowerCase(), it); c.alias.set(it.n.toLowerCase(), it);
+    String(it.a || '').split(',').forEach(a => { a = a.trim().toLowerCase(); if (a) c.alias.set(a, it); });
+  });
+  (d.invoices || []).forEach(r => c.inv.set(r.id, r));
+  (d.lines || []).forEach(l => { if (!c.il.has(l.inv)) c.il.set(l.inv, []); c.il.get(l.inv).push(l); });
+  (d.buys || []).forEach(b => c.buy.set(b.id, b));
+  (d.buyLines || []).forEach(l => { if (!c.bl.has(l.b)) c.bl.set(l.b, []); c.bl.get(l.b).push(l); });
+  hxCache = c; return c;
+}
+function hxTouch() { hxCache = null; try { LS.set('hist', hxData); } catch (e) { /* storage full: the data is still on screen */ } }
+function hxItem(name) { return hx().alias.get(String(name || '').trim().toLowerCase()) || null; }
+function hxPut(key, obj) {
+  const arr = hxData[key] || (hxData[key] = []), k = key === 'items' ? 'n' : 'id', i = arr.findIndex(z => z[k] === obj[k]);
+  if (i >= 0) arr[i] = Object.assign({}, arr[i], obj); else arr.push(Object.assign({ x: 0 }, obj));
+  hxTouch();
+}
+function hxMark(key, id, gone) {
+  const arr = hxData[key] || [], k = key === 'items' ? 'n' : 'id', z = arr.find(q => q[k] === id);
+  if (z) { z.x = gone ? 1 : 0; hxTouch(); }
+}
+async function loadHist() {
+  if (!apiUrl() || hxLoading || !isAdmin()) return;
+  hxLoading = true; hxRepaint();
+  let r; try { r = await api({ action: 'hist', code: settings.code, seller: settings.seller }); } catch (e) { r = { ok: false, error: 'offline' }; }
+  hxLoading = false;
+  if (r && r.ok) {
+    hxData = { invoices: r.invoices || [], lines: r.lines || [], buys: r.buys || [], buyLines: r.buyLines || [], items: r.items || [], app: r.app || [], time: r.time };
+    hxTouch(); hxErr = '';
+  } else if (r && (r.error === 'bad_pass' || r.error === 'locked')) { passFailed(r.error); return; }
+  else hxErr = r && r.error === 'unknown_action' ? 'old_script' : (r && r.error) || 'error';
+  hxRepaint();
+}
+function hxRepaint() { if (view.startsWith('v-hx')) hxPaint(view); }
+async function hxCall(body) {
+  let r; try { r = await api(Object.assign({ code: settings.code, seller: settings.seller }, body)); } catch (e) { r = { ok: false, error: 'offline' }; }
+  if (r && (r.error === 'bad_pass' || r.error === 'locked')) passFailed(r.error);
+  return r || { ok: false, error: 'offline' };
+}
+function hxErrText(e) {
+  return TXT['hx_err_' + e] ? t('hx_err_' + e) : e === 'offline' ? t('noNetLater') : e === 'unknown_action' ? t('sh_oldScript') : t('cantDo', { e });
+}
+function hxInfo() { return hxData.invoices === null && !hxErr ? t('logLoading') : hxErr === 'old_script' ? t('sh_oldScript') : hxErr ? (hxErr === 'offline' ? t('noNetLater') : t('cantDo', { e: hxErr })) : ''; }
+function hxEmpty() { return hxData.invoices !== null && !(hxData.invoices || []).length && !(hxData.buys || []).length && !(hxData.items || []).length; }
+function hxDocNo(s) { const n = parseInt(String(s), 10); return isFinite(n) ? n : -1; }
+function hxPill(cls, text) { return el('span', { class: 'hpill ' + cls }, text); }
+function hxSeg(id, opts, cur, pick) {
+  const b = $(id); b.textContent = '';
+  opts.forEach(([k, label]) => b.append(el('button', { type: 'button', class: k === cur ? 'on' : '', onclick: () => pick(k) }, label)));
+}
+function hxUnit(u) { return t('hx_u_' + u); }
+function hxQty(q, u) { return plain(q) + (u && u !== 'adj' ? ' ' + (num(q) === 1 ? hxUnit(u) : hxUnN(u)) : ''); }
+function hxLn(n) { return t(n === 1 ? 'hx_nLine1' : 'hx_nLines', { n }); }
+function hxSupTitle(b) { const ti = buyTitle(b); return b.sup && !ti.toLowerCase().includes(String(b.sup).toLowerCase()) ? ti + ' · ' + b.sup : ti; }
+function pageCust(name) {         // the debt page a name points to
+  const n = String(name || '').trim().toLowerCase(); if (!n) return null;
+  const all = customersEff();
+  return all.find(c => String(c.name || '').trim().toLowerCase() === n) || all.find(c => String(c.nameFa || '').trim().toLowerCase() === n) || null;
+}
+function fillCustList(id) {
+  const dl = $(id); dl.textContent = '';
+  customersEff().forEach(c => dl.append(el('option', { value: c.name })));
+}
+function hxBlock(msg) { return el('div', { class: 'msg bad' }, msg); }
+function hxMoneyRow(icon, text, amt, cls) {
+  return el('div', { class: 'hxmr' + (cls ? ' ' + cls : '') }, el('div', { class: 'ic' }, icon), el('div', { class: 'tx', dir: 'auto' }, text),
+    amt === null || amt === undefined ? null : el('div', { class: 'am num' }, plain(amt)));
+}
+function hxGroupHead(box, ymd, extra) { box.append(el('div', { class: 'lg-day' }, (ymd ? dayName(ymd) + ' ' + dLong(ymd) : t('noDate')) + (extra ? ' · ' + extra : ''))); }
+
+/* ===== sales records ===== */
+function recLines(r, withGone) { return (hx().il.get(r.id) || []).filter(l => withGone || !l.x); }
+function recCounted(r) { return r.st !== 'ok' ? 0 : r2(recLines(r).reduce((a, l) => a + (l.cnt ? num(l.s) : 0), 0)); }
+function recFlags(r) {
+  const f = [], cn = recCounted(r), ls = recLines(r);
+  if (r.st !== 'ok') return f;
+  if (r.wr !== null && r.wr !== undefined && Math.abs(cn - num(r.wr)) > 0.5) f.push('diff');
+  if ((r.pay === 'credit' || r.pay === 'part') && Math.abs(cn - (r.pay === 'part' ? num(r.paid) : 0) - num(r.debt)) > 0.5) f.push('unrec');
+  if ((r.pay === 'credit' || r.pay === 'part') && !String(r.page || '').trim()) f.push('nopage');
+  if (!ls.length) f.push('nolines');
+  if (!r.d) f.push('nodate');
+  if (ls.some(l => /CHECK:/.test(l.qs || ''))) f.push('qcheck');
+  return f;
+}
+function recPayShort(r) {
+  if (r.st !== 'ok') return t('hx_st_' + r.st);
+  if (r.pay === 'credit') return t('hx_onCreditTo', { c: r.page || '?' });
+  if (r.pay === 'part') return t('hx_partTo', { a: plain(num(r.paid)), c: r.page || '?' });
+  return t('payPaid') + (r.m && r.m !== 'cash' && METHODS[r.m] ? ' · ' + METHODS[r.m] : '');
+}
+function recPill(r) {
+  if (r.st !== 'ok') return hxPill('void', t('hx_st_' + r.st));
+  return r.pay === 'credit' ? hxPill('credit', '✖ ' + t('hx_credit')) : r.pay === 'part' ? hxPill('part', '◐ ' + t('payPart')) : hxPill('paid', '✔ ' + t('payPaid'));
+}
+function recHay(r) {
+  return [r.doc, r.c, r.page, r.note, r.warn, r.photo, r.d ? dLong(r.d) : '', ...recLines(r, true).map(l => [l.p, l.it, l.qs, l.note, l.qt].join(' '))].join(' ').toLowerCase();
+}
+const RC_FILTERS = {
+  all: r => !r.x, paid: r => !r.x && r.st === 'ok' && r.pay === 'paid', credit: r => !r.x && r.st === 'ok' && r.pay === 'credit', part: r => !r.x && r.st === 'ok' && r.pay === 'part',
+  check: r => !r.x && recFlags(r).length > 0, void: r => !r.x && r.st !== 'ok', gone: r => !!r.x };
+
+function openRecs() { rcFilter = 'all'; rcQuery = ''; rcShown = 120; $('hxrSearch').value = ''; show('v-hxrecs', true); loadHist(); }
+function renderRecs() {
+  const all = hxData.invoices || [], live = all.filter(r => !r.x);
+  let counted = 0, paidSale = 0, onCredit = 0, unrec = 0, n = 0;
+  live.forEach(r => {
+    if (r.st !== 'ok') return;
+    const cn = recCounted(r); n++; counted += cn;
+    if (r.pay === 'paid') paidSale += cn;
+    else if (r.pay === 'part') { paidSale += num(r.paid); onCredit += num(r.debt); unrec += cn - num(r.paid) - num(r.debt); }
+    else if (r.pay === 'credit') { onCredit += num(r.debt); unrec += cn - num(r.debt); }
+  });
+  const sum = $('hxrSum'); sum.textContent = '';
+  sum.append(el('div', null, el('div', { class: 'k' }, t('hx_sold')), el('div', { class: 'v num' }, plain(counted)), el('div', { class: 's' }, t('hx_nRecords', { n }))),
+    el('div', null, el('div', { class: 'k' }, t('hx_paidAtSale')), el('div', { class: 'v num' }, plain(paidSale)), el('div', { class: 's' }, t('hx_paidSub'))),
+    el('div', null, el('div', { class: 'k' }, t('hx_onCredit')), el('div', { class: 'v num ' + (Math.abs(unrec) > 0.5 ? 'warnv' : '') }, plain(onCredit)),
+      el('div', { class: 's' }, Math.abs(unrec) > 0.5 ? '⚠ ' + t('hx_notPlaced', { a: plain(unrec) }) : t('hx_onCreditSub'))));
+  const imp = $('hxrImport'); imp.textContent = ''; imp.classList.toggle('hidden', !hxEmpty());
+  if (hxEmpty()) paintImport(imp);
+  const fr = $('hxrFilters'); fr.textContent = '';
+  Object.keys(RC_FILTERS).forEach(k => {
+    const cnt = all.filter(RC_FILTERS[k]).length;
+    fr.append(el('button', { type: 'button', class: k === rcFilter ? 'on' : '', onclick: () => { rcFilter = k; rcShown = 120; renderRecs(); } }, t('hx_rf_' + k) + (k === 'all' ? '' : ' ' + cnt)));
+  });
+  const q = rcQuery.trim().toLowerCase();
+  const list = all.filter(r => RC_FILTERS[rcFilter](r) && (!q || recHay(r).includes(q)));
+  list.sort((a, b) => (a.d || '0') < (b.d || '0') ? 1 : (a.d || '0') > (b.d || '0') ? -1 : hxDocNo(b.doc) - hxDocNo(a.doc));
+  const info = hxInfo();
+  $('hxrInfo').textContent = t('hx_nShown', { n: list.length }) + (info ? ' · ' + info : '') + (hxLoading ? ' ⏳' : '');
+  const box = $('hxrList'); box.textContent = '';
+  if (!list.length) box.append(el('div', { class: 'empty' }, hxData.invoices === null ? '' : t('hx_noRecords')));
+  let day = null, dayBox = null;
+  list.slice(0, rcShown).forEach(r => {
+    if (r.d !== day) { day = r.d; hxGroupHead(box, r.d, ''); }
+    box.append(recRow(r));
+  });
+  $('hxrMore').classList.toggle('hidden', list.length <= rcShown);
+}
+function recRow(r) {
+  const cn = recCounted(r), fl = recFlags(r), n = recLines(r).length;
+  return el('button', { type: 'button', class: 'dl', onclick: () => { rcSel = r.id; show('v-hxrec', true); } },
+    el('div', { class: 'd-main' },
+      el('div', { class: 'd-top', dir: 'auto' }, t('hx_recNo', { n: r.doc }) + (r.c ? ' · ' + r.c : '') + (r.x ? ' 🗑' : '')),
+      el('div', { class: 'd-sub', dir: 'auto' }, [hxLn(n), recPayShort(r)].join(' · ')),
+      fl.length ? el('div', { class: 'hxflags' }, ...fl.map(f => el('span', null, '⚠ ' + t('hx_f_' + f)))) : null),
+    el('div', { class: 'd-amt' }, el('span', { class: 'num' }, plain(cn)), el('small', null, recPill(r))));
+}
+function paintImport(box) {
+  const msg = el('div'), btn = el('button', { type: 'button', class: 'btn primary', onclick: () => hxImport(btn, msg) }, t('hx_importBtn'));
+  box.append(el('h2', null, t('hx_importTitle')), el('div', { class: 'hint', style: 'font-size:14px' }, t('hx_importText')), btn, msg);
+}
+async function hxImport(btn, msg) {
+  btn.disabled = true;
+  const r = await hxCall({ action: 'histImport' });
+  btn.disabled = false;
+  if (!r.ok) { msg.textContent = ''; msg.append(hxBlock(r.error === 'no_history_data' ? t('hx_noData') : hxErrText(r.error))); return; }
+  toast(t('hx_imported')); await loadHist();
+}
+
+/* ----- one record ----- */
+function curRec() { return hx().inv.get(rcSel) || null; }
+function paintRec2() {
+  const r = curRec(), box = $('hxrBody'); box.textContent = '';
+  if (!r) { box.append(el('div', { class: 'empty' }, hxData.invoices === null ? t('logLoading') : t('hx_notFound'))); return; }
+  const lines = recLines(r), goneL = recLines(r, true).filter(l => l.x), cn = recCounted(r), fl = recFlags(r), diff = r.wr === null || r.wr === undefined || r.st !== 'ok' ? null : r2(cn - num(r.wr));
+  const head = el('div', { class: 'card' },
+    el('div', { style: 'display:flex;gap:10px;align-items:flex-start' },
+      el('div', { style: 'flex:1;min-width:0' },
+        el('div', { style: 'font-size:20px;font-weight:700', dir: 'auto' }, t('hx_recNo', { n: r.doc })),
+        el('div', { class: 'hint', dir: 'auto', style: 'font-size:14px' }, [r.d ? dLong(r.d) : t('noDate'), r.c || t('hx_noCust')].join(' · ')),
+        el('div', { style: 'margin-top:6px' }, recPill(r))),
+      el('button', { type: 'button', class: 'hbtn', style: 'background:var(--accent-2);color:var(--accent)', onclick: () => hxOpenRecEdit(r) }, t('edit'))));
+  if (r.x) head.append(el('div', { class: 'msg bad' }, t('hx_isDeleted')), el('button', { type: 'button', class: 'btn ghost', onclick: () => hxRestore('inv', r.id, 'invoices') }, t('restore')));
+  if (r.st !== 'ok') head.append(el('div', { class: 'msg warn' }, t('hx_stText_' + r.st)));
+  if (r.warn) head.append(el('div', { class: 'msg warn', dir: 'auto' }, r.warn));
+  fl.forEach(f => head.append(el('div', { class: 'msg warn', dir: 'auto' }, '⚠ ' + t('hx_ft_' + f, { a: f === 'diff' ? plain(Math.abs(diff)) : f === 'unrec' ? plain(r2(cn - (r.pay === 'part' ? num(r.paid) : 0) - num(r.debt))) : '' }))));
+  box.append(head);
+  const tiles = el('div', { class: 'shsum' },
+    el('div', null, el('div', { class: 'k' }, t('hx_counted')), el('div', { class: 'v num' }, plain(cn)), el('div', { class: 's' }, hxLn(lines.length))),
+    el('div', null, el('div', { class: 'k' }, t('hx_written')), el('div', { class: 'v num' }, r.wr === null || r.wr === undefined ? '—' : plain(r.wr)), el('div', { class: 's' }, t('hx_writtenSub'))),
+    el('div', null, el('div', { class: 'k' }, t('hx_diff')), el('div', { class: 'v num ' + (diff !== null && Math.abs(diff) > 0.5 ? 'warnv' : '') }, diff === null ? '—' : (diff > 0 ? '+' : '') + plain(diff)), el('div', { class: 's' }, diff === null ? '' : Math.abs(diff) > 0.5 ? '⚠' : '✔')));
+  box.append(tiles);
+  box.append(moneyCard(r, cn));
+  const lc = el('div', { class: 'card' }, el('h2', null, t('hx_products') + ' (' + lines.length + ')'));
+  if (!lines.length) lc.append(el('div', { class: 'hint' }, t('hx_noLines')));
+  lines.forEach(l => lc.append(lineRow(r, l)));
+  lc.append(el('button', { type: 'button', class: 'btn ghost', onclick: () => openLine(r, null) }, t('hx_addLine')));
+  if (goneL.length) {
+    lc.append(el('div', { class: 'hint', style: 'margin-top:12px' }, t('hx_deletedLines', { n: goneL.length })));
+    goneL.forEach(l => lc.append(el('div', { class: 'hxgone' }, el('span', { dir: 'auto' }, (l.p || l.it) + ' · ' + plain(l.s)),
+      el('button', { type: 'button', class: 'hbtn', style: 'background:var(--accent-2);color:var(--accent)', onclick: () => hxRestore('invl', l.id, 'lines') }, t('restore')))));
+  }
+  box.append(lc);
+  const inf = el('div', { class: 'card' }, el('h2', null, t('hx_details')));
+  [['hx_photo', r.photo], ['hx_note', r.note], ['hx_moneyNote', r.money], ['hx_edited', r.ed ? r.ed : ''], ['hx_added', r.rcv]].forEach(([k, v]) => {
+    if (v) inf.append(el('div', { class: 'hxkv' }, el('div', { class: 'k' }, t(k)), el('div', { class: 'v', dir: 'auto' }, v)));
+  });
+  if (inf.children.length > 1) box.append(inf);
+  box.append(r.x ? null : el('button', { type: 'button', class: 'btn danger', onclick: () => hxDelRec(r) }, t('hx_delRec')));
+}
+function moneyCard(r, cn) {
+  const c = el('div', { class: 'card hxmoney' }, el('h2', null, t('hx_money')));
+  if (r.st !== 'ok') { c.append(hxMoneyRow('—', t('hx_stText_' + r.st), null)); return c; }
+  const meth = METHODS[r.m || 'cash'] || r.m;
+  const cs = cashStart();
+  if (r.pay === 'paid' || r.pay === 'part') {
+    const amt = r.pay === 'paid' ? cn : num(r.paid);
+    c.append(hxMoneyRow('💵', t('hx_paidBy', { m: meth }), amt, 'good'));
+    if ((r.m || 'cash') === 'cash') {
+      const msg = !cs ? t('hx_cashNotStarted') : !r.d ? '' : r.d >= cs ? 'ℹ ' + t('hx_notInCash') : t('hx_beforeCash', { d: dLong(cs) });
+      if (msg) c.append(el('div', { class: 'hint hxsub' }, msg));
+    }
+  }
+  if (r.pay === 'credit' || r.pay === 'part') {
+    const cu = pageCust(r.page);
+    c.append(hxMoneyRow('📒', t('hx_onDebtOf', { c: r.page || '?' }), num(r.debt), 'bad'));
+    if (cu) {
+      const st = custStats(cu.id), recs = custLines(cu.id).filter(l => hasInv(l.inv) && String(l.inv) === String(r.doc) && num(l.took) > 0);
+      c.append(el('div', { class: 'hint hxsub' }, recs.length ? '✔ ' + t('hx_debtFound', { a: plain(recs.reduce((a, l) => a + num(l.took), 0)), d: dLong(recs[0].d) }) : t('hx_debtNoRec')));
+      c.append(el('div', { class: 'hint hxsub' }, t('hx_balNow') + ': ' + balText(st.bal)));
+      c.append(el('button', { type: 'button', class: 'btn ghost', onclick: () => openCustomer(cu.id) }, t('hx_openPage', { c: cName(cu) })));
+    } else c.append(el('div', { class: 'msg warn' }, '⚠ ' + (r.page ? t('hx_noPageNamed', { c: r.page }) : t('hx_f_nopage'))));
+  }
+  const unrec = r.pay === 'paid' ? 0 : r2(cn - (r.pay === 'part' ? num(r.paid) : 0) - num(r.debt));
+  if (Math.abs(unrec) > 0.5) c.append(hxMoneyRow('⚠', t('hx_notPlacedRow'), unrec, 'bad'));
+  return c;
+}
+function lineRow(r, l) {
+  const it = hxItem(l.it);
+  const qty = l.u === 'adj' ? t('hx_u_adjTxt') : [l.q !== null && l.q !== undefined ? hxQty(l.q, l.u) : '', l.pr !== null && l.pr !== undefined ? '× ' + plain(l.pr) : '',
+    l.u === 'case' && l.pcs ? '= ' + plain(l.pcs) + ' ' + t('hx_pcs') : ''].filter(Boolean).join(' ');
+  return el('div', { class: 'hxline' + (l.cnt ? '' : ' off') },
+    el('button', { type: 'button', class: 'dl', onclick: () => openLine(r, l) },
+      el('div', { class: 'd-main' }, el('div', { class: 'd-top', dir: 'auto' }, l.p || l.it || '—'), qty ? el('div', { class: 'd-sub', dir: 'auto' }, qty) : null,
+        l.qs ? el('div', { class: 'hxq', dir: 'auto' }, l.qs) : null),
+      el('div', { class: 'd-amt' }, el('span', { class: 'num' }, plain(l.s)), l.cnt ? null : el('small', null, t('hx_notCounted')))),
+    l.it ? el('button', { type: 'button', class: 'hxchip' + (it ? '' : ' bad'), onclick: () => it ? openItem(it.n) : toast(t('hx_noSuchItem')) }, '📦 ' + (it ? it.n : l.it) + ' ›') : null);
+}
+async function hxRestore(kind, id, key) {
+  if (!confirm(t('confirmRestore'))) return;
+  const r = await hxCall({ action: 'histRestore', kind, id });
+  if (!r.ok) { toast(hxErrText(r.error)); return; }
+  hxMark(key, id, false); toast(t('restored')); hxRepaint(); loadHist();
+}
+async function hxDelRec(r) {
+  if (!confirm(t('hx_delRecConfirm', { n: r.doc }))) return;
+  const x = await hxCall({ action: 'histDel', kind: 'inv', id: r.id });
+  if (!x.ok) { toast(hxErrText(x.error)); return; }
+  hxMark('invoices', r.id, true); toast(t('cashDeleted')); back(); loadHist();
+}
+
+/* ----- change / add a record ----- */
+function hxOpenRecEdit(r) {
+  const v = r || { id: '', doc: '', d: todayYmd(), c: '', wr: null, st: 'ok', pay: 'paid', paid: 0, debt: 0, m: 'cash', page: '', warn: '', note: '', photo: '', money: '' };
+  rcE = { id: v.id, st: v.st, pay: v.pay === 'none' ? 'paid' : v.pay, m: v.m || 'cash', money: v.money || '' };
+  $('hxeDoc').value = v.doc; $('hxeDate').value = v.d || ''; $('hxeCust').value = v.c; $('hxeWr').value = v.wr === null || v.wr === undefined ? '' : String(v.wr);
+  $('hxePaid').value = num(v.paid) ? String(v.paid) : ''; $('hxeDebt').value = num(v.debt) ? String(v.debt) : ''; $('hxePage').value = v.page;
+  $('hxePhoto').value = v.photo; $('hxeWarn').value = v.warn; $('hxeNote').value = v.note; $('hxeErr').textContent = '';
+  $('hxeDel').classList.toggle('hidden', !r || !!r.x);
+  fillCustList('hxePageList'); TITLES['v-hxrecedit'] = r ? 'tt_hxrecEdit' : 'tt_hxrecNew';
+  show('v-hxrecedit', true);
+}
+function recEditCounted() { const r = hx().inv.get(rcE.id); return r ? recCounted(r) : 0; }
+function paintRecEdit() {
+  if (!rcE) return;
+  hxSeg('hxeState', HX_STATES.map(k => [k, t('hx_st_' + k)]), rcE.st, k => { rcE.st = k; paintRecEdit(); });
+  const ok = rcE.st === 'ok';
+  $('hxePayBox').classList.toggle('hidden', !ok);
+  hxSeg('hxePay', ['paid', 'credit', 'part'].map(k => [k, k === 'paid' ? t('payPaid') : k === 'credit' ? t('hx_credit') : t('payPart')]), rcE.pay, k => { rcE.pay = k; paintRecEdit(); });
+  $('hxePaidBox').classList.toggle('hidden', !(ok && rcE.pay === 'part'));
+  $('hxeDebtBox').classList.toggle('hidden', !(ok && (rcE.pay === 'credit' || rcE.pay === 'part')));
+  $('hxeMethBox').classList.toggle('hidden', !(ok && (rcE.pay === 'paid' || rcE.pay === 'part')));
+  hxSeg('hxeMeth', ['cash', 'card', 'transfer', 'other'].map(k => [k, METHODS[k]]), rcE.m, k => { rcE.m = k; paintRecEdit(); });
+  const cu = pageCust($('hxePage').value), pi = $('hxePageInfo'); pi.textContent = '';
+  if ($('hxePage').value.trim()) pi.append(cu ? el('span', { style: 'color:var(--good)' }, '✔ ' + cName(cu) + ' · ' + balText(custStats(cu.id).bal)) : el('span', { style: 'color:var(--bad)' }, '✖ ' + t('hx_noPageNamed', { c: $('hxePage').value.trim() })));
+  const cn = rcE.id ? recEditCounted() : 0;
+  $('hxeCounted').textContent = rcE.id ? t('hx_linesTotal', { a: plain(cn) }) : t('hx_addLinesAfter');
+}
+async function saveRecEdit() {
+  if (!rcE) return;
+  const err = m => { $('hxeErr').textContent = ''; $('hxeErr').append(hxBlock(m)); };
+  const doc = $('hxeDoc').value.trim(); if (!doc) { err(t('hx_err_no_doc')); $('hxeDoc').focus(); return; }
+  const wrT = $('hxeWr').value.trim(); if (wrT !== '' && !isFinite(num(wrT))) { err(t('hx_err_bad_amount')); return; }
+  const ok = rcE.st === 'ok', pay = ok ? rcE.pay : 'none', paid = pay === 'part' ? num($('hxePaid').value) : 0, debt = pay === 'credit' || pay === 'part' ? num($('hxeDebt').value) : 0;
+  const page = $('hxePage').value.trim();
+  if (pay === 'credit' && !(debt > 0)) { err(t('hx_err_no_debt')); $('hxeDebt').focus(); return; }
+  if (pay === 'part' && !(paid > 0 && debt > 0)) { err(t('hx_err_no_debt')); return; }
+  if ((pay === 'credit' || pay === 'part') && !page) { err(t('hx_err_no_page')); $('hxePage').focus(); return; }
+  const o = { id: rcE.id || 'N' + uid().replace(/-/g, '').slice(0, 10), doc, d: $('hxeDate').value, c: $('hxeCust').value.trim(), wr: wrT === '' ? null : num(wrT), st: rcE.st, pay,
+    paid, debt, m: pay === 'credit' || pay === 'none' ? '' : rcE.m, page: pay === 'credit' || pay === 'part' ? page : '', warn: $('hxeWarn').value.trim(), note: $('hxeNote').value.trim(),
+    photo: $('hxePhoto').value.trim(), money: rcE.money };
+  $('hxeSave').disabled = true;
+  const r = await hxCall({ action: 'invSave', inv: o });
+  $('hxeSave').disabled = false;
+  if (!r.ok) { err(hxErrText(r.error)); return; }
+  toast(t('detailsSaved')); hxPut('invoices', o);
+  const wasNew = !rcE.id; rcE = null;
+  if (wasNew) { rcSel = o.id; show('v-hxrec'); } else back();
+  loadHist();
+}
+
+/* ----- one product line of a record ----- */
+function openLine(r, l) {
+  const it = l ? hxItem(l.it) : null;
+  lnE = { rec: r.id, id: l ? l.id : '', u: l ? l.u : 'case', cnt: l ? !!l.cnt : true, sumTouched: !!l, pcsTouched: !!l };
+  $('hxlProd').value = l ? l.p : ''; $('hxlItem').value = l ? l.it : ''; $('hxlQty').value = l && l.q !== null && l.q !== undefined ? String(l.q) : '';
+  $('hxlPcs').value = l && l.pc ? String(l.pc) : it && it.u === 'case' ? String(it.p) : '';
+  $('hxlPrice').value = l && l.pr !== null && l.pr !== undefined ? String(l.pr) : ''; $('hxlSum').value = l ? String(l.s) : '';
+  $('hxlQt').value = l ? l.qt : ''; $('hxlQs').value = l ? l.qs : ''; $('hxlNote').value = l ? l.note : ''; $('hxlErr').textContent = '';
+  $('hxlDel').classList.toggle('hidden', !l || !!l.x);
+  const dl = $('hxItemList'); dl.textContent = ''; hx().items.filter(i => !i.x).forEach(i => dl.append(el('option', { value: i.n })));
+  TITLES['v-hxline'] = l ? 'tt_hxline' : 'tt_hxlineNew';
+  show('v-hxline', true);
+}
+function lineItem() { return hxItem($('hxlItem').value); }
+function paintLine() {
+  if (!lnE) return;
+  const it = lineItem(), txt = $('hxlItem').value.trim(), info = $('hxlItemInfo'); info.textContent = '';
+  if (txt) info.append(it ? el('span', { style: 'color:var(--good)' }, '✔ 📦 ' + it.n + ' · ' + (it.u === 'case' ? t('hx_perCase', { n: it.p }) : hxUnit(it.u))) : el('span', { style: 'color:var(--bad)' }, '✖ ' + t('hx_noSuchItem')));
+  if (it && lnE.u !== 'adj') lnE.u = it.u;
+  hxSeg('hxlUnit', ['case', 'kg', 'bottle', 'pack', 'adj'].map(k => [k, k === 'adj' ? t('hx_u_adjBtn') : hxUnit(k)]), lnE.u, k => { lnE.u = k; paintLine(); });
+  $('hxlUnitBox').classList.toggle('hidden', !!it && lnE.u !== 'adj');
+  const isCase = lnE.u === 'case', adj = lnE.u === 'adj';
+  $('hxlQtyBox').classList.toggle('hidden', adj); $('hxlPriceBox').classList.toggle('hidden', adj);
+  $('hxlPcsBox').classList.toggle('hidden', !isCase || adj);
+  if (isCase && it && !lnE.pcsTouched && !$('hxlPcs').value) $('hxlPcs').value = String(it.p);
+  const q = $('hxlQty').value.trim() === '' ? null : num($('hxlQty').value), pcs = num($('hxlPcs').value), price = $('hxlPrice').value.trim() === '' ? null : num($('hxlPrice').value);
+  const calc = q !== null && price !== null ? r2(q * price) : null;
+  if (!lnE.sumTouched && calc !== null) $('hxlSum').value = String(calc);
+  const pv = $('hxlPrev'); pv.textContent = '';
+  if (!adj && q !== null) pv.append(el('div', null, isCase && pcs ? t('hx_prevPcs', { a: plain(q), p: plain(pcs), n: plain(r2(q * pcs)) }) : hxQty(q, lnE.u)));
+  const s = num($('hxlSum').value);
+  if (calc !== null && $('hxlSum').value.trim() !== '' && Math.abs(calc - s) > 0.5) pv.append(el('div', { style: 'color:var(--warn)' }, '⚠ ' + t('hx_prevDiff', { c: plain(calc), s: plain(s) }),
+    el('button', { type: 'button', class: 'hbtn', style: 'margin-inline-start:8px;background:var(--accent-2);color:var(--accent)', onclick: () => { $('hxlSum').value = String(calc); lnE.sumTouched = true; paintLine(); } }, t('hx_useCalc'))));
+  hxSeg('hxlCnt', [['1', t('hx_cntYes')], ['0', t('hx_cntNo')]], lnE.cnt ? '1' : '0', k => { lnE.cnt = k === '1'; paintLine(); });
+}
+async function saveLine2() {
+  if (!lnE) return;
+  const err = m => { $('hxlErr').textContent = ''; $('hxlErr').append(hxBlock(m)); };
+  const it = lineItem(), txt = $('hxlItem').value.trim(), prod = $('hxlProd').value.trim();
+  if (txt && !it) { err(t('hx_noSuchItem')); $('hxlItem').focus(); return; }
+  if (!prod && !it) { err(t('hx_err_no_product')); $('hxlProd').focus(); return; }
+  if ($('hxlSum').value.trim() === '' || !isFinite(num($('hxlSum').value))) { err(t('hx_err_no_amount')); $('hxlSum').focus(); return; }
+  const adj = lnE.u === 'adj', isCase = lnE.u === 'case', qT = $('hxlQty').value.trim();
+  if (!adj && qT !== '' && (!isFinite(num(qT)) || num(qT) < 0)) { err(t('hx_err_bad_qty')); return; }
+  if (isCase && qT !== '' && !(num($('hxlPcs').value) > 0)) { err(t('hx_err_no_pcs')); $('hxlPcs').focus(); return; }
+  const q = adj || qT === '' ? '' : num(qT), pc = isCase && !adj ? num($('hxlPcs').value) : '';
+  const o = { id: lnE.id || 'L' + uid().replace(/-/g, '').slice(0, 10), inv: lnE.rec, p: prod, it: it ? it.n : '', q, u: lnE.u, pc, pcs: q === '' ? '' : isCase ? r2(q * pc) : q,
+    pr: $('hxlPrice').value.trim() === '' || adj ? '' : num($('hxlPrice').value), s: num($('hxlSum').value), cnt: lnE.cnt ? 1 : 0, qt: $('hxlQt').value.trim(),
+    qs: $('hxlQs').value.trim(), note: $('hxlNote').value.trim() };
+  $('hxlSave').disabled = true;
+  const r = await hxCall({ action: 'invlSave', line: o });
+  $('hxlSave').disabled = false;
+  if (!r.ok) { err(hxErrText(r.error)); return; }
+  toast(t('detailsSaved'));
+  hxPut('lines', { id: o.id, inv: o.inv, p: o.p, it: o.it, q: o.q === '' ? null : o.q, u: o.u, pc: o.pc === '' ? null : o.pc, pcs: o.pcs === '' ? null : o.pcs, pr: o.pr === '' ? null : o.pr,
+    s: o.s, cnt: o.cnt, qt: o.qt, qs: o.qs, note: o.note });
+  lnE = null; back(); loadHist();
+}
+async function delLine2() {
+  if (!lnE || !lnE.id) return;
+  if (!confirm(t('hx_delLineConfirm'))) return;
+  const r = await hxCall({ action: 'histDel', kind: 'invl', id: lnE.id });
+  if (!r.ok) { toast(hxErrText(r.error)); return; }
+  hxMark('lines', lnE.id, true); toast(t('cashDeleted')); lnE = null; back(); loadHist();
+}
+
+/* ===== purchases ===== */
+function buyLinesOf(b, withGone) { return (hx().bl.get(b.id) || []).filter(l => withGone || !l.x); }
+function buyLinesSum(b) { return r2(buyLinesOf(b).reduce((a, l) => a + num(l.s), 0)); }
+function buyOwe(b) { return Math.max(0, r2(num(b.tot) - num(b.paid))); }
+function buyState(b) { return num(b.tot) <= 0.005 || num(b.paid) >= num(b.tot) - 0.005 ? 'paid' : num(b.paid) <= 0.005 ? 'unpaid' : 'part'; }
+function buyMoney(b, n) { return plain(n) + (b.cur === '₽' ? ' ₽' : ' $'); }
+function buyTitle(b) { return /^[0-9][\w\-\/]*$/.test(String(b.doc)) ? t('hx_buyNo', { n: b.doc }) : String(b.doc); }
+function buyFlags(b) {
+  const f = [], ls = buyLinesOf(b), rub = b.cur === '₽';
+  if (b.x) return f;
+  if (rub && ls.length && Math.abs(buyLinesSum(b) - num(b.tot)) > 0.5) f.push('sumdiff');
+  if (rub && !ls.length) f.push('nolines');
+  if (!b.d) f.push('nodate');
+  if (buyOwe(b) > 0.5 && !String(b.page || '').trim()) f.push('nopage');
+  if (ls.some(l => !l.it || !hxItem(l.it))) f.push('noitem');
+  return f;
+}
+function buyPill(b) {
+  const s = buyState(b);
+  return s === 'paid' ? hxPill('paid', '✔ ' + t('payPaid')) : s === 'part' ? hxPill('part', '◐ ' + t('payPart')) : hxPill('credit', '✖ ' + t('hx_unpaid'));
+}
+function buyHay(b) {
+  return [b.doc, b.sup, b.full, b.buyer, b.page, b.how, b.known, b.dn, b.notes, b.d ? dLong(b.d) : '', ...buyLinesOf(b, true).map(l => [l.p, l.sz, l.v, l.it, l.ds].join(' '))].join(' ').toLowerCase();
+}
+const BS_FILTERS = {
+  all: b => !b.x, unpaid: b => !b.x && buyState(b) === 'unpaid', part: b => !b.x && buyState(b) === 'part', paid: b => !b.x && buyState(b) === 'paid',
+  check: b => !b.x && buyFlags(b).length > 0, gone: b => !!b.x };
+
+function renderBuys() {
+  const all = hxData.buys || [], live = all.filter(b => !b.x);
+  let tot = 0, paid = 0, usd = 0;
+  live.forEach(b => { if (b.cur === '₽') { tot += num(b.tot); paid += Math.min(num(b.paid), num(b.tot)); } else usd += num(b.tot); });
+  const sum = $('hxbSum'); sum.textContent = '';
+  sum.append(el('div', null, el('div', { class: 'k' }, t('hx_bought')), el('div', { class: 'v num' }, plain(tot)), el('div', { class: 's' }, t('hx_nPurch', { n: live.filter(b => b.cur === '₽').length }))),
+    el('div', null, el('div', { class: 'k' }, t('hx_paidSoFar')), el('div', { class: 'v num' }, plain(paid)), el('div', { class: 's' }, t('hx_paidSoFarSub'))),
+    el('div', null, el('div', { class: 'k' }, t('hx_weOwe')), el('div', { class: 'v num ' + (tot - paid > 0.5 ? 'warnv' : '') }, plain(r2(tot - paid))), el('div', { class: 's' }, t('hx_weOweSub'))));
+  $('hxbUsd').classList.toggle('hidden', !usd);
+  $('hxbUsd').textContent = usd ? t('hx_usdNote', { a: plain(usd) }) : '';
+  const imp = $('hxbImport'); imp.textContent = ''; imp.classList.toggle('hidden', !hxEmpty());
+  if (hxEmpty()) paintImport(imp);
+  const fr = $('hxbFilters'); fr.textContent = '';
+  Object.keys(BS_FILTERS).forEach(k => {
+    const cnt = all.filter(BS_FILTERS[k]).length;
+    fr.append(el('button', { type: 'button', class: k === bsFilter ? 'on' : '', onclick: () => { bsFilter = k; bsShown = 120; renderBuys(); } }, t('hx_bf_' + k) + (k === 'all' ? '' : ' ' + cnt)));
+  });
+  const q = bsQuery.trim().toLowerCase();
+  const list = all.filter(b => BS_FILTERS[bsFilter](b) && (!q || buyHay(b).includes(q)));
+  list.sort((a, b) => (a.d || '0') < (b.d || '0') ? 1 : (a.d || '0') > (b.d || '0') ? -1 : String(b.doc).localeCompare(String(a.doc)));
+  const info = hxInfo();
+  $('hxbInfo').textContent = t('hx_nShownP', { n: list.length }) + (info ? ' · ' + info : '') + (hxLoading ? ' ⏳' : '');
+  const box = $('hxbList'); box.textContent = '';
+  if (!list.length) box.append(el('div', { class: 'empty' }, hxData.invoices === null ? '' : t('hx_noPurch')));
+  let day = null;
+  list.slice(0, bsShown).forEach(b => { if (b.d !== day) { day = b.d; hxGroupHead(box, b.d, ''); } box.append(buyRow(b)); });
+  $('hxbMore').classList.toggle('hidden', list.length <= bsShown);
+}
+function buyPayShort(b) {
+  const s = buyState(b), owe = buyOwe(b);
+  return s === 'paid' ? t('payPaid') : s === 'part' ? t('hx_partOwe', { a: buyMoney(b, num(b.paid)), o: buyMoney(b, owe) }) : t('hx_owedAll', { a: buyMoney(b, owe) });
+}
+function buyRow(b) {
+  const n = buyLinesOf(b).length, fl = buyFlags(b);
+  return el('button', { type: 'button', class: 'dl', onclick: () => { bySel = b.id; show('v-hxbuy', true); } },
+    el('div', { class: 'd-main' },
+      el('div', { class: 'd-top', dir: 'auto' }, hxSupTitle(b) + (b.x ? ' 🗑' : '')),
+      el('div', { class: 'd-sub', dir: 'auto' }, [hxLn(n), buyPayShort(b)].join(' · ')),
+      fl.length ? el('div', { class: 'hxflags' }, ...fl.map(f => el('span', null, '⚠ ' + t('hx_bfl_' + f)))) : null),
+    el('div', { class: 'd-amt' }, el('span', { class: 'num' }, buyMoney(b, num(b.tot))), el('small', null, buyPill(b))));
+}
+
+/* ----- one purchase ----- */
+function curBuy() { return hx().buy.get(bySel) || null; }
+function paintBuy() {
+  const b = curBuy(), box = $('hxbBody'); box.textContent = '';
+  if (!b) { box.append(el('div', { class: 'empty' }, hxData.invoices === null ? t('logLoading') : t('hx_notFound'))); return; }
+  const lines = buyLinesOf(b), goneL = buyLinesOf(b, true).filter(l => l.x), fl = buyFlags(b), ls = buyLinesSum(b), owe = buyOwe(b);
+  const head = el('div', { class: 'card' },
+    el('div', { style: 'display:flex;gap:10px;align-items:flex-start' },
+      el('div', { style: 'flex:1;min-width:0' },
+        el('div', { style: 'font-size:20px;font-weight:700', dir: 'auto' }, buyTitle(b)),
+        el('div', { class: 'hint', dir: 'auto', style: 'font-size:14px' }, [b.d ? dLong(b.d) : t('noDate'), b.sup || t('hx_noSupplier')].join(' · ')),
+        el('div', { style: 'margin-top:6px' }, buyPill(b))),
+      el('button', { type: 'button', class: 'hbtn', style: 'background:var(--accent-2);color:var(--accent)', onclick: () => openBuyEdit(b) }, t('edit'))));
+  if (b.x) head.append(el('div', { class: 'msg bad' }, t('hx_isDeletedP')), el('button', { type: 'button', class: 'btn ghost', onclick: () => hxRestore('buy', b.id, 'buys') }, t('restore')));
+  fl.forEach(f => {
+    const m = el('div', { class: 'msg warn', dir: 'auto' }, '⚠ ' + t('hx_bft_' + f, { a: plain(ls), b: plain(num(b.tot)) }));
+    if (f === 'sumdiff' && b.cur === '₽' && ls >= num(b.paid)) m.append(el('button', { type: 'button', class: 'hbtn', style: 'margin-inline-start:8px;background:var(--accent-2);color:var(--accent)', onclick: () => buyTotalFromLines(b, ls) }, t('hx_setTotal', { a: plain(ls) })));
+    head.append(m);
+  });
+  box.append(head);
+  box.append(el('div', { class: 'shsum' },
+    el('div', null, el('div', { class: 'k' }, t('hx_total')), el('div', { class: 'v num' }, plain(num(b.tot))), el('div', { class: 's' }, b.cur === '₽' ? '₽' : 'US $')),
+    el('div', null, el('div', { class: 'k' }, t('hx_paidP')), el('div', { class: 'v num' }, plain(num(b.paid))), el('div', { class: 's' }, hxLn(lines.length))),
+    el('div', null, el('div', { class: 'k' }, t('hx_weOwe')), el('div', { class: 'v num ' + (owe > 0.5 ? 'warnv' : '') }, plain(owe)), el('div', { class: 's' }, owe > 0.5 ? '⚠' : '✔'))));
+  const mc = el('div', { class: 'card hxmoney' }, el('h2', null, t('hx_money')));
+  if (num(b.paid) > 0) mc.append(hxMoneyRow('💵', t('hx_paidTo', { s: b.sup || '?' }), num(b.paid), 'good'));
+  if (b.how) mc.append(el('div', { class: 'hint hxsub', dir: 'auto' }, b.how));
+  if (owe > 0.5) {
+    mc.append(hxMoneyRow('📒', t('hx_stillOwed', { s: b.sup || '?' }), owe, 'bad'));
+    const cu = pageCust(b.page);
+    if (cu) {
+      const recs = custLines(cu.id).filter(l => hasInv(l.inv) && String(l.inv) === String(b.doc) && num(l.paid) > 0);
+      mc.append(el('div', { class: 'hint hxsub' }, recs.length ? '✔ ' + t('hx_debtFoundP', { a: plain(recs.reduce((a, l) => a + num(l.paid), 0)), d: dLong(recs[0].d) }) : t('hx_debtNoRecP')));
+      mc.append(el('div', { class: 'hint hxsub' }, t('hx_balNow') + ': ' + balText(custStats(cu.id).bal)));
+      mc.append(el('button', { type: 'button', class: 'btn ghost', onclick: () => openCustomer(cu.id) }, t('hx_openPage', { c: cName(cu) })));
+    } else mc.append(el('div', { class: 'msg warn' }, '⚠ ' + (b.page ? t('hx_noPageNamed', { c: b.page }) : t('hx_bfl_nopage'))));
+  } else if (!(num(b.paid) > 0)) mc.append(hxMoneyRow('—', t('hx_nothingPaid'), null));
+  if (b.known) mc.append(el('div', { class: 'hint hxsub', dir: 'auto' }, b.known));
+  box.append(mc);
+  const lc = el('div', { class: 'card' }, el('h2', null, t('hx_products') + ' (' + lines.length + ')'));
+  if (!lines.length) lc.append(el('div', { class: 'hint' }, t('hx_noLines')));
+  lines.forEach(l => lc.append(buyLineRow(b, l)));
+  if (lines.length) lc.append(el('div', { class: 'hxtotrow' }, el('span', null, t('hx_linesTotalShort')), el('b', { class: 'num' }, plain(ls))));
+  lc.append(el('button', { type: 'button', class: 'btn ghost', onclick: () => openBuyLine(b, null) }, t('hx_addLine')));
+  if (goneL.length) {
+    lc.append(el('div', { class: 'hint', style: 'margin-top:12px' }, t('hx_deletedLines', { n: goneL.length })));
+    goneL.forEach(l => lc.append(el('div', { class: 'hxgone' }, el('span', { dir: 'auto' }, (l.p || l.it) + ' · ' + plain(l.s)),
+      el('button', { type: 'button', class: 'hbtn', style: 'background:var(--accent-2);color:var(--accent)', onclick: () => hxRestore('buyl', l.id, 'buyLines') }, t('restore')))));
+  }
+  box.append(lc);
+  const inf = el('div', { class: 'card' }, el('h2', null, t('hx_details')));
+  [['hx_supFull', b.full], ['hx_buyer', b.buyer], ['hx_dateNote', b.dn], ['hx_note', b.notes], ['hx_edited', b.ed], ['hx_added', b.rcv]].forEach(([k, v]) => {
+    if (v) inf.append(el('div', { class: 'hxkv' }, el('div', { class: 'k' }, t(k)), el('div', { class: 'v', dir: 'auto' }, v)));
+  });
+  if (inf.children.length > 1) box.append(inf);
+  if (!b.x) box.append(el('button', { type: 'button', class: 'btn danger', onclick: () => hxDelBuy(b) }, t('hx_delBuy')));
+}
+function buyLineRow(b, l) {
+  const it = hxItem(l.it), desc = [l.sz, l.v].filter(x => x && x !== l.p).join(' · ');
+  const qty = [l.q !== null && l.q !== undefined ? plain(l.q) : '', l.pr !== null && l.pr !== undefined ? '× ' + plain(l.pr) : '',
+    l.up && l.up !== 1 && l.pcs ? '= ' + plain(l.pcs) + ' ' + t('hx_pcs') : l.pcs && it && it.u !== 'case' ? '= ' + plain(l.pcs) + ' ' + hxUnN(it.u) : ''].filter(Boolean).join(' ');
+  return el('div', { class: 'hxline' },
+    el('button', { type: 'button', class: 'dl', onclick: () => openBuyLine(b, l) },
+      el('div', { class: 'd-main' }, el('div', { class: 'd-top', dir: 'auto' }, l.p || l.it || '—'), desc ? el('div', { class: 'd-sub', dir: 'auto' }, desc) : null, qty ? el('div', { class: 'd-sub', dir: 'auto' }, qty) : null),
+      el('div', { class: 'd-amt' }, el('span', { class: 'num' }, plain(l.s)))),
+    l.it ? el('button', { type: 'button', class: 'hxchip' + (it ? '' : ' bad'), onclick: () => it ? openItem(it.n) : toast(t('hx_noSuchItem')) }, '📦 ' + (it ? it.n : l.it) + ' ›') : null);
+}
+async function buyTotalFromLines(b, ls) {
+  if (!confirm(t('hx_setTotalConfirm', { a: plain(ls) }))) return;
+  const o = Object.assign({}, b, { tot: ls });
+  const r = await hxCall({ action: 'buySave', buy: o });
+  if (!r.ok) { toast(hxErrText(r.error)); return; }
+  hxPut('buys', { id: b.id, tot: ls }); toast(t('detailsSaved')); hxRepaint(); loadHist();
+}
+async function hxDelBuy(b) {
+  if (!confirm(t('hx_delBuyConfirm', { n: buyTitle(b) }))) return;
+  const x = await hxCall({ action: 'histDel', kind: 'buy', id: b.id });
+  if (!x.ok) { toast(hxErrText(x.error)); return; }
+  hxMark('buys', b.id, true); toast(t('cashDeleted')); back(); loadHist();
+}
+
+/* ----- change / add a purchase ----- */
+function openBuyEdit(b) {
+  const v = b || { id: '', doc: '', d: todayYmd(), sup: '', full: '', buyer: '', cur: '₽', tot: '', paid: 0, page: '', how: '', known: '', dn: '', notes: '' };
+  byE = { id: v.id, cur: v.cur || '₽' };
+  $('hxbDoc').value = v.doc; $('hxbDate').value = v.d || ''; $('hxbSup').value = v.sup; $('hxbFull').value = v.full; $('hxbBuyer').value = v.buyer;
+  $('hxbTot').value = v.tot === '' ? '' : String(v.tot); $('hxbPaid').value = num(v.paid) ? String(v.paid) : ''; $('hxbPage').value = v.page;
+  $('hxbHow').value = v.how; $('hxbKnown').value = v.known; $('hxbDn').value = v.dn; $('hxbNotes').value = v.notes; $('hxbErr').textContent = '';
+  $('hxbDel').classList.toggle('hidden', !b || !!b.x);
+  fillCustList('hxbPageList'); TITLES['v-hxbuyedit'] = b ? 'tt_hxbuyEdit' : 'tt_hxbuyNew';
+  show('v-hxbuyedit', true);
+}
+function paintBuyEdit() {
+  if (!byE) return;
+  hxSeg('hxbCur', [['₽', '₽ ' + t('hx_rub')], ['US $', 'US $']], byE.cur, k => { byE.cur = k; paintBuyEdit(); });
+  const tot = num($('hxbTot').value), paid = num($('hxbPaid').value), pi = $('hxbPageInfo'); pi.textContent = '';
+  const cu = pageCust($('hxbPage').value);
+  if ($('hxbPage').value.trim()) pi.append(cu ? el('span', { style: 'color:var(--good)' }, '✔ ' + cName(cu) + ' · ' + balText(custStats(cu.id).bal)) : el('span', { style: 'color:var(--bad)' }, '✖ ' + t('hx_noPageNamed', { c: $('hxbPage').value.trim() })));
+  const ow = $('hxbOwe'); ow.textContent = '';
+  if ($('hxbTot').value.trim() !== '') ow.append(el('span', { style: paid > tot + 0.005 ? 'color:var(--bad)' : '' }, paid > tot + 0.005 ? '✖ ' + t('hx_err_paid_over') : t('hx_weOwe') + ': ' + plain(Math.max(0, r2(tot - paid)))));
+  const b = byE.id ? hx().buy.get(byE.id) : null;
+  $('hxbLinesInfo').textContent = b ? t('hx_linesTotal', { a: plain(buyLinesSum(b)) }) : t('hx_addLinesAfter');
+}
+async function saveBuyEdit() {
+  if (!byE) return;
+  const err = m => { $('hxbErr').textContent = ''; $('hxbErr').append(hxBlock(m)); };
+  const doc = $('hxbDoc').value.trim(); if (!doc) { err(t('hx_err_no_doc')); $('hxbDoc').focus(); return; }
+  if ($('hxbTot').value.trim() === '' || !isFinite(num($('hxbTot').value)) || num($('hxbTot').value) < 0) { err(t('hx_err_no_amount')); $('hxbTot').focus(); return; }
+  const tot = num($('hxbTot').value), paid = Math.abs(num($('hxbPaid').value));
+  if (paid > tot + 0.005) { err(t('hx_err_paid_over')); $('hxbPaid').focus(); return; }
+  const o = { id: byE.id || 'N' + uid().replace(/-/g, '').slice(0, 10), doc, d: $('hxbDate').value, sup: $('hxbSup').value.trim(), full: $('hxbFull').value.trim(), buyer: $('hxbBuyer').value.trim(),
+    cur: byE.cur, tot, paid, page: $('hxbPage').value.trim(), how: $('hxbHow').value.trim(), known: $('hxbKnown').value.trim(), dn: $('hxbDn').value.trim(), notes: $('hxbNotes').value.trim() };
+  $('hxbSave').disabled = true;
+  const r = await hxCall({ action: 'buySave', buy: o });
+  $('hxbSave').disabled = false;
+  if (!r.ok) { err(hxErrText(r.error)); return; }
+  toast(t('detailsSaved')); hxPut('buys', o);
+  const wasNew = !byE.id; byE = null;
+  if (wasNew) { bySel = o.id; show('v-hxbuy'); } else back();
+  loadHist();
+}
+
+/* ----- one product line of a purchase ----- */
+function openBuyLine(b, l) {
+  const it = l ? hxItem(l.it) : null;
+  blE = { b: b.id, id: l ? l.id : '', sumTouched: !!l, pcsTouched: !!l, upTouched: !!l };
+  $('hxmProd').value = l ? l.p : ''; $('hxmSize').value = l ? l.sz : ''; $('hxmVar').value = l ? l.v : ''; $('hxmItem').value = l ? l.it : '';
+  $('hxmQty').value = l && l.q !== null && l.q !== undefined ? String(l.q) : ''; $('hxmUp').value = l && l.up ? String(l.up) : it && it.u === 'case' ? String(it.p) : '';
+  $('hxmPrice').value = l && l.pr !== null && l.pr !== undefined ? String(l.pr) : ''; $('hxmSum').value = l ? String(l.s) : '';
+  $('hxmPcs').value = l && l.pcs !== null && l.pcs !== undefined ? String(l.pcs) : ''; $('hxmDs').value = l ? l.ds : ''; $('hxmBs').value = l ? l.bs : ''; $('hxmErr').textContent = '';
+  $('hxmDel').classList.toggle('hidden', !l || !!l.x);
+  const dl = $('hxItemList2'); dl.textContent = ''; hx().items.filter(i => !i.x).forEach(i => dl.append(el('option', { value: i.n })));
+  TITLES['v-hxbline'] = l ? 'tt_hxbline' : 'tt_hxblineNew';
+  show('v-hxbline', true);
+}
+function paintBuyLine() {
+  if (!blE) return;
+  const it = hxItem($('hxmItem').value), txt = $('hxmItem').value.trim(), info = $('hxmItemInfo'); info.textContent = '';
+  if (txt) {
+    if (it) info.append(el('span', { style: 'color:var(--good)' }, '✔ 📦 ' + it.n + ' · ' + (it.u === 'case' ? t('hx_perCase', { n: it.p }) : hxUnN(it.u))));
+    else info.append(el('span', { style: 'color:var(--bad)' }, '✖ ' + t('hx_noSuchItem')), el('button', { type: 'button', class: 'hbtn', style: 'margin-inline-start:8px;background:var(--accent-2);color:var(--accent)', onclick: () => openItemEdit(null, txt) }, t('hx_createItem')));
+  }
+  if (it && it.u === 'case' && !blE.upTouched && !$('hxmUp').value) $('hxmUp').value = String(it.p);
+  const q = $('hxmQty').value.trim() === '' ? null : num($('hxmQty').value), up = $('hxmUp').value.trim() === '' ? null : num($('hxmUp').value), pr = $('hxmPrice').value.trim() === '' ? null : num($('hxmPrice').value);
+  const a = q !== null && pr !== null ? r2(q * pr) : null, b2 = q !== null && pr !== null && up ? r2(q * up * pr) : null;
+  if (!blE.pcsTouched && q !== null) $('hxmPcs').value = String(r2(q * (up || 1)));
+  if (!blE.sumTouched && a !== null) { $('hxmSum').value = String(a); if (!$('hxmBs').value) $('hxmBs').value = 'Qty × Price'; }
+  const pv = $('hxmPrev'); pv.textContent = '';
+  const s = $('hxmSum').value.trim() === '' ? null : num($('hxmSum').value);
+  const use = (val, basis) => el('button', { type: 'button', class: 'hbtn', style: 'margin-inline-start:8px;background:var(--accent-2);color:var(--accent)', onclick: () => { $('hxmSum').value = String(val); $('hxmBs').value = basis; blE.sumTouched = true; paintBuyLine(); } }, t('hx_useCalc'));
+  if (s !== null && a !== null) {
+    if (Math.abs(a - s) <= 0.5) pv.append(el('div', { style: 'color:var(--good)' }, '✔ ' + t('hx_calcQP', { a: plain(a) })));
+    else if (b2 !== null && Math.abs(b2 - s) <= 0.5 && Math.abs(b2 - a) > 0.5) pv.append(el('div', { style: 'color:var(--good)' }, '✔ ' + t('hx_calcQUP', { a: plain(b2) })));
+    else {
+      pv.append(el('div', { style: 'color:var(--warn)' }, '⚠ ' + t('hx_calcDiffP', { a: plain(a), s: plain(s) }), use(a, 'Qty × Price')));
+      if (b2 !== null && Math.abs(b2 - a) > 0.5) pv.append(el('div', { style: 'color:var(--warn)' }, t('hx_calcOrP', { b: plain(b2) }), use(b2, 'Qty × Unit × Price')));
+    }
+  }
+  if (q !== null && up && up !== 1) pv.append(el('div', null, t('hx_prevPcs', { a: plain(q), p: plain(up), n: plain(r2(q * up)) })));
+}
+async function saveBuyLine2() {
+  if (!blE) return;
+  const err = m => { $('hxmErr').textContent = ''; $('hxmErr').append(hxBlock(m)); };
+  const it = hxItem($('hxmItem').value), txt = $('hxmItem').value.trim(), prod = $('hxmProd').value.trim();
+  if (txt && !it) { err(t('hx_noSuchItem')); $('hxmItem').focus(); return; }
+  if (!prod && !it) { err(t('hx_err_no_product')); $('hxmProd').focus(); return; }
+  if ($('hxmSum').value.trim() === '' || !isFinite(num($('hxmSum').value)) || num($('hxmSum').value) < 0) { err(t('hx_err_no_amount')); $('hxmSum').focus(); return; }
+  const qT = $('hxmQty').value.trim(); if (qT !== '' && (!isFinite(num(qT)) || num(qT) < 0)) { err(t('hx_err_bad_qty')); $('hxmQty').focus(); return; }
+  const g = id => $(id).value.trim() === '' ? '' : num($(id).value);
+  const o = { id: blE.id || 'PL' + uid().replace(/-/g, '').slice(0, 10), b: blE.b, p: prod, sz: $('hxmSize').value.trim(), v: $('hxmVar').value.trim(), it: it ? it.n : '',
+    q: g('hxmQty'), up: g('hxmUp'), pr: g('hxmPrice'), s: num($('hxmSum').value), pcs: g('hxmPcs'), ds: $('hxmDs').value.trim(), bs: $('hxmBs').value.trim() };
+  $('hxmSave').disabled = true;
+  const r = await hxCall({ action: 'buylSave', line: o });
+  $('hxmSave').disabled = false;
+  if (!r.ok) { err(hxErrText(r.error)); return; }
+  toast(t('detailsSaved'));
+  const nn = k => o[k] === '' ? null : o[k];
+  hxPut('buyLines', { id: o.id, b: o.b, p: o.p || o.it, sz: o.sz, v: o.v, it: o.it, q: nn('q'), up: nn('up'), pr: nn('pr'), s: o.s, pcs: nn('pcs'), ds: o.ds, bs: o.bs });
+  blE = null; back(); loadHist();
+}
+async function delBuyLine2() {
+  if (!blE || !blE.id) return;
+  if (!confirm(t('hx_delLineConfirm'))) return;
+  const r = await hxCall({ action: 'histDel', kind: 'buyl', id: blE.id });
+  if (!r.ok) { toast(hxErrText(r.error)); return; }
+  hxMark('buyLines', blE.id, true); toast(t('cashDeleted')); blE = null; back(); loadHist();
+}
+
+/* ===== inventory ===== */
+// stock of a product = bought (purchase lines) - sold (counted record lines + sales made in the app). Nothing is stored; it is always worked out from the lists.
+function hxUnN(u) { return t('hx_un_' + (u || 'case')); }
+function stockCalc() {
+  const d = hxData, out = new Map();
+  hx().items.forEach(it => { if (!it.x) out.set(it.n, { it, bought: 0, cost: 0, sold: 0, rev: 0, appSold: 0, bl: [], sl: [], al: [] }); });
+  const buyLive = new Map((d.buys || []).filter(b => !b.x).map(b => [b.id, b]));
+  (d.buyLines || []).forEach(l => {
+    if (l.x || !buyLive.has(l.b)) return;
+    const it = hxItem(l.it), r = it && out.get(it.n); if (!r) return;
+    r.bought += it.u === 'case' ? num(l.q) : (l.pcs !== null && l.pcs !== undefined ? num(l.pcs) : num(l.q));
+    r.cost += buyLive.get(l.b).cur === '₽' ? num(l.s) : 0; r.bl.push(l);
+  });
+  const invLive = new Map((d.invoices || []).filter(r => !r.x && r.st === 'ok').map(r => [r.id, r]));
+  (d.lines || []).forEach(l => {
+    if (l.x || !l.cnt || !invLive.has(l.inv)) return;
+    const it = hxItem(l.it), r = it && out.get(it.n); if (!r) return;
+    const pcs = l.pcs !== null && l.pcs !== undefined ? num(l.pcs) : num(l.q);
+    r.sold += it.u === 'case' ? (l.u === 'case' ? num(l.q) : num(it.p) ? pcs / it.p : 0) : pcs;
+    r.rev += num(l.s); r.sl.push(l);
+  });
+  (d.app || []).forEach(a => {
+    const it = hxItem(a.it), r = it && out.get(it.n); if (!r) return;
+    const q = it.u === 'case' ? (num(it.p) ? num(a.pcs) / it.p : 0) : num(a.pcs);
+    r.sold += q; r.appSold += q; r.rev += num(a.s); r.al.push(a);
+  });
+  out.forEach(r => {
+    r.bought = r2(r.bought); r.sold = r2(r.sold); r.stock = r2(r.bought - r.sold);
+    r.avg = r.bought > 0 ? r.cost / r.bought : 0;
+    r.value = r.stock > 0 ? r2(r.stock * r.avg) : 0;
+    r.profit = r2(r.rev - r.avg * r.sold);
+    r.status = r.bought === 0 && r.sold === 0 ? 'none' : r.bought === 0 ? 'nobuy' : r.stock < -0.005 ? 'check' : Math.abs(r.stock) <= 0.005 ? 'out' : 'in';
+  });
+  return out;
+}
+function stPill(s) { return hxPill(s === 'in' ? 'paid' : s === 'out' ? 'void' : s === 'none' ? 'void' : 'credit', t('hx_ss_' + s)); }
+const ST_FILTERS = { all: r => true, in: r => r.status === 'in', out: r => r.status === 'out', check: r => r.status === 'check' || r.status === 'nobuy', none: r => r.status === 'none' };
+function openStock() { stFilter = 'all'; stQuery = ''; $('hxsSearch').value = ''; show('v-hxstock', true); loadHist(); }
+function renderStock() {
+  const calc = stockCalc(), rows = [...calc.values()], gone = hx().items.filter(i => i.x);
+  const inStock = rows.filter(r => r.status === 'in').length, value = rows.reduce((a, r) => a + r.value, 0), prob = rows.filter(r => r.status === 'check' || r.status === 'nobuy').length;
+  const sum = $('hxsSum'); sum.textContent = '';
+  sum.append(el('div', null, el('div', { class: 'k' }, t('hx_inStockN')), el('div', { class: 'v num' }, String(inStock)), el('div', { class: 's' }, t('hx_ofProducts', { n: rows.length }))),
+    el('div', null, el('div', { class: 'k' }, t('hx_valueCost')), el('div', { class: 'v num' }, plain(Math.round(value))), el('div', { class: 's' }, t('hx_valueCostSub'))),
+    el('div', null, el('div', { class: 'k' }, t('hx_toCheck')), el('div', { class: 'v num ' + (prob ? 'warnv' : '') }, String(prob)), el('div', { class: 's' }, prob ? '⚠' : '✔')));
+  const imp = $('hxsImport'); imp.textContent = ''; imp.classList.toggle('hidden', !hxEmpty());
+  if (hxEmpty()) paintImport(imp);
+  const fr = $('hxsFilters'); fr.textContent = '';
+  Object.keys(ST_FILTERS).forEach(k => fr.append(el('button', { type: 'button', class: k === stFilter ? 'on' : '', onclick: () => { stFilter = k; renderStock(); } },
+    t('hx_sf_' + k) + (k === 'all' ? '' : ' ' + rows.filter(ST_FILTERS[k]).length))));
+  fr.append(el('button', { type: 'button', class: stFilter === 'gone' ? 'on' : '', onclick: () => { stFilter = 'gone'; renderStock(); } }, t('hx_rf_gone') + ' ' + gone.length));
+  const q = stQuery.trim().toLowerCase(), box = $('hxsList'); box.textContent = '';
+  const info = hxInfo(); $('hxsInfo').textContent = (hxData.invoices === null && !hxErr ? '' : t('hx_nProducts', { n: rows.length })) + (info ? ' · ' + info : '') + (hxLoading ? ' ⏳' : '');
+  if (stFilter === 'gone') {
+    gone.filter(i => !q || (i.n + ' ' + i.g + ' ' + i.a).toLowerCase().includes(q)).forEach(i => box.append(el('div', { class: 'hxgone' }, el('span', { dir: 'auto' }, i.n),
+      el('button', { type: 'button', class: 'hbtn', style: 'background:var(--accent-2);color:var(--accent)', onclick: () => hxRestore('item', i.n, 'items') }, t('restore')))));
+    if (!gone.length) box.append(el('div', { class: 'empty' }, t('hx_nothingDeleted')));
+    return;
+  }
+  const list = rows.filter(r => ST_FILTERS[stFilter](r) && (!q || (r.it.n + ' ' + r.it.g + ' ' + r.it.a).toLowerCase().includes(q)));
+  if (!list.length) box.append(el('div', { class: 'empty' }, hxData.invoices === null ? '' : t('hx_noProducts')));
+  const groups = []; list.forEach(r => { const g = r.it.g || t('hx_noGroup'); let x = groups.find(z => z.g === g); if (!x) groups.push(x = { g, rows: [] }); x.rows.push(r); });
+  groups.forEach(g => {
+    box.append(el('div', { class: 'lg-day' }, g.g + ' · ' + g.rows.length));
+    g.rows.forEach(r => box.append(stockRow(r)));
+  });
+}
+function stockRow(r) {
+  const u = r.it.u, pcs = u === 'case' && r.it.p ? r2(r.stock * r.it.p) : null;
+  return el('button', { type: 'button', class: 'dl', onclick: () => openItem(r.it.n) },
+    el('div', { class: 'd-main' }, el('div', { class: 'd-top', dir: 'auto' }, r.it.n),
+      el('div', { class: 'd-sub' }, t('hx_boughtSold', { b: plain(r.bought), s: plain(r.sold), u: hxUnN(u) }))),
+    el('div', { class: 'd-amt' }, el('span', { class: 'num ' + (r.status === 'check' || r.status === 'nobuy' ? 'warnv' : '') }, plain(r.stock) + ' ' + hxUnN(u)),
+      el('small', null, stPill(r.status)), pcs !== null && r.stock !== 0 ? el('small', null, '= ' + plain(pcs) + ' ' + t('hx_pcs')) : null));
+}
+function openItem(name) { stSel = name; stTab = 'sold'; show('v-hxitem', true); }
+function paintItem() {
+  const box = $('hxiBody'); box.textContent = '';
+  const calc = stockCalc(), r = calc.get(stSel), goneIt = hx().items.find(i => i.n === stSel && i.x);
+  if (!r) {
+    box.append(el('div', { class: 'card' }, el('div', { style: 'font-size:20px;font-weight:700', dir: 'auto' }, stSel), goneIt ? el('div', { class: 'msg bad' }, t('hx_isDeletedI')) : el('div', { class: 'empty' }, hxData.invoices === null ? t('logLoading') : t('hx_notFound')),
+      goneIt ? el('button', { type: 'button', class: 'btn ghost', onclick: () => hxRestore('item', stSel, 'items') }, t('restore')) : null));
+    return;
+  }
+  const it = r.it, u = it.u, pcs = u === 'case' && it.p ? r2(r.stock * it.p) : null;
+  const head = el('div', { class: 'card' }, el('div', { style: 'display:flex;gap:10px;align-items:flex-start' },
+    el('div', { style: 'flex:1;min-width:0' }, el('div', { style: 'font-size:20px;font-weight:700', dir: 'auto' }, it.n),
+      el('div', { class: 'hint', dir: 'auto', style: 'font-size:14px' }, [it.g || t('hx_noGroup'), u === 'case' ? t('hx_perCase', { n: it.p }) : hxUnN(u)].join(' · ')),
+      it.a ? el('div', { class: 'hint', dir: 'auto' }, t('hx_alsoCalled') + ': ' + it.a) : null, el('div', { style: 'margin-top:6px' }, stPill(r.status))),
+    el('button', { type: 'button', class: 'hbtn', style: 'background:var(--accent-2);color:var(--accent)', onclick: () => openItemEdit(it) }, t('edit'))));
+  if (r.status === 'nobuy') head.append(el('div', { class: 'msg warn' }, '⚠ ' + t('hx_stNobuy')));
+  if (r.status === 'check') head.append(el('div', { class: 'msg warn' }, '⚠ ' + t('hx_stCheck', { a: plain(-r.stock), u: hxUnN(u) })));
+  if (it.note) head.append(el('div', { class: 'hint', dir: 'auto', style: 'margin-top:8px' }, it.note));
+  box.append(head);
+  box.append(el('div', { class: 'shsum' },
+    el('div', null, el('div', { class: 'k' }, t('hx_boughtK')), el('div', { class: 'v num' }, plain(r.bought)), el('div', { class: 's' }, hxUnN(u))),
+    el('div', null, el('div', { class: 'k' }, t('hx_soldK')), el('div', { class: 'v num' }, plain(r.sold)), el('div', { class: 's' }, hxUnN(u) + (r.appSold ? ' · ' + t('hx_ofAppSold', { a: plain(r.appSold) }) : ''))),
+    el('div', null, el('div', { class: 'k' }, t('hx_inStockK')), el('div', { class: 'v num ' + (r.status === 'check' || r.status === 'nobuy' ? 'warnv' : '') }, plain(r.stock)), el('div', { class: 's' }, pcs !== null ? '= ' + plain(pcs) + ' ' + t('hx_pcs') : hxUnN(u)))));
+  const bar = r.bought > 0 ? Math.max(0, Math.min(100, r.sold / r.bought * 100)) : r.sold > 0 ? 100 : 0;
+  box.append(el('div', { class: 'card' }, el('div', { class: 'hxbar' + (r.status === 'check' ? ' over' : '') }, el('i', { style: 'width:' + bar + '%' })),
+    el('div', { class: 'hint' }, t('hx_soldPct', { p: r.bought > 0 ? Math.round(r.sold / r.bought * 100) : 0 })),
+    el('div', { class: 'hxkv' }, el('div', { class: 'k' }, t('hx_avgCost', { u: hxUnit(u) })), el('div', { class: 'v num' }, r.bought > 0 ? plain(r.avg) : '—')),
+    el('div', { class: 'hxkv' }, el('div', { class: 'k' }, t('hx_valueCost')), el('div', { class: 'v num' }, plain(Math.round(r.value)))),
+    el('div', { class: 'hxkv' }, el('div', { class: 'k' }, t('hx_revenue')), el('div', { class: 'v num' }, plain(Math.round(r.rev)))),
+    el('div', { class: 'hxkv' }, el('div', { class: 'k' }, t('hx_profitEst')), el('div', { class: 'v num ' + (r.profit < 0 ? 'warnv' : '') }, r.bought > 0 ? plain(Math.round(r.profit)) : '—')),
+    el('div', { class: 'hint' }, t('hx_profitNote'))));
+  // who buys it
+  const who = new Map(), invOf = hx().inv;
+  r.sl.forEach(l => { const iv = invOf.get(l.inv), nm = (iv && iv.c) || t('hx_noCust'); const pcsq = l.pcs !== null && l.pcs !== undefined ? num(l.pcs) : num(l.q);
+    const q = it.u === 'case' ? (l.u === 'case' ? num(l.q) : num(it.p) ? pcsq / it.p : 0) : pcsq; who.set(nm, (who.get(nm) || 0) + q); });
+  r.al.forEach(a => { const nm = a.c || t('hx_noCust'); const q = it.u === 'case' ? (num(it.p) ? num(a.pcs) / it.p : 0) : num(a.pcs); who.set(nm, (who.get(nm) || 0) + q); });
+  const top = [...who.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
+  if (top.length) { const wc = el('div', { class: 'card' }, el('h2', null, t('hx_whoBuys')));
+    top.forEach(([n, q]) => wc.append(el('div', { class: 'hxkv' }, el('div', { class: 'k', dir: 'auto' }, n), el('div', { class: 'v num' }, plain(r2(q)) + ' ' + hxUnN(u))))); box.append(wc); }
+  const tabs = el('div', { class: 'seg', style: 'margin-bottom:10px' });
+  [['sold', t('hx_tabSold', { n: r.sl.length + r.al.length })], ['bought', t('hx_tabBought', { n: r.bl.length })]].forEach(([k, label]) =>
+    tabs.append(el('button', { type: 'button', class: stTab === k ? 'on' : '', onclick: () => { stTab = k; paintItem(); } }, label)));
+  box.append(tabs);
+  const lc = el('div', { class: 'card' });
+  if (stTab === 'bought') {
+    const bl = r.bl.slice().sort((a, b) => ((hx().buy.get(b.b) || {}).d || '').localeCompare((hx().buy.get(a.b) || {}).d || ''));
+    if (!bl.length) lc.append(el('div', { class: 'hint' }, t('hx_noBought')));
+    bl.forEach(l => { const b = hx().buy.get(l.b); if (!b) return;
+      lc.append(el('button', { type: 'button', class: 'dl', onclick: () => { bySel = b.id; show('v-hxbuy', true); } },
+        el('div', { class: 'd-main' }, el('div', { class: 'd-top', dir: 'auto' }, hxSupTitle(b)),
+          el('div', { class: 'd-sub' }, [b.d ? dLong(b.d) : t('noDate'), (it.u === 'case' ? plain(num(l.q)) : plain(num(l.pcs !== null && l.pcs !== undefined ? l.pcs : l.q))) + ' ' + hxUnN(u) + (l.pr !== null && l.pr !== undefined ? ' × ' + plain(l.pr) : '')].join(' · '))),
+        el('div', { class: 'd-amt' }, el('span', { class: 'num' }, plain(l.s)), el('small', null, '›')))); });
+  } else {
+    const rows = [];
+    r.sl.forEach(l => { const iv = invOf.get(l.inv); if (iv) rows.push({ d: iv.d || '', iv, l }); });
+    r.al.forEach(a => rows.push({ d: a.d || '', a }));
+    rows.sort((x, y) => y.d.localeCompare(x.d));
+    if (!rows.length) lc.append(el('div', { class: 'hint' }, t('hx_noSold')));
+    rows.slice(0, 200).forEach(x => {
+      if (x.iv) { const l = x.l, pcsq = l.pcs !== null && l.pcs !== undefined ? num(l.pcs) : num(l.q);
+        const q = it.u === 'case' ? (l.u === 'case' ? num(l.q) : num(it.p) ? pcsq / it.p : 0) : pcsq;
+        lc.append(el('button', { type: 'button', class: 'dl', onclick: () => { rcSel = x.iv.id; show('v-hxrec', true); } },
+          el('div', { class: 'd-main' }, el('div', { class: 'd-top', dir: 'auto' }, t('hx_recNo', { n: x.iv.doc }) + (x.iv.c ? ' · ' + x.iv.c : '')),
+            el('div', { class: 'd-sub' }, [x.iv.d ? dLong(x.iv.d) : t('noDate'), plain(r2(q)) + ' ' + hxUnN(u) + (l.pr !== null && l.pr !== undefined ? ' × ' + plain(l.pr) : '')].join(' · '))),
+          el('div', { class: 'd-amt' }, el('span', { class: 'num' }, plain(l.s)), el('small', null, '›'))));
+      } else { const a = x.a, q = it.u === 'case' ? (num(it.p) ? num(a.pcs) / it.p : 0) : num(a.pcs);
+        lc.append(el('div', { class: 'dl' }, el('div', { class: 'd-main' }, el('div', { class: 'd-top', dir: 'auto' }, '📱 ' + t('hx_appSale') + (a.inv ? ' ' + a.inv : '') + (a.c ? ' · ' + a.c : '')),
+          el('div', { class: 'd-sub' }, [a.d ? dLong(a.d) : t('noDate'), plain(r2(q)) + ' ' + hxUnN(u)].join(' · '))), el('div', { class: 'd-amt' }, el('span', { class: 'num' }, plain(a.s))))); }
+    });
+  }
+  box.append(lc);
+  if (!it.x) box.append(el('button', { type: 'button', class: 'btn danger', onclick: () => hxDelItem(it) }, t('hx_delItem')));
+}
+async function hxDelItem(it) {
+  if (!confirm(t('hx_delItemConfirm', { n: it.n }))) return;
+  const r = await hxCall({ action: 'histDel', kind: 'item', id: it.n });
+  if (!r.ok) { toast(r.error === 'in_use' ? t('hx_err_in_use') : hxErrText(r.error)); return; }
+  hxMark('items', it.n, true); toast(t('cashDeleted')); back(); loadHist();
+}
+
+/* ----- change / add a product ----- */
+function openItemEdit(it, preset) {
+  const v = it || { n: preset || '', g: '', u: 'case', p: 24, a: '', note: '' };
+  itE = { isNew: !it, u: v.u || 'case', ret: view };
+  $('hxiName').value = v.n; $('hxiName').readOnly = !!it; $('hxiGroup').value = v.g; $('hxiPcs').value = v.u === 'case' ? String(v.p || '') : '';
+  $('hxiAlias').value = v.a; $('hxiNote').value = v.note; $('hxiErr').textContent = '';
+  const gl = $('hxiGroupList'); gl.textContent = ''; [...new Set(hx().items.map(i => i.g).filter(Boolean))].forEach(g => gl.append(el('option', { value: g })));
+  TITLES['v-hxitemedit'] = it ? 'tt_hxitemEdit' : 'tt_hxitemNew';
+  show('v-hxitemedit', true);
+}
+function paintItemEdit() {
+  if (!itE) return;
+  hxSeg('hxiUnit', HX_UNITS.map(k => [k, hxUnN(k)]), itE.u, k => { itE.u = k; paintItemEdit(); });
+  $('hxiPcsBox').classList.toggle('hidden', itE.u !== 'case');
+  $('hxiNameNote').classList.toggle('hidden', itE.isNew);
+}
+async function saveItem2() {
+  if (!itE) return;
+  const err = m => { $('hxiErr').textContent = ''; $('hxiErr').append(hxBlock(m)); };
+  const n = $('hxiName').value.trim(); if (!n) { err(t('hx_err_no_name')); $('hxiName').focus(); return; }
+  const pcs = Math.round(num($('hxiPcs').value)); if (itE.u === 'case' && !(pcs > 0)) { err(t('hx_err_no_pcs')); $('hxiPcs').focus(); return; }
+  const o = { n, g: $('hxiGroup').value.trim(), u: itE.u, p: itE.u === 'case' ? pcs : 0, a: $('hxiAlias').value.trim(), note: $('hxiNote').value.trim() };
+  $('hxiSave').disabled = true;
+  const r = await hxCall({ action: 'itemSave', item: Object.assign({}, o, itE.isNew ? { add: true } : {}) });
+  $('hxiSave').disabled = false;
+  if (!r.ok) { err(hxErrText(r.error)); return; }
+  toast(t('detailsSaved')); hxPut('items', o);
+  itE = null; back(); loadHist();
+}
+
+/* ===== painting ===== */
+function hxPaint(v) {
+  if (v === 'v-hxrecs') renderRecs();
+  else if (v === 'v-hxrec') paintRec2();
+  else if (v === 'v-hxrecedit') paintRecEdit();
+  else if (v === 'v-hxline') paintLine();
+  else if (v === 'v-hxbuys') renderBuys();
+  else if (v === 'v-hxbuy') paintBuy();
+  else if (v === 'v-hxbuyedit') paintBuyEdit();
+  else if (v === 'v-hxbline') paintBuyLine();
+  else if (v === 'v-hxstock') renderStock();
+  else if (v === 'v-hxitem') paintItem();
+  else if (v === 'v-hxitemedit') paintItemEdit();
+}
+window.hxDebug = { stockCalc, hx, get data() { return hxData; } };
+
+/* ===== wiring ===== */
+$('modeBuys').addEventListener('click', () => setMode('buys'));
+$('hxOpenRecs').addEventListener('click', openRecs);
+$('hxOpenStock').addEventListener('click', openStock);
+$('hxbStock').addEventListener('click', openStock);
+// records
+$('hxrNew').addEventListener('click', () => hxOpenRecEdit(null));
+$('hxrSearch').addEventListener('input', e => { rcQuery = e.target.value; rcShown = 120; renderRecs(); });
+$('hxrRefresh').addEventListener('click', () => loadHist());
+$('hxrMore').addEventListener('click', () => { rcShown += 120; renderRecs(); });
+$('hxeSave').addEventListener('click', saveRecEdit);
+$('hxeDel').addEventListener('click', () => { const r = rcE && hx().inv.get(rcE.id); if (r) hxDelRec(r); });
+['hxeCust', 'hxeWr', 'hxePaid', 'hxeDebt', 'hxePage'].forEach(id => $(id).addEventListener('input', paintRecEdit));
+$('hxlSave').addEventListener('click', saveLine2);
+$('hxlDel').addEventListener('click', delLine2);
+['hxlProd', 'hxlItem', 'hxlQty', 'hxlPrice', 'hxlQt'].forEach(id => $(id).addEventListener('input', paintLine));
+$('hxlSum').addEventListener('input', () => { if (lnE) lnE.sumTouched = true; paintLine(); });
+$('hxlPcs').addEventListener('input', () => { if (lnE) lnE.pcsTouched = true; paintLine(); });
+// purchases
+$('hxbNew').addEventListener('click', () => openBuyEdit(null));
+$('hxbSearch').addEventListener('input', e => { bsQuery = e.target.value; bsShown = 120; renderBuys(); });
+$('hxbRefresh').addEventListener('click', () => loadHist());
+$('hxbMore').addEventListener('click', () => { bsShown += 120; renderBuys(); });
+$('hxbSave').addEventListener('click', saveBuyEdit);
+$('hxbDel').addEventListener('click', () => { const b = byE && hx().buy.get(byE.id); if (b) hxDelBuy(b); });
+['hxbTot', 'hxbPaid', 'hxbPage'].forEach(id => $(id).addEventListener('input', paintBuyEdit));
+$('hxmSave').addEventListener('click', saveBuyLine2);
+$('hxmDel').addEventListener('click', delBuyLine2);
+['hxmProd', 'hxmItem', 'hxmQty', 'hxmPrice'].forEach(id => $(id).addEventListener('input', paintBuyLine));
+$('hxmSum').addEventListener('input', () => { if (blE) blE.sumTouched = true; paintBuyLine(); });
+$('hxmPcs').addEventListener('input', () => { if (blE) blE.pcsTouched = true; paintBuyLine(); });
+$('hxmUp').addEventListener('input', () => { if (blE) blE.upTouched = true; paintBuyLine(); });
+// inventory
+$('hxsNew').addEventListener('click', () => openItemEdit(null));
+$('hxsSearch').addEventListener('input', e => { stQuery = e.target.value; renderStock(); });
+$('hxsRefresh').addEventListener('click', () => loadHist());
+$('hxiSave').addEventListener('click', saveItem2);
 
 /* ---------- wire up ---------- */
 $('search').addEventListener('input', e => { query = e.target.value; renderGrid(); });

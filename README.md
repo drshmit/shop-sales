@@ -7,6 +7,8 @@ Two parts, switched with the **Debts | Sales** buttons at the top:
 
 Everything goes into one Google Sheet, and Excel can pull it in with **Refresh**.
 
+The accountant's **full-access account** also gets **Purchases** and **Shipments** buttons, and **Records** and **Inventory** inside Sales – see *Sales records, purchases and inventory* below.
+
 **Languages:** English, Русский and فارسی (right-to-left). Each phone picks its language automatically from the phone's settings, and anyone can change it under **👤 name → Language**. In Persian, customers' Persian names are shown first.
 
 > **Privacy:** `Data.gs` holds the customers' names and debts from the notebook. Keep `Code.gs` and `Data.gs` **only** on your computer and in the Google Sheet. **Never upload them to GitHub**, because the repository is public.
@@ -20,16 +22,17 @@ The script comes as two files because one very long file got damaged when it was
    - Open `Code.gs` in Notepad. If it was already open, close it and open it again.
    - Press **Ctrl+A**, **Ctrl+C**.
    - In Apps Script, click **Code.gs** on the left, click inside the code, then press **Ctrl+A** and **Delete**. Check that the editor is now empty.
-   - Press **Ctrl+V**. The last line number should be about **843**.
+   - Press **Ctrl+V**. The last line number should be about **1786**.
 3. **Data.gs:**
    - Click **+** next to *Files*, choose **Script** and name it `Data`.
    - Delete its few lines.
-   - Open `Data.gs` in Notepad, then **Ctrl+A**, **Ctrl+C**, and **Ctrl+V** into the new file. It should be about **796** lines.
+   - Open `Data.gs` in Notepad, then **Ctrl+A**, **Ctrl+C**, and **Ctrl+V** into the new file. It should be about **1746** lines.
    - If `Data` already exists, select everything in it, delete it, and paste the new one.
 4. Press **Ctrl+S**. It must save without an error.
 5. Only if the **Customers** and **Debts** tabs don't exist yet: choose **setupDebts** in the function list and click **▶ Run**. It never touches tabs that already have data.
 6. Go to **Deploy → Manage deployments → ✏️ (edit)**. Set **Version: New version** and click **Deploy**. The link stays the same, so phones keep working.
-7. **Recommended:** change the **Shop code** (Settings tab, B3) to 6–8 digits. Each phone then has to type the new code once (tap the name button at the top).
+7. **First time only, after this update:** open the app with the accountant account, go to **Sales → 📒 Records** and tap **Import from Excel data**. It copies the paper sales, the purchases and the product list from `Data.gs` into the sheet once (a second tap does nothing).
+8. **Recommended:** change the **Shop code** (Settings tab, B3) to 6–8 digits. Each phone then has to type the new code once (tap the name button at the top).
 
 **Files**
 
@@ -216,6 +219,32 @@ The 5th button, **Shipments**, is only for the accountant (the admin account wit
 - **Share the cost table** sends / copies a plain-text table of the shipment.
 - Rates (dinar per $, rubles per $), dates, the wagon number, notes: **Change the shipment**. Deleted shipments, costs and goods stay in the sheet marked CANCELLED, and every change has a line in the Log.
 - Needs the new Code.gs: it makes the tabs **Shipments**, **Ship costs** and **Ship goods** in the Google Sheet by itself.
+
+## Sales records, purchases and inventory (full access only)
+
+Everything typed from the paper invoices and the purchase receipts (receipts.xlsx) now lives in the app, and **everything can be changed there**. Sellers do not see any of it and the server refuses to send it to them. Nothing is deleted for good: a deleted item stays in the sheet marked CANCELLED and can be brought back, and every change has a line in the Log.
+
+**Sales → 📒 Records** (the paper invoices)
+- Top cards: sold (counted), paid at the sale, on credit – and a ⚠ line if some credit is not on any debt page.
+- The list is grouped by day. Search by number, customer or product; chips *Paid / On credit / Part paid / ⚠ To check / Not counted / Deleted*.
+- **Open a record:** counted total next to the total written on the paper (and the difference), then **Where the money went**: paid how (cash / card / transfer), or on whose debt page it went – with the matching line and the customer's balance, and a button to open that page. Below it every product line; tap a line to change it, **+ Add a line** to add one.
+- **Change** the number, date, customer, written total, state (normal / cancelled / ignored / removed / empty / no photo yet), how it was paid, the debt page, photo name, note. **Delete** keeps it in the sheet as CANCELLED.
+- A line has: product as written, the **stock product** it is linked to (type any known spelling), quantity, pieces per case, price, sum (worked out for you, never changed silently), *count it in sales and inventory: yes / no*, and the question or assumption that was noted. Adjustment lines (discounts) have no quantity.
+- Sales made in the app itself are not edited here (they are in the **Sales** tab; use the existing cancel / payment buttons). They are still counted in the inventory.
+- Paper records are **not** added to the Cash book (it only takes sales made in the app and what is typed there) – the record says so.
+
+**Purchases** (new top button)
+- Cards: bought, paid so far, we owe. US-dollar purchases are noted separately and not added to the ruble totals.
+- Each purchase: supplier, date, total, paid, how it was paid, how the total is known, the supplier's debt page (with a button), and its products. Warnings: lines do not add up to the total (one tap sets the total to the lines), no product lines, no date, money owed but no debt page, a line not linked to a stock product.
+- **+ New purchase**, change, delete / bring back, add lines (the sum is checked against *quantity × price* and *quantity × pieces × price*).
+
+**Inventory** (Sales → 📦 Inventory, or the button in Purchases)
+- **Stock = bought − sold**, worked out live for every stock product: bought = the purchase lines; sold = the record lines marked *counted* + sales made in the app. Cases for case products, kg / bottles / packs for the others. The figures for the 43 Excel products equal the **Stock** sheet of receipts.xlsx.
+- Status like in Excel: in stock · sold out · **CHECK** (more sold than bought) · no purchase yet.
+- Open a product: bought / sold / in stock (also in pieces), average cost, value at cost, sales, estimated profit, who buys it, and two lists – **Sold** (tap a record to open it) and **Bought** (tap a purchase to open it). From a record or purchase line, tap the 📦 chip to jump to the product.
+- **+ New product**, change group / counting unit / pieces per case / other names, delete (only if nothing uses it) / bring back. The name itself is never changed, because it links purchases and sales.
+
+New tabs in the Google Sheet (made by the script): **Invoices**, **Invoice lines**, **Purchases**, **Purchase lines**, **Stock items**.
 
 ## Sales sheet columns
 
