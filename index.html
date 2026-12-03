@@ -2734,6 +2734,8 @@ const TXT = {
   hx_importText: ['The sales papers, the purchases and the product list typed from the receipts are ready. This copies them into the sheet once; after that you can change everything here.', 'Бумажные продажи, закупки и список товаров из чеков готовы. Это один раз копирует их в таблицу, дальше всё можно менять здесь.', 'برگه‌های فروش، خریدها و فهرست کالا که از رسیدها تایپ شده آماده‌اند. این کار یک بار آن‌ها را در جدول می‌ریزد؛ بعد از آن همه‌چیز را همین‌جا می‌توانید تغییر دهید.'],
   hx_importBtn: ['Import from Excel data', 'Загрузить из данных Excel', 'وارد کردن از داده‌های اکسل'],
   hx_imported: ['Imported', 'Загружено', 'وارد شد'],
+  hx_importWait: ['Nothing is here yet. The accountant copies the Excel data in first (one tap); then everything shows here.', 'Здесь пока пусто. Сначала бухгалтер переносит данные из Excel (одно нажатие), потом всё появится здесь.', 'هنوز چیزی اینجا نیست. اول حسابدار اطلاعات اکسل را وارد می‌کند (یک ضربه)، بعد همه چیز اینجا دیده می‌شود.'],
+  hx_adminOnly: ['Only the accountant can change or delete this. You can add new ones.', 'Менять и удалять может только бухгалтер. Новые записи добавлять можно.', 'فقط حسابدار می‌تواند این را تغییر دهد یا حذف کند. شما می‌توانید مورد جدید اضافه کنید.'],
   hx_noData: ['The script has no Excel data – paste Data.gs too.', 'В скрипте нет данных Excel – вставьте и Data.gs.', 'اسکریپت داده‌های اکسل را ندارد – Data.gs را هم بگذارید.'],
   lg_inv_add: ['Sales record added', 'Запись продажи добавлена', 'برگهٔ فروش اضافه شد'],
   lg_inv_edit: ['Sales record changed', 'Запись продажи изменена', 'برگهٔ فروش تغییر کرد'],
@@ -2860,7 +2862,7 @@ VIEWS.push('v-hxrecs', 'v-hxrec', 'v-hxrecedit', 'v-hxline', 'v-hxbuys', 'v-hxbu
 Object.assign(TITLES, { 'v-hxrecs': 'tt_hxrecs', 'v-hxrec': 'tt_hxrec', 'v-hxrecedit': 'tt_hxrecEdit', 'v-hxline': 'tt_hxline', 'v-hxbuys': 'tt_hxbuys', 'v-hxbuy': 'tt_hxbuy', 'v-hxbuyedit': 'tt_hxbuyEdit', 'v-hxbline': 'tt_hxbline', 'v-hxstock': 'tt_hxstock', 'v-hxitem': 'tt_hxitem', 'v-hxitemedit': 'tt_hxitemEdit' });
 let view = '';
 let mode = LS.get('mode', 'debts');          // which part of the app: 'debts' or 'sales'
-function home() { return mode === 'sales' ? 'v-sale' : mode === 'cash' ? 'v-cash' : mode === 'costs' ? 'v-costs' : mode === 'ships' && isAdmin() ? 'v-ships' : mode === 'buys' && isAdmin() ? 'v-hxbuys' : 'v-debts'; }
+function home() { return mode === 'sales' ? 'v-sale' : mode === 'cash' ? 'v-cash' : mode === 'costs' ? 'v-costs' : mode === 'ships' && isAdmin() ? 'v-ships' : mode === 'buys' && hxCan() ? 'v-hxbuys' : 'v-debts'; }
 function setMode(m) { mode = m; LS.set('mode', m); viewStack = []; show(home()); if (m === 'debts') { loadDebts(); flushOutbox(); } else if (m === 'costs') { flushOutbox(); loadCosts(); loadCash(); } else if (m === 'ships') loadShips(); else if (m === 'buys') loadHist(); else loadCash(); }
 function show(v, push) {
   if (push && view && view !== v) viewStack.push(view);
@@ -2912,9 +2914,9 @@ function renderChrome() {
   $('modeCosts').classList.toggle('on', mode === 'costs');
   $('modeShips').classList.toggle('hidden', !isAdmin());
   $('modeShips').classList.toggle('on', mode === 'ships' && isAdmin());
-  $('modeBuys').classList.toggle('hidden', !isAdmin());
-  $('modeBuys').classList.toggle('on', mode === 'buys' && isAdmin());
-  $('hxSaleBar').classList.toggle('hidden', !isAdmin());
+  $('modeBuys').classList.toggle('hidden', !hxCan());
+  $('modeBuys').classList.toggle('on', mode === 'buys' && hxCan());
+  $('hxSaleBar').classList.toggle('hidden', !hxCan());
   const bar = $('cashBar'), now = cashNow();
   bar.classList.toggle('hidden', !((view === 'v-debts' || view === 'v-sale') && settings.seller));
   bar.textContent = now === null ? t('cashBarNo') : t('cashBar', { amt: money(now) });
@@ -3100,6 +3102,8 @@ function creditInfo(s) {
 let flushing = false;
 function isAdminSeller(name) { return !!adminInfo.name && String(name || '').trim().toLowerCase() === adminInfo.name.trim().toLowerCase(); }
 function needsPass(name) { return !!adminInfo.lock && isAdminSeller(name); }
+// Sales records, purchases and stock: everybody with a name can see and ADD; only the admin changes, deletes, restores or imports.
+function hxCan() { return !!settings.seller && !!apiUrl() && !waitingForPass(); }
 function isAdmin() { return !!settings.admin && !!settings.pass && !!adminInfo.lock && isAdminSeller(settings.seller); }
 function waitingForPass() { return needsPass(settings.seller) && !isAdmin(); }   // don't send anything as the admin without the password
 function passFailed(err) {          // the server refused the saved password (changed on another phone, or too many tries)
@@ -5047,7 +5051,7 @@ function hxMark(key, id, gone) {
   if (z) { z.x = gone ? 1 : 0; hxTouch(); }
 }
 async function loadHist() {
-  if (!apiUrl() || hxLoading || !isAdmin()) return;
+  if (!apiUrl() || hxLoading || !hxCan()) return;
   hxLoading = true; hxRepaint();
   let r; try { r = await api({ action: 'hist', code: settings.code, seller: settings.seller }); } catch (e) { r = { ok: false, error: 'offline' }; }
   hxLoading = false;
@@ -5065,7 +5069,7 @@ async function hxCall(body) {
   return r || { ok: false, error: 'offline' };
 }
 function hxErrText(e) {
-  return TXT['hx_err_' + e] ? t('hx_err_' + e) : e === 'offline' ? t('noNetLater') : e === 'unknown_action' ? t('sh_oldScript') : t('cantDo', { e });
+  return TXT['hx_err_' + e] ? t('hx_err_' + e) : e === 'not_allowed' ? t('notAllowed') : e === 'offline' ? t('noNetLater') : e === 'unknown_action' ? t('sh_oldScript') : t('cantDo', { e });
 }
 function hxInfo() { return hxData.invoices === null && !hxErr ? t('logLoading') : hxErr === 'old_script' ? t('sh_oldScript') : hxErr ? (hxErr === 'offline' ? t('noNetLater') : t('cantDo', { e: hxErr })) : ''; }
 function hxEmpty() { return hxData.invoices !== null && !(hxData.invoices || []).length && !(hxData.buys || []).length && !(hxData.items || []).length; }
@@ -5173,6 +5177,7 @@ function recRow(r) {
     el('div', { class: 'd-amt' }, el('span', { class: 'num' }, plain(cn)), el('small', null, recPill(r))));
 }
 function paintImport(box) {
+  if (!isAdmin()) { box.append(el('h2', null, t('hx_importTitle')), el('div', { class: 'hint', style: 'font-size:14px' }, t('hx_importWait'))); return; }
   const msg = el('div'), btn = el('button', { type: 'button', class: 'btn primary', onclick: () => hxImport(btn, msg) }, t('hx_importBtn'));
   box.append(el('h2', null, t('hx_importTitle')), el('div', { class: 'hint', style: 'font-size:14px' }, t('hx_importText')), btn, msg);
 }
@@ -5196,8 +5201,8 @@ function paintRec2() {
         el('div', { style: 'font-size:20px;font-weight:700', dir: 'auto' }, t('hx_recNo', { n: r.doc })),
         el('div', { class: 'hint', dir: 'auto', style: 'font-size:14px' }, [r.d ? dLong(r.d) : t('noDate'), r.c || t('hx_noCust')].join(' · ')),
         el('div', { style: 'margin-top:6px' }, recPill(r))),
-      el('button', { type: 'button', class: 'hbtn', style: 'background:var(--accent-2);color:var(--accent)', onclick: () => hxOpenRecEdit(r) }, t('edit'))));
-  if (r.x) head.append(el('div', { class: 'msg bad' }, t('hx_isDeleted')), el('button', { type: 'button', class: 'btn ghost', onclick: () => hxRestore('inv', r.id, 'invoices') }, t('restore')));
+      isAdmin() ? el('button', { type: 'button', class: 'hbtn', style: 'background:var(--accent-2);color:var(--accent)', onclick: () => hxOpenRecEdit(r) }, t('edit')) : null));
+  if (r.x) head.append(el('div', { class: 'msg bad' }, t('hx_isDeleted')), isAdmin() ? el('button', { type: 'button', class: 'btn ghost', onclick: () => hxRestore('inv', r.id, 'invoices') }, t('restore')) : null);
   if (r.st !== 'ok') head.append(el('div', { class: 'msg warn' }, t('hx_stText_' + r.st)));
   if (r.warn) head.append(el('div', { class: 'msg warn', dir: 'auto' }, r.warn));
   fl.forEach(f => head.append(el('div', { class: 'msg warn', dir: 'auto' }, '⚠ ' + t('hx_ft_' + f, { a: f === 'diff' ? plain(Math.abs(diff)) : f === 'unrec' ? plain(r2(cn - (r.pay === 'part' ? num(r.paid) : 0) - num(r.debt))) : '' }))));
@@ -5215,7 +5220,7 @@ function paintRec2() {
   if (goneL.length) {
     lc.append(el('div', { class: 'hint', style: 'margin-top:12px' }, t('hx_deletedLines', { n: goneL.length })));
     goneL.forEach(l => lc.append(el('div', { class: 'hxgone' }, el('span', { dir: 'auto' }, (l.p || l.it) + ' · ' + plain(l.s)),
-      el('button', { type: 'button', class: 'hbtn', style: 'background:var(--accent-2);color:var(--accent)', onclick: () => hxRestore('invl', l.id, 'lines') }, t('restore')))));
+      isAdmin() ? el('button', { type: 'button', class: 'hbtn', style: 'background:var(--accent-2);color:var(--accent)', onclick: () => hxRestore('invl', l.id, 'lines') }, t('restore')) : null)));
   }
   box.append(lc);
   const inf = el('div', { class: 'card' }, el('h2', null, t('hx_details')));
@@ -5223,7 +5228,7 @@ function paintRec2() {
     if (v) inf.append(el('div', { class: 'hxkv' }, el('div', { class: 'k' }, t(k)), el('div', { class: 'v', dir: 'auto' }, v)));
   });
   if (inf.children.length > 1) box.append(inf);
-  box.append(r.x ? null : el('button', { type: 'button', class: 'btn danger', onclick: () => hxDelRec(r) }, t('hx_delRec')));
+  box.append(r.x || !isAdmin() ? null : el('button', { type: 'button', class: 'btn danger', onclick: () => hxDelRec(r) }, t('hx_delRec')));
 }
 function moneyCard(r, cn) {
   const c = el('div', { class: 'card hxmoney' }, el('h2', null, t('hx_money')));
@@ -5257,7 +5262,7 @@ function lineRow(r, l) {
   const qty = l.u === 'adj' ? t('hx_u_adjTxt') : [l.q !== null && l.q !== undefined ? hxQty(l.q, l.u) : '', l.pr !== null && l.pr !== undefined ? '× ' + plain(l.pr) : '',
     l.u === 'case' && l.pcs ? '= ' + plain(l.pcs) + ' ' + t('hx_pcs') : ''].filter(Boolean).join(' ');
   return el('div', { class: 'hxline' + (l.cnt ? '' : ' off') },
-    el('button', { type: 'button', class: 'dl', onclick: () => openLine(r, l) },
+    el('button', { type: 'button', class: 'dl', onclick: () => isAdmin() ? openLine(r, l) : it ? openItem(it.n) : toast(t('hx_adminOnly')) },
       el('div', { class: 'd-main' }, el('div', { class: 'd-top', dir: 'auto' }, l.p || l.it || '—'), qty ? el('div', { class: 'd-sub', dir: 'auto' }, qty) : null,
         l.qs ? el('div', { class: 'hxq', dir: 'auto' }, l.qs) : null),
       el('div', { class: 'd-amt' }, el('span', { class: 'num' }, plain(l.s)), l.cnt ? null : el('small', null, t('hx_notCounted')))),
@@ -5474,11 +5479,11 @@ function paintBuy() {
         el('div', { style: 'font-size:20px;font-weight:700', dir: 'auto' }, buyTitle(b)),
         el('div', { class: 'hint', dir: 'auto', style: 'font-size:14px' }, [b.d ? dLong(b.d) : t('noDate'), b.sup || t('hx_noSupplier')].join(' · ')),
         el('div', { style: 'margin-top:6px' }, buyPill(b))),
-      el('button', { type: 'button', class: 'hbtn', style: 'background:var(--accent-2);color:var(--accent)', onclick: () => openBuyEdit(b) }, t('edit'))));
-  if (b.x) head.append(el('div', { class: 'msg bad' }, t('hx_isDeletedP')), el('button', { type: 'button', class: 'btn ghost', onclick: () => hxRestore('buy', b.id, 'buys') }, t('restore')));
+      isAdmin() ? el('button', { type: 'button', class: 'hbtn', style: 'background:var(--accent-2);color:var(--accent)', onclick: () => openBuyEdit(b) }, t('edit')) : null));
+  if (b.x) head.append(el('div', { class: 'msg bad' }, t('hx_isDeletedP')), isAdmin() ? el('button', { type: 'button', class: 'btn ghost', onclick: () => hxRestore('buy', b.id, 'buys') }, t('restore')) : null);
   fl.forEach(f => {
     const m = el('div', { class: 'msg warn', dir: 'auto' }, '⚠ ' + t('hx_bft_' + f, { a: plain(ls), b: plain(num(b.tot)) }));
-    if (f === 'sumdiff' && b.cur === '₽' && ls >= num(b.paid)) m.append(el('button', { type: 'button', class: 'hbtn', style: 'margin-inline-start:8px;background:var(--accent-2);color:var(--accent)', onclick: () => buyTotalFromLines(b, ls) }, t('hx_setTotal', { a: plain(ls) })));
+    if (f === 'sumdiff' && b.cur === '₽' && ls >= num(b.paid) && isAdmin()) m.append(el('button', { type: 'button', class: 'hbtn', style: 'margin-inline-start:8px;background:var(--accent-2);color:var(--accent)', onclick: () => buyTotalFromLines(b, ls) }, t('hx_setTotal', { a: plain(ls) })));
     head.append(m);
   });
   box.append(head);
@@ -5509,7 +5514,7 @@ function paintBuy() {
   if (goneL.length) {
     lc.append(el('div', { class: 'hint', style: 'margin-top:12px' }, t('hx_deletedLines', { n: goneL.length })));
     goneL.forEach(l => lc.append(el('div', { class: 'hxgone' }, el('span', { dir: 'auto' }, (l.p || l.it) + ' · ' + plain(l.s)),
-      el('button', { type: 'button', class: 'hbtn', style: 'background:var(--accent-2);color:var(--accent)', onclick: () => hxRestore('buyl', l.id, 'buyLines') }, t('restore')))));
+      isAdmin() ? el('button', { type: 'button', class: 'hbtn', style: 'background:var(--accent-2);color:var(--accent)', onclick: () => hxRestore('buyl', l.id, 'buyLines') }, t('restore')) : null)));
   }
   box.append(lc);
   const inf = el('div', { class: 'card' }, el('h2', null, t('hx_details')));
@@ -5517,14 +5522,14 @@ function paintBuy() {
     if (v) inf.append(el('div', { class: 'hxkv' }, el('div', { class: 'k' }, t(k)), el('div', { class: 'v', dir: 'auto' }, v)));
   });
   if (inf.children.length > 1) box.append(inf);
-  if (!b.x) box.append(el('button', { type: 'button', class: 'btn danger', onclick: () => hxDelBuy(b) }, t('hx_delBuy')));
+  if (!b.x && isAdmin()) box.append(el('button', { type: 'button', class: 'btn danger', onclick: () => hxDelBuy(b) }, t('hx_delBuy')));
 }
 function buyLineRow(b, l) {
   const it = hxItem(l.it), desc = [l.sz, l.v].filter(x => x && x !== l.p).join(' · ');
   const qty = [l.q !== null && l.q !== undefined ? plain(l.q) : '', l.pr !== null && l.pr !== undefined ? '× ' + plain(l.pr) : '',
     l.up && l.up !== 1 && l.pcs ? '= ' + plain(l.pcs) + ' ' + t('hx_pcs') : l.pcs && it && it.u !== 'case' ? '= ' + plain(l.pcs) + ' ' + hxUnN(it.u) : ''].filter(Boolean).join(' ');
   return el('div', { class: 'hxline' },
-    el('button', { type: 'button', class: 'dl', onclick: () => openBuyLine(b, l) },
+    el('button', { type: 'button', class: 'dl', onclick: () => isAdmin() ? openBuyLine(b, l) : it ? openItem(it.n) : toast(t('hx_adminOnly')) },
       el('div', { class: 'd-main' }, el('div', { class: 'd-top', dir: 'auto' }, l.p || l.it || '—'), desc ? el('div', { class: 'd-sub', dir: 'auto' }, desc) : null, qty ? el('div', { class: 'd-sub', dir: 'auto' }, qty) : null),
       el('div', { class: 'd-amt' }, el('span', { class: 'num' }, plain(l.s)))),
     l.it ? el('button', { type: 'button', class: 'hxchip' + (it ? '' : ' bad'), onclick: () => it ? openItem(it.n) : toast(t('hx_noSuchItem')) }, '📦 ' + (it ? it.n : l.it) + ' ›') : null);
@@ -5705,7 +5710,7 @@ function renderStock() {
   const info = hxInfo(); $('hxsInfo').textContent = (hxData.invoices === null && !hxErr ? '' : t('hx_nProducts', { n: rows.length })) + (info ? ' · ' + info : '') + (hxLoading ? ' ⏳' : '');
   if (stFilter === 'gone') {
     gone.filter(i => !q || (i.n + ' ' + i.g + ' ' + i.a).toLowerCase().includes(q)).forEach(i => box.append(el('div', { class: 'hxgone' }, el('span', { dir: 'auto' }, i.n),
-      el('button', { type: 'button', class: 'hbtn', style: 'background:var(--accent-2);color:var(--accent)', onclick: () => hxRestore('item', i.n, 'items') }, t('restore')))));
+      isAdmin() ? el('button', { type: 'button', class: 'hbtn', style: 'background:var(--accent-2);color:var(--accent)', onclick: () => hxRestore('item', i.n, 'items') }, t('restore')) : null)));
     if (!gone.length) box.append(el('div', { class: 'empty' }, t('hx_nothingDeleted')));
     return;
   }
@@ -5731,7 +5736,7 @@ function paintItem() {
   const calc = stockCalc(), r = calc.get(stSel), goneIt = hx().items.find(i => i.n === stSel && i.x);
   if (!r) {
     box.append(el('div', { class: 'card' }, el('div', { style: 'font-size:20px;font-weight:700', dir: 'auto' }, stSel), goneIt ? el('div', { class: 'msg bad' }, t('hx_isDeletedI')) : el('div', { class: 'empty' }, hxData.invoices === null ? t('logLoading') : t('hx_notFound')),
-      goneIt ? el('button', { type: 'button', class: 'btn ghost', onclick: () => hxRestore('item', stSel, 'items') }, t('restore')) : null));
+      goneIt && isAdmin() ? el('button', { type: 'button', class: 'btn ghost', onclick: () => hxRestore('item', stSel, 'items') }, t('restore')) : null));
     return;
   }
   const it = r.it, u = it.u, pcs = u === 'case' && it.p ? r2(r.stock * it.p) : null;
@@ -5739,7 +5744,7 @@ function paintItem() {
     el('div', { style: 'flex:1;min-width:0' }, el('div', { style: 'font-size:20px;font-weight:700', dir: 'auto' }, it.n),
       el('div', { class: 'hint', dir: 'auto', style: 'font-size:14px' }, [it.g || t('hx_noGroup'), u === 'case' ? t('hx_perCase', { n: it.p }) : hxUnN(u)].join(' · ')),
       it.a ? el('div', { class: 'hint', dir: 'auto' }, t('hx_alsoCalled') + ': ' + it.a) : null, el('div', { style: 'margin-top:6px' }, stPill(r.status))),
-    el('button', { type: 'button', class: 'hbtn', style: 'background:var(--accent-2);color:var(--accent)', onclick: () => openItemEdit(it) }, t('edit'))));
+    isAdmin() ? el('button', { type: 'button', class: 'hbtn', style: 'background:var(--accent-2);color:var(--accent)', onclick: () => openItemEdit(it) }, t('edit')) : null));
   if (r.status === 'nobuy') head.append(el('div', { class: 'msg warn' }, '⚠ ' + t('hx_stNobuy')));
   if (r.status === 'check') head.append(el('div', { class: 'msg warn' }, '⚠ ' + t('hx_stCheck', { a: plain(-r.stock), u: hxUnN(u) })));
   if (it.note) head.append(el('div', { class: 'hint', dir: 'auto', style: 'margin-top:8px' }, it.note));
@@ -5796,7 +5801,7 @@ function paintItem() {
     });
   }
   box.append(lc);
-  if (!it.x) box.append(el('button', { type: 'button', class: 'btn danger', onclick: () => hxDelItem(it) }, t('hx_delItem')));
+  if (!it.x && isAdmin()) box.append(el('button', { type: 'button', class: 'btn danger', onclick: () => hxDelItem(it) }, t('hx_delItem')));
 }
 async function hxDelItem(it) {
   if (!confirm(t('hx_delItemConfirm', { n: it.n }))) return;

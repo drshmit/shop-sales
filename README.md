@@ -7,7 +7,7 @@ Two parts, switched with the **Debts | Sales** buttons at the top:
 
 Everything goes into one Google Sheet, and Excel can pull it in with **Refresh**.
 
-The accountant's **full-access account** also gets **Purchases** and **Shipments** buttons, and **Records** and **Inventory** inside Sales – see *Sales records, purchases and inventory* below.
+**Purchases** (new button), and **Records** and **Inventory** inside Sales, are for everybody – see *Sales records, purchases and inventory* below. The accountant's **full-access account** also gets **Shipments**.
 
 **Languages:** English, Русский and فارسی (right-to-left). Each phone picks its language automatically from the phone's settings, and anyone can change it under **👤 name → Language**. In Persian, customers' Persian names are shown first.
 
@@ -22,7 +22,7 @@ The script comes as two files because one very long file got damaged when it was
    - Open `Code.gs` in Notepad. If it was already open, close it and open it again.
    - Press **Ctrl+A**, **Ctrl+C**.
    - In Apps Script, click **Code.gs** on the left, click inside the code, then press **Ctrl+A** and **Delete**. Check that the editor is now empty.
-   - Press **Ctrl+V**. The last line number should be about **1786**.
+   - Press **Ctrl+V**. The last line number should be about **1810**.
 3. **Data.gs:**
    - Click **+** next to *Files*, choose **Script** and name it `Data`.
    - Delete its few lines.
@@ -220,15 +220,24 @@ The 5th button, **Shipments**, is only for the accountant (the admin account wit
 - Rates (dinar per $, rubles per $), dates, the wagon number, notes: **Change the shipment**. Deleted shipments, costs and goods stay in the sheet marked CANCELLED, and every change has a line in the Log.
 - Needs the new Code.gs: it makes the tabs **Shipments**, **Ship costs** and **Ship goods** in the Google Sheet by itself.
 
-## Sales records, purchases and inventory (full access only)
+## Sales records, purchases and inventory
 
-Everything typed from the paper invoices and the purchase receipts (receipts.xlsx) now lives in the app, and **everything can be changed there**. Sellers do not see any of it and the server refuses to send it to them. Nothing is deleted for good: a deleted item stays in the sheet marked CANCELLED and can be brought back, and every change has a line in the Log.
+Everything typed from the paper invoices and the purchase receipts (receipts.xlsx) now lives in the app.
+
+| | Sellers (Nasim, Reza…) | Full-access account (accountant) |
+|---|---|---|
+| See records, purchases, products, inventory, where the money went | ✔ | ✔ |
+| **Add** a new record, line, purchase, purchase line or product | ✔ | ✔ |
+| **Change** something that is already there | – | ✔ |
+| Delete / bring back, the Excel import | – | ✔ |
+
+The server enforces this, not only the buttons. Nothing is deleted for good: a deleted item stays in the sheet marked CANCELLED and can be brought back, and every change or addition has a line in the Log with the name of who did it.
 
 **Sales → 📒 Records** (the paper invoices)
 - Top cards: sold (counted), paid at the sale, on credit – and a ⚠ line if some credit is not on any debt page.
 - The list is grouped by day. Search by number, customer or product; chips *Paid / On credit / Part paid / ⚠ To check / Not counted / Deleted*.
 - **Open a record:** counted total next to the total written on the paper (and the difference), then **Where the money went**: paid how (cash / card / transfer), or on whose debt page it went – with the matching line and the customer's balance, and a button to open that page. Below it every product line; tap a line to change it, **+ Add a line** to add one.
-- **Change** the number, date, customer, written total, state (normal / cancelled / ignored / removed / empty / no photo yet), how it was paid, the debt page, photo name, note. **Delete** keeps it in the sheet as CANCELLED.
+- **Change** (accountant only) the number, date, customer, written total, state (normal / cancelled / ignored / removed / empty / no photo yet), how it was paid, the debt page, photo name, note. **Delete** keeps it in the sheet as CANCELLED.
 - A line has: product as written, the **stock product** it is linked to (type any known spelling), quantity, pieces per case, price, sum (worked out for you, never changed silently), *count it in sales and inventory: yes / no*, and the question or assumption that was noted. Adjustment lines (discounts) have no quantity.
 - Sales made in the app itself are not edited here (they are in the **Sales** tab; use the existing cancel / payment buttons). They are still counted in the inventory.
 - Paper records are **not** added to the Cash book (it only takes sales made in the app and what is typed there) – the record says so.
