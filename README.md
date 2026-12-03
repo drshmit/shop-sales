@@ -142,6 +142,12 @@ If you change the shop code, edit the code in each link: **Data → Queries & Co
 - **No internet**: everything recorded is kept on the phone (⏳) and sent automatically later. The last downloaded debt book stays readable offline.
 - **Sales part (later, with a printer)**: on *Check & send*, choose **On credit** or **Part paid** and pick the customer. The sale then goes onto his debt page with its invoice number by itself.
 
+### Pages in US dollars (the exchange office)
+When you make a new customer you can choose the page's currency: rubles (normal) or **US dollars**. A dollar page (for example «Kabul – Amirian exchange») keeps every amount in dollars, and each line also keeps the **rate** (rubles per $) and the **rubles**. In the entry form type the dollars, or the rubles, or the rate – the other two are worked out. Cash that moves through the shop till is counted in rubles, so a cash line needs the rate or the rubles. Dollar pages are shown on their own line under the totals and are never added to the ruble totals. The currency is chosen once, when the page is made.
+
+### Name suggestions
+Wherever you type a person or a seller (sales cart customer, sales-record customer, purchase supplier/buyer, shipment «Bought from», cost «Paid to») the app suggests the names from the Debts page.
+
 ## Full-access account (the accountant)
 
 One seller name has full access. It is set in the **Settings** tab:

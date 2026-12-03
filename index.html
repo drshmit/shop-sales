@@ -607,7 +607,7 @@
       <input class="in" id="spName" dir="auto" autocomplete="off" data-tp="sh_f_namePh" placeholder="e.g. Iraq – wagon 31">
       <div class="row2">
         <div><label class="f" for="spFrom" data-t="sh_f_from">From</label><input class="in" id="spFrom" dir="auto" autocomplete="off" list="spFromList"><datalist id="spFromList"><option value="Iraq"><option value="Iran"><option value="Turkey"><option value="Kazakhstan"></datalist></div>
-        <div><label class="f" for="spSeller" data-t="sh_f_seller">Bought from</label><input class="in" id="spSeller" dir="auto" autocomplete="off"></div>
+        <div><label class="f" for="spSeller" data-t="sh_f_seller">Bought from</label><input class="in" id="spSeller" dir="auto" autocomplete="off" list="spSellerList"><datalist id="spSellerList"></datalist></div>
       </div>
       <label class="f" for="spWagon" data-t="sh_f_wagon">Wagon № / trucks №</label>
       <input class="in" id="spWagon" dir="auto" autocomplete="off">
@@ -694,6 +694,7 @@
       <div><div class="k" data-t="oweUs">Customers owe us</div><div class="v owe" id="dOwe"></div></div>
       <div><div class="k" data-t="weOwe">We owe</div><div class="v weowe" id="dWeOwe"></div></div>
     </div>
+    <div class="hint hidden" id="dUsd" style="margin:6px 4px 0;font-weight:600"></div>
     <div id="dNoInv"></div>
     <div class="bigbtns">
       <button type="button" class="b-took" id="dTookBtn" data-t="plusTook">+ Took goods</button>
@@ -728,8 +729,15 @@
       <label class="f" for="eInv" id="eInvLabel">Invoice №</label>
       <input class="in" id="eInv" inputmode="numeric" autocomplete="off">
       <div id="eInvWarn"></div>
-      <label class="f" for="eAmt" data-t="amount">Amount (₽)</label>
+      <label class="f" for="eAmt" id="eAmtLbl" data-t="amount">Amount (₽)</label>
       <input class="in" id="eAmt" inputmode="decimal" autocomplete="off" style="font-size:22px;font-weight:700">
+      <div id="eUsdBox" class="hidden">
+        <div class="hint" data-t="usdHow">Type the dollars OR the rubles.</div>
+        <div class="row2">
+          <div><label class="f" for="eRate" data-t="rateLbl">Rate</label><input class="in" id="eRate" inputmode="decimal" autocomplete="off" dir="ltr"></div>
+          <div><label class="f" for="eRub" data-t="amountRub">Rubles</label><input class="in" id="eRub" inputmode="decimal" autocomplete="off" dir="ltr"></div>
+        </div>
+      </div>
       <div id="eMethodBox"><label class="f" data-t="howPaid">How was it paid?</label><div class="seg" id="eMethods"></div></div>
       <div class="row2">
         <div><label class="f" for="eDate" data-t="date">Date</label><input class="in" id="eDate" type="date"></div>
@@ -748,8 +756,15 @@
       <div id="rAdmin" class="hidden">
         <label class="f" data-t="customer">Customer</label><button type="button" class="chosen" id="rCust"></button>
         <label class="f" data-t="whatHappened">What happened?</label><div class="seg" id="rTypes"></div>
-        <label class="f" for="rAmt" data-t="amount">Amount (₽)</label>
+        <label class="f" for="rAmt" id="rAmtLbl" data-t="amount">Amount (₽)</label>
         <input class="in" id="rAmt" inputmode="decimal" autocomplete="off" style="font-size:22px;font-weight:700">
+        <div id="rUsdBox" class="hidden">
+          <div class="hint" data-t="usdHow">Type the dollars OR the rubles.</div>
+          <div class="row2">
+            <div><label class="f" for="rRate" data-t="rateLbl">Rate</label><input class="in" id="rRate" inputmode="decimal" autocomplete="off" dir="ltr"></div>
+            <div><label class="f" for="rRub" data-t="amountRub">Rubles</label><input class="in" id="rRub" inputmode="decimal" autocomplete="off" dir="ltr"></div>
+          </div>
+        </div>
       </div>
       <label class="f" for="rDate" data-t="date">Date</label><input class="in" id="rDate" type="date">
       <label class="f" for="rInv" id="rInvLabel">Invoice №</label><input class="in" id="rInv" inputmode="numeric" autocomplete="off" dir="ltr">
@@ -774,6 +789,11 @@
       </div>
       <label class="f" data-t="type">Type</label>
       <div class="seg" id="ceType"><button type="button" data-type="customer" data-t="typeCust">Customer (owes us)</button><button type="button" data-type="supplier" data-t="typeSupp">Supplier (we owe him)</button></div>
+      <div id="ceCurBox">
+        <label class="f" data-t="curLbl">Account currency</label>
+        <div class="seg" id="ceCur"><button type="button" data-cur="" data-t="curRub">Rubles (₽)</button><button type="button" data-cur="USD" data-t="curUsd">US dollars ($)</button></div>
+        <div class="hint" data-t="usdAcctHint">Amounts are in US $.</div>
+      </div>
       <label class="f" for="ceNote" data-t="note">Note</label><input class="in" id="ceNote" dir="auto" autocomplete="off" data-tp="optional" placeholder="optional">
       <div id="ceErr"></div>
       <button class="btn primary" id="ceSave" type="button" data-t="save">Save</button>
@@ -803,7 +823,7 @@
         <div><label class="f" for="hxeDate" data-t="hx_f_date">Date</label><input class="in" id="hxeDate" type="date"></div>
       </div>
       <label class="f" for="hxeCust" data-t="hx_f_cust">Customer (as written on the paper)</label>
-      <input class="in" id="hxeCust" dir="auto" autocomplete="off">
+      <input class="in" id="hxeCust" dir="auto" autocomplete="off" list="hxeCustList"><datalist id="hxeCustList"></datalist>
       <label class="f" for="hxeWr" data-t="hx_f_written">Total written on the paper</label>
       <input class="in" id="hxeWr" inputmode="decimal" autocomplete="off">
       <label class="f" data-t="hx_f_state">What is this record?</label>
@@ -888,11 +908,11 @@
         <div><label class="f" for="hxbDate" data-t="hx_f_date">Date</label><input class="in" id="hxbDate" type="date"></div>
       </div>
       <label class="f" for="hxbSup" data-t="hx_f_sup">Supplier</label>
-      <input class="in" id="hxbSup" dir="auto" autocomplete="off">
+      <input class="in" id="hxbSup" dir="auto" autocomplete="off" list="hxbSupList"><datalist id="hxbSupList"></datalist>
       <label class="f" for="hxbFull" data-t="hx_f_supFull">Supplier – full name / address</label>
       <textarea class="in" id="hxbFull" dir="auto"></textarea>
       <label class="f" for="hxbBuyer" data-t="hx_f_buyer">Bought by</label>
-      <input class="in" id="hxbBuyer" dir="auto" autocomplete="off">
+      <input class="in" id="hxbBuyer" dir="auto" autocomplete="off" list="hxbBuyerList"><datalist id="hxbBuyerList"></datalist>
       <label class="f" data-t="hx_f_cur">Currency</label>
       <div class="seg" id="hxbCur"></div>
       <div class="row2">
@@ -2031,6 +2051,18 @@ const TXT = {
   fromNotebook: ['from notebook', 'из тетради', 'از کتابچه'],
   byX: ['by {s}', 'записал: {s}', 'ثبت: {s}'],
   balanceW: ['balance', 'остаток', 'باقی'],
+  usdAcct: ['Account in US dollars', 'Счёт в долларах США', 'حساب به دلار'],
+  usdAcctHint: ['Amounts are in US $; the rate and the rubles are kept on every line (for exchange offices).', 'Суммы в $; курс и рубли записываются в каждой строке (для обменников).', 'مبلغ‌ها به دلار؛ نرخ و روبل در هر ردیف نگه‌داری می‌شود (برای صرافی).'],
+  curRub: ['Rubles (₽)', 'Рубли (₽)', 'روبل (₽)'],
+  curUsd: ['US dollars ($)', 'Доллары США ($)', 'دلار آمریکا ($)'],
+  curLbl: ['Account currency', 'Валюта счёта', 'ارز حساب'],
+  amountUsd: ['Amount (US $)', 'Сумма (US $)', 'مبلغ (دلار)'],
+  amountRub: ['Same amount in rubles (₽)', 'Та же сумма в рублях (₽)', 'همین مبلغ به روبل (₽)'],
+  rateLbl: ['Rate (₽ per $)', 'Курс (₽ за $)', 'نرخ (روبل برای هر دلار)'],
+  usdHow: ['Type the dollars OR the rubles – the other one is worked out with the rate.', 'Введите доллары ИЛИ рубли – второе посчитается по курсу.', 'دلار یا روبل را بنویسید – دیگری با نرخ محاسبه می‌شود.'],
+  needRub: ['Cash moves rubles – type the rate or the amount in rubles.', 'Наличные – это рубли: введите курс или сумму в рублях.', 'پول نقد روبل است – نرخ یا مبلغ روبل را بنویسید.'],
+  usdPages: ['US $ pages: {b}', 'Счета в $: {b}', 'حساب‌های دلاری: {b}'],
+  atRate: ['{r} ₽ at {k}', '{r} ₽ по {k}', '{r} ₽ با نرخ {k}'],
   balOwes: ['Owes us {m}', 'Должен нам {m}', 'باقی: {m}'],
   balWeOwe: ['We owe {m}', 'Мы должны {m}', 'طلب او: {m}'],
   balSettled: ['Settled', 'Долга нет', 'تسویه'],
@@ -2826,6 +2858,23 @@ function el(tag, attrs, ...kids) {
 function num(v) { const n = parseFloat(String(v === null || v === undefined ? '' : v).replace(/\s/g, '').replace(',', '.')); return isFinite(n) ? n : 0; }
 function r2(n) { return Math.round(n * 100) / 100; }
 function money(n) { return r2(n).toLocaleString('ru-RU', { maximumFractionDigits: 2 }) + ' ₽'; }
+// pages kept in US dollars (the exchange office): amounts are dollars, every line also keeps the rate and the rubles
+function moneyC(n, cur) { return cur === 'USD' ? r2(n).toLocaleString('ru-RU', { maximumFractionDigits: 2 }) + ' $' : money(n); }
+function symC(cur) { return cur === 'USD' ? '$' : '₽'; }
+function usdSync(P, src) {          // dollars, rate and rubles stay linked: change one, the others follow
+  const A = $(P.a), R = $(P.r), B = $(P.b);
+  const a = Math.abs(num(A.value)), r = Math.abs(num(R.value)), b = Math.abs(num(B.value));
+  if (src === 'a') { if (r > 0) B.value = a > 0 ? String(r2(a * r)) : ''; else if (b > 0 && a > 0) R.value = String(r2(b / a)); }
+  else if (src === 'r') { if (a > 0) B.value = r > 0 ? String(r2(a * r)) : ''; else if (b > 0 && r > 0) A.value = String(r2(b / r)); }
+  else { if (r > 0) A.value = b > 0 ? String(r2(b / r)) : ''; else if (a > 0 && b > 0) R.value = String(r2(b / a)); }
+}
+function usdRead(P, amt) {           // {r, rb}: the rate and the rubles for a dollar amount (either may be worked out from the other)
+  let r = r2(Math.abs(num($(P.r).value))), rb = r2(Math.abs(num($(P.b).value)));
+  if (r > 0 && !(rb > 0)) rb = r2(amt * r);
+  if (rb > 0 && !(r > 0) && amt > 0) r = r2(rb / amt);
+  return { r, rb };
+}
+function usdSub(l) { return l && num(l.rb) > 0 ? (num(l.r) > 0 ? t('atRate', { r: plain(l.rb), k: plain(l.r) }) : plain(l.rb) + ' ₽') : ''; }
 function plain(n) { return r2(n).toLocaleString('ru-RU', { maximumFractionDigits: 2 }); }
 function uid() { try { return crypto.randomUUID(); } catch (e) { return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10); } }
 function lineSum(l) { return r2(l.basis === 'each' ? num(l.qty) * num(l.per) * num(l.price) : num(l.qty) * num(l.price)); }
@@ -3011,7 +3060,9 @@ function renderReview() {
   $('discount').value = cart.discount || '';
   $('note').value = cart.note || '';
   const dl = $('customerList'); dl.textContent = '';
-  [...new Set(sales.map(s => s.customer).filter(Boolean))].slice(0, 50).forEach(c => dl.append(el('option', { value: c })));
+  const seenN = new Set();       // the people from the debts page first, then the names used in earlier sales
+  customersEff().filter(c => c.cur !== 'USD').forEach(c => { if (!seenN.has(c.name.toLowerCase())) { seenN.add(c.name.toLowerCase()); dl.append(el('option', { value: c.name, label: [c.nameFa, c.code].filter(Boolean).join(' · ') })); } });
+  [...new Set(sales.map(s => s.customer).filter(Boolean))].slice(0, 50).forEach(c => { if (!seenN.has(c.toLowerCase())) dl.append(el('option', { value: c })); });
   updateTotals();
   paintPay();
 }
@@ -3341,7 +3392,7 @@ let debts = LS.get('debts', { customers: [], lines: [], time: null });
 let outbox = LS.get('outbox', []).filter(o => o.kind !== 'cancelDebt');   // debt records / customers waiting to be sent
 // Records can only be cancelled by the accountant in the Google Sheet (Status column), never on a phone.
 let debtsLoadError = '', dFilter = 'owe', dQuery = '', curCust = null, entry = null, savedBanner = null;
-let ceEdit = null, ceReturn = null, ceType = 'customer', ceConfirm = false, pickCb = null;
+let ceEdit = null, ceReturn = null, ceType = 'customer', ceCur = '', ceConfirm = false, pickCb = null;
 const saveOutbox = () => LS.set('outbox', outbox);
 const saveDebts = () => LS.set('debts', debts);
 const LATE_DAYS = 14;
@@ -3403,7 +3454,7 @@ function daysSince(ymd) {
 function dShort(ymd) { if (!ymd) return '—'; const p = ymd.split('-'); return p[2] + '.' + p[1]; }
 function dLong(ymd) { if (!ymd) return t('noDate'); const p = ymd.split('-'); return p[2] + '.' + p[1] + '.' + p[0]; }
 function todayYmd() { const t = new Date(); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); }
-function balText(b) { return Math.abs(b) < 0.005 ? t('balSettled') : b > 0 ? t('balOwes', { m: money(b) }) : t('balWeOwe', { m: money(-b) }); }
+function balText(b, cur) { return Math.abs(b) < 0.005 ? t('balSettled') : b > 0 ? t('balOwes', { m: moneyC(b, cur) }) : t('balWeOwe', { m: moneyC(-b, cur) }); }
 function fmtTime(iso) { const m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/.exec(iso || ''); return m ? m[3] + '.' + m[2] + ' ' + m[4] + ':' + m[5] : ''; }
 
 /* ---- talking to the Google Sheet ---- */
@@ -3479,7 +3530,7 @@ function custRow(c, s, onclick) {
   return el('button', { type: 'button', class: 'cust', onclick },
     el('div', { class: 'c-main' }, el('div', { class: 'c-name', dir: 'auto' }, cName(c) + (c.pending ? ' ⏳' : '')),
       el('div', { class: 'c-sub', dir: 'auto' }, cSub(c) || ' ')),
-    el('div', { class: 'c-bal' + (s.bal < -0.005 ? ' weowe' : '') }, el('span', { class: 'num' }, Math.abs(s.bal) < 0.005 ? '0 ₽' : money(Math.abs(s.bal))),
+    el('div', { class: 'c-bal' + (s.bal < -0.005 ? ' weowe' : '') }, el('span', { class: 'num' }, Math.abs(s.bal) < 0.005 ? '0 ' + symC(c.cur) : moneyC(Math.abs(s.bal), c.cur)),
       el('small', { class: late ? 'late' : '' }, info)));
 }
 function renderDebts() {
@@ -3487,9 +3538,10 @@ function renderDebts() {
   const all = linesEff(), byC = new Map();
   all.forEach(l => { if (!byC.has(l.c)) byC.set(l.c, []); byC.get(l.c).push(l); });
   custs.forEach(c => st.set(c.id, custStats(c.id, byC.get(c.id) || [])));
-  let owe = 0, weOwe = 0;
-  st.forEach(s => { if (s.bal > 0) owe += s.bal; else weOwe -= s.bal; });
+  let owe = 0, weOwe = 0, usdNet = 0, usdN = 0;
+  custs.forEach(c => { const s = st.get(c.id); if (c.cur === 'USD') { usdNet += s.bal; usdN++; } else if (s.bal > 0) owe += s.bal; else weOwe -= s.bal; });   // dollar pages are never added to the ruble totals
   $('dOwe').replaceChildren(el('span', { class: 'num' }, money(owe))); $('dWeOwe').replaceChildren(el('span', { class: 'num' }, money(weOwe)));
+  $('dUsd').textContent = usdN ? t('usdPages', { b: balText(r2(usdNet), 'USD') }) : ''; $('dUsd').classList.toggle('hidden', !usdN);
   const lateN = custs.filter(c => { const s = st.get(c.id); return s.bal > 0.005 && s.days !== null && s.days >= LATE_DAYS; }).length;
   const F = [['owe', t('fOwe')], ['late', t('fLate', { d: LATE_DAYS, n: lateN })], ['we', t('fWe')], ['settled', t('fSettled')], ['all', t('all')]];
   const fr = $('dFilters'); fr.textContent = '';
@@ -3505,7 +3557,7 @@ function renderDebts() {
     if (dFilter === 'we') return s.bal < -0.005;
     if (dFilter === 'settled') return Math.abs(s.bal) < 0.005;
     return true;
-  }).sort((a, b) => Math.abs(st.get(b.id).bal) - Math.abs(st.get(a.id).bal) || a.name.localeCompare(b.name));
+  }).sort((a, b) => Math.abs(st.get(b.id).bal) * (b.cur === 'USD' ? 85 : 1) - Math.abs(st.get(a.id).bal) * (a.cur === 'USD' ? 85 : 1) || a.name.localeCompare(b.name));
   const box = $('dList'); box.textContent = '';
   if (!custs.length) box.append(el('div', { class: 'empty' }, debts.time ? t('noCustomers') : t('connectOnce')));
   else if (!list.length) box.append(el('div', { class: 'empty' }, q ? t('noCustFound') : t('nobody')));
@@ -3545,12 +3597,13 @@ function renderCustomer() {
       el('div', { class: 'hint' }, (c.type === 'supplier' ? t('supplier') : t('customerW')) + ' · ' + (c.code ? t('codeX', { c: c.code }) : t('noCode'))),
       c.phone ? el('a', { dir: 'ltr', href: 'tel:' + c.phone.replace(/[^\d+]/g, ''), style: 'display:inline-block;margin-top:6px;color:var(--accent);font-weight:600;text-decoration:none' }, '📞 ' + c.phone)
               : el('div', { class: 'hint' }, t('noPhone')),
+      c.cur === 'USD' ? el('div', { class: 'hint', style: 'margin-top:4px;font-weight:600' }, '$ ' + t('usdAcct')) : null,
       c.note ? el('div', { class: 'hint', style: 'margin-top:4px' }, c.note) : null),
     el('button', { type: 'button', class: 'hbtn', style: 'background:var(--accent-2);color:var(--accent)', onclick: () => openCustEdit(c.id, null) }, t('edit'))));
   const b = $('cBal'); b.textContent = '';
   b.className = 'balcard ' + (s.bal > 0.005 ? 'bal-owe' : s.bal < -0.005 ? 'bal-we' : 'bal-zero');
   b.append(el('div', { class: 'bk' }, s.bal > 0.005 ? t('hOwes') : s.bal < -0.005 ? t('hWeOwe') : t('hSettled')),
-    el('div', { class: 'bv' }, el('span', { class: 'num' }, money(Math.abs(s.bal)))),
+    el('div', { class: 'bv' }, el('span', { class: 'num' }, moneyC(Math.abs(s.bal), c.cur))),
     el('div', { class: 'bk', style: 'margin-top:4px' }, [s.since ? t('unpaidSince', { d: dLong(s.since), n: s.days }) : '',
       s.lastPaid ? t('lastPay', { d: dLong(s.lastPaid) }) : (c.type !== 'supplier' && s.bal > 0.005 ? t('noPayYet') : '')].filter(Boolean).join(' · ')));
   const sv = $('cSaved'); sv.textContent = '';
@@ -3570,19 +3623,19 @@ function renderCustomer() {
   rows.forEach(([l, bal]) => {
     const T = DTYPES[l.t] || DTYPES.took, isTook = num(l.took) > 0;
     const top = T.short + (hasInv(l.inv) ? ' · ' + t('invShort') + ' ' + l.inv : '') + (l.m && METHODS[l.m] ? ' · ' + METHODS[l.m] : '') + (l.pending ? ' ⏳' : '');
-    const sub = [dLong(l.d), l.n, l.s === 'notebook' ? t('fromNotebook') : l.s ? t('byX', { s: l.s }) : ''].filter(Boolean).join(' · ');
+    const sub = [dLong(l.d), c.cur === 'USD' ? usdSub(l) : '', l.n, l.s === 'notebook' ? t('fromNotebook') : l.s ? t('byX', { s: l.s }) : ''].filter(Boolean).join(' · ');
     cl.append(el('button', { type: 'button', class: 'dl', onclick: () => openRecEdit(l) },
       el('div', { class: 'd-main' }, el('div', { class: 'd-top' }, top, null),
         el('div', { class: 'd-sub', dir: 'auto' }, sub)),
-      el('div', { class: 'd-amt ' + (isTook ? 'amt-took' : 'amt-paid') }, el('span', { class: 'num' }, (isTook ? '+' : '−') + plain(isTook ? l.took : l.paid)),
-        el('small', null, t('balanceW') + ' ', el('span', { class: 'num' }, plain(bal))))));
+      el('div', { class: 'd-amt ' + (isTook ? 'amt-took' : 'amt-paid') }, el('span', { class: 'num' }, (isTook ? '+' : '−') + plain(isTook ? l.took : l.paid) + (c.cur === 'USD' ? ' $' : '')),
+        el('small', null, t('balanceW') + ' ', el('span', { class: 'num' }, plain(bal) + (c.cur === 'USD' ? ' $' : ''))))));
   });
 }
 function statementText(c) {        // customer statement as a text message – in Russian
   const lines = custLines(c.id), s = custStats(c.id, lines);
   const rows = lines.map(l => { const [d1, d2] = ruDesc(l);
-    return (l.d ? dLong(l.d).slice(0, 5) : '—') + ' ' + d1 + (d2 ? ' (' + d2 + ')' : '') + ': ' + (num(l.took) ? '+' : '−') + plain(num(l.took) || num(l.paid)); });
-  const end = Math.abs(s.bal) < 0.005 ? 'Долга нет' : (s.bal > 0 ? 'Ваш долг' : 'Мы должны вам') + ': ' + plain(Math.abs(s.bal)) + ' ₽';
+    return (l.d ? dLong(l.d).slice(0, 5) : '—') + ' ' + d1 + (d2 ? ' (' + d2 + ')' : '') + ': ' + (num(l.took) ? '+' : '−') + plain(num(l.took) || num(l.paid)) + (c.cur === 'USD' ? ' $' + (num(l.rb) > 0 ? ' (' + plain(l.rb) + ' ₽' + (num(l.r) > 0 ? ' по ' + plain(l.r) : '') + ')' : '') : ''); });
+  const end = Math.abs(s.bal) < 0.005 ? 'Долга нет' : (s.bal > 0 ? 'Ваш долг' : 'Мы должны вам') + ': ' + plain(Math.abs(s.bal)) + ' ' + symC(c.cur);
   return 'Выписка по счёту – ' + printName(c) + (c.code ? ' (' + c.code + ')' : '') + ', ' + new Date().toLocaleDateString('ru-RU') +
     '\n' + rows.slice(-25).join('\n') + '\n' + end;
 }
@@ -3591,6 +3644,7 @@ function statementText(c) {        // customer statement as a text message – i
 function openEntry(type, cid) {
   entry = { type: type || 'took', cid: cid || '', method: 'cash', confirmDup: false, confirmNoInv: false };
   $('eInv').value = ''; $('eAmt').value = ''; $('eNote').value = ''; $('eDate').value = todayYmd();
+  $('eRate').value = String(LS.get('usdRate', 85)); $('eRub').value = '';
   $('eErr').textContent = ''; $('eInvWarn').textContent = '';
   show('v-entry', true);
   if (!cid) openPicker(id => { entry.cid = id; paintEntry(); setTimeout(() => focusEntry(), 60); });
@@ -3603,9 +3657,11 @@ function paintEntry() {
   const ec = $('eCust'); ec.textContent = '';
   if (c) ec.append(el('div', { style: 'flex:1;min-width:0' }, el('div', { style: 'font-weight:700', dir: 'auto' }, cName(c)),
       el('div', { class: 'hint alignstart', dir: 'auto' }, cSub(c) || ' ')),
-    el('div', { style: 'text-align:end;font-size:14px;font-weight:600' }, balText(custStats(c.id).bal), el('div', { class: 'hint' }, t('change'))));
+    el('div', { style: 'text-align:end;font-size:14px;font-weight:600' }, balText(custStats(c.id).bal, c.cur), el('div', { class: 'hint' }, t('change'))));
   else ec.append(el('div', { style: 'color:var(--muted)' }, t('tapChoose')));
   entry.type = mapType(entry.type, c);
+  const usd = !!c && c.cur === 'USD';
+  $('eUsdBox').classList.toggle('hidden', !usd); $('eAmtLbl').textContent = usd ? t('amountUsd') : t('amount');
   const tb = $('eTypes'); tb.textContent = '';
   typesFor(c).forEach(ty => tb.append(el('button', { type: 'button', class: ty === entry.type ? 'on' : '',
     onclick: () => { entry.type = ty; entry.confirmDup = false; entry.confirmNoInv = false; $('eErr').textContent = ''; paintEntry(); } }, DTYPES[ty].label)));
@@ -3624,8 +3680,8 @@ function updateEntryPreview() {
   const w = $('eInvWarn'); w.textContent = '';
   if (!c) { $('eHow').textContent = ''; $('eAfter').textContent = ''; return; }
   const amt = Math.abs(num($('eAmt').value)), before = custStats(c.id).bal, after = r2(before + (T.col === 'took' ? amt : -amt));
-  $('eHow').textContent = t('balArrow', { n: plain(before) });
-  $('eAfter').textContent = money(after);
+  $('eHow').textContent = t('balArrow', { n: plain(before) + (c.cur === 'USD' ? ' $' : '') });
+  $('eAfter').textContent = moneyC(after, c.cur);
   const inv = $('eInv').value.trim();
   if (entry.type === 'took' && hasInv(inv)) {
     const same = linesEff().filter(l => l.t === 'took' && String(l.inv) === inv);
@@ -3642,6 +3698,8 @@ function saveEntry() {
   if (!c) { err(t('chooseCust2')); return; }
   const T = DTYPES[entry.type], inv = $('eInv').value.trim(), amt = r2(Math.abs(num($('eAmt').value)));
   if (!(amt > 0)) { err(t('typeAmt')); $('eAmt').focus(); return; }
+  const usd = c.cur === 'USD', ur = usd ? usdRead({ a: 'eAmt', r: 'eRate', b: 'eRub' }, amt) : null;
+  if (usd && T.method && entry.method === 'cash' && !(ur.rb > 0)) { err(t('needRub')); $('eRate').focus(); return; }
   if (entry.type === 'took' && hasInv(inv) && !entry.confirmDup && linesEff().some(l => l.t === 'took' && String(l.inv) === inv)) {
     entry.confirmDup = true; $('eSave').textContent = t('saveAnyway');
     err(t('dupConfirm')); return;
@@ -3649,11 +3707,12 @@ function saveEntry() {
   const d = $('eDate').value || todayYmd();
   const data = { id: uid(), d, c: c.id, t: entry.type, inv, took: T.col === 'took' ? amt : 0, paid: T.col === 'paid' ? amt : 0,
     m: T.method ? entry.method : '', n: $('eNote').value.trim(), s: settings.seller, createdAt: new Date().toISOString() };
+  if (usd) { data.r = ur.r; data.rb = ur.rb; if (ur.r > 0) LS.set('usdRate', ur.r); }
   outbox.push({ kind: 'debt', data }); saveOutbox();
   const bal = custStats(c.id).bal;
-  const balFa = Math.abs(bal) < 0.005 ? 'تسویه' : (bal > 0 ? 'باقی' : 'طلب') + ': ' + plain(Math.abs(bal)) + ' ₽';
-  savedBanner = { cid: c.id, noInv: entry.type === 'took' && !hasInv(inv) ? data.id : null, text: t('savedBanner', { type: T.short, amt: money(amt), bal: balText(bal) }),
-    share: (c.nameFa || c.name) + '\n' + dLong(d) + ' – ' + T.fa + (hasInv(inv) ? ' (بل ' + inv + ')' : '') + ': ' + plain(amt) + ' ₽\n' + balFa };
+  const balFa = Math.abs(bal) < 0.005 ? 'تسویه' : (bal > 0 ? 'باقی' : 'طلب') + ': ' + plain(Math.abs(bal)) + ' ' + symC(c.cur);
+  savedBanner = { cid: c.id, noInv: entry.type === 'took' && !hasInv(inv) ? data.id : null, text: t('savedBanner', { type: T.short, amt: moneyC(amt, c.cur) + (usd && ur.rb > 0 ? ' (' + plain(ur.rb) + ' ₽)' : ''), bal: balText(bal, c.cur) }),
+    share: (c.nameFa || c.name) + '\n' + dLong(d) + ' – ' + T.fa + (hasInv(inv) ? ' (بل ' + inv + ')' : '') + ': ' + plain(amt) + ' ' + symC(c.cur) + (usd && ur.rb > 0 ? ' (' + plain(ur.rb) + ' ₽' + (ur.r > 0 ? ' × ' + plain(ur.r) : '') + ')' : '') + '\n' + balFa };
   entry = null; curCust = c.id; viewStack = ['v-debts'];
   show('v-customer');
   toast(t('saved'));
@@ -3668,6 +3727,8 @@ function openRecEdit(l) {
   rec = { id: l.id, t: l.t, c: l.c, pending: !!l.pending, m: l.m || '', confirmDup: false, hadInv: hasInv(l.inv),
     tOrig: l.t, cOrig: l.c, amtOrig: amt, invOrig: String(l.inv || '') };
   $('rDate').value = l.d || ''; $('rInv').value = l.inv || ''; $('rNote').value = l.n || ''; $('rAmt').value = amt ? String(amt) : '';
+  $('rRate').value = num(l.r) > 0 ? String(l.r) : ''; $('rRub').value = num(l.rb) > 0 ? String(l.rb) : '';
+  rec.rOrig = num(l.r), rec.rbOrig = num(l.rb);
   $('rErr').textContent = ''; $('rInvWarn').textContent = '';
   show('v-recedit', true);
 }
@@ -3680,9 +3741,11 @@ function paintRec() {
   const info = $('rInfo'); info.textContent = '';
   info.append(el('div', { style: 'display:flex;gap:10px;align-items:baseline' },
       el('div', { style: 'flex:1;min-width:0' }, el('div', { style: 'font-weight:700', dir: 'auto' }, cName(custById(l.c) || c)), el('div', { class: 'hint' }, (DTYPES[l.t] || DTYPES.took).short)),
-      el('div', { class: 'd-amt ' + (isTook ? 'amt-took' : 'amt-paid'), style: 'font-size:22px' }, el('span', { class: 'num' }, money(isTook ? l.took : l.paid)))),
+      el('div', { class: 'd-amt ' + (isTook ? 'amt-took' : 'amt-paid'), style: 'font-size:22px' }, el('span', { class: 'num' }, moneyC(isTook ? l.took : l.paid, c.cur)),
+        c.cur === 'USD' && usdSub(l) ? el('small', null, usdSub(l)) : null)),
     el('div', { class: 'hint', style: 'margin-top:4px' }, adm ? t('adminEditHint') : t('amountLocked')));
   $('rAdmin').classList.toggle('hidden', !adm);
+  $('rUsdBox').classList.toggle('hidden', c.cur !== 'USD'); $('rAmtLbl').textContent = c.cur === 'USD' ? t('amountUsd') : t('amount');
   $('rDel').classList.toggle('hidden', !adm);
   if (adm) {
     const rc = $('rCust'); rc.textContent = '';
@@ -3723,6 +3786,12 @@ function saveRec() {
     rec.confirmDup = true; $('rSave').textContent = t('saveAnyway'); err(t('dupConfirm')); return;
   }
   const fields = { d, inv: inv !== rec.invOrig ? inv : undefined, n, m: DTYPES[rec.t] && DTYPES[rec.t].method ? rec.m : undefined };
+  const rc = custById(rec.c);
+  if (adm && rc && rc.cur === 'USD') {
+    const ur = usdRead({ a: 'rAmt', r: 'rRate', b: 'rRub' }, amt);
+    if (DTYPES[rec.t] && DTYPES[rec.t].method && rec.m === 'cash' && !(ur.rb > 0)) { err(t('needRub')); $('rRate').focus(); return; }
+    if (ur.r !== rec.rOrig || ur.rb !== rec.rbOrig || amt !== rec.amtOrig) { fields.r = ur.r; fields.rb = ur.rb; }
+  }
   if (adm) {
     if (rec.c !== rec.cOrig) fields.c = rec.c;
     if (rec.t !== rec.tOrig || amt !== rec.amtOrig) {
@@ -3745,7 +3814,7 @@ function saveRec() {
 async function delRec() {
   if (!rec || !isAdmin()) return;
   const l = linesEff().find(x => x.id === rec.id), c = custById(l ? l.c : rec.c); if (!l) return;
-  if (!confirm(t('confirmDelRec', { type: (DTYPES[l.t] || DTYPES.took).short, amt: money(num(l.took) || num(l.paid)), name: c ? cName(c) : '' }))) return;
+  if (!confirm(t('confirmDelRec', { type: (DTYPES[l.t] || DTYPES.took).short, amt: moneyC(num(l.took) || num(l.paid), c ? c.cur : ''), name: c ? cName(c) : '' }))) return;
   const id = rec.id;
   if (rec.pending) {                       // never reached the sheet: just forget it
     outbox = outbox.filter(o => !((o.kind === 'debt' || o.kind === 'editDebt') && o.data.id === id)); saveOutbox();
@@ -3774,7 +3843,8 @@ const PDF_FONT = 'Arial, "Helvetica Neue", Roboto, "Segoe UI", Tahoma, sans-seri
 const RU_TYPE = { took: 'Взял товар', paid: 'Оплата', discount: 'Скидка', received: 'Получено от вас', gave: 'Оплачено вам / взяли товар' };
 function ruMethod(m) { const e = TXT['m_' + m]; return e ? e[1].toLowerCase() : ''; }
 function ruDesc(l) {
-  return [(RU_TYPE[l.t] || 'Запись') + (l.inv ? ' · накл. № ' + l.inv : '') + (l.m && ruMethod(l.m) ? ' · ' + ruMethod(l.m) : ''), l.n || ''];
+  return [(RU_TYPE[l.t] || 'Запись') + (l.inv ? ' · накл. № ' + l.inv : '') + (l.m && ruMethod(l.m) ? ' · ' + ruMethod(l.m) : ''),
+    [num(l.rb) > 0 ? plain(l.rb) + ' ₽' + (num(l.r) > 0 ? ' по ' + plain(l.r) : '') : '', l.n || ''].filter(Boolean).join(' · ')];
 }
 function printName(c) {      // "Abdulmajid (neighbour)" -> "Abdulmajid" on papers that go to the customer
   return String(c.name || '').replace(/\s*\([^)]*\)/g, '').trim() || c.nameFa || c.name || '';
@@ -3814,7 +3884,7 @@ async function statementPdf(c) {     // A4 statement: black-bordered tables, bla
   const pages = []; let ctx = null, y = 0;
   const INK = '#000', GREY = '#e9e9e9';
   const cols = [{ k: 'n', w: 60, ru: '№' }, { k: 'd', w: 140, ru: 'Дата' }, { k: 'desc', w: 0, ru: 'Описание' },
-    { k: 'took', w: 155, ru: 'Взял, ₽' }, { k: 'paid', w: 155, ru: 'Оплатил, ₽' }, { k: 'bal', w: 160, ru: 'Остаток, ₽' }];
+    { k: 'took', w: 155, ru: 'Взял, ' + symC(c.cur) }, { k: 'paid', w: 155, ru: 'Оплатил, ' + symC(c.cur) }, { k: 'bal', w: 160, ru: 'Остаток, ' + symC(c.cur) }];
   cols[2].w = W - 2 * M - cols.reduce((a, x) => a + x.w, 0);
   let xl = M; cols.forEach(col => { col.xl = xl; col.xr = xl + col.w; xl = col.xr; });
   const font = (size, bold) => (bold ? 'bold ' : '') + size + 'px ' + PDF_FONT;
@@ -3845,7 +3915,7 @@ async function statementPdf(c) {     // A4 statement: black-bordered tables, bla
     });
     const bx = x0 + lw + vw + 40, bw = W - M - bx, [bru] = ruBal(st.bal);
     box(bx, y, bw, rh, GREY); txt(bru + ' на ' + today, bx + bw / 2, y + 31, { size: 19, bold: true, align: 'center' });
-    box(bx, y + rh, bw, rh * 3); txt(money(Math.abs(st.bal)), bx + bw / 2, y + rh + 88, { size: 44, bold: true, align: 'center' });
+    box(bx, y + rh, bw, rh * 3); txt(moneyC(Math.abs(st.bal), c.cur), bx + bw / 2, y + rh + 88, { size: 44, bold: true, align: 'center' });
     y += rh * rows.length + 34;
   }
   function newPage() {
@@ -3896,7 +3966,7 @@ async function statementPdf(c) {     // A4 statement: black-bordered tables, bla
   const [bru] = ruBal(st.bal);
   box(M, y, spanW + cols[3].w + cols[4].w, th, null, 2); box(cols[5].xl, y, cols[5].w, th, null, 2);
   txt(bru + ' на ' + today, cols[5].xl - PAD, y + 34, { size: 21, bold: true, align: 'right' });
-  txt(money(Math.abs(st.bal)), cellX(cols[5]), y + 34, { size: 21, bold: true, align: 'right' });
+  txt(moneyC(Math.abs(st.bal), c.cur), cellX(cols[5]), y + 34, { size: 21, bold: true, align: 'right' });
   y += th;
   pages.forEach((cv, i) => { ctx = cv.getContext('2d');
     txt('Стр. ' + (i + 1) + ' из ' + pages.length, W - M, H - M + 6, { size: 17, color: '#444', align: 'right' });
@@ -3933,14 +4003,16 @@ function openCustEdit(id, onDone) {
   const c = id ? custById(id) : null;
   $('ceName').value = c ? c.name : ''; $('ceFa').value = c ? c.nameFa || '' : ''; $('ceCode').value = c ? c.code || '' : '';
   $('cePhone').value = c ? c.phone || '' : ''; $('ceNote').value = c ? c.note || '' : '';
-  ceType = c ? (c.type || 'customer') : 'customer'; paintCeType();
+  ceType = c ? (c.type || 'customer') : 'customer'; ceCur = c && c.cur === 'USD' ? 'USD' : ''; paintCeType();
+  $('ceCurBox').classList.toggle('hidden', !!c);      // the currency is chosen once, when the page is made
   $('ceErr').textContent = ''; $('ceSave').textContent = t('save');
   $('ceDel').classList.toggle('hidden', !(c && isAdmin()));
   TITLES['v-custedit'] = c ? 'tt_editCust' : 'tt_newCust';
   show('v-custedit', true);
   if (!c) setTimeout(() => $('ceName').focus(), 60);
 }
-function paintCeType() { document.querySelectorAll('#ceType button').forEach(b => b.classList.toggle('on', b.dataset.type === ceType)); }
+function paintCeType() { document.querySelectorAll('#ceType button').forEach(b => b.classList.toggle('on', b.dataset.type === ceType));
+  document.querySelectorAll('#ceCur button').forEach(b => b.classList.toggle('on', b.dataset.cur === ceCur)); }
 function saveCustEdit() {
   const name = $('ceName').value.trim() || $('ceFa').value.trim(), code = $('ceCode').value.trim();
   const err = m => { $('ceErr').textContent = ''; $('ceErr').append(el('div', { class: 'msg bad' }, m)); };
@@ -3952,6 +4024,7 @@ function saveCustEdit() {
   }
   const data = { id: ceEdit || ('C' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 4).toUpperCase()),
     name, nameFa: $('ceFa').value.trim(), code, phone: $('cePhone').value.trim(), type: ceType, note: $('ceNote').value.trim() };
+  if (!ceEdit && ceCur === 'USD') data.cur = 'USD';
   outbox.push({ kind: 'customer', data }); saveOutbox();
   const cb = ceReturn; ceReturn = null;
   toast(ceEdit ? t('saved') : t('custAdded'));
@@ -4014,7 +4087,8 @@ function fieldVal(k, v) {
 }
 function recText(L, who) {
   const T = DTYPES[L.t] || { short: L.t };
-  return T.short + ' ' + plain(num(L.took) || num(L.paid)) + ' ₽' +
+  const lc = custById(L.c), us = lc && lc.cur === 'USD';
+  return T.short + ' ' + plain(num(L.took) || num(L.paid)) + (us ? ' $' + (num(L.rb) > 0 ? ' (' + plain(L.rb) + ' ₽' + (num(L.r) > 0 ? ' × ' + plain(L.r) : '') + ')' : '') : ' ₽') +
     (hasInv(L.inv) ? ' · ' + t('invShort') + ' ' + L.inv : '') +
     (L.d ? ' · ' + dLong(L.d) : '') + (L.n ? ' · ' + L.n : '') + (who === 'notebook' ? ' · ' + t('fromNotebook') : '');
 }
@@ -4175,7 +4249,7 @@ function cashPending() {
   outbox.forEach(o => {
     if (o.kind === 'cash' && o.data.d >= st) { delta += (o.data.t === 'in' ? 1 : -1) * num(o.data.amount); list.push(o.data); }
     if (o.kind === 'cost' && o.data.from === 'cash' && o.data.d >= st) { delta -= num(o.data.amount); list.push(Object.assign({ cost: true }, o.data)); }
-    if (o.kind === 'debt' && o.data.d >= st && o.data.m === 'cash') { if (o.data.t === 'paid') delta += num(o.data.paid); if (o.data.t === 'gave') delta -= num(o.data.took); }
+    if (o.kind === 'debt' && o.data.d >= st && o.data.m === 'cash') { const uc = custById(o.data.c), u = uc && uc.cur === 'USD'; if (o.data.t === 'paid') delta += u ? num(o.data.rb) : num(o.data.paid); if (o.data.t === 'gave') delta -= u ? num(o.data.rb) : num(o.data.took); }
   });
   sales.forEach(s => {
     if (s.status !== 'pending' || !s.payment || ymdLocal(s.createdAt) < st || (s.payment.method || 'cash') !== 'cash') return;
@@ -4550,7 +4624,7 @@ function paintCostEntry() {
     $('ceWhat').value = x.what; if (!$('ceTo').value) $('ceTo').value = x.to || '';
     if (!$('ceAmt').value) $('ceAmt').value = String(x.amt); if (!coE.cat) coE.cat = x.cat; paintCostEntry(); } }, x.what + ' · ' + plain(num(x.amt)))));
   const wl = $('ceWhatList'); wl.textContent = ''; [...seen].length && past.forEach(x => { if (x.what) wl.append(el('option', { value: x.what })); });
-  const tl = $('ceToList'); tl.textContent = ''; [...new Set(costsAll().map(x => x.to).filter(Boolean))].forEach(v => tl.append(el('option', { value: v })));
+  fillCustList('ceToList', costsAll().map(x => x.to));
   // effect on the cash
   const st = cashStart(), now = cashNow(), amt = Math.abs(num($('ceAmt').value)), inCash = coE.from === 'cash' && st && d >= st && !coE.editId;
   $('ceCash').classList.toggle('hidden', !inCash);
@@ -4884,6 +4958,7 @@ function openShipEdit(s, focus) {
   const last = shShips().slice().sort((a, b) => (b.bd || '').localeCompare(a.bd || ''))[0] || {};
   shE = s ? { id: s.id, st: s.st, cars: s.cars } : { id: '', st: 0, cars: 3 };
   const v = s || { name: '', frm: 'Iraq', seller: '', wagon: '', where: '', bd: todayYmd(), sd: todayYmd(), eta: '', iqd: last.iqd || '', rub: last.rub || '', paid: '', det: '', notes: '' };
+  fillCustList('spSellerList', shShips().map(x => x.seller));
   [['spName', v.name], ['spFrom', v.frm], ['spSeller', v.seller], ['spWagon', v.wagon], ['spWhere', v.where], ['spBd', v.bd], ['spSd', v.sd], ['spEta', v.eta],
     ['spIqd', v.iqd || ''], ['spRub', v.rub || ''], ['spPaid', v.paid || ''], ['spDet', v.det], ['spNotes', v.notes]].forEach(([id, val]) => { $(id).value = val === undefined || val === null ? '' : String(val); });
   $('spErr').textContent = ''; TITLES['v-shipedit'] = s ? 'tt_shipEdit' : 'tt_shipNew';
@@ -5088,9 +5163,10 @@ function pageCust(name) {         // the debt page a name points to
   const all = customersEff();
   return all.find(c => String(c.name || '').trim().toLowerCase() === n) || all.find(c => String(c.nameFa || '').trim().toLowerCase() === n) || null;
 }
-function fillCustList(id) {
-  const dl = $(id); dl.textContent = '';
-  customersEff().forEach(c => dl.append(el('option', { value: c.name })));
+function fillCustList(id, extra) {
+  const dl = $(id); dl.textContent = ''; const seen = new Set();
+  customersEff().forEach(c => { seen.add(c.name.toLowerCase()); dl.append(el('option', { value: c.name, label: [c.nameFa, c.code].filter(Boolean).join(' · ') })); });
+  (extra || []).forEach(v => { if (v && !seen.has(String(v).toLowerCase())) { seen.add(String(v).toLowerCase()); dl.append(el('option', { value: v })); } });
 }
 function hxBlock(msg) { return el('div', { class: 'msg bad' }, msg); }
 function hxMoneyRow(icon, text, amt, cls) {
@@ -5289,7 +5365,7 @@ function hxOpenRecEdit(r) {
   $('hxePaid').value = num(v.paid) ? String(v.paid) : ''; $('hxeDebt').value = num(v.debt) ? String(v.debt) : ''; $('hxePage').value = v.page;
   $('hxePhoto').value = v.photo; $('hxeWarn').value = v.warn; $('hxeNote').value = v.note; $('hxeErr').textContent = '';
   $('hxeDel').classList.toggle('hidden', !r || !!r.x);
-  fillCustList('hxePageList'); TITLES['v-hxrecedit'] = r ? 'tt_hxrecEdit' : 'tt_hxrecNew';
+  fillCustList('hxePageList'); fillCustList('hxeCustList', hx().inv ? [...hx().inv.values()].map(x => x.c) : []); TITLES['v-hxrecedit'] = r ? 'tt_hxrecEdit' : 'tt_hxrecNew';
   show('v-hxrecedit', true);
 }
 function recEditCounted() { const r = hx().inv.get(rcE.id); return r ? recCounted(r) : 0; }
@@ -5556,7 +5632,7 @@ function openBuyEdit(b) {
   $('hxbTot').value = v.tot === '' ? '' : String(v.tot); $('hxbPaid').value = num(v.paid) ? String(v.paid) : ''; $('hxbPage').value = v.page;
   $('hxbHow').value = v.how; $('hxbKnown').value = v.known; $('hxbDn').value = v.dn; $('hxbNotes').value = v.notes; $('hxbErr').textContent = '';
   $('hxbDel').classList.toggle('hidden', !b || !!b.x);
-  fillCustList('hxbPageList'); TITLES['v-hxbuyedit'] = b ? 'tt_hxbuyEdit' : 'tt_hxbuyNew';
+  fillCustList('hxbPageList'); fillCustList('hxbSupList', [...hx().buy.values()].map(x => x.sup)); fillCustList('hxbBuyerList', [...hx().buy.values()].map(x => x.buyer)); TITLES['v-hxbuyedit'] = b ? 'tt_hxbuyEdit' : 'tt_hxbuyNew';
   show('v-hxbuyedit', true);
 }
 function paintBuyEdit() {
@@ -6009,6 +6085,9 @@ $('pwChangeBtn').addEventListener('click', changePass);
 ['eInv', 'eAmt'].forEach(id => $(id).addEventListener('input', () => { if (entry) { if (id === 'eInv') { entry.confirmDup = false; entry.confirmNoInv = false; $('eErr').textContent = ''; $('eSave').textContent = t('save'); } updateEntryPreview(); } }));
 $('eAmt').addEventListener('keydown', e => { if (e.key === 'Enter') saveEntry(); });
 document.querySelectorAll('#ceType button').forEach(b => b.addEventListener('click', () => { ceType = b.dataset.type; paintCeType(); }));
+document.querySelectorAll('#ceCur button').forEach(b => b.addEventListener('click', () => { ceCur = b.dataset.cur; paintCeType(); }));
+[['a', 'eAmt'], ['r', 'eRate'], ['b', 'eRub']].forEach(([k, id]) => $(id).addEventListener('input', () => { if (entry) { usdSync({ a: 'eAmt', r: 'eRate', b: 'eRub' }, k); updateEntryPreview(); } }));
+[['a', 'rAmt'], ['r', 'rRate'], ['b', 'rRub']].forEach(([k, id]) => $(id).addEventListener('input', () => usdSync({ a: 'rAmt', r: 'rRate', b: 'rRub' }, k)));
 $('ceSave').addEventListener('click', saveCustEdit);
 $('pickClose').addEventListener('click', closePicker);
 $('pickOverlay').addEventListener('click', e => { if (e.target === $('pickOverlay')) closePicker(); });
