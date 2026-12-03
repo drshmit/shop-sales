@@ -148,6 +148,19 @@ When you make a new customer you can choose the page's currency: rubles (normal)
 ### Name suggestions
 Wherever you type a person or a seller (sales cart customer, sales-record customer, purchase supplier/buyer, shipment «Bought from», cost «Paid to») the app suggests the names from the Debts page.
 
+## Records, the cash book and the debt pages stay in step
+
+A sales record is not just a note: when you change how it was paid, the other books change with it (Code.gs does this on every save).
+
+- **Paid in cash** -> a cash entry `paper-<invoice no.>` for the counted total (or, for part paid, the part paid). **On credit** -> that cash entry is cancelled and a line `inv-<invoice no.>` is put on the debt page. Change it back and the cash entry returns and the debt line is cancelled. Changing, adding or deleting a line of the record updates the amounts.
+- A bill that is already on the page from before (typed by hand with the same invoice number) is not doubled.
+- **On credit** fills "Went on debt" with the whole invoice by itself; only for "Part paid" you write the paid part.
+- The "where the money went" note is rewritten when the way of paying changes.
+
+## Name suggestions
+
+Every name field (customer, debt page, supplier, buyer, paid to...) shows a dropdown while you type. It narrows with every letter (Latin, Persian, Russian; the typed letters are highlighted) and shows the Persian name and shop code under each name. Tap a name to fill the field.
+
 ## Full-access account (the accountant)
 
 One seller name has full access. It is set in the **Settings** tab:

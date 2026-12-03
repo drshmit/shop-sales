@@ -71,6 +71,15 @@
   .line .l-sub { color: var(--muted); font-size: 14px; }
   .line .l-sum { font-weight: 600; white-space: nowrap; }
   label.f { display: block; font-size: 14px; color: var(--muted); margin: 10px 0 4px; }
+
+  .acbox { position: absolute; z-index: 60; left: 0; right: 0; max-height: 252px; overflow-y: auto; -webkit-overflow-scrolling: touch; background: #fff; border: 1px solid #b9c4c0;
+    border-radius: 10px; box-shadow: 0 8px 22px rgba(0,0,0,.18); }
+  .acbox.hidden { display: none; }
+  .acbox button { display: block; width: 100%; text-align: start; border: 0; border-bottom: 1px solid var(--line); background: #fff; padding: 11px 12px; font-size: 16px; font-family: inherit; color: inherit; }
+  .acbox button:last-child { border-bottom: 0; }
+  .acbox button:active, .acbox button.on { background: var(--accent-2); }
+  .acbox small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .acbox mark { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 1px; }
   input.in, textarea.in { width: 100%; padding: 11px 12px; border: 1px solid #cfd6d3; border-radius: 10px; background: #fff; font-size: 17px; font-family: inherit; color: inherit; }
   textarea.in { resize: vertical; min-height: 84px; line-height: 1.4; display: block; }
   input.in:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
@@ -5125,6 +5134,7 @@ function hxMark(key, id, gone) {
   const arr = hxData[key] || [], k = key === 'items' ? 'n' : 'id', z = arr.find(q => q[k] === id);
   if (z) { z.x = gone ? 1 : 0; hxTouch(); }
 }
+function hxSync() { loadCash(); loadDebts(); }        // a record also moves the cash book and the debt pages – show them again
 async function loadHist() {
   if (!apiUrl() || hxLoading || !hxCan()) return;
   hxLoading = true; hxRepaint();
@@ -5348,13 +5358,13 @@ async function hxRestore(kind, id, key) {
   if (!confirm(t('confirmRestore'))) return;
   const r = await hxCall({ action: 'histRestore', kind, id });
   if (!r.ok) { toast(hxErrText(r.error)); return; }
-  hxMark(key, id, false); toast(t('restored')); hxRepaint(); loadHist();
+  hxMark(key, id, false); toast(t('restored')); hxRepaint(); loadHist(); hxSync();
 }
 async function hxDelRec(r) {
   if (!confirm(t('hx_delRecConfirm', { n: r.doc }))) return;
   const x = await hxCall({ action: 'histDel', kind: 'inv', id: r.id });
   if (!x.ok) { toast(hxErrText(x.error)); return; }
-  hxMark('invoices', r.id, true); toast(t('cashDeleted')); back(); loadHist();
+  hxMark('invoices', r.id, true); toast(t('cashDeleted')); back(); loadHist(); hxSync();
 }
 
 /* ----- change / add a record ----- */
@@ -5368,13 +5378,18 @@ function hxOpenRecEdit(r) {
   fillCustList('hxePageList'); fillCustList('hxeCustList', hx().inv ? [...hx().inv.values()].map(x => x.c) : []); TITLES['v-hxrecedit'] = r ? 'tt_hxrecEdit' : 'tt_hxrecNew';
   show('v-hxrecedit', true);
 }
+function recTotalNow() { const w = $('hxeWr').value.trim(); return recEditCounted() || (w !== '' && isFinite(num(w)) ? num(w) : 0); }
 function recEditCounted() { const r = hx().inv.get(rcE.id); return r ? recCounted(r) : 0; }
 function paintRecEdit() {
   if (!rcE) return;
   hxSeg('hxeState', HX_STATES.map(k => [k, t('hx_st_' + k)]), rcE.st, k => { rcE.st = k; paintRecEdit(); });
   const ok = rcE.st === 'ok';
   $('hxePayBox').classList.toggle('hidden', !ok);
-  hxSeg('hxePay', ['paid', 'credit', 'part'].map(k => [k, k === 'paid' ? t('payPaid') : k === 'credit' ? t('hx_credit') : t('payPart')]), rcE.pay, k => { rcE.pay = k; paintRecEdit(); });
+  hxSeg('hxePay', ['paid', 'credit', 'part'].map(k => [k, k === 'paid' ? t('payPaid') : k === 'credit' ? t('hx_credit') : t('payPart')]), rcE.pay, k => {
+    rcE.pay = k;
+    if (k === 'credit' && recTotalNow() > 0) $('hxeDebt').value = String(recTotalNow());       // all of it went on debt: no need to write it again
+    paintRecEdit();
+  });
   $('hxePaidBox').classList.toggle('hidden', !(ok && rcE.pay === 'part'));
   $('hxeDebtBox').classList.toggle('hidden', !(ok && (rcE.pay === 'credit' || rcE.pay === 'part')));
   $('hxeMethBox').classList.toggle('hidden', !(ok && (rcE.pay === 'paid' || rcE.pay === 'part')));
@@ -5389,8 +5404,10 @@ async function saveRecEdit() {
   const err = m => { $('hxeErr').textContent = ''; $('hxeErr').append(hxBlock(m)); };
   const doc = $('hxeDoc').value.trim(); if (!doc) { err(t('hx_err_no_doc')); $('hxeDoc').focus(); return; }
   const wrT = $('hxeWr').value.trim(); if (wrT !== '' && !isFinite(num(wrT))) { err(t('hx_err_bad_amount')); return; }
-  const ok = rcE.st === 'ok', pay = ok ? rcE.pay : 'none', paid = pay === 'part' ? num($('hxePaid').value) : 0, debt = pay === 'credit' || pay === 'part' ? num($('hxeDebt').value) : 0;
+  const ok = rcE.st === 'ok', pay = ok ? rcE.pay : 'none', paid = pay === 'part' ? num($('hxePaid').value) : 0; let debt = pay === 'credit' || pay === 'part' ? num($('hxeDebt').value) : 0;
   const page = $('hxePage').value.trim();
+  if (pay === 'credit' && !(debt > 0)) debt = recTotalNow();                                  // on credit = the whole invoice, unless you wrote another amount
+  if (pay === 'part' && paid > 0 && !(debt > 0) && recTotalNow() > paid) debt = r2(recTotalNow() - paid);
   if (pay === 'credit' && !(debt > 0)) { err(t('hx_err_no_debt')); $('hxeDebt').focus(); return; }
   if (pay === 'part' && !(paid > 0 && debt > 0)) { err(t('hx_err_no_debt')); return; }
   if ((pay === 'credit' || pay === 'part') && !page) { err(t('hx_err_no_page')); $('hxePage').focus(); return; }
@@ -5404,7 +5421,7 @@ async function saveRecEdit() {
   toast(t('detailsSaved')); hxPut('invoices', o);
   const wasNew = !rcE.id; rcE = null;
   if (wasNew) { rcSel = o.id; show('v-hxrec'); } else back();
-  loadHist();
+  loadHist(); hxSync();
 }
 
 /* ----- one product line of a record ----- */
@@ -5463,14 +5480,14 @@ async function saveLine2() {
   toast(t('detailsSaved'));
   hxPut('lines', { id: o.id, inv: o.inv, p: o.p, it: o.it, q: o.q === '' ? null : o.q, u: o.u, pc: o.pc === '' ? null : o.pc, pcs: o.pcs === '' ? null : o.pcs, pr: o.pr === '' ? null : o.pr,
     s: o.s, cnt: o.cnt, qt: o.qt, qs: o.qs, note: o.note });
-  lnE = null; back(); loadHist();
+  lnE = null; back(); loadHist(); hxSync();
 }
 async function delLine2() {
   if (!lnE || !lnE.id) return;
   if (!confirm(t('hx_delLineConfirm'))) return;
   const r = await hxCall({ action: 'histDel', kind: 'invl', id: lnE.id });
   if (!r.ok) { toast(hxErrText(r.error)); return; }
-  hxMark('lines', lnE.id, true); toast(t('cashDeleted')); lnE = null; back(); loadHist();
+  hxMark('lines', lnE.id, true); toast(t('cashDeleted')); lnE = null; back(); loadHist(); hxSync();
 }
 
 /* ===== purchases ===== */
@@ -6093,6 +6110,54 @@ $('pickClose').addEventListener('click', closePicker);
 $('pickOverlay').addEventListener('click', e => { if (e.target === $('pickOverlay')) closePicker(); });
 $('pickSearch').addEventListener('input', renderPicker);
 $('pickNew').addEventListener('click', () => { const cb = pickCb; closePicker(); openCustEdit(null, cb); });
+/* ===== name suggestions: a real dropdown that narrows with every letter you type ===== */
+const acNorm = x => String(x || '').toLowerCase().replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[ً-ٰٟ‌]/g, '').replace(/[أإآ]/g, 'ا').replace(/ё/g, 'е').trim();
+function acInit(inp) {
+  const lid = inp.getAttribute('list'); if (!lid || inp._ac) return;
+  inp._ac = true; inp.removeAttribute('list');
+  const box = el('div', { class: 'acbox hidden', role: 'listbox' }), par = inp.parentNode;
+  if (getComputedStyle(par).position === 'static') par.style.position = 'relative';
+  inp.after(box);
+  let timer = 0;
+  const hide = () => box.classList.add('hidden');
+  const pick = v => { inp.value = v; hide(); inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true })); inp.blur(); };
+  const mark = (txt, q) => {                     // the typed letters are shown highlighted
+    const out = document.createDocumentFragment(), low = String(txt).toLowerCase(), qq = String(q).trim().toLowerCase(), at = qq ? low.indexOf(qq) : -1;
+    if (at < 0) { out.append(txt); return out; }
+    out.append(txt.slice(0, at), el('mark', null, txt.slice(at, at + qq.length)), txt.slice(at + qq.length)); return out;
+  };
+  const show = () => {
+    const dl = $(lid); if (!dl) return;
+    const q = acNorm(inp.value), toks = q.split(/\s+/).filter(Boolean), raw = inp.value.trim();
+    let list = [...dl.options].map(o => ({ v: o.value, l: o.label && o.label !== o.value ? o.label : '' }));
+    if (toks.length) {
+      list = list.map(o => {
+        const hay = acNorm(o.v + ' ' + o.l), name = acNorm(o.v);
+        if (!toks.every(w => hay.includes(w))) return null;
+        return { ...o, r: name.startsWith(q) ? 0 : name.split(/[\s\-·]+/).some(w => w.startsWith(toks[0])) ? 1 : hay.includes(q) ? 2 : 3 };
+      }).filter(Boolean).sort((a, b) => a.r - b.r);
+    }
+    if (list.length === 1 && acNorm(list[0].v) === q) { hide(); return; }
+    list = list.slice(0, 40);
+    box.textContent = '';
+    if (!list.length) { hide(); return; }
+    list.forEach(o => box.append(el('button', { type: 'button', onclick: () => pick(o.v) }, el('span', { dir: 'auto' }, mark(o.v, raw)), o.l ? el('small', { dir: 'auto' }, o.l) : null)));
+    box.scrollTop = 0;
+    const r = inp.getBoundingClientRect(), vh = (window.visualViewport ? window.visualViewport.height : window.innerHeight), below = vh - r.bottom, want = Math.min(252, list.length * 50);
+    const up = below < want && r.top > below;      // not enough room under the field (the phone keyboard) – open it above
+    box.style.top = up ? 'auto' : (inp.offsetTop + inp.offsetHeight + 3) + 'px';
+    box.style.bottom = up ? (par.clientHeight - inp.offsetTop + 3) + 'px' : 'auto';
+    box.style.left = inp.offsetLeft + 'px'; box.style.right = 'auto'; box.style.width = inp.offsetWidth + 'px';
+    box.style.maxHeight = Math.max(120, Math.min(252, (up ? r.top : below) - 12)) + 'px';
+    box.classList.remove('hidden');
+  };
+  inp.addEventListener('input', () => { clearTimeout(timer); show(); });
+  inp.addEventListener('focus', () => { clearTimeout(timer); show(); });
+  inp.addEventListener('blur', () => { timer = setTimeout(hide, 220); });
+  box.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') e.preventDefault(); });
+}
+document.querySelectorAll('input[list]').forEach(acInit);
+
 window.addEventListener('online', flush);
 setInterval(() => { if (sales.some(s => s.status === 'pending')) flush(); }, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) flush(); });
