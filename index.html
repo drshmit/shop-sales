@@ -6387,9 +6387,15 @@ window.hxDebug = { stockCalc, hx, get data() { return hxData; } };
 /* ===== inventory count (stocktake): count the goods in the shop and in the storage, compare with the books and with "should have" ===== */
 let invData = LS.get('invData', { last: {}, exp: {}, sessions: [] });
 if (!invData.exp) invData.exp = {};
-let invDraft = LS.get('invDraft', null) || { id: '', rows: {}, exp: {} };
+// invDraft.rows = what is typed on screen; invDraft.base = the part of it that is already saved (stays on screen after Save, so the count does not "restart")
+let invDraft = LS.get('invDraft', null) || { id: '', rows: {}, exp: {}, base: {}, day: '' };
 if (!invDraft.rows) invDraft.rows = {};
 if (!invDraft.exp) invDraft.exp = {};
+if (!invDraft.base) invDraft.base = {};
+if (invDraft.day && invDraft.day !== todayYmd()) {      // a new day = a new count: saved numbers go, unsaved ones stay
+  Object.keys(invDraft.base).forEach(k => { const r = invDraft.rows[k]; if (r && String(r.sh || '') === String(invDraft.base[k].sh || '') && String(r.st || '') === String(invDraft.base[k].st || '')) delete invDraft.rows[k]; });
+  invDraft.base = {}; invDraft.day = '';
+}
 let invFilter = 'all', invQuery = '', invGroup = '', invBusy = false, invMsg = null, invCache = [], invLoading = false;
 function invPersist() { LS.set('invDraft', invDraft); }
 function r3(n) { return Math.round(n * 1000) / 1000; }
@@ -6424,7 +6430,9 @@ function invState(x) {
   const total = counted ? r3((a || 0) + (b || 0)) : null, diff = counted ? r3(total - want) : null;
   return { a, b, bad, counted, total, want, diff, need: counted && diff < -0.0005 ? r3(-diff) : 0, over: counted && diff > 0.0005 ? diff : 0 };
 }
-function invDraftSize() { return Object.keys(invDraft.rows).filter(k => { const r = invDraft.rows[k]; return r && (String(r.sh || '').trim() || String(r.st || '').trim()); }).length; }
+function invKey(r) { return r ? String(r.sh || '').trim() + '|' + String(r.st || '').trim() : '|'; }
+function invDirty(n) { const k = invKey(invDraft.rows[n]); return k !== '|' && k !== invKey(invDraft.base[n]); }      // typed, and not saved yet
+function invDraftSize() { return Object.keys(invDraft.rows).filter(invDirty).length; }
 function invHasDraft() { return invDraftSize() > 0 || Object.keys(invDraft.exp).length > 0; }
 function invGroupsList() { return [...new Set(invCache.map(x => x.it.g || ''))].sort((a, b) => (a || '~').localeCompare(b || '~')); }
 const INV_FILTERS = {
@@ -6460,7 +6468,7 @@ function invHeadPaint() {
   const act = $('invActs'); act.textContent = '';
   act.classList.toggle('hidden', !invHasDraft() && !diffs);
   if (diffs) act.append(el('button', { type: 'button', class: 'btn ghost', onclick: invShareDiffs }, t('inv_order', { n: diffs })));
-  if (invHasDraft()) act.append(el('button', { type: 'button', class: 'btn ghost', style: 'color:var(--bad)', onclick: () => { if (confirm(t('inv_clearAsk'))) { invDraft = { id: '', rows: {}, exp: {} }; invPersist(); renderInv(); } } }, t('inv_clear')));
+  if (invHasDraft()) act.append(el('button', { type: 'button', class: 'btn ghost', style: 'color:var(--bad)', onclick: () => { if (confirm(t('inv_clearAsk'))) { const b = invDraft.base; invDraft = { id: '', rows: JSON.parse(JSON.stringify(b)), exp: {}, base: b, day: invDraft.day }; invPersist(); renderInv(); } } }, t('inv_clear')));
 }
 function invShareDiffs() {
   const lines = [];
@@ -6547,7 +6555,7 @@ async function invDoSave() {
   for (const x of invCache) {
     const s = invState(x);
     if (s.bad) { toast(t('inv_badNum', { n: x.n })); invFilter = 'all'; invQuery = x.n; $('invSearch').value = x.n; renderInv(); return; }
-    if (s.counted) rows.push({ it: x.n, sh: s.a || 0, st: s.b || 0, bk: x.r.stock, tg: x.r.stock, n: '' });
+    if (s.counted && invDirty(x.n)) rows.push({ it: x.n, sh: s.a || 0, st: s.b || 0, bk: x.r.stock, tg: x.r.stock, n: '' });
   }
   Object.keys(invDraft.exp).forEach(k => { exp[k] = invDraft.exp[k]; });
   const expKeys = Object.keys(exp);
@@ -6567,7 +6575,8 @@ async function invDoSave() {
   expKeys.forEach(k => { if (exp[k].length) invData.exp[k] = exp[k]; else delete invData.exp[k]; });
   if (rows.length) invData.sessions.push({ id: invDraft.id, d: now, tm, who: settings.seller, n: rows.length, short, over: 0 });
   LS.set('invData', invData);
-  invDraft = { id: '', rows: {}, exp: {} }; invPersist();
+  rows.forEach(z => { const r = invDraft.rows[z.it] || {}; invDraft.base[z.it] = { sh: r.sh || '', st: r.st || '' }; });      // saved numbers stay in the boxes
+  invDraft.id = ''; invDraft.exp = {}; invDraft.day = now; invPersist();
   invMsg = { good: rows.length ? t('inv_savedMsg', { n: rows.length, s: short, d: diff }) : t('inv_savedExp', { n: expKeys.length }), keep: true };
   toast(t('inv_saved'));
   if (view === 'v-hxinv') renderInv();
