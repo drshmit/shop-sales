@@ -295,5 +295,5 @@ On **Purchases → + New purchase / Edit** there is a **Paid from** choice: *Cas
 - Changing the amount / date, switching to *Not from the shop cash*, or deleting the purchase moves or cancels that line; restoring a deleted purchase brings it back (unless it had been switched off before).
 - Rubles only (the cash book is in rubles); a date before the cash start is not counted – the form says so.
 - An older purchase that is already marked paid: open it and tap **Count it as paid from the shop cash**.
-- On a **new** purchase you also choose the **product from the list** (type a few letters), the quantity and the price; the total fills itself and the product becomes the first line (linked to the inventory). On a product line the stock product is now the first field and the receipt name is optional.
+- On a **new** purchase you add **one row per product** (type a few letters and tap the product from the list, then quantity and price; **+ Add another product** for more). The total is the sum of the rows and fills itself; type a total by hand and it stays (clear it to go back to the sum). Every row becomes a purchase line linked to the inventory. On a product line the stock product is now the first field and the receipt name is optional.
 Needs the new Code.gs (Apps Script → New version). Test: `e2e_buycash.py`.

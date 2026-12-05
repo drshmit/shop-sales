@@ -924,13 +924,10 @@
       <label class="f" for="hxbBuyer" data-t="hx_f_buyer">Bought by</label>
       <input class="in" id="hxbBuyer" dir="auto" autocomplete="off" list="hxbBuyerList"><datalist id="hxbBuyerList"></datalist>
       <div id="hxbFirst">
-        <label class="f" for="hxbPItem" data-t="hx_f_firstProd">Product bought (choose from the list)</label>
-        <input class="in" id="hxbPItem" dir="auto" autocomplete="off" list="hxbItemList"><datalist id="hxbItemList"></datalist>
-        <div class="hint" id="hxbPItemInfo"></div>
-        <div class="row2">
-          <div><label class="f" for="hxbPQty" data-t="hx_f_qtyB">Quantity (cases / kg)</label><input class="in" id="hxbPQty" inputmode="decimal" autocomplete="off"></div>
-          <div><label class="f" for="hxbPPrice" data-t="hx_f_priceB">Price</label><input class="in" id="hxbPPrice" inputmode="decimal" autocomplete="off"></div>
-        </div>
+        <label class="f" data-t="hx_f_firstProd">Products bought (choose from the list)</label>
+        <datalist id="hxbItemList"></datalist>
+        <div id="hxbRows"></div>
+        <button type="button" class="btn ghost" id="hxbAddRow" data-t="hx_addRow">+ Add another product</button>
       </div>
       <label class="f" data-t="hx_f_cur">Currency</label>
       <div class="seg" id="hxbCur"></div>
@@ -2635,7 +2632,15 @@ const TXT = {
   hx_addLinesAfter: ['Save first, then add the product lines.', 'Сначала сохраните, потом добавьте строки товара.', 'اول ذخیره کنید، بعد ردیف‌های کالا را اضافه کنید.'],
   hx_f_prodWritten: ['Product (as written)', 'Товар (как написано)', 'کالا (طبق نوشته)'],
   hx_f_item: ['Product (choose from the list)', 'Товар (выберите из списка)', 'کالا (از فهرست انتخاب کنید)'],
-  hx_f_firstProd: ['Product bought (choose from the list)', 'Купленный товар (выберите из списка)', 'کالای خریداری‌شده (از فهرست انتخاب کنید)'],
+  hx_f_firstProd: ['Products bought (choose from the list)', 'Купленные товары (выберите из списка)', 'کالاهای خریداری‌شده (از فهرست انتخاب کنید)'],
+  hx_addRow: ['+ Add another product', '+ Добавить ещё товар', '+ افزودن کالای دیگر'],
+  hx_rowProd: ['Product', 'Товар', 'کالا'],
+  hx_rowQty: ['Qty', 'Кол-во', 'تعداد'],
+  hx_rowPrice: ['Price', 'Цена', 'قیمت'],
+  hx_rowRemove: ['Remove this product', 'Убрать этот товар', 'حذف این کالا'],
+  hx_rowsSum: ['The products add up to {a}.', 'Товары в сумме: {a}.', 'جمع کالاها: {a}.'],
+  hx_rowsDiff: ['⚠ The products add up to {a}, but the total is {b}. Clear the total to use {a}.', '⚠ Товары в сумме {a}, а итог {b}. Очистите итог, чтобы взять {a}.', '⚠ جمع کالاها {a} است ولی مجموع {b}. مجموع را پاک کنید تا {a} شود.'],
+  hx_err_row: ['Write the quantity and the price of every product (or remove the empty one).', 'Укажите количество и цену каждого товара (или уберите пустой).', 'تعداد و قیمت هر کالا را بنویسید (یا ردیف خالی را حذف کنید).'],
   hx_f_cashFrom: ['Paid from', 'Чем оплачено', 'پرداخت از'],
   hx_cashOpt: ['💵 Cash from the shop', '💵 Наличные из кассы', '💵 نقد مغازه'],
   hx_noCashOpt: ['Not from the shop cash', 'Не из кассы', 'نه از نقد مغازه'],
@@ -5682,7 +5687,7 @@ async function hxDelBuy(b) {
 function openBuyEdit(b) {
   const v = b || { id: '', doc: '', d: todayYmd(), sup: '', full: '', buyer: '', cur: '₽', tot: '', paid: 0, page: '', how: '', known: '', dn: '', notes: '' };
   byE = { id: v.id, cur: v.cur || '₽', cash: b ? !!b.cash : true, totTouched: !!b, first: !b };
-  $('hxbPItem').value = ''; $('hxbPQty').value = ''; $('hxbPPrice').value = ''; $('hxbFirst').classList.toggle('hidden', !!b);
+  $('hxbFirst').classList.toggle('hidden', !!b); $('hxbRows').textContent = ''; byE.rows = []; if (!b) addBuyRow();
   { const dl = $('hxbItemList'); dl.textContent = ''; hx().items.filter(i => !i.x).forEach(i => dl.append(el('option', { value: i.n }))); }
   $('hxbDoc').value = v.doc; $('hxbDate').value = v.d || ''; $('hxbSup').value = v.sup; $('hxbFull').value = v.full; $('hxbBuyer').value = v.buyer;
   $('hxbTot').value = v.tot === '' ? '' : String(v.tot); $('hxbPaid').value = num(v.paid) ? String(v.paid) : ''; $('hxbPage').value = v.page;
@@ -5691,14 +5696,33 @@ function openBuyEdit(b) {
   fillCustList('hxbPageList'); fillCustList('hxbSupList', [...hx().buy.values()].map(x => x.sup)); fillCustList('hxbBuyerList', [...hx().buy.values()].map(x => x.buyer)); TITLES['v-hxbuyedit'] = b ? 'tt_hxbuyEdit' : 'tt_hxbuyNew';
   show('v-hxbuyedit', true);
 }
+function addBuyRow() {             // one product row of a new purchase: product (list), quantity, price
+  if (!byE) return;
+  const it = el('input', { class: 'in bp', dir: 'auto', autocomplete: 'off', list: 'hxbItemList', placeholder: t('hx_rowProd') });
+  const q = el('input', { class: 'in bq', inputmode: 'decimal', autocomplete: 'off', placeholder: t('hx_rowQty') });
+  const pr = el('input', { class: 'in bpr', inputmode: 'decimal', autocomplete: 'off', placeholder: t('hx_rowPrice') });
+  const info = el('div', { class: 'hint' }), sum = el('div', { class: 'hint num', style: 'text-align:end;font-weight:700' });
+  const row = el('div', { class: 'brow', style: 'border:1px solid var(--line, #e3e3e3);border-radius:12px;padding:10px;margin:0 0 10px' });
+  const rm = el('button', { type: 'button', class: 'hbtn', style: 'background:#fdecea;color:var(--bad);margin-top:6px', onclick: () => { byE.rows = byE.rows.filter(x => x !== row); row.remove(); paintBuyEdit(); } }, '✕ ' + t('hx_rowRemove'));
+  row._f = { it, q, pr, info, sum };
+  row.append(it, info, el('div', { style: 'display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:center;margin-top:6px' }, q, pr, sum), rm);
+  [it, q, pr].forEach(i => i.addEventListener('input', paintBuyEdit));
+  $('hxbRows').append(row); byE.rows.push(row); acInit(it); paintBuyEdit();
+}
 function paintBuyEdit() {
   if (!byE) return;
   hxSeg('hxbCur', [['₽', '₽ ' + t('hx_rub')], ['US $', 'US $']], byE.cur, k => { byE.cur = k; paintBuyEdit(); });
-  if (byE.first) {                // the product chosen on a new purchase: the total follows quantity × price until it is typed by hand
-    const it = hxItem($('hxbPItem').value), txt = $('hxbPItem').value.trim(), pin = $('hxbPItemInfo'); pin.textContent = '';
-    if (txt) pin.append(it ? el('span', { style: 'color:var(--good)' }, '✔ 📦 ' + it.n + ' · ' + (it.u === 'case' ? t('hx_perCase', { n: it.p }) : hxUnN(it.u))) : el('span', { style: 'color:var(--bad)' }, '✖ ' + t('hx_noSuchItem')));
-    const q = $('hxbPQty').value.trim() === '' ? null : num($('hxbPQty').value), pr = $('hxbPPrice').value.trim() === '' ? null : num($('hxbPPrice').value);
-    if (!byE.totTouched && q !== null && pr !== null) $('hxbTot').value = String(r2(q * pr));
+  if (byE.first) {                // the products of a new purchase: the total is their sum until it is typed by hand
+    let sum = 0, n = 0;
+    byE.rows.forEach(r => {
+      const f = r._f, it = hxItem(f.it.value), txt = f.it.value.trim(); f.info.textContent = ''; r.lastElementChild.style.display = byE.rows.length > 1 ? '' : 'none';
+      if (txt) f.info.append(it ? el('span', { style: 'color:var(--good)' }, '✔ 📦 ' + it.n + ' · ' + (it.u === 'case' ? t('hx_perCase', { n: it.p }) : hxUnN(it.u))) : el('span', { style: 'color:var(--bad)' }, '✖ ' + t('hx_noSuchItem')));
+      const q = f.q.value.trim() === '' ? null : num(f.q.value), pr = f.pr.value.trim() === '' ? null : num(f.pr.value);
+      f.sum.textContent = q !== null && pr !== null ? '= ' + plain(r2(q * pr)) : '';
+      if (q !== null && pr !== null) { sum = r2(sum + q * pr); n++; }
+    });
+    byE.rowsSum = sum;
+    if (!byE.totTouched && n > 0) $('hxbTot').value = String(sum);
   }
   hxSeg('hxbCash', [['cash', t('hx_cashOpt')], ['no', t('hx_noCashOpt')]], byE.cash ? 'cash' : 'no', k => { byE.cash = k === 'cash'; paintBuyEdit(); });
   const tot = num($('hxbTot').value), paid = num($('hxbPaid').value), pi = $('hxbPageInfo'); pi.textContent = '';
@@ -5718,7 +5742,7 @@ function paintBuyEdit() {
   const ow = $('hxbOwe'); ow.textContent = '';
   if ($('hxbTot').value.trim() !== '') ow.append(el('span', { style: paid > tot + 0.005 ? 'color:var(--bad)' : '' }, paid > tot + 0.005 ? '✖ ' + t('hx_err_paid_over') : t('hx_weOwe') + ': ' + plain(Math.max(0, r2(tot - paid)))));
   const b = byE.id ? hx().buy.get(byE.id) : null;
-  $('hxbLinesInfo').textContent = b ? t('hx_linesTotal', { a: plain(buyLinesSum(b)) }) : '';
+  $('hxbLinesInfo').textContent = b ? t('hx_linesTotal', { a: plain(buyLinesSum(b)) }) : byE.rowsSum > 0 ? (Math.abs(byE.rowsSum - num($('hxbTot').value)) > 0.5 && $('hxbTot').value.trim() !== '' ? t('hx_rowsDiff', { a: plain(byE.rowsSum), b: plain(num($('hxbTot').value)) }) : t('hx_rowsSum', { a: plain(byE.rowsSum) })) : '';
 }
 async function saveBuyEdit() {
   if (!byE) return;
@@ -5727,8 +5751,16 @@ async function saveBuyEdit() {
   if ($('hxbTot').value.trim() === '' || !isFinite(num($('hxbTot').value)) || num($('hxbTot').value) < 0) { err(t('hx_err_no_amount')); $('hxbTot').focus(); return; }
   const tot = num($('hxbTot').value), paid = Math.abs(num($('hxbPaid').value));
   if (paid > tot + 0.005) { err(t('hx_err_paid_over')); $('hxbPaid').focus(); return; }
-  const pit = byE.first ? hxItem($('hxbPItem').value) : null;
-  if (byE.first && $('hxbPItem').value.trim() && !pit) { err(t('hx_noSuchItem')); $('hxbPItem').focus(); return; }
+  const rowsIn = [];
+  if (byE.first) for (const r of byE.rows) {
+    const f = r._f, txt = f.it.value.trim(), q = f.q.value.trim(), pr = f.pr.value.trim();
+    if (!txt && !q && !pr) continue;                          // an empty row is simply left out
+    const it = hxItem(txt);
+    if (!txt) { err(t('hx_err_no_product')); f.it.focus(); return; }
+    if (!it) { err(t('hx_noSuchItem')); f.it.focus(); return; }
+    if ((q === '') !== (pr === '') || (q === '' && byE.rows.length > 1)) { err(t('hx_err_row')); (q === '' ? f.q : f.pr).focus(); return; }
+    rowsIn.push({ it, q: q === '' ? '' : num(q), pr: pr === '' ? '' : num(pr) });
+  }
   const cashOn = byE.cash && byE.cur === '₽' && paid > 0;
   if (cashOn && !$('hxbDate').value) { err(t('hx_cashNoDate')); $('hxbDate').focus(); return; }
   const o = { id: byE.id || 'N' + uid().replace(/-/g, '').slice(0, 10), doc, d: $('hxbDate').value, sup: $('hxbSup').value.trim(), full: $('hxbFull').value.trim(), buyer: $('hxbBuyer').value.trim(),
@@ -5739,14 +5771,15 @@ async function saveBuyEdit() {
   const r = await hxCall({ action: 'buySave', buy: o });
   if (!r.ok) { $('hxbSave').disabled = false; err(hxErrText(r.error)); return; }
   hxPut('buys', Object.assign({}, o, { cash: cashOn ? 1 : 0 }));
-  if (pit) {                       // the product chosen on the new purchase becomes its first line
-    const q = $('hxbPQty').value.trim() === '' ? '' : num($('hxbPQty').value), pr = $('hxbPPrice').value.trim() === '' ? '' : num($('hxbPPrice').value);
-    const up = pit.u === 'case' ? pit.p : '', ln = { id: 'PL' + uid().replace(/-/g, '').slice(0, 10), b: o.id, p: pit.n, sz: '', v: '', it: pit.n, q, up, pr,
-      s: q !== '' && pr !== '' ? r2(q * pr) : tot, pcs: q !== '' ? r2(q * (up || 1)) : '', ds: '', bs: q !== '' && pr !== '' ? 'Qty × Price' : '' };
-    const r2l = await hxCall({ action: 'buylSave', line: ln });
-    if (r2l.ok) { const nn = k => ln[k] === '' ? null : ln[k]; hxPut('buyLines', { id: ln.id, b: ln.b, p: ln.p, sz: '', v: '', it: ln.it, q: nn('q'), up: nn('up'), pr: nn('pr'), s: ln.s, pcs: nn('pcs'), ds: '', bs: ln.bs }); }
-    else toast(hxErrText(r2l.error));
+  let failed = '';
+  for (const x of rowsIn) {          // every product row becomes a purchase line, linked to the inventory
+    const up = x.it.u === 'case' ? x.it.p : '', ln = { id: 'PL' + uid().replace(/-/g, '').slice(0, 10), b: o.id, p: x.it.n, sz: '', v: '', it: x.it.n, q: x.q, up, pr: x.pr,
+      s: x.q !== '' ? r2(x.q * x.pr) : tot, pcs: x.q !== '' ? r2(x.q * (up || 1)) : '', ds: '', bs: x.q !== '' ? 'Qty × Price' : '' };
+    const rl = await hxCall({ action: 'buylSave', line: ln });
+    if (rl.ok) { const nn = k => ln[k] === '' ? null : ln[k]; hxPut('buyLines', { id: ln.id, b: ln.b, p: ln.p, sz: '', v: '', it: ln.it, q: nn('q'), up: nn('up'), pr: nn('pr'), s: ln.s, pcs: nn('pcs'), ds: '', bs: ln.bs }); }
+    else failed = hxErrText(rl.error);
   }
+  if (failed) toast(failed);
   $('hxbSave').disabled = false;
   toast(t('detailsSaved')); hxSync();
   const wasNew = !byE.id; byE = null;
@@ -6047,8 +6080,9 @@ $('hxbMore').addEventListener('click', () => { bsShown += 120; renderBuys(); });
 $('hxbSave').addEventListener('click', saveBuyEdit);
 $('hxbDel').addEventListener('click', () => { const b = byE && hx().buy.get(byE.id); if (b) hxDelBuy(b); });
 $('hxbTot').addEventListener('input', () => { if (byE) byE.totTouched = $('hxbTot').value.trim() !== ''; });   // BEFORE the repaint below, or the typed total is overwritten at once
-$('hxbTot').addEventListener('focus', e => { if (byE && !byE.totTouched && e.target.value) setTimeout(() => e.target.select(), 0); });   // an automatic total is selected, so typing replaces it
-['hxbTot', 'hxbPaid', 'hxbPage', 'hxbDate', 'hxbPItem', 'hxbPQty', 'hxbPPrice'].forEach(id => $(id).addEventListener('input', paintBuyEdit));
+$('hxbTot').addEventListener('focus', e => { if (byE && !byE.totTouched && e.target.value) setTimeout(() => { if (byE && !byE.totTouched) e.target.select(); }, 0); });   // an automatic total is selected, so typing replaces it
+['hxbTot', 'hxbPaid', 'hxbPage', 'hxbDate'].forEach(id => $(id).addEventListener('input', paintBuyEdit));
+$('hxbAddRow').addEventListener('click', () => { addBuyRow(); const r = byE.rows[byE.rows.length - 1]; setTimeout(() => r._f.it.focus(), 50); });
 $('hxmSave').addEventListener('click', saveBuyLine2);
 $('hxmDel').addEventListener('click', delBuyLine2);
 ['hxmProd', 'hxmItem', 'hxmQty', 'hxmPrice'].forEach(id => $(id).addEventListener('input', paintBuyLine));
