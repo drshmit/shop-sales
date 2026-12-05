@@ -215,9 +215,9 @@
   .sum2 .k { font-size: 13px; color: var(--muted); }
   .sum2 .v { font-size: 20px; font-weight: 700; margin-top: 2px; }
   .v.owe { color: var(--bad); } .v.weowe { color: #1d4f7a; }
-  .bigbtns { display: flex; gap: 10px; margin: 12px 0; }
+  .bigbtns { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
   .bigbtns button { flex: 1; border: 0; border-radius: 14px; padding: 16px 8px; font-size: 16px; font-weight: 700; }
-  .b-took { background: #fdecea; color: var(--bad); } .b-paid { background: #e8f5ec; color: var(--good); }
+  .b-took { background: #fdecea; color: var(--bad); } .b-paid { background: #e8f5ec; color: var(--good); } .b-gave { background: #fff4e0; color: #8a5a00; }
   .chipsrow { display: flex; gap: 8px; overflow-x: auto; margin: 8px 0; scrollbar-width: none; }
   .chipsrow::-webkit-scrollbar { display: none; }
   .chipsrow button { flex: none; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 13px; font-size: 14px; }
@@ -735,6 +735,7 @@
       <button type="button" class="chosen" id="eCust"></button>
       <label class="f" data-t="whatHappened">What happened?</label>
       <div class="seg" id="eTypes"></div>
+      <div class="hint" id="eHint"></div>
       <label class="f" for="eInv" id="eInvLabel">Invoice №</label>
       <input class="in" id="eInv" inputmode="numeric" autocomplete="off">
       <div id="eInvWarn"></div>
@@ -2080,6 +2081,8 @@ const TXT = {
   dt_paid: ['Paid us', 'Оплатил нам', 'پول داد (رسید)'],
   dt_discount: ['Discount', 'Скидка', 'تخفیف'],
   dt_received: ['We received goods / money', 'Мы получили товар / деньги', 'از او جنس / پول گرفتیم'],
+  gaveBtn: ['We paid him (money from the shop cash)', 'Мы заплатили ему (деньги из кассы)', 'به او پول دادیم (از نقد مغازه)'],
+  gaveHint: ['Money we gave him from the shop cash – it is also in the Cash tab as money out.', 'Деньги, которые мы дали ему из кассы магазина – они также видны во вкладке «Касса» как расход.', 'پولی که از نقد مغازه به او دادیم – در بخش نقد هم به‌عنوان خروج پول دیده می‌شود.'],
   dt_gave: ['We paid him / he took goods', 'Мы заплатили ему / он взял товар', 'به او پول دادیم / جنس برد'],
   ds_took: ['Took goods', 'Взял товар', 'جنس برد'],
   ds_paid: ['Paid', 'Оплата', 'رسید'],
@@ -2990,7 +2993,7 @@ function renderGrid() {
   const q = query.trim().toLowerCase();
   const list = products.filter(p => (group === 'All' || p.group === group) &&
     (!q || (p.name + ' ' + p.size + ' ' + p.stock + ' ' + p.group + ' ' + pName(p) + ' ' + pSize(p) + ' ' + pGroup(p.group)).toLowerCase().includes(q)));
-  if (!list.length) { grid.append(el('div', { class: 'empty', style: 'grid-column:1/-1' }, t('noProduct'))); return; }
+  if (!list.length) { grid.append(el('div', { class: 'empty', style: 'flex:1 1 100%' }, t('noProduct'))); return; }
   list.forEach(p => {
     const inCart = cart.lines.filter(l => l.pid === p.id).reduce((a, l) => a + num(l.qty), 0);
     const tile = el('button', { type: 'button', class: 'tile', onclick: () => openSheet(p, null) },
@@ -3417,7 +3420,7 @@ Object.keys(DTYPES).forEach(k => Object.defineProperties(DTYPES[k], {
   label: { get: () => t('dt_' + k) }, short: { get: () => t('ds_' + k) } }));
 const METHODS = {};
 ['cash', 'card', 'transfer', 'other'].forEach(k => Object.defineProperty(METHODS, k, { get: () => t('m_' + k), enumerable: true }));
-function typesFor(c) { return c && c.type === 'supplier' ? ['received', 'gave'] : ['took', 'paid', 'discount']; }
+function typesFor(c) { return c && c.type === 'supplier' ? ['received', 'gave'] : ['took', 'paid', 'discount', 'gave']; }   // every page can also get money from the shop cash ("gave")
 function mapType(t, c) {
   const allowed = typesFor(c); if (allowed.includes(t)) return t;
   const col = (DTYPES[t] || DTYPES.took).col; return allowed.find(x => DTYPES[x].col === col) || allowed[0];
@@ -3625,6 +3628,7 @@ function renderCustomer() {
   const [tk, pd] = c.type === 'supplier' ? ['gave', 'received'] : ['took', 'paid'];
   bb.append(el('button', { type: 'button', class: 'b-took', onclick: () => openEntry(tk, c.id) }, '+ ' + DTYPES[tk].short),
             el('button', { type: 'button', class: 'b-paid', onclick: () => openEntry(pd, c.id) }, '+ ' + DTYPES[pd].short));
+  if (c.type !== 'supplier') bb.append(el('button', { type: 'button', class: 'b-gave', style: 'flex:1 1 100%', onclick: () => openEntry('gave', c.id) }, '− ' + t('gaveBtn')));   // we pay him money from the shop cash
   const cl = $('cLines'); cl.textContent = '';
   if (!lines.length) cl.append(el('div', { class: 'empty' }, t('noRecords')));
   let run = 0;
@@ -3675,6 +3679,7 @@ function paintEntry() {
   typesFor(c).forEach(ty => tb.append(el('button', { type: 'button', class: ty === entry.type ? 'on' : '',
     onclick: () => { entry.type = ty; entry.confirmDup = false; entry.confirmNoInv = false; $('eErr').textContent = ''; paintEntry(); } }, DTYPES[ty].label)));
   const T = DTYPES[entry.type];
+  $('eHint').textContent = entry.type === 'gave' ? t('gaveHint') : '';
   $('eInvLabel').textContent = entry.type === 'took' ? t('invPlease') : entry.type === 'received' ? t('invTheir') : t('invFor');
   $('eMethodBox').classList.toggle('hidden', !T.method);
   const mb = $('eMethods'); mb.textContent = '';
@@ -3849,7 +3854,7 @@ function adminErr(e) {             // shared error handling for the full-access 
 /* ---- statement as a clean A4 PDF (drawn on the phone, Persian with Russian headings) ---- */
 const PDF_FONT = 'Arial, "Helvetica Neue", Roboto, "Segoe UI", Tahoma, sans-serif';
 // Statement wording (Russian, written to the customer)
-const RU_TYPE = { took: 'Взял товар', paid: 'Оплата', discount: 'Скидка', received: 'Получено от вас', gave: 'Оплачено вам / взяли товар' };
+const RU_TYPE = { took: 'Взял товар', paid: 'Оплата', discount: 'Скидка', received: 'Получено от вас', gave: 'Выплачено вам (деньги из кассы)' };
 function ruMethod(m) { const e = TXT['m_' + m]; return e ? e[1].toLowerCase() : ''; }
 function ruDesc(l) {
   return [(RU_TYPE[l.t] || 'Запись') + (l.inv ? ' · накл. № ' + l.inv : '') + (l.m && ruMethod(l.m) ? ' · ' + ruMethod(l.m) : ''),

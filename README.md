@@ -279,3 +279,11 @@ New tabs in the Google Sheet (made by the script): **Invoices**, **Invoice lines
 Invoice № · Date · Time · Seller · Customer · Product · Stock item · Group · Qty · Per unit · Pieces / kg · Price · Price basis · Sum · Status · Note · Sale ID · Received · Payment (paid / credit / part) · Paid by (cash / card / transfer)
 
 The **Stock item** names are the same as on the *Stock* sheet of receipts.xlsx, so app sales can be counted with the same formulas.
+
+## "We paid him" on any debt page
+
+Every customer page now has a third button, **− We paid him (money from the shop cash)**. Use it when the shop hands money to someone (not goods): pick the method (cash / card / transfer / other), the amount and the date. The entry is type `gave`:
+- the page balance goes up (he owes us more / we owe him less),
+- it appears in the **Cash** tab as "Paid to …" (money out) when the method is cash, and lowers the expected cash balance,
+- it shows in the page history, the activity log, and the PDF/text statement ("Выплачено вам").
+Suppliers already had this button. Edit or delete it like any other line (tap it in the history). Test: `e2e_gave.py`.
