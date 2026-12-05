@@ -405,7 +405,7 @@
   .invtools { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
   .invrow { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
   .invrow.iok { border-color: #b9dccb; } .invrow.ishort { border-color: #f1b7b1; background: #fffafa; }
-  .invrow .top { display: flex; gap: 8px; align-items: flex-start; }
+  .invrow .itop { display: flex; gap: 8px; align-items: flex-start; }
   .invrow .nm { flex: 1; min-width: 0; font-weight: 700; word-break: break-word; }
   .invrow .sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
   .invgrid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px; }
@@ -414,12 +414,15 @@
   .invgrid .in.bad { border-color: var(--bad); background: #fdecea; }
   .invgrid .tot { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; font-weight: 700; font-size: 20px; min-height: 44px; }
   .invgrid .tot small { font-size: 11px; font-weight: 400; color: var(--muted); }
-  .invrow .tg { display: flex; gap: 8px; align-items: flex-end; margin-top: 8px; }
-  .invrow .tg > div:first-child { flex: 1; } .invrow .tg label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 2px; }
-  .invrow .tg .in { margin: 0; padding: 9px 6px; font-size: 17px; text-align: center; width: 100%; }
-  .invrow .tg button, .invsug button { border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 9px 12px; font-size: 14px; font-weight: 600; white-space: nowrap; }
-  .invrow .dyn { margin-top: 6px; font-size: 13px; } .invrow .dyn .up { color: #1d4f7a; font-weight: 600; } .invrow .dyn .dn { color: var(--bad); font-weight: 600; } .invrow .dyn .eq { color: var(--good); font-weight: 600; }
-  .invsug { margin-top: 6px; display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); } .invsug span { flex: 1; } .invsug button { padding: 6px 10px; font-size: 13px; }
+  .invrow .should { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 14px; color: var(--muted); }
+  .invrow .should b { color: var(--ink); font-size: 17px; }
+  .invrow .invzero { border: 0; background: none; color: var(--accent); font-size: 13px; font-weight: 600; padding: 6px 4px; }
+  .invexp { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
+  .expchip { display: inline-flex; align-items: center; gap: 4px; background: var(--accent-2); color: var(--accent); border-radius: 999px; padding: 4px 4px 4px 10px; font-size: 13px; font-weight: 600; }
+  .expchip.soon { background: #fff3d6; color: #8a5a00; } .expchip.bad { background: #fdecea; color: var(--bad); }
+  .expchip button { border: 0; background: rgba(0,0,0,.08); color: inherit; border-radius: 50%; width: 22px; height: 22px; font-size: 11px; line-height: 1; padding: 0; }
+  .expadd { position: relative; display: inline-block; overflow: hidden; color: var(--muted); font-size: 13px; padding: 4px 8px; border: 1px dashed var(--line); border-radius: 999px; }
+  .expadd .expin { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; }
   .invsavebar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; padding: 10px 12px calc(10px + var(--safe-b)); background: linear-gradient(to top, var(--bg) 70%, rgba(245,246,244,0)); }
   .invsavebar button { display: block; width: 100%; max-width: 596px; margin: 0 auto; background: var(--accent); color: #fff; border: 0; border-radius: 14px; padding: 15px 18px; font-size: 17px; font-weight: 600; box-shadow: 0 4px 14px rgba(15,95,88,.35); }
   .invsavebar button:disabled { opacity: .6; }
@@ -1087,7 +1090,7 @@
       <button type="button" class="hbtn" id="invRefresh" style="background:var(--accent-2);color:var(--accent)">↻</button>
     </div>
     <div class="chipsrow" id="invFilters"></div>
-    <div class="invtools"><select class="in" id="invGroup" style="margin:0;flex:1"></select><button type="button" class="hxadd" id="invNew" style="flex:1;margin:0" data-t="inv_newProd">+ New product</button></div>
+    <div class="invtools"><select class="in" id="invGroup" style="margin:0;flex:1;min-width:0;width:auto"></select><button type="button" class="hxadd" id="invNew" style="flex:none;width:auto;margin:0;padding-inline:14px;white-space:nowrap" data-t="inv_newProd">+ New product</button></div>
     <div class="hint" id="invInfo" style="margin:6px 2px"></div>
     <div id="invList"></div>
     <div class="card" id="invActs"></div>
@@ -2953,39 +2956,38 @@ Object.assign(TXT, {
   inv_search: ["Search product…", "Найти товар…", "جستجوی کالا…"],
   inv_newProd: ["+ New product", "+ Новый товар", "+ کالای جدید"],
   inv_countedOf: ["Counted {a} of {n}", "Посчитано {a} из {n}", "شمرده شده {a} از {n}"],
-  inv_below: ["Below the wanted number", "Меньше нужного", "کمتر از حد لازم"],
-  inv_diffBooks: ["Differs from the books", "Не совпадает с учётом", "مغایر با دفتر"],
+  inv_below: ["Less than books", "Меньше, чем в учёте", "کمتر از دفتر"],
+  inv_diffBooks: ["More than books", "Больше, чем в учёте", "بیشتر از دفتر"],
   inv_valueCounted: ["Value counted (cost)", "Стоимость посчитанного", "ارزش شمارش‌شده"],
   inv_f_all: ["All", "Все", "همه"],
   inv_f_todo: ["Not counted", "Не посчитано", "نشمرده"],
   inv_f_done: ["Counted", "Посчитано", "شمرده"],
-  inv_f_short: ["Below wanted", "Мало", "کم‌موجود"],
   inv_f_diff: ["≠ books", "≠ учёту", "≠ دفتر"],
-  inv_f_notg: ["No target", "Без нормы", "بدون حد"],
   inv_allGroups: ["All groups", "Все группы", "همه گروه‌ها"],
   inv_shop: ["In shop", "В магазине", "مغازه"],
   inv_store: ["In storage", "На складе", "انبار"],
   inv_total: ["Total", "Всего", "جمع"],
   inv_should: ["Should have", "Должно быть", "باید داشته باشیم"],
   inv_in: ["in {u}", "в {u}", "به {u}"],
-  inv_books: ["Books say {n}", "По учёту {n}", "طبق دفتر {n}"],
   inv_last: ["Last count {d}: {n}", "Прошлый подсчёт {d}: {n}", "شمارش قبلی {d}: {n}"],
   inv_noLast: ["Never counted", "Ещё не считали", "هنوز شمرده نشده"],
-  inv_need: ["Need {n}", "Нужно {n}", "کمبود {n}"],
-  inv_ok: ["OK", "Норма", "کافی"],
+  inv_need: ["Missing {n}", "Не хватает {n}", "کمبود {n}"],
+  inv_ok: ["Matches books", "Совпадает", "برابر دفتر"],
   inv_extra: ["+{n} extra", "+{n} лишних", "+{n} اضافه"],
   inv_notCounted: ["Not counted", "Не считали", "نشمرده"],
   inv_counted: ["Counted", "Посчитано", "شمرده"],
-  inv_vsBooks: ["{d} vs books", "{d} к учёту", "{d} نسبت به دفتر"],
-  inv_matchBooks: ["matches the books", "совпадает с учётом", "با دفتر برابر است"],
-  inv_zero: ["None left (0)", "Нет (0)", "صفر"],
-  inv_suggest: ["Sells ≈{r} a week → keep {m}", "Продаётся ≈{r} в неделю → держать {m}", "فروش هفتگی ≈{r} → نگه‌داری {m}"],
-  inv_use: ["Use {m}", "Взять {m}", "{m} را بگذار"],
+  inv_zero: ["None left", "Нет", "صفر"],
   inv_pcsEq: ["= {n} pcs", "= {n} шт.", "= {n} عدد"],
-  inv_tip: ["Type numbers or sums: 3+2 · for cases 2+7p means 2 cases and 7 pieces.", "Вводите числа или суммы: 3+2 · для ящиков 2+7p = 2 ящика и 7 штук.", "عدد یا جمع بنویسید: 3+2 · برای کارتن 2+7p یعنی ۲ کارتن و ۷ عدد."],
+  inv_f_exp: ["⏰ Expiry", "⏰ Срок", "⏰ انقضا"],
+  inv_addExp: ["Expiry date", "Срок годности", "تاریخ انقضا"],
+  inv_expDel: ["Remove this date", "Убрать дату", "حذف تاریخ"],
+  inv_expired: ["expired", "просрочено", "منقضی"],
+  inv_expIn: ["in {n} d", "через {n} дн.", "{n} روز دیگر"],
+  inv_savedExp: ["✔ Expiry dates saved for {n} products.", "✔ Сроки годности сохранены: {n} товаров.", "✔ تاریخ انقضا برای {n} کالا ذخیره شد."],
+  inv_tip: ["Type numbers or sums: 3+2 · for cases 2+7p means 2 cases and 7 pieces. Should have = bought − sold.", "Вводите числа или суммы: 3+2 · для ящиков 2+7p = 2 ящика и 7 штук. Должно быть = куплено − продано.", "عدد یا جمع بنویسید: 3+2 · برای کارتن 2+7p یعنی ۲ کارتن و ۷ عدد. باید داشته باشیم = خرید − فروش."],
   inv_badNum: ["Check the number typed for {n}", "Проверьте число у товара {n}", "عدد واردشده برای {n} را بررسی کنید"],
   inv_save: ["Save the count ({n})", "Сохранить подсчёт ({n})", "ذخیره شمارش ({n})"],
-  inv_saveT: ["Save only the wanted numbers", "Сохранить только нормы", "فقط حد لازم را ذخیره کن"],
+  inv_saveT: ["Save changes", "Сохранить изменения", "ذخیره تغییرات"],
   inv_saving: ["Saving…", "Сохраняю…", "در حال ذخیره…"],
   inv_saved: ["Count saved", "Подсчёт сохранён", "شمارش ذخیره شد"],
   inv_savedMsg: ["✔ Saved: {n} products counted. Below the wanted number: {s}. Different from the books: {d}.", "✔ Сохранено: посчитано {n}. Меньше нормы: {s}. Не совпало с учётом: {d}.", "✔ ذخیره شد: {n} کالا شمرده شد. کمتر از حد: {s}. مغایر با دفتر: {d}."],
@@ -2993,12 +2995,12 @@ Object.assign(TXT, {
   inv_nothing: ["Nothing counted yet", "Пока ничего не посчитано", "هنوز چیزی شمرده نشده"],
   inv_clear: ["Clear what I typed", "Очистить введённое", "پاک کردن اعداد واردشده"],
   inv_clearAsk: ["Clear all numbers typed in this count?", "Очистить все введённые числа?", "همه اعداد واردشده پاک شود؟"],
-  inv_order: ["Share the shopping list ({n})", "Отправить список закупки ({n})", "ارسال لیست خرید ({n})"],
-  inv_orderHead: ["To buy / bring – {d}", "Купить / привезти – {d}", "برای خرید / آوردن – {d}"],
-  inv_orderRow: ["• {p} – need {n} {u} (have {h}, should {s})", "• {p} – нужно {n} {u} (есть {h}, должно {s})", "• {p} – کمبود {n} {u} (داریم {h}، باید {s})"],
+  inv_order: ["Share the differences ({n})", "Отправить расхождения ({n})", "ارسال مغایرت‌ها ({n})"],
+  inv_orderHead: ["Count differences – {d}", "Расхождения при подсчёте – {d}", "مغایرت‌های شمارش – {d}"],
+  inv_orderRow: ["• {p} – books {b}, counted {h} ({d} {u})", "• {p} – по учёту {b}, посчитано {h} ({d} {u})", "• {p} – دفتر {b}، شمارش {h} ({d} {u})"],
   inv_hist: ["Past counts", "Прошлые подсчёты", "شمارش‌های قبلی"],
   inv_noHist: ["No count saved yet", "Подсчётов ещё нет", "هنوز شمارشی ذخیره نشده"],
-  inv_histRow: ["{n} products · {s} below wanted", "{n} товаров · {s} меньше нормы", "{n} کالا · {s} کمتر از حد"],
+  inv_histRow: ["{n} products · {s} less than books", "{n} товаров · {s} меньше учёта", "{n} کالا · {s} کمتر از دفتر"],
   inv_empty: ["No products match", "Нет подходящих товаров", "کالایی پیدا نشد"],
   inv_nProducts: ["{n} products", "{n} товаров", "{n} کالا"],
   ls_stock_count: ["Counted the stock", "Подсчёт товара", "شمارش انبار"],
@@ -6383,8 +6385,11 @@ function hxPaint(v) {
 window.hxDebug = { stockCalc, hx, get data() { return hxData; } };
 
 /* ===== inventory count (stocktake): count the goods in the shop and in the storage, compare with the books and with "should have" ===== */
-let invData = LS.get('invData', { last: {}, targets: {}, sessions: [] });
-let invDraft = LS.get('invDraft', null) || { id: '', rows: {}, targets: {} };
+let invData = LS.get('invData', { last: {}, exp: {}, sessions: [] });
+if (!invData.exp) invData.exp = {};
+let invDraft = LS.get('invDraft', null) || { id: '', rows: {}, exp: {} };
+if (!invDraft.rows) invDraft.rows = {};
+if (!invDraft.exp) invDraft.exp = {};
 let invFilter = 'all', invQuery = '', invGroup = '', invBusy = false, invMsg = null, invCache = [], invLoading = false;
 function invPersist() { LS.set('invDraft', invDraft); }
 function r3(n) { return Math.round(n * 1000) / 1000; }
@@ -6402,39 +6407,29 @@ function invParse(str, it) {
   }
   return r3(sum);
 }
-function invTargetOf(n, it) {
-  const d = invDraft.targets[n];
-  if (d !== undefined) { const v = invParse(d, it); return Number.isNaN(v) ? null : v; }
-  const s = invData.targets[n]; return s === undefined || s === null || s === '' ? null : num(s);
-}
-function invAgo(days) { const d = new Date(); d.setDate(d.getDate() - days); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-function invRate(r) {          // how much of it sells in a week (average of the last 28 days), in the product's own unit
-  const since = invAgo(28), inv = hx().inv, it = r.it; let q = 0;
-  const conv = (pcs, unitCase) => it.u === 'case' ? (unitCase ? pcs : num(it.p) ? pcs / it.p : 0) : pcs;
-  r.sl.forEach(l => { const iv = inv.get(l.inv); if (!iv || !iv.d || iv.d < since) return;
-    const pcs = l.pcs !== null && l.pcs !== undefined ? num(l.pcs) : num(l.q); q += it.u === 'case' ? (l.u === 'case' ? num(l.q) : conv(pcs, false)) : pcs; });
-  r.al.forEach(a => { if (!a.d || a.d < since) return; q += it.u === 'case' ? (num(it.p) ? num(a.pcs) / it.p : 0) : num(a.pcs); });
-  return q / 4;
-}
+// expiry dates of one product: the list being edited, else the saved one (always sorted, oldest first)
+function invExpOf(n) { return (invDraft.exp[n] !== undefined ? invDraft.exp[n] : (invData.exp[n] || [])).slice().sort(); }
+function invDaysTo(ymd) { return Math.round((Date.parse(ymd + 'T00:00:00') - Date.parse(todayYmd() + 'T00:00:00')) / 86400000); }
+function invExpSoon(n) { return invExpOf(n).some(d => invDaysTo(d) <= 30); }
 function invBuild() {
   const out = [];
-  stockCalc().forEach((r, n) => out.push({ n, it: r.it, r, rate: invRate(r) }));
+  stockCalc().forEach((r, n) => out.push({ n, it: r.it, r }));
   out.sort((a, b) => (a.it.g || '~').localeCompare(b.it.g || '~') || a.n.localeCompare(b.n));
   return out;
 }
+// "should have" is always what the books say: bought − sold
 function invState(x) {
-  const d = invDraft.rows[x.n] || {}, a = invParse(d.sh, x.it), b = invParse(d.st, x.it);
+  const d = invDraft.rows[x.n] || {}, a = invParse(d.sh, x.it), b = invParse(d.st, x.it), want = x.r.stock;
   const bad = Number.isNaN(a) || Number.isNaN(b), counted = !bad && (a !== null || b !== null);
-  const total = counted ? r3((a || 0) + (b || 0)) : null, tg = invTargetOf(x.n, x.it);
-  return { a, b, bad, counted, total, tg, diff: counted ? r3(total - x.r.stock) : null, need: counted && tg !== null && total < tg - 0.0005 ? r3(tg - total) : 0,
-    over: counted && tg !== null && total > tg + 0.0005 ? r3(total - tg) : 0, badT: Number.isNaN(invParse(invDraft.targets[x.n], x.it)) };
+  const total = counted ? r3((a || 0) + (b || 0)) : null, diff = counted ? r3(total - want) : null;
+  return { a, b, bad, counted, total, want, diff, need: counted && diff < -0.0005 ? r3(-diff) : 0, over: counted && diff > 0.0005 ? diff : 0 };
 }
 function invDraftSize() { return Object.keys(invDraft.rows).filter(k => { const r = invDraft.rows[k]; return r && (String(r.sh || '').trim() || String(r.st || '').trim()); }).length; }
-function invHasDraft() { return invDraftSize() > 0 || Object.keys(invDraft.targets).length > 0; }
+function invHasDraft() { return invDraftSize() > 0 || Object.keys(invDraft.exp).length > 0; }
 function invGroupsList() { return [...new Set(invCache.map(x => x.it.g || ''))].sort((a, b) => (a || '~').localeCompare(b || '~')); }
 const INV_FILTERS = {
-  all: () => true, todo: (x, s) => !s.counted, done: (x, s) => s.counted, short: (x, s) => s.need > 0,
-  diff: (x, s) => s.counted && Math.abs(s.diff) > 0.005, notg: (x, s) => s.tg === null
+  all: () => true, todo: (x, s) => !s.counted, done: (x, s) => s.counted,
+  diff: (x, s) => s.counted && Math.abs(s.diff) > 0.005, exp: x => invExpSoon(x.n)
 };
 function invOpen() { invFilter = 'all'; invQuery = ''; invGroup = ''; invMsg = null; $('invSearch').value = ''; show('v-hxinv', true); loadHist(); invLoad(); }
 async function invLoad() {
@@ -6442,77 +6437,81 @@ async function invLoad() {
   invLoading = true; invInfoPaint();
   const r = await hxCall({ action: 'stkRead' });
   invLoading = false;
-  if (r && r.ok) { invData = { last: r.last || {}, targets: r.targets || {}, sessions: r.sessions || [] }; LS.set('invData', invData); invMsg = invMsg && invMsg.keep ? invMsg : null; }
+  if (r && r.ok) { invData = { last: r.last || {}, exp: r.exp || {}, expOk: r.exp !== undefined, sessions: r.sessions || [] }; LS.set('invData', invData); invMsg = invMsg && invMsg.keep ? invMsg : null; }
   else if (r && r.error) invMsg = { bad: hxErrText(r.error) };
   if (view === 'v-hxinv') renderInv(true);
 }
 function invInfoPaint() { const i = $('invInfo'); if (i) i.textContent = t('inv_nProducts', { n: invCache.length }) + (hxData.invoices === null && !hxErr ? ' · ' + t('logLoading') : '') + (invLoading || hxLoading ? ' ⏳' : ''); }
 function invHeadPaint() {
-  let counted = 0, short = 0, diff = 0, val = 0;
-  invCache.forEach(x => { const s = invState(x); if (!s.counted) return; counted++; if (s.need > 0) short++; if (Math.abs(s.diff) > 0.005) diff++; if (x.r.avg > 0) val += s.total * x.r.avg; });
+  let counted = 0, less = 0, more = 0, val = 0;
+  invCache.forEach(x => { const s = invState(x); if (!s.counted) return; counted++; if (s.need > 0) less++; if (s.over > 0) more++; if (x.r.avg > 0) val += s.total * x.r.avg; });
   const n = invCache.length, h = $('invHead'); h.textContent = '';
   h.append(el('div', { class: 'big' }, t('inv_countedOf', { a: counted, n })),
     el('div', { class: 'invprog' }, el('i', { style: 'width:' + (n ? Math.round(counted / n * 100) : 0) + '%' })),
-    el('div', { class: 'invchips' }, hxPill(short ? 'credit' : 'paid', t('inv_below') + ': ' + short), hxPill(diff ? 'part' : 'paid', t('inv_diffBooks') + ': ' + diff),
+    el('div', { class: 'invchips' }, hxPill(less ? 'credit' : 'paid', t('inv_below') + ': ' + less), hxPill(more ? 'part' : 'paid', t('inv_diffBooks') + ': ' + more),
       hxPill('void', t('inv_valueCounted') + ': ' + plain(Math.round(val)) + ' ₽')),
     el('div', { class: 'hint', style: 'margin-top:8px' }, t('inv_tip')));
-  const need = invCache.filter(x => invState(x).need > 0).length;
+  const diffs = invCache.filter(x => { const s = invState(x); return s.counted && Math.abs(s.diff) > 0.005; }).length;
   const bar = $('invSaveBar'), cnt = invDraftSize();
   const show_ = view === 'v-hxinv' && invHasDraft();
   bar.classList.toggle('hidden', !show_);
   $('invSaveBtn').textContent = invBusy ? t('inv_saving') : cnt ? t('inv_save', { n: cnt }) : t('inv_saveT');
   $('invSaveBtn').disabled = invBusy;
   const act = $('invActs'); act.textContent = '';
-  act.classList.toggle('hidden', !invHasDraft() && !need);
-  if (need) act.append(el('button', { type: 'button', class: 'btn ghost', onclick: invShareOrder }, t('inv_order', { n: need })));
-  if (invHasDraft()) act.append(el('button', { type: 'button', class: 'btn ghost', style: 'color:var(--bad)', onclick: () => { if (confirm(t('inv_clearAsk'))) { invDraft = { id: '', rows: {}, targets: {} }; invPersist(); renderInv(); } } }, t('inv_clear')));
+  act.classList.toggle('hidden', !invHasDraft() && !diffs);
+  if (diffs) act.append(el('button', { type: 'button', class: 'btn ghost', onclick: invShareDiffs }, t('inv_order', { n: diffs })));
+  if (invHasDraft()) act.append(el('button', { type: 'button', class: 'btn ghost', style: 'color:var(--bad)', onclick: () => { if (confirm(t('inv_clearAsk'))) { invDraft = { id: '', rows: {}, exp: {} }; invPersist(); renderInv(); } } }, t('inv_clear')));
 }
-function invShareOrder() {
+function invShareDiffs() {
   const lines = [];
-  invCache.forEach(x => { const s = invState(x); if (s.need > 0) lines.push(t('inv_orderRow', { p: x.n, n: plain(s.need), u: hxUnN(x.it.u), h: plain(s.total), s: plain(s.tg) })); });
+  invCache.forEach(x => { const s = invState(x); if (s.counted && Math.abs(s.diff) > 0.005) lines.push(t('inv_orderRow', { p: x.n, b: plain(s.want), h: plain(s.total), d: (s.diff > 0 ? '+' : '') + plain(s.diff), u: hxUnN(x.it.u) })); });
   if (lines.length) shareText(t('inv_orderHead', { d: dLong(todayYmd()) }) + '\n' + lines.join('\n'));
 }
 function invRow(x) {
   const it = x.it, u = it.u, d = invDraft.rows[x.n] || (invDraft.rows[x.n] = { sh: '', st: '' });
   const last = invData.last[x.n];
   const box = el('div', { class: 'invrow' });
-  const chip = el('span'), tot = el('div', { class: 'tot' }), dyn = el('div', { class: 'dyn' }), sug = el('div', { class: 'invsug hidden' });
+  const chip = el('span'), tot = el('div', { class: 'tot' }), expBox = el('div', { class: 'invexp' });
   const mk = (key, ph) => {
     const i = el('input', { class: 'in', inputmode: 'text', autocomplete: 'off', enterkeyhint: 'next', placeholder: ph || '', 'data-inv': '1' }); i.value = d[key] || '';
     i.addEventListener('input', () => { d[key] = i.value; invPersist(); refresh(); invHeadPaint(); });
     return i;
   };
   const iSh = mk('sh', '0'), iSt = mk('st', '0');
-  const tgIn = el('input', { class: 'in', inputmode: 'text', autocomplete: 'off', enterkeyhint: 'next', 'data-inv': '1' });
-  tgIn.value = invDraft.targets[x.n] !== undefined ? invDraft.targets[x.n] : (invData.targets[x.n] !== undefined && invData.targets[x.n] !== '' ? String(invData.targets[x.n]) : '');
-  tgIn.addEventListener('input', () => { invDraft.targets[x.n] = tgIn.value; invPersist(); refresh(); invHeadPaint(); });
-  const zero = el('button', { type: 'button', onclick: () => { d.sh = '0'; d.st = '0'; iSh.value = '0'; iSt.value = '0'; invPersist(); refresh(); invHeadPaint(); } }, t('inv_zero'));
+  const zero = el('button', { type: 'button', class: 'invzero', onclick: () => { d.sh = '0'; d.st = '0'; iSh.value = '0'; iSt.value = '0'; invPersist(); refresh(); invHeadPaint(); } }, t('inv_zero'));
   box.append(
-    el('div', { class: 'top' }, el('div', { class: 'nm', dir: 'auto' }, x.n), chip),
-    el('div', { class: 'sub', dir: 'auto' }, [it.g || '', t('inv_in', { u: hxUnN(u) }), t('inv_books', { n: plain(x.r.stock) }),
-      last ? t('inv_last', { d: dShort(last.d), n: plain(last.tot) }) : t('inv_noLast')].filter(Boolean).join(' · ')),
+    el('div', { class: 'itop' }, el('div', { class: 'nm', dir: 'auto' }, x.n), chip),
+    el('div', { class: 'sub', dir: 'auto' }, [t('inv_in', { u: hxUnN(u) }), last ? t('inv_last', { d: dShort(last.d), n: plain(last.tot) }) : t('inv_noLast')].filter(Boolean).join(' · ')),
     el('div', { class: 'invgrid' }, el('div', null, el('label', null, t('inv_shop')), iSh), el('div', null, el('label', null, t('inv_store')), iSt),
       el('div', null, el('label', null, t('inv_total')), tot)),
-    el('div', { class: 'tg' }, el('div', null, el('label', null, t('inv_should')), tgIn), zero),
-    sug, dyn);
+    el('div', { class: 'should' }, el('span', null, t('inv_should') + ' ', el('b', { class: 'num' }, plain(x.r.stock))), zero),
+    expBox);
+  function expSet(list) {
+    const clean = [...new Set(list)].sort(), saved = (invData.exp[x.n] || []).slice().sort();
+    if (JSON.stringify(clean) === JSON.stringify(saved)) delete invDraft.exp[x.n]; else invDraft.exp[x.n] = clean;
+    invPersist(); expPaint(); invHeadPaint();
+  }
+  function expPaint() {
+    expBox.textContent = '';
+    invExpOf(x.n).forEach(ds => {
+      const days = invDaysTo(ds), cls = days < 0 ? 'bad' : days <= 30 ? 'soon' : '';
+      expBox.append(el('span', { class: 'expchip ' + cls }, dLong(ds) + (days < 0 ? ' · ' + t('inv_expired') : days <= 30 ? ' · ' + t('inv_expIn', { n: days }) : ''),
+        el('button', { type: 'button', 'aria-label': t('inv_expDel'), onclick: () => expSet(invExpOf(x.n).filter(z => z !== ds)) }, '✕')));
+    });
+    const pick = el('input', { type: 'date', class: 'expin', 'data-inv': '1', 'aria-label': t('inv_addExp') });
+    pick.addEventListener('change', () => { const v = pick.value; pick.value = ''; if (/^\d{4}-\d{2}-\d{2}$/.test(v)) expSet(invExpOf(x.n).concat([v])); });
+    expBox.append(el('label', { class: 'expadd' }, '+ ' + t('inv_addExp'), pick));
+  }
   function refresh() {
     const s = invState(x);
-    iSh.classList.toggle('bad', Number.isNaN(invParse(d.sh, it))); iSt.classList.toggle('bad', Number.isNaN(invParse(d.st, it))); tgIn.classList.toggle('bad', s.badT);
-    box.classList.toggle('iok', s.counted && !s.need); box.classList.toggle('ishort', s.need > 0);
+    iSh.classList.toggle('bad', Number.isNaN(invParse(d.sh, it))); iSt.classList.toggle('bad', Number.isNaN(invParse(d.st, it)));
+    box.classList.toggle('iok', s.counted && !s.need && !s.over); box.classList.toggle('ishort', s.need > 0);
     tot.textContent = '';
     if (s.counted) { tot.append(el('span', { class: 'num' }, plain(s.total))); if (u === 'case' && num(it.p) > 0 && Math.abs(s.total - Math.round(s.total)) > 0.0005) tot.append(el('small', null, t('inv_pcsEq', { n: Math.round(s.total * it.p) }))); }
     else tot.append(el('span', { style: 'color:var(--muted)' }, '—'));
-    chip.replaceChildren(!s.counted ? hxPill('void', t('inv_notCounted')) : s.tg === null ? hxPill('paid', t('inv_counted')) : s.need > 0 ? hxPill('credit', t('inv_need', { n: plain(s.need) })) : s.over > 0 ? hxPill('part', t('inv_extra', { n: plain(s.over) })) : hxPill('paid', '✔ ' + t('inv_ok')));
-    dyn.textContent = '';
-    if (s.counted) {
-      const dd = s.diff, cls = Math.abs(dd) < 0.005 ? 'eq' : dd > 0 ? 'up' : 'dn';
-      dyn.append(el('span', { class: cls }, Math.abs(dd) < 0.005 ? '✔ ' + t('inv_matchBooks') : (dd > 0 ? '+' : '') + t('inv_vsBooks', { d: plain(dd) })));
-    }
-    const rec = x.rate > 0 ? Math.max(1, Math.ceil(x.rate * 2)) : 0;     // two weeks of sales
-    sug.textContent = ''; sug.classList.toggle('hidden', !(rec && (s.tg === null || Math.abs(s.tg - rec) > 0.0005)));
-    if (rec) sug.append(el('span', null, t('inv_suggest', { r: plain(r2(x.rate)), m: rec })), el('button', { type: 'button', onclick: () => { invDraft.targets[x.n] = String(rec); tgIn.value = String(rec); invPersist(); refresh(); invHeadPaint(); } }, t('inv_use', { m: rec })));
+    chip.replaceChildren(!s.counted ? hxPill('void', t('inv_notCounted')) : s.need > 0 ? hxPill('credit', t('inv_need', { n: plain(s.need) })) : s.over > 0 ? hxPill('part', t('inv_extra', { n: plain(s.over) })) : hxPill('paid', '✔ ' + t('inv_ok')));
   }
-  refresh();
+  refresh(); expPaint();
   return box;
 }
 function renderInv(soft) {
@@ -6523,8 +6522,11 @@ function renderInv(soft) {
   sel.value = invGroup;
   const fr = $('invFilters'); fr.textContent = '';
   const states = new Map(invCache.map(x => [x.n, invState(x)]));
-  Object.keys(INV_FILTERS).forEach(k => fr.append(el('button', { type: 'button', class: k === invFilter ? 'on' : '', onclick: () => { invFilter = k; renderInv(); } },
-    t('inv_f_' + k) + (k === 'all' ? '' : ' ' + invCache.filter(x => INV_FILTERS[k](x, states.get(x.n))).length))));
+  Object.keys(INV_FILTERS).forEach(k => {
+    const c = invCache.filter(x => INV_FILTERS[k](x, states.get(x.n))).length;
+    if (k === 'exp' && !c && invFilter !== 'exp') return;      // the expiry filter shows up only when something expires within 30 days
+    fr.append(el('button', { type: 'button', class: k === invFilter ? 'on' : '', onclick: () => { invFilter = k; renderInv(); } }, t('inv_f_' + k) + (k === 'all' ? '' : ' ' + c)));
+  });
   const q = invQuery.trim().toLowerCase(), box = $('invList'); box.textContent = '';
   const list = invCache.filter(x => INV_FILTERS[invFilter](x, states.get(x.n)) && (!invGroup || (invGroup === '\u0000' ? !x.it.g : x.it.g === invGroup)) && (!q || (x.n + ' ' + x.it.g + ' ' + x.it.a).toLowerCase().includes(q)));
   if (!list.length) box.append(el('div', { class: 'empty' }, hxData.invoices === null ? '' : t('inv_empty')));
@@ -6541,31 +6543,32 @@ function renderInv(soft) {
 }
 async function invDoSave() {
   if (invBusy) return;
-  const rows = [], targets = {};
+  const rows = [], exp = {};
   for (const x of invCache) {
     const s = invState(x);
-    if (s.bad || s.badT) { toast(t('inv_badNum', { n: x.n })); invFilter = 'all'; invQuery = x.n; $('invSearch').value = x.n; renderInv(); return; }
-    if (s.counted) rows.push({ it: x.n, sh: s.a || 0, st: s.b || 0, bk: x.r.stock, tg: s.tg === null ? '' : s.tg, n: '' });
+    if (s.bad) { toast(t('inv_badNum', { n: x.n })); invFilter = 'all'; invQuery = x.n; $('invSearch').value = x.n; renderInv(); return; }
+    if (s.counted) rows.push({ it: x.n, sh: s.a || 0, st: s.b || 0, bk: x.r.stock, tg: x.r.stock, n: '' });
   }
-  Object.keys(invDraft.targets).forEach(k => { const it = hxItem(k) || { u: 'x' }, v = invParse(invDraft.targets[k], it); if (!Number.isNaN(v)) { const old = invData.targets[k]; if ((v === null ? '' : v) !== (old === undefined ? '' : old)) targets[k] = v === null ? '' : v; } });
-  if (!rows.length && !Object.keys(targets).length) { toast(t('inv_nothing')); return; }
+  Object.keys(invDraft.exp).forEach(k => { exp[k] = invDraft.exp[k]; });
+  const expKeys = Object.keys(exp);
+  if (!rows.length && !expKeys.length) { toast(t('inv_nothing')); return; }
+  if (expKeys.length && invData.expOk === false) { invMsg = { bad: t('sh_oldScript') }; renderInv(); return; }     // an old Code.gs would silently drop the dates
   if (!invDraft.id) { invDraft.id = 'S' + Date.now().toString(36); invPersist(); }
   invBusy = true; invHeadPaint();
-  const r = await hxCall({ action: 'stkSave', stk: { id: invDraft.id, rows, targets } });
+  const r = await hxCall({ action: 'stkSave', stk: { id: invDraft.id, rows, exp } });
   invBusy = false;
   if (!r.ok) { invMsg = { bad: hxErrText(r.error) + (r.error === 'offline' ? ' ' + t('inv_draftKept') : '') }; if (view === 'v-hxinv') renderInv(); return; }
   const now = todayYmd(), tm = new Date().toTimeString().slice(0, 5);
   let short = 0, diff = 0;
   rows.forEach(z => {
-    const tot = r3(z.sh + z.st); if (z.tg !== '' && tot < z.tg) short++; if (Math.abs(tot - z.bk) > 0.005) diff++;
-    invData.last[z.it] = { d: now, tm, it: z.it, sh: z.sh, st: z.st, tot, bk: z.bk, sh2: z.tg === '' ? null : z.tg, who: settings.seller };
+    const tot = r3(z.sh + z.st); if (tot < z.tg - 0.0005) short++; if (Math.abs(tot - z.bk) > 0.005) diff++;
+    invData.last[z.it] = { d: now, tm, it: z.it, sh: z.sh, st: z.st, tot, bk: z.bk, sh2: z.tg, who: settings.seller };
   });
-  Object.keys(targets).forEach(k => { if (targets[k] === '') delete invData.targets[k]; else invData.targets[k] = targets[k]; });
+  expKeys.forEach(k => { if (exp[k].length) invData.exp[k] = exp[k]; else delete invData.exp[k]; });
   if (rows.length) invData.sessions.push({ id: invDraft.id, d: now, tm, who: settings.seller, n: rows.length, short, over: 0 });
   LS.set('invData', invData);
-  const orderNeed = rows.filter(z => z.tg !== '' && r3(z.sh + z.st) < z.tg).length;
-  invDraft = { id: '', rows: {}, targets: {} }; invPersist();
-  invMsg = { good: t('inv_savedMsg', { n: rows.length, s: short, d: diff }), keep: true };
+  invDraft = { id: '', rows: {}, exp: {} }; invPersist();
+  invMsg = { good: rows.length ? t('inv_savedMsg', { n: rows.length, s: short, d: diff }) : t('inv_savedExp', { n: expKeys.length }), keep: true };
   toast(t('inv_saved'));
   if (view === 'v-hxinv') renderInv();
 }
@@ -6676,6 +6679,8 @@ function xlData() {
   const last = invData.last || {};
   sh.push({ name: 'Inventory counts', widths: [30, 12, 10, 10, 10, 12, 12], rows: [['Product', 'Counted on', 'Shop', 'Storage', 'Total', 'Books said', 'Should have'],
     ...Object.keys(last).sort().map(k => { const z = last[k]; return [k, z.d, num(z.sh), num(z.st), num(z.tot), z.bk === null || z.bk === undefined ? '' : num(z.bk), z.sh2 === null || z.sh2 === undefined ? '' : num(z.sh2)]; })] });
+  sh.push({ name: 'Expiry dates', widths: [30, 14], rows: [['Product', 'Expiry date'],
+    ...Object.keys(invData.exp || {}).sort().flatMap(k => (invData.exp[k] || []).slice().sort().map(d => [k, d]))] });
   return sh;
 }
 async function xlDownload() {

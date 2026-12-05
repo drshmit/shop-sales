@@ -22,7 +22,7 @@ The script comes as two files because one very long file got damaged when it was
    - Open `Code.gs` in Notepad. If it was already open, close it and open it again.
    - Press **Ctrl+A**, **Ctrl+C**.
    - In Apps Script, click **Code.gs** on the left, click inside the code, then press **Ctrl+A** and **Delete**. Check that the editor is now empty.
-   - Press **Ctrl+V**. The last line number should be about **2029**.
+   - Press **Ctrl+V**. The last line number should be about **2050**.
 3. **Data.gs:**
    - Click **+** next to *Files*, choose **Script** and name it `Data`.
    - Delete its few lines.
@@ -274,17 +274,18 @@ The server enforces this, not only the buttons. Nothing is deleted for good: a d
 
 New tabs in the Google Sheet (made by the script): **Invoices**, **Invoice lines**, **Purchases**, **Purchase lines**, **Stock items**.
 
-## Inventory count (new tab: counting the goods in the shop and the storage)
+## Inventory count (tab: counting the goods in the shop and the storage)
 
 Tab **Inventory** (next to Purchases). It lists every stock product, grouped by brand.
-- For each product type **In shop** and **In storage**; the total is added up for you. You can type sums: `3+2`, and for products counted in cases `2+7p` means 2 cases and 7 pieces. **None left (0)** fills both with 0.
-- **Should have**: the number you want to keep. It is remembered for the next count. Under it the app suggests *what sells in a week × 2* from the last 28 days of sales; tap **Use** to take it.
-- Every row shows what the **books** say (bought − sold) and the difference with your count, the date and number of the **last count**, and a chip: *Need N* (below should-have), *OK*, *+N extra*.
-- Top card: counted X of Y with a progress bar, how many are below the wanted number, how many differ from the books, and the cost value of what you counted. Chips filter *Not counted / Counted / Below wanted / ≠ books / No target*; there is also a group filter and a search.
-- What you type is kept on the phone while you count (you can close the app). **Save the count** writes it to the sheet; if there is no network the numbers stay on the phone and you press Save again later.
-- **Share the shopping list**: one message with everything below the wanted number (need N, have, should).
+- For each product type **In shop** and **In storage**; the total is added up for you. You can type sums: `3+2`, and for products counted in cases `2+7p` means 2 cases and 7 pieces. **None left** fills both with 0.
+- **Should have** is always what the books say: **bought − sold**. It is shown on every row and nothing has to be typed. After you count, a chip says *Matches books*, *Missing N* or *+N extra*.
+- **Expiry date**: under each product tap **+ Expiry date** and pick a date; a product can have as many dates as you like. Tap ✕ on a date to remove it. Dates within 30 days turn yellow, past dates red (*expired*). A filter **⏰ Expiry** appears at the top when something expires within 30 days. The dates are saved with the same **Save** button, in the Sheet tab **Stock expiry** (one line per date), and they are in the Excel download too.
+- Top card: counted X of Y with a progress bar, how many are less / more than the books, and the cost value of what you counted. Chips filter *Not counted / Counted / ≠ books*; there is also a group filter and a search.
+- What you type is kept on the phone while you count (you can close the app). **Save** writes it to the sheet; if there is no network it stays on the phone and you press Save again later.
+- **Share the differences**: one message with every product whose count is not the same as the books.
 - **+ New product** adds a product to the list right from here (sellers can add too).
-- Everybody with the shop code can count; the counts are added to the tabs **Stock counts** (one line per product per count) and **Stock targets** (the should-have numbers).
+- Everybody with the shop code can count; counts go to the tab **Stock counts** (one line per product per count; "Should have" there is the books number at that moment).
+- **Update Code.gs** (deploy a new version) once, so that the tab **Stock expiry** can be created.
 
 ## Other improvements in this version
 - **Debt pages are chosen from the list.** In a purchase and in a sales record, the debt page must exist: type a few letters, tap a suggestion, or tap **Create page “…”** (it opens the new-page form already filled in, and brings you back). A typo can no longer create or rename a customer. (Old records keep the page they already have.)
