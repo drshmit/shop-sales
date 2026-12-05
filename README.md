@@ -22,7 +22,7 @@ The script comes as two files because one very long file got damaged when it was
    - Open `Code.gs` in Notepad. If it was already open, close it and open it again.
    - Press **Ctrl+A**, **Ctrl+C**.
    - In Apps Script, click **Code.gs** on the left, click inside the code, then press **Ctrl+A** and **Delete**. Check that the editor is now empty.
-   - Press **Ctrl+V**. The last line number should be about **1810**.
+   - Press **Ctrl+V**. The last line number should be about **2029**.
 3. **Data.gs:**
    - Click **+** next to *Files*, choose **Script** and name it `Data`.
    - Delete its few lines.
@@ -259,20 +259,40 @@ The server enforces this, not only the buttons. Nothing is deleted for good: a d
 - **Change** (accountant only) the number, date, customer, written total, state (normal / cancelled / ignored / removed / empty / no photo yet), how it was paid, the debt page, photo name, note. **Delete** keeps it in the sheet as CANCELLED.
 - A line has: product as written, the **stock product** it is linked to (type any known spelling), quantity, pieces per case, price, sum (worked out for you, never changed silently), *count it in sales and inventory: yes / no*, and the question or assumption that was noted. Adjustment lines (discounts) have no quantity.
 - Sales made in the app itself are not edited here (they are in the **Sales** tab; use the existing cancel / payment buttons). They are still counted in the inventory.
-- Paper records are **not** added to the Cash book (it only takes sales made in the app and what is typed there) – the record says so.
+- A paper record paid in cash is written to the Cash book as a cash sale of its day (once the Cash book is started), and a record on credit writes the debt line on the customer's page – all by itself, again whenever the record or its lines change.
 
 **Purchases** (new top button)
 - Cards: bought, paid so far, we owe. US-dollar purchases are noted separately and not added to the ruble totals.
 - Each purchase: supplier, date, total, paid, how it was paid, how the total is known, the supplier's debt page (with a button), and its products. Warnings: lines do not add up to the total (one tap sets the total to the lines), no product lines, no date, money owed but no debt page, a line not linked to a stock product.
-- **+ New purchase**, change, delete / bring back, add lines (the sum is checked against *quantity × price* and *quantity × pieces × price*).
+- **+ New purchase** (the debt page must be a real page – pick it from the list or tap *Create page*), change, delete / bring back, add lines (the sum is checked against *quantity × price* and *quantity × pieces × price*).
 
-**Inventory** (Sales → 📦 Inventory, or the button in Purchases)
-- **Stock = bought − sold**, worked out live for every stock product: bought = the purchase lines; sold = the record lines marked *counted* + sales made in the app. Cases for case products, kg / bottles / packs for the others. The figures for the 43 Excel products equal the **Stock** sheet of receipts.xlsx.
+**Stock (books)** (Sales → 📦 Stock, or the button in Purchases)
+- **Stock = bought − sold** (the books), worked out live for every stock product: bought = the purchase lines; sold = the record lines marked *counted* + sales made in the app. Cases for case products, kg / bottles / packs for the others. The figures for the 43 Excel products equal the **Stock** sheet of receipts.xlsx.
 - Status like in Excel: in stock · sold out · **CHECK** (more sold than bought) · no purchase yet.
 - Open a product: bought / sold / in stock (also in pieces), average cost, value at cost, sales, estimated profit, who buys it, and two lists – **Sold** (tap a record to open it) and **Bought** (tap a purchase to open it). From a record or purchase line, tap the 📦 chip to jump to the product.
 - **+ New product**, change group / counting unit / pieces per case / other names, delete (only if nothing uses it) / bring back. The name itself is never changed, because it links purchases and sales.
 
 New tabs in the Google Sheet (made by the script): **Invoices**, **Invoice lines**, **Purchases**, **Purchase lines**, **Stock items**.
+
+## Inventory count (new tab: counting the goods in the shop and the storage)
+
+Tab **Inventory** (next to Purchases). It lists every stock product, grouped by brand.
+- For each product type **In shop** and **In storage**; the total is added up for you. You can type sums: `3+2`, and for products counted in cases `2+7p` means 2 cases and 7 pieces. **None left (0)** fills both with 0.
+- **Should have**: the number you want to keep. It is remembered for the next count. Under it the app suggests *what sells in a week × 2* from the last 28 days of sales; tap **Use** to take it.
+- Every row shows what the **books** say (bought − sold) and the difference with your count, the date and number of the **last count**, and a chip: *Need N* (below should-have), *OK*, *+N extra*.
+- Top card: counted X of Y with a progress bar, how many are below the wanted number, how many differ from the books, and the cost value of what you counted. Chips filter *Not counted / Counted / Below wanted / ≠ books / No target*; there is also a group filter and a search.
+- What you type is kept on the phone while you count (you can close the app). **Save the count** writes it to the sheet; if there is no network the numbers stay on the phone and you press Save again later.
+- **Share the shopping list**: one message with everything below the wanted number (need N, have, should).
+- **+ New product** adds a product to the list right from here (sellers can add too).
+- Everybody with the shop code can count; the counts are added to the tabs **Stock counts** (one line per product per count) and **Stock targets** (the should-have numbers).
+
+## Other improvements in this version
+- **Debt pages are chosen from the list.** In a purchase and in a sales record, the debt page must exist: type a few letters, tap a suggestion, or tap **Create page “…”** (it opens the new-page form already filled in, and brings you back). A typo can no longer create or rename a customer. (Old records keep the page they already have.)
+- **Paper invoices in the app.** *Records → + New record*: the number is suggested (last + 1), add products from the list with quantity and price, the written total is added up, choose paid (cash / card / transfer), on credit or part – and the debt page and the Cash book follow by themselves.
+- **A payment can pay a bill.** On a customer page, *+ Paid* shows his open bills: tick them, the money is shared oldest first, and each bill gets its own payment line with the bill number. The page shows ✔ settled or “N left” next to each bill.
+- **✔ Checks** (full access, top of the Debts / Sales / … screens; a number shows how many things need a look). One clean screen with four groups – records that do not add up, purchases to check, stock below zero, debts without a bill number – each opens to a short list; tap a line to fix it.
+- **⬇ Download Excel** (on the Checks screen): one .xlsx with Debts, Debt ledger, Records, Record lines, Purchases, Purchase lines, Stock, Cash book and the last Inventory counts. It is made on the phone.
+- **Count the drawer** (Cash tab, full access): shows what should be in the drawer, a notes calculator (5 000 … 10 ₽ and coins), the difference as you type (short / over / exact), asks before correcting, and lists the earlier counts.
 
 ## Sales sheet columns
 

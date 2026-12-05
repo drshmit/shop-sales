@@ -385,6 +385,44 @@
   .hxbar { height: 12px; border-radius: 99px; background: #e8ebe6; overflow: hidden; margin-bottom: 6px; }
   .hxbar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; } .hxbar.over i { background: var(--warn); }
   .dl .d-amt .num.warnv { color: var(--warn); }
+  .alrow { display: flex; gap: 10px; align-items: center; width: 100%; padding: 11px 12px; margin-bottom: 6px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font-size: 15px; text-align: start; }
+  .alrow .ck { font-size: 20px; } .alrow .nm { flex: 1; font-weight: 600; } .alrow.on { border-color: var(--accent); background: var(--accent-2); }
+  /* ---- checks ---- */
+  .chkgrp { background: var(--card); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 10px; overflow: hidden; }
+  .chkgrp > button.hd { display: flex; width: 100%; gap: 10px; align-items: center; padding: 13px 14px; background: none; border: 0; font: inherit; font-weight: 700; text-align: start; }
+  .chkgrp > button.hd .ic { font-size: 20px; } .chkgrp > button.hd .tt { flex: 1; } .chkgrp > button.hd .ar { color: var(--muted); }
+  .chkgrp .bd { padding: 0 14px 6px; border-top: 1px solid var(--line); }
+  .chkgrp .more { color: var(--muted); font-size: 13px; padding: 8px 0; }
+  .chkgood { font-size: 18px; font-weight: 700; color: var(--good); } .chkwarn { font-size: 18px; font-weight: 700; color: var(--warn); }
+  .cashexp { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 12px; background: var(--accent-2); border-radius: 12px; margin: 8px 0; font-weight: 700; }
+  .notesgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; } .notesgrid label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 2px; }
+  .notesgrid .in { margin: 0; padding: 8px; text-align: center; width: 100%; font-size: 16px; }
+  /* ---- inventory count ---- */
+  .invhead .invprog { height: 9px; background: #e5e9e7; border-radius: 99px; overflow: hidden; margin: 8px 0 10px; }
+  .invhead .invprog i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .2s; }
+  .invhead .big { font-size: 20px; font-weight: 700; }
+  .invchips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .invtools { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
+  .invrow { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+  .invrow.iok { border-color: #b9dccb; } .invrow.ishort { border-color: #f1b7b1; background: #fffafa; }
+  .invrow .top { display: flex; gap: 8px; align-items: flex-start; }
+  .invrow .nm { flex: 1; min-width: 0; font-weight: 700; word-break: break-word; }
+  .invrow .sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .invgrid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .invgrid label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+  .invgrid .in { margin: 0; padding: 9px 6px; font-size: 18px; text-align: center; width: 100%; }
+  .invgrid .in.bad { border-color: var(--bad); background: #fdecea; }
+  .invgrid .tot { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; font-weight: 700; font-size: 20px; min-height: 44px; }
+  .invgrid .tot small { font-size: 11px; font-weight: 400; color: var(--muted); }
+  .invrow .tg { display: flex; gap: 8px; align-items: flex-end; margin-top: 8px; }
+  .invrow .tg > div:first-child { flex: 1; } .invrow .tg label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+  .invrow .tg .in { margin: 0; padding: 9px 6px; font-size: 17px; text-align: center; width: 100%; }
+  .invrow .tg button, .invsug button { border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 9px 12px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .invrow .dyn { margin-top: 6px; font-size: 13px; } .invrow .dyn .up { color: #1d4f7a; font-weight: 600; } .invrow .dyn .dn { color: var(--bad); font-weight: 600; } .invrow .dyn .eq { color: var(--good); font-weight: 600; }
+  .invsug { margin-top: 6px; display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); } .invsug span { flex: 1; } .invsug button { padding: 6px 10px; font-size: 13px; }
+  .invsavebar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; padding: 10px 12px calc(10px + var(--safe-b)); background: linear-gradient(to top, var(--bg) 70%, rgba(245,246,244,0)); }
+  .invsavebar button { display: block; width: 100%; max-width: 596px; margin: 0 auto; background: var(--accent); color: #fff; border: 0; border-radius: 14px; padding: 15px 18px; font-size: 17px; font-weight: 600; box-shadow: 0 4px 14px rgba(15,95,88,.35); }
+  .invsavebar button:disabled { opacity: .6; }
 </style>
 </head>
 <body>
@@ -394,11 +432,12 @@
     <button class="hbtn hidden" id="backBtn" type="button" aria-label="Back">‹ Back</button>
     <h1 id="title">Debts</h1>
     <button class="hbtn badge hidden" id="pendingBtn" type="button"></button>
+    <button class="hbtn hidden" id="chkBtn" type="button">✔</button>
     <button class="hbtn hidden" id="logBtn" type="button" data-t="logBtn">📜 Log</button>
     <button class="hbtn" id="sellerBtn" type="button"></button>
     <button class="hbtn" id="historyBtn" type="button" data-t="history">History</button>
   </header>
-  <nav class="modes" id="modes"><button type="button" id="modeDebts" data-t="modeDebts">Debts</button><button type="button" id="modeSales" data-t="modeSales">Sales</button><button type="button" id="modeCash" data-t="modeCash">Cash</button><button type="button" id="modeCosts" data-t="modeCosts">Costs</button><button type="button" id="modeBuys" class="hidden" data-t="modeBuys">Purchases</button><button type="button" id="modeShips" class="hidden" data-t="modeShips">Shipments</button></nav>
+  <nav class="modes" id="modes"><button type="button" id="modeDebts" data-t="modeDebts">Debts</button><button type="button" id="modeSales" data-t="modeSales">Sales</button><button type="button" id="modeCash" data-t="modeCash">Cash</button><button type="button" id="modeCosts" data-t="modeCosts">Costs</button><button type="button" id="modeBuys" class="hidden" data-t="modeBuys">Purchases</button><button type="button" id="modeInv" class="hidden" data-t="modeInv">Inventory</button><button type="button" id="modeShips" class="hidden" data-t="modeShips">Shipments</button></nav>
   <button type="button" class="cashbar hidden" id="cashBar"></button>
   <div class="warnbar hidden" id="warnBar" role="alert"></div>
   </div>
@@ -487,9 +526,14 @@
       <div id="cashCountBox">
         <h2 data-t="countTitle">Count the cash</h2>
         <div class="hint" data-t="countHint">Count the money in the till and type the total. The balance is corrected and the difference is written in the log.</div>
+        <div class="cashexp" id="cashExp"></div>
         <label class="f" for="cashCounted" data-t="countLabel">Cash counted now (₽)</label>
         <input class="in" id="cashCounted" inputmode="decimal" autocomplete="off">
+        <div id="cashDiff" class="hint" style="margin:6px 0 10px"></div>
+        <button class="btn ghost" id="cashNotesBtn" type="button" data-t="cc_notesBtn">🧮 Count the notes</button>
+        <div id="cashNotes" class="hidden"><div class="notesgrid" id="cashNotesGrid"></div><div class="hint" id="cashNotesSum"></div></div>
         <button class="btn primary" id="cashCountBtn" type="button" data-t="countBtn">Set to counted amount</button>
+        <div id="cashCountHist"></div>
         <button class="btn ghost" id="cashChangeStart" type="button" data-t="changeStart">Change start day / opening amount</button>
       </div>
       <div id="cashStartBox" class="hidden">
@@ -741,6 +785,12 @@
       <div id="eInvWarn"></div>
       <label class="f" for="eAmt" id="eAmtLbl" data-t="amount">Amount (₽)</label>
       <input class="in" id="eAmt" inputmode="decimal" autocomplete="off" style="font-size:22px;font-weight:700">
+      <div id="eAlloc" class="hidden">
+        <label class="f" data-t="al_title">Which bills is this money for?</label>
+        <div class="hint" data-t="al_hint">Tick the bills this payment settles. The money is shared oldest bill first, and each bill gets its own payment line.</div>
+        <div id="eAllocList"></div>
+        <div class="hint" id="eAllocSum"></div>
+      </div>
       <div id="eUsdBox" class="hidden">
         <div class="hint" data-t="usdHow">Type the dollars OR the rubles.</div>
         <div class="row2">
@@ -834,6 +884,11 @@
       </div>
       <label class="f" for="hxeCust" data-t="hx_f_cust">Customer (as written on the paper)</label>
       <input class="in" id="hxeCust" dir="auto" autocomplete="off" list="hxeCustList"><datalist id="hxeCustList"></datalist>
+      <div id="hxeFirst">
+        <label class="f" data-t="rc_prods">Products on the paper (choose from the list)</label>
+        <div id="hxeRows"></div>
+        <button type="button" class="btn ghost" id="hxeAddRow" data-t="hx_addRow">+ Add another product</button>
+      </div>
       <label class="f" for="hxeWr" data-t="hx_f_written">Total written on the paper</label>
       <input class="in" id="hxeWr" inputmode="decimal" autocomplete="off">
       <label class="f" data-t="hx_f_state">What is this record?</label>
@@ -856,6 +911,7 @@
       <textarea class="in" id="hxeWarn" dir="auto"></textarea>
       <label class="f" for="hxeNote" data-t="hx_f_note">Note</label>
       <textarea class="in" id="hxeNote" dir="auto"></textarea>
+      <div class="hint" id="hxeRowsInfo"></div>
       <div class="hint" id="hxeCounted"></div>
       <div id="hxeErr"></div>
       <button class="btn primary" id="hxeSave" type="button" data-t="save">Save</button>
@@ -1022,6 +1078,35 @@
   </section>
 
   <!-- Admin: the full log -->
+  <!-- Inventory count (stocktake) -->
+  <section id="v-hxinv" class="page hidden">
+    <div class="card invhead" id="invHead"></div>
+    <div id="invMsg"></div>
+    <div class="invtools">
+      <input class="search" id="invSearch" type="search" data-tp="inv_search" placeholder="Search product…" autocomplete="off" style="margin:0;flex:1;width:auto">
+      <button type="button" class="hbtn" id="invRefresh" style="background:var(--accent-2);color:var(--accent)">↻</button>
+    </div>
+    <div class="chipsrow" id="invFilters"></div>
+    <div class="invtools"><select class="in" id="invGroup" style="margin:0;flex:1"></select><button type="button" class="hxadd" id="invNew" style="flex:1;margin:0" data-t="inv_newProd">+ New product</button></div>
+    <div class="hint" id="invInfo" style="margin:6px 2px"></div>
+    <div id="invList"></div>
+    <div class="card" id="invActs"></div>
+    <div class="card"><h2 data-t="inv_hist">Past counts</h2><div id="invHist"></div></div>
+    <div style="height:90px"></div>
+  </section>
+
+  <!-- Checks + Excel (full access) -->
+  <section id="v-hxchk" class="page hidden">
+    <div class="card" id="chkHead"></div>
+    <div id="chkList"></div>
+    <div class="card">
+      <h2 data-t="xl_title">Excel file</h2>
+      <div class="hint" data-t="xl_hint">One Excel file with everything in the app: debts, records, purchases, stock, cash and the counts. It is made on this phone from the data shown here.</div>
+      <button type="button" class="btn primary" id="xlBtn" data-t="xl_btn">⬇ Download Excel</button>
+      <div id="xlMsg"></div>
+    </div>
+  </section>
+
   <section id="v-log" class="page hidden">
     <input class="search" id="logSearch" type="search" data-tp="logSearchPh" placeholder="Search name, bill №, amount…" autocomplete="off" style="margin:0;width:100%">
     <div class="chipsrow" id="logFilters"></div>
@@ -1072,6 +1157,7 @@
   </section>
 </div>
 
+<div class="invsavebar hidden" id="invSaveBar"><button type="button" id="invSaveBtn"></button></div>
 <div class="cartbar hidden" id="cartbar"><button type="button" id="cartBtn"><span id="cartCount"></span><span id="cartSum"></span></button></div>
 
 <div class="overlay hidden" id="overlay">
@@ -2846,6 +2932,107 @@ const PSIZE = { '0.33 can': ['0,33 банка', 'قوطی 0.33'], '0.25 can': ['
   'glass': ['стекло', 'شیشه'], 'glass 24-pack': ['стекло, 24 шт.', 'شیشه 24تایی'], 'bag': ['мешок', 'کیسه'], 'box': ['коробка', 'جعبه'] };
 const PGROUP = { 'Pepsi & co': ['Pepsi и др.', 'Pepsi و غیره'], 'Tomato paste': ['Томатная паста', 'رب گوجه'], 'Rice & other': ['Рис и другое', 'برنج و غیره'] };
 
+Object.assign(TXT, {
+  al_title: ['Which bills is this money for?', 'За какие накладные эти деньги?', 'این پول برای کدام بل‌هاست؟'],
+  al_hint: ['Tick the bills this payment settles. The money is shared oldest bill first, and each bill gets its own payment line.', 'Отметьте накладные, которые закрывает платёж. Деньги делятся с самой старой, на каждую накладную – своя строка оплаты.', 'بل‌هایی را که این پرداخت تسویه می‌کند علامت بزنید. پول از قدیمی‌ترین بل تقسیم می‌شود و برای هر بل یک ردیف پرداخت ثبت می‌شود.'],
+  al_left: ['{n} left', 'остаток {n}', 'مانده {n}'],
+  al_oldest: ['Oldest first', 'Сначала старые', 'اول قدیمی‌ها'],
+  al_none: ['Untick all', 'Снять все', 'برداشتن همه'],
+  al_row: ['Bill {i}: {a}', 'Накладная {i}: {a}', 'بل {i}: {a}'],
+  al_full: ['settled', 'закрыта', 'تسویه'],
+  al_part: ['{n} still left', 'ещё {n}', '{n} مانده'],
+  al_rest: ['Rest {a}: not tied to a bill', 'Остаток {a}: без привязки к накладной', 'باقی {a}: بدون بل'],
+  al_paid: ['paid {a}', 'оплачено {a}', 'پرداخت {a}'],
+  pg_create: ['➕ Create page “{c}”', '➕ Создать страницу «{c}»', '➕ ساخت صفحهٔ «{c}»'],
+  pg_strict: ['“{c}” is not a debt page. Pick one from the list or create it.', '«{c}» – нет такой страницы долга. Выберите из списка или создайте.', '«{c}» صفحهٔ بدهی نیست. از فهرست انتخاب کنید یا بسازید.'],
+  rc_prods: ['Products on the paper (choose from the list)', 'Товары в накладной (выберите из списка)', 'کالاهای روی برگه (از فهرست انتخاب کنید)'],
+  rc_cashDone: ['In the Cash book as a cash sale of this day.', 'В Кассе как продажа за наличные в этот день.', 'در دفتر صندوق به‌عنوان فروش نقدی همین روز ثبت می‌شود.'],
+  hx_notInCash: ['In the Cash book as a cash sale of this day.', 'В Кассе как продажа за наличные в этот день.', 'در دفتر صندوق به‌عنوان فروش نقدی همین روز ثبت می‌شود.'],
+  modeInv: ["Inventory", "Инвентаризация", "انبارگردانی"],
+  tt_hxinv: ["Inventory count", "Подсчёт товара", "شمارش انبار"],
+  inv_search: ["Search product…", "Найти товар…", "جستجوی کالا…"],
+  inv_newProd: ["+ New product", "+ Новый товар", "+ کالای جدید"],
+  inv_countedOf: ["Counted {a} of {n}", "Посчитано {a} из {n}", "شمرده شده {a} از {n}"],
+  inv_below: ["Below the wanted number", "Меньше нужного", "کمتر از حد لازم"],
+  inv_diffBooks: ["Differs from the books", "Не совпадает с учётом", "مغایر با دفتر"],
+  inv_valueCounted: ["Value counted (cost)", "Стоимость посчитанного", "ارزش شمارش‌شده"],
+  inv_f_all: ["All", "Все", "همه"],
+  inv_f_todo: ["Not counted", "Не посчитано", "نشمرده"],
+  inv_f_done: ["Counted", "Посчитано", "شمرده"],
+  inv_f_short: ["Below wanted", "Мало", "کم‌موجود"],
+  inv_f_diff: ["≠ books", "≠ учёту", "≠ دفتر"],
+  inv_f_notg: ["No target", "Без нормы", "بدون حد"],
+  inv_allGroups: ["All groups", "Все группы", "همه گروه‌ها"],
+  inv_shop: ["In shop", "В магазине", "مغازه"],
+  inv_store: ["In storage", "На складе", "انبار"],
+  inv_total: ["Total", "Всего", "جمع"],
+  inv_should: ["Should have", "Должно быть", "باید داشته باشیم"],
+  inv_in: ["in {u}", "в {u}", "به {u}"],
+  inv_books: ["Books say {n}", "По учёту {n}", "طبق دفتر {n}"],
+  inv_last: ["Last count {d}: {n}", "Прошлый подсчёт {d}: {n}", "شمارش قبلی {d}: {n}"],
+  inv_noLast: ["Never counted", "Ещё не считали", "هنوز شمرده نشده"],
+  inv_need: ["Need {n}", "Нужно {n}", "کمبود {n}"],
+  inv_ok: ["OK", "Норма", "کافی"],
+  inv_extra: ["+{n} extra", "+{n} лишних", "+{n} اضافه"],
+  inv_notCounted: ["Not counted", "Не считали", "نشمرده"],
+  inv_counted: ["Counted", "Посчитано", "شمرده"],
+  inv_vsBooks: ["{d} vs books", "{d} к учёту", "{d} نسبت به دفتر"],
+  inv_matchBooks: ["matches the books", "совпадает с учётом", "با دفتر برابر است"],
+  inv_zero: ["None left (0)", "Нет (0)", "صفر"],
+  inv_suggest: ["Sells ≈{r} a week → keep {m}", "Продаётся ≈{r} в неделю → держать {m}", "فروش هفتگی ≈{r} → نگه‌داری {m}"],
+  inv_use: ["Use {m}", "Взять {m}", "{m} را بگذار"],
+  inv_pcsEq: ["= {n} pcs", "= {n} шт.", "= {n} عدد"],
+  inv_tip: ["Type numbers or sums: 3+2 · for cases 2+7p means 2 cases and 7 pieces.", "Вводите числа или суммы: 3+2 · для ящиков 2+7p = 2 ящика и 7 штук.", "عدد یا جمع بنویسید: 3+2 · برای کارتن 2+7p یعنی ۲ کارتن و ۷ عدد."],
+  inv_badNum: ["Check the number typed for {n}", "Проверьте число у товара {n}", "عدد واردشده برای {n} را بررسی کنید"],
+  inv_save: ["Save the count ({n})", "Сохранить подсчёт ({n})", "ذخیره شمارش ({n})"],
+  inv_saveT: ["Save only the wanted numbers", "Сохранить только нормы", "فقط حد لازم را ذخیره کن"],
+  inv_saving: ["Saving…", "Сохраняю…", "در حال ذخیره…"],
+  inv_saved: ["Count saved", "Подсчёт сохранён", "شمارش ذخیره شد"],
+  inv_savedMsg: ["✔ Saved: {n} products counted. Below the wanted number: {s}. Different from the books: {d}.", "✔ Сохранено: посчитано {n}. Меньше нормы: {s}. Не совпало с учётом: {d}.", "✔ ذخیره شد: {n} کالا شمرده شد. کمتر از حد: {s}. مغایر با دفتر: {d}."],
+  inv_draftKept: ["Your numbers are kept on this phone – press Save again when the network is back.", "Цифры сохранены на телефоне – нажмите «Сохранить» снова, когда появится сеть.", "اعداد روی همین گوشی مانده‌اند – وقتی اینترنت آمد دوباره ذخیره را بزنید."],
+  inv_nothing: ["Nothing counted yet", "Пока ничего не посчитано", "هنوز چیزی شمرده نشده"],
+  inv_clear: ["Clear what I typed", "Очистить введённое", "پاک کردن اعداد واردشده"],
+  inv_clearAsk: ["Clear all numbers typed in this count?", "Очистить все введённые числа?", "همه اعداد واردشده پاک شود؟"],
+  inv_order: ["Share the shopping list ({n})", "Отправить список закупки ({n})", "ارسال لیست خرید ({n})"],
+  inv_orderHead: ["To buy / bring – {d}", "Купить / привезти – {d}", "برای خرید / آوردن – {d}"],
+  inv_orderRow: ["• {p} – need {n} {u} (have {h}, should {s})", "• {p} – нужно {n} {u} (есть {h}, должно {s})", "• {p} – کمبود {n} {u} (داریم {h}، باید {s})"],
+  inv_hist: ["Past counts", "Прошлые подсчёты", "شمارش‌های قبلی"],
+  inv_noHist: ["No count saved yet", "Подсчётов ещё нет", "هنوز شمارشی ذخیره نشده"],
+  inv_histRow: ["{n} products · {s} below wanted", "{n} товаров · {s} меньше нормы", "{n} کالا · {s} کمتر از حد"],
+  inv_empty: ["No products match", "Нет подходящих товаров", "کالایی پیدا نشد"],
+  inv_nProducts: ["{n} products", "{n} товаров", "{n} کالا"],
+  ls_stock_count: ["Counted the stock", "Подсчёт товара", "شمارش انبار"],
+  tt_hxstock: ["Stock (books)", "Склад (по учёту)", "موجودی دفتری"],
+  hx_openStock: ["Stock (books)", "Склад (по учёту)", "موجودی دفتری"]
+});
+
+Object.assign(TXT, {
+  tt_hxchk: ["Checks", "Проверки", "بررسی‌ها"],
+  chkBtn: ["✔ Checks", "✔ Проверки", "✔ بررسی"],
+  chk_some: ["{n} things to look at", "Нужно проверить: {n}", "{n} مورد برای بررسی"],
+  chk_clear: ["All clear – nothing to check", "Всё в порядке – проверять нечего", "همه‌چیز درست است"],
+  chk_hint: ["Tap a group to open it, then tap a line to fix it.", "Откройте группу и нажмите на строку, чтобы исправить.", "گروه را باز کنید و روی ردیف بزنید تا اصلاح شود."],
+  chk_hintOk: ["Records, purchases, stock and bills all add up.", "Накладные, закупки, склад и счета сходятся.", "رکوردها، خریدها، موجودی و بل‌ها می‌خوانند."],
+  chk_g_recs: ["Sales records that do not add up", "Накладные, которые не сходятся", "رکوردهای فروش که نمی‌خوانند"],
+  chk_g_buys: ["Purchases to check", "Закупки для проверки", "خریدهایی که باید بررسی شوند"],
+  chk_g_stock: ["Stock below zero or never bought", "Склад: минус или нет закупки", "موجودی منفی یا بدون خرید"],
+  chk_g_bills: ["Debts without a bill number", "Долги без номера накладной", "بدهی‌های بدون شمارهٔ بل"],
+  chk_more: ["…and {n} more", "…и ещё {n}", "…و {n} مورد دیگر"],
+  xl_title: ["Excel file", "Файл Excel", "فایل اکسل"],
+  xl_hint: ["One Excel file with everything in the app: debts, records, purchases, stock, cash and the counts. It is made on this phone from the data shown here.", "Один файл Excel со всем из приложения: долги, накладные, закупки, склад, касса и подсчёты. Он создаётся на этом телефоне.", "یک فایل اکسل با همهٔ داده‌های برنامه: بدهی‌ها، رکوردها، خریدها، موجودی، صندوق و شمارش‌ها. روی همین گوشی ساخته می‌شود."],
+  xl_btn: ["⬇ Download Excel", "⬇ Скачать Excel", "⬇ دانلود اکسل"],
+  xl_done: ["✔ Ready: {n}", "✔ Готово: {n}", "✔ آماده شد: {n}"],
+  cc_expected: ["Should be in the drawer", "Должно быть в кассе", "باید در صندوق باشد"],
+  cc_same: ["Exactly right", "Всё сходится", "دقیقاً درست است"],
+  cc_short: ["Short by {a}", "Не хватает {a}", "کسری {a}"],
+  cc_over: ["{a} more than the books", "На {a} больше, чем в учёте", "{a} بیشتر از دفتر"],
+  cc_hist: ["Earlier counts", "Прошлые пересчёты", "شمارش‌های قبلی"],
+  cc_notesBtn: ["🧮 Count the notes", "🧮 Посчитать купюры", "🧮 شمارش اسکناس"],
+  cc_coins: ["Coins and small change (₽)", "Монеты и мелочь (₽)", "سکه و خرد (₽)"],
+  cc_notesSum: ["Counted: {a}", "Посчитано: {a}", "شمرده شد: {a}"],
+  cc_confirm: ["The drawer differs from the books by {d}. Set the cash to {a}?", "В кассе расхождение {d}. Установить сумму {a}?", "صندوق {d} با دفتر تفاوت دارد. موجودی روی {a} تنظیم شود؟"]
+});
+
 function detectLang() {
   const n = (navigator.language || '').toLowerCase();
   return n.startsWith('ru') ? 'ru' : (n.startsWith('fa') || n.startsWith('prs') || n.startsWith('ps')) ? 'fa' : 'en';
@@ -2949,12 +3136,12 @@ function photoBox(p, box) {
 const VIEWS = ['v-sale', 'v-review', 'v-done', 'v-history', 'v-invoice', 'v-setup', 'v-debts', 'v-customer', 'v-entry', 'v-custedit', 'v-recedit', 'v-log', 'v-cash', 'v-cashentry', 'v-cashdetail', 'v-costs', 'v-costentry', 'v-costdetail', 'v-ships', 'v-shipdetail', 'v-shipedit', 'v-shipcost', 'v-shipgood'];
 const TITLES = { 'v-sale': 'tt_sale', 'v-review': 'tt_review', 'v-done': 'tt_done', 'v-history': 'tt_history', 'v-invoice': 'tt_invoice',
   'v-setup': 'tt_setup', 'v-debts': 'tt_debts', 'v-customer': 'tt_customer', 'v-entry': 'tt_entry', 'v-custedit': 'tt_newCust', 'v-recedit': 'tt_recEdit', 'v-log': 'tt_log', 'v-cash': 'tt_cash', 'v-cashentry': 'tt_cashEntry', 'v-cashdetail': 'tt_cashDetail', 'v-costs': 'tt_costs', 'v-costentry': 'tt_costEntry', 'v-costdetail': 'tt_costDetail', 'v-ships': 'tt_ships', 'v-shipdetail': 'tt_shipDetail', 'v-shipedit': 'tt_shipEdit', 'v-shipcost': 'tt_shipCost', 'v-shipgood': 'tt_shipGood' };
-VIEWS.push('v-hxrecs', 'v-hxrec', 'v-hxrecedit', 'v-hxline', 'v-hxbuys', 'v-hxbuy', 'v-hxbuyedit', 'v-hxbline', 'v-hxstock', 'v-hxitem', 'v-hxitemedit');
-Object.assign(TITLES, { 'v-hxrecs': 'tt_hxrecs', 'v-hxrec': 'tt_hxrec', 'v-hxrecedit': 'tt_hxrecEdit', 'v-hxline': 'tt_hxline', 'v-hxbuys': 'tt_hxbuys', 'v-hxbuy': 'tt_hxbuy', 'v-hxbuyedit': 'tt_hxbuyEdit', 'v-hxbline': 'tt_hxbline', 'v-hxstock': 'tt_hxstock', 'v-hxitem': 'tt_hxitem', 'v-hxitemedit': 'tt_hxitemEdit' });
+VIEWS.push('v-hxrecs', 'v-hxrec', 'v-hxrecedit', 'v-hxline', 'v-hxbuys', 'v-hxbuy', 'v-hxbuyedit', 'v-hxbline', 'v-hxstock', 'v-hxitem', 'v-hxitemedit', 'v-hxinv', 'v-hxchk');
+Object.assign(TITLES, { 'v-hxrecs': 'tt_hxrecs', 'v-hxrec': 'tt_hxrec', 'v-hxrecedit': 'tt_hxrecEdit', 'v-hxline': 'tt_hxline', 'v-hxbuys': 'tt_hxbuys', 'v-hxbuy': 'tt_hxbuy', 'v-hxbuyedit': 'tt_hxbuyEdit', 'v-hxbline': 'tt_hxbline', 'v-hxstock': 'tt_hxstock', 'v-hxitem': 'tt_hxitem', 'v-hxitemedit': 'tt_hxitemEdit', 'v-hxinv': 'tt_hxinv', 'v-hxchk': 'tt_hxchk' });
 let view = '';
 let mode = LS.get('mode', 'debts');          // which part of the app: 'debts' or 'sales'
-function home() { return mode === 'sales' ? 'v-sale' : mode === 'cash' ? 'v-cash' : mode === 'costs' ? 'v-costs' : mode === 'ships' && isAdmin() ? 'v-ships' : mode === 'buys' && hxCan() ? 'v-hxbuys' : 'v-debts'; }
-function setMode(m) { mode = m; LS.set('mode', m); viewStack = []; show(home()); if (m === 'debts') { loadDebts(); flushOutbox(); } else if (m === 'costs') { flushOutbox(); loadCosts(); loadCash(); } else if (m === 'ships') loadShips(); else if (m === 'buys') loadHist(); else loadCash(); }
+function home() { return mode === 'sales' ? 'v-sale' : mode === 'cash' ? 'v-cash' : mode === 'costs' ? 'v-costs' : mode === 'ships' && isAdmin() ? 'v-ships' : mode === 'buys' && hxCan() ? 'v-hxbuys' : mode === 'inv' && hxCan() ? 'v-hxinv' : 'v-debts'; }
+function setMode(m) { mode = m; LS.set('mode', m); viewStack = []; show(home()); if (m === 'debts') { loadDebts(); flushOutbox(); } else if (m === 'costs') { flushOutbox(); loadCosts(); loadCash(); } else if (m === 'ships') loadShips(); else if (m === 'buys') loadHist(); else if (m === 'inv') { loadHist(); invLoad(); } else loadCash(); }
 function show(v, push) {
   if (push && view && view !== v) viewStack.push(view);
   view = v;
@@ -2992,6 +3179,7 @@ function renderChrome() {
   $('cartSum').replaceChildren(el('span', { class: 'num' }, money(cartTotal())));
   $('sellerBtn').textContent = settings.seller ? '👤 ' + settings.seller + (isAdmin() ? ' 🔑' : '') : t('setUp');
   $('logBtn').classList.toggle('hidden', !(isAdmin() && view === home()));
+  { const nChk = isAdmin() && view === home() && hxData && hxData.invoices ? chkCount() : 0; $('chkBtn').classList.toggle('hidden', !(isAdmin() && view === home())); $('chkBtn').textContent = '✔' + (nChk ? ' ' + nChk : ''); $('chkBtn').style.background = nChk ? '#fdf1de' : ''; $('chkBtn').style.color = nChk ? '#8a5a00' : ''; }
   $('backBtn').textContent = t('back');
   const pend = sales.filter(s => s.status === 'pending').length + outbox.length;
   $('pendingBtn').classList.toggle('hidden', !pend);
@@ -3007,6 +3195,9 @@ function renderChrome() {
   $('modeShips').classList.toggle('on', mode === 'ships' && isAdmin());
   $('modeBuys').classList.toggle('hidden', !hxCan());
   $('modeBuys').classList.toggle('on', mode === 'buys' && hxCan());
+  $('modeInv').classList.toggle('hidden', !hxCan());
+  $('modeInv').classList.toggle('on', mode === 'inv' && hxCan());
+  if (typeof invHeadPaint === 'function' && view === 'v-hxinv' && invCache.length) invHeadPaint(); else $('invSaveBar').classList.add('hidden');
   $('hxSaleBar').classList.toggle('hidden', !hxCan());
   const bar = $('cashBar'), now = cashNow();
   bar.classList.toggle('hidden', !((view === 'v-debts' || view === 'v-sale') && settings.seller));
@@ -3662,10 +3853,12 @@ function renderCustomer() {
   const cl = $('cLines'); cl.textContent = '';
   if (!lines.length) cl.append(el('div', { class: 'empty' }, t('noRecords')));
   let run = 0;
+  const invSt = new Map(openInvs(c.id).map(o => [o.inv, o]));
   const rows = lines.map(l => { run = r2(run + num(l.took) - num(l.paid)); return [l, run]; }).reverse();   // newest first
   rows.forEach(([l, bal]) => {
     const T = DTYPES[l.t] || DTYPES.took, isTook = num(l.took) > 0;
-    const top = T.short + (hasInv(l.inv) ? ' · ' + t('invShort') + ' ' + l.inv : '') + (l.m && METHODS[l.m] ? ' · ' + METHODS[l.m] : '') + (l.pending ? ' ⏳' : '');
+    const ist = num(l.took) > 0 && hasInv(l.inv) && c.type !== 'supplier' ? invSt.get(String(l.inv)) : null;
+    const top = T.short + (hasInv(l.inv) ? ' · ' + t('invShort') + ' ' + l.inv : '') + (ist && num(l.took) > 0 ? (ist.left <= 0.005 ? ' · ✔ ' + t('al_full') : ist.paid > 0.005 ? ' · ' + t('al_left', { n: plain(ist.left) }) : '') : '') + (l.m && METHODS[l.m] ? ' · ' + METHODS[l.m] : '') + (l.pending ? ' ⏳' : '');
     const sub = [dLong(l.d), c.cur === 'USD' ? usdSub(l) : '', l.n, l.s === 'notebook' ? t('fromNotebook') : l.s ? t('byX', { s: l.s }) : ''].filter(Boolean).join(' · ');
     cl.append(el('button', { type: 'button', class: 'dl', onclick: () => openRecEdit(l) },
       el('div', { class: 'd-main' }, el('div', { class: 'd-top' }, top, null),
@@ -3684,8 +3877,46 @@ function statementText(c) {        // customer statement as a text message – i
 }
 
 /* ---- new record (took goods / paid) ---- */
+/* ----- bills of one page that still have something to pay, and the split of a payment over ticked bills ----- */
+function openInvs(cid) {
+  const m = new Map();
+  custLines(cid).forEach(l => {
+    if (!hasInv(l.inv)) return;
+    const k = String(l.inv), o = m.get(k) || { inv: k, d: '', took: 0, paid: 0 };
+    if (num(l.took) > 0) { o.took = r2(o.took + num(l.took)); if (!o.d || (l.d && l.d < o.d)) o.d = l.d || o.d; }
+    if (l.t === 'paid' || l.t === 'discount') o.paid = r2(o.paid + num(l.paid));
+    m.set(k, o);
+  });
+  return [...m.values()].filter(o => o.took > 0).map(o => Object.assign(o, { left: r2(o.took - o.paid) })).sort((a, b) => (a.d || '').localeCompare(b.d || '') || a.inv.localeCompare(b.inv, undefined, { numeric: true }));
+}
+function allocPlan(amt) {          // [{ inv, a, left }] for the ticked bills, oldest first, and what is left over
+  const sel = (entry.open || []).filter(o => entry.alloc.has(o.inv)); let rest = amt; const plan = [];
+  sel.forEach(o => { const a = Math.min(o.left, rest); if (a > 0.004) { plan.push({ inv: o.inv, a: r2(a), left: r2(o.left - a) }); rest = r2(rest - a); } });
+  return { plan, rest: r2(rest) };
+}
+function paintAlloc() {
+  const open = entry.open || [], box = $('eAllocList'); box.textContent = '';
+  open.forEach(o => box.append(el('button', { type: 'button', class: 'alrow' + (entry.alloc.has(o.inv) ? ' on' : ''),
+    onclick: () => { entry.alloc.has(o.inv) ? entry.alloc.delete(o.inv) : entry.alloc.add(o.inv); paintAlloc(); updateEntryPreview(); } },
+    el('span', { class: 'ck' }, entry.alloc.has(o.inv) ? '☑' : '☐'), el('span', { class: 'nm' }, t('invShort') + ' ' + o.inv + ' · ' + dShort(o.d)),
+    el('span', { class: 'num' }, t('al_left', { n: plain(o.left) })))));
+  const tools = el('div', { class: 'chipsrow', style: 'margin:6px 0' },
+    el('button', { type: 'button', onclick: () => { const amt = Math.abs(num($('eAmt').value)); entry.alloc = new Set(); let sum = 0;
+      for (const o of open) { if (amt > 0 && sum >= amt - 0.004) break; entry.alloc.add(o.inv); sum += o.left; } paintAlloc(); updateEntryPreview(); } }, t('al_oldest')),
+    el('button', { type: 'button', onclick: () => { entry.alloc = new Set(); paintAlloc(); updateEntryPreview(); } }, t('al_none')));
+  box.append(tools);
+  paintAllocSum();
+}
+function paintAllocSum() {
+  const sm = $('eAllocSum'); if (!sm) return; sm.textContent = '';
+  if (!entry || !(entry.open || []).length || !entry.alloc.size) return;
+  const amt = Math.abs(num($('eAmt').value)); if (!(amt > 0)) return;
+  const { plan, rest } = allocPlan(amt);
+  plan.forEach(pl => sm.append(el('div', null, t('al_row', { i: pl.inv, a: plain(pl.a) }) + ' – ' + (pl.left <= 0.004 ? '✔ ' + t('al_full') : t('al_part', { n: plain(pl.left) })))));
+  if (rest > 0.004) sm.append(el('div', { style: 'color:var(--warn)' }, t('al_rest', { a: plain(rest) })));
+}
 function openEntry(type, cid) {
-  entry = { type: type || 'took', cid: cid || '', method: 'cash', confirmDup: false, confirmNoInv: false };
+  entry = { type: type || 'took', cid: cid || '', method: 'cash', confirmDup: false, confirmNoInv: false, alloc: new Set(), open: [] };
   $('eInv').value = ''; $('eAmt').value = ''; $('eNote').value = ''; $('eDate').value = todayYmd();
   $('eRate').value = String(LS.get('usdRate', 85)); $('eRub').value = '';
   $('eErr').textContent = ''; $('eInvWarn').textContent = '';
@@ -3711,6 +3942,11 @@ function paintEntry() {
   const T = DTYPES[entry.type];
   $('eHint').textContent = entry.type === 'gave' ? t('gaveHint') : '';
   $('eInvLabel').textContent = entry.type === 'took' ? t('invPlease') : entry.type === 'received' ? t('invTheir') : t('invFor');
+  entry.open = entry.type === 'paid' && c && c.cur !== 'USD' ? openInvs(c.id).filter(o => o.left > 0.005) : [];
+  entry.alloc = new Set([...entry.alloc].filter(k => entry.open.some(o => o.inv === k)));
+  $('eAlloc').classList.toggle('hidden', !entry.open.length);
+  if (entry.open.length) paintAlloc();
+  $('eInv').classList.toggle('hidden', !!entry.alloc.size); $('eInvLabel').classList.toggle('hidden', !!entry.alloc.size);
   $('eMethodBox').classList.toggle('hidden', !T.method);
   const mb = $('eMethods'); mb.textContent = '';
   Object.keys(METHODS).forEach(k => mb.append(el('button', { type: 'button', class: k === entry.method ? 'on' : '',
@@ -3722,6 +3958,8 @@ function updateEntryPreview() {
   if (!entry) return;
   const c = entry.cid ? custById(entry.cid) : null, T = DTYPES[entry.type];
   const w = $('eInvWarn'); w.textContent = '';
+  $('eInv').classList.toggle('hidden', !!entry.alloc.size); $('eInvLabel').classList.toggle('hidden', !!entry.alloc.size);
+  paintAllocSum();
   if (!c) { $('eHow').textContent = ''; $('eAfter').textContent = ''; return; }
   const amt = Math.abs(num($('eAmt').value)), before = custStats(c.id).bal, after = r2(before + (T.col === 'took' ? amt : -amt));
   $('eHow').textContent = t('balArrow', { n: plain(before) + (c.cur === 'USD' ? ' $' : '') });
@@ -3749,10 +3987,16 @@ function saveEntry() {
     err(t('dupConfirm')); return;
   }
   const d = $('eDate').value || todayYmd();
-  const data = { id: uid(), d, c: c.id, t: entry.type, inv, took: T.col === 'took' ? amt : 0, paid: T.col === 'paid' ? amt : 0,
-    m: T.method ? entry.method : '', n: $('eNote').value.trim(), s: settings.seller, createdAt: new Date().toISOString() };
-  if (usd) { data.r = ur.r; data.rb = ur.rb; if (ur.r > 0) LS.set('usdRate', ur.r); }
-  outbox.push({ kind: 'debt', data }); saveOutbox();
+  const split = entry.type === 'paid' && entry.alloc.size ? allocPlan(amt) : null;       // payment shared over the ticked bills
+  const parts = split ? split.plan.map(x => ({ inv: x.inv, a: x.a })).concat(split.rest > 0.004 ? [{ inv: '', a: split.rest }] : []) : [{ inv, a: amt }];
+  let data = null;
+  parts.forEach(pt => {
+    const dd = { id: uid(), d, c: c.id, t: entry.type, inv: pt.inv, took: T.col === 'took' ? pt.a : 0, paid: T.col === 'paid' ? pt.a : 0,
+      m: T.method ? entry.method : '', n: $('eNote').value.trim(), s: settings.seller, createdAt: new Date().toISOString() };
+    if (usd) { dd.r = ur.r; dd.rb = ur.rb; if (ur.r > 0) LS.set('usdRate', ur.r); }
+    outbox.push({ kind: 'debt', data: dd }); if (!data) data = dd;
+  });
+  saveOutbox();
   const bal = custStats(c.id).bal;
   const balFa = Math.abs(bal) < 0.005 ? 'تسویه' : (bal > 0 ? 'باقی' : 'طلب') + ': ' + plain(Math.abs(bal)) + ' ' + symC(c.cur);
   savedBanner = { cid: c.id, noInv: entry.type === 'took' && !hasInv(inv) ? data.id : null, text: t('savedBanner', { type: T.short, amt: moneyC(amt, c.cur) + (usd && ur.rb > 0 ? ' (' + plain(ur.rb) + ' ₽)' : ''), bal: balText(bal, c.cur) }),
@@ -4042,12 +4286,13 @@ async function sendStatementPdf() {
 let lastPdf = null;
 
 /* ---- add / edit a customer ---- */
-function openCustEdit(id, onDone) {
+function openCustEdit(id, onDone, preset) {
   ceEdit = id || null; ceReturn = onDone || null; ceConfirm = false;
   const c = id ? custById(id) : null;
   $('ceName').value = c ? c.name : ''; $('ceFa').value = c ? c.nameFa || '' : ''; $('ceCode').value = c ? c.code || '' : '';
   $('cePhone').value = c ? c.phone || '' : ''; $('ceNote').value = c ? c.note || '' : '';
-  ceType = c ? (c.type || 'customer') : 'customer'; ceCur = c && c.cur === 'USD' ? 'USD' : ''; paintCeType();
+  ceType = c ? (c.type || 'customer') : (preset && preset.type) || 'customer'; ceCur = c && c.cur === 'USD' ? 'USD' : ''; paintCeType();
+  if (!c && preset && preset.name) $('ceName').value = preset.name;
   $('ceCurBox').classList.toggle('hidden', !!c);      // the currency is chosen once, when the page is made
   $('ceErr').textContent = ''; $('ceSave').textContent = t('save');
   $('ceDel').classList.toggle('hidden', !(c && isAdmin()));
@@ -4336,6 +4581,7 @@ function renderCash() {
   const setupOpen = admin && (!st || cashSetupOpen);
   $('cashStartBox').classList.toggle('hidden', !setupOpen);
   $('cashCountBox').classList.toggle('hidden', !st || setupOpen);
+  if (st && !setupOpen && admin) cashCountPaint();
   if (setupOpen && !$('cashStartD').value) $('cashStartD').value = st || todayYmd();
   const fb = $('cashFilters'); fb.textContent = '';
   [['cash', 'cashFAll'], ['all', 'cashFAny']].forEach(([k, key]) => fb.append(el('button', { type: 'button', class: cashFilter === k ? 'on' : '',
@@ -4464,6 +4710,7 @@ async function cashStartSave() {
 async function cashCountSave() {
   const a = $('cashCounted').value.trim();
   if (a === '' || !isFinite(num(a))) { toast(t('typeAmt')); $('cashCounted').focus(); return; }
+  { const exp = cashNow(); if (exp !== null && Math.abs(num(a) - exp) > 0.005 && !confirm(t('cc_confirm', { d: money(Math.abs(r2(num(a) - exp))), a: money(num(a)) }))) return; }
   if (await cashAdminCall({ action: 'cashCount', amount: num(a) }, r => t('countDone', { amt: money(r.balance), diff: Math.abs(r.diff) < 0.005 ? t('countNoDiff') : (r.diff > 0 ? '+' : '−') + ' ' + money(Math.abs(r.diff)) }))) $('cashCounted').value = '';
 }
 function openCashEntry(type) {
@@ -5405,15 +5652,32 @@ async function hxDelRec(r) {
 /* ----- change / add a record ----- */
 function hxOpenRecEdit(r) {
   const v = r || { id: '', doc: '', d: todayYmd(), c: '', wr: null, st: 'ok', pay: 'paid', paid: 0, debt: 0, m: 'cash', page: '', warn: '', note: '', photo: '', money: '' };
-  rcE = { id: v.id, st: v.st, pay: v.pay === 'none' ? 'paid' : v.pay, m: v.m || 'cash', money: v.money || '' };
+  rcE = { page0: v.page || '', id: v.id, st: v.st, pay: v.pay === 'none' ? 'paid' : v.pay, m: v.m || 'cash', money: v.money || '', first: !r, rows: [], rowsSum: 0, wrTouched: !!r };
+  $('hxeRows').textContent = '';
+  { const dl = $('hxItemList'); dl.textContent = ''; hx().items.filter(i => !i.x).forEach(i => dl.append(el('option', { value: i.n }))); }
+  if (!r) { const mx = [...hx().inv.values()].reduce((a, x) => Math.max(a, hxDocNo(x.doc)), 0); v.doc = mx > 0 ? String(mx + 1) : ''; }
   $('hxeDoc').value = v.doc; $('hxeDate').value = v.d || ''; $('hxeCust').value = v.c; $('hxeWr').value = v.wr === null || v.wr === undefined ? '' : String(v.wr);
   $('hxePaid').value = num(v.paid) ? String(v.paid) : ''; $('hxeDebt').value = num(v.debt) ? String(v.debt) : ''; $('hxePage').value = v.page;
   $('hxePhoto').value = v.photo; $('hxeWarn').value = v.warn; $('hxeNote').value = v.note; $('hxeErr').textContent = '';
   $('hxeDel').classList.toggle('hidden', !r || !!r.x);
   fillCustList('hxePageList'); fillCustList('hxeCustList', hx().inv ? [...hx().inv.values()].map(x => x.c) : []); TITLES['v-hxrecedit'] = r ? 'tt_hxrecEdit' : 'tt_hxrecNew';
+  if (!r) addRecRow();
   show('v-hxrecedit', true);
 }
-function recTotalNow() { const w = $('hxeWr').value.trim(); return recEditCounted() || (w !== '' && isFinite(num(w)) ? num(w) : 0); }
+function addRecRow() {             // one product row of a new paper invoice: product (list), quantity, price per unit
+  if (!rcE) return;
+  const it = el('input', { class: 'in bp', dir: 'auto', autocomplete: 'off', list: 'hxItemList', placeholder: t('hx_rowProd') });
+  const q = el('input', { class: 'in bq', inputmode: 'decimal', autocomplete: 'off', placeholder: t('hx_rowQty') });
+  const pr = el('input', { class: 'in bpr', inputmode: 'decimal', autocomplete: 'off', placeholder: t('hx_rowPrice') });
+  const info = el('div', { class: 'hint' }), sum = el('div', { class: 'hint num', style: 'text-align:end;font-weight:700' });
+  const row = el('div', { class: 'brow', style: 'border:1px solid var(--line, #e3e3e3);border-radius:12px;padding:10px;margin:0 0 10px' });
+  const rm = el('button', { type: 'button', class: 'hbtn', style: 'background:#fdecea;color:var(--bad);margin-top:6px', onclick: () => { rcE.rows = rcE.rows.filter(x => x !== row); row.remove(); paintRecEdit(); } }, '✕ ' + t('hx_rowRemove'));
+  row._f = { it, q, pr, info, sum };
+  row.append(it, info, el('div', { style: 'display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:center;margin-top:6px' }, q, pr, sum), rm);
+  [it, q, pr].forEach(i => i.addEventListener('input', paintRecEdit));
+  $('hxeRows').append(row); rcE.rows.push(row); acInit(it); paintRecEdit();
+}
+function recTotalNow() { const w = $('hxeWr').value.trim(); return recEditCounted() || (w !== '' && isFinite(num(w)) && num(w) > 0 ? num(w) : 0) || (rcE && rcE.first ? rcE.rowsSum || 0 : 0); }
 function recEditCounted() { const r = hx().inv.get(rcE.id); return r ? recCounted(r) : 0; }
 function paintRecEdit() {
   if (!rcE) return;
@@ -5429,10 +5693,25 @@ function paintRecEdit() {
   $('hxeDebtBox').classList.toggle('hidden', !(ok && (rcE.pay === 'credit' || rcE.pay === 'part')));
   $('hxeMethBox').classList.toggle('hidden', !(ok && (rcE.pay === 'paid' || rcE.pay === 'part')));
   hxSeg('hxeMeth', ['cash', 'card', 'transfer', 'other'].map(k => [k, METHODS[k]]), rcE.m, k => { rcE.m = k; paintRecEdit(); });
-  const cu = pageCust($('hxePage').value), pi = $('hxePageInfo'); pi.textContent = '';
-  if ($('hxePage').value.trim()) pi.append(cu ? el('span', { style: 'color:var(--good)' }, '✔ ' + cName(cu) + ' · ' + balText(custStats(cu.id).bal)) : el('span', { style: 'color:var(--bad)' }, '✖ ' + t('hx_noPageNamed', { c: $('hxePage').value.trim() })));
+  pagePickPaint($('hxePage'), $('hxePageInfo'), paintRecEdit, 'customer');
+  // products typed on the paper (new record): the written total is their sum until it is typed by hand
+  $('hxeFirst').classList.toggle('hidden', !rcE.first);
+  if (rcE.first) {
+    let sum = 0, n = 0;
+    rcE.rows.forEach(r => {
+      const f = r._f, it = hxItem(f.it.value), txt = f.it.value.trim(); f.info.textContent = ''; r.lastElementChild.style.display = rcE.rows.length > 1 ? '' : 'none';
+      if (txt) f.info.append(it ? el('span', { style: 'color:var(--good)' }, '✔ 📦 ' + it.n + ' · ' + (it.u === 'case' ? t('hx_perCase', { n: it.p }) : hxUnN(it.u))) : el('span', { style: 'color:var(--bad)' }, '✖ ' + t('hx_noSuchItem')));
+      const q = f.q.value.trim() === '' ? null : num(f.q.value), pr = f.pr.value.trim() === '' ? null : num(f.pr.value);
+      f.sum.textContent = q !== null && pr !== null ? '= ' + plain(r2(q * pr)) : '';
+      if (q !== null && pr !== null) { sum = r2(sum + q * pr); n++; }
+    });
+    rcE.rowsSum = sum;
+    if (!rcE.wrTouched && n > 0) $('hxeWr').value = String(sum);
+    const wv = $('hxeWr').value.trim();
+    $('hxeRowsInfo').textContent = sum > 0 ? (wv !== '' && Math.abs(sum - num(wv)) > 0.5 ? t('hx_rowsDiff', { a: plain(sum), b: plain(num(wv)) }) : t('hx_rowsSum', { a: plain(sum) })) : '';
+  } else $('hxeRowsInfo').textContent = '';
   const cn = rcE.id ? recEditCounted() : 0;
-  $('hxeCounted').textContent = rcE.id ? t('hx_linesTotal', { a: plain(cn) }) : t('hx_addLinesAfter');
+  $('hxeCounted').textContent = rcE.id ? t('hx_linesTotal', { a: plain(cn) }) : rcE.first ? '' : t('hx_addLinesAfter');
 }
 async function saveRecEdit() {
   if (!rcE) return;
@@ -5445,15 +5724,36 @@ async function saveRecEdit() {
   if (pay === 'part' && paid > 0 && !(debt > 0) && recTotalNow() > paid) debt = r2(recTotalNow() - paid);
   if (pay === 'credit' && !(debt > 0)) { err(t('hx_err_no_debt')); $('hxeDebt').focus(); return; }
   if (pay === 'part' && !(paid > 0 && debt > 0)) { err(t('hx_err_no_debt')); return; }
-  if ((pay === 'credit' || pay === 'part') && !page) { err(t('hx_err_no_page')); $('hxePage').focus(); return; }
+  if (!pageCheck($('hxePage'), pay === 'credit' || pay === 'part', err, rcE.id ? rcE.page0 : undefined)) return;
+  const rowsIn = [];
+  if (rcE.first) for (const r of rcE.rows) {
+    const f = r._f, txt = f.it.value.trim(), q = f.q.value.trim(), pr = f.pr.value.trim();
+    if (!txt && !q && !pr) continue;
+    const it = hxItem(txt);
+    if (!txt) { err(t('hx_err_no_product')); f.it.focus(); return; }
+    if (!it) { err(t('hx_noSuchItem')); f.it.focus(); return; }
+    if (q === '' || pr === '' || !(num(q) > 0)) { err(t('hx_err_row')); (q === '' ? f.q : f.pr).focus(); return; }
+    rowsIn.push({ it, q: num(q), pr: num(pr) });
+  }
+  { const pc = pageCust($('hxePage').value); if (pc && pc.pending) await flushOutbox(); }
   const o = { id: rcE.id || 'N' + uid().replace(/-/g, '').slice(0, 10), doc, d: $('hxeDate').value, c: $('hxeCust').value.trim(), wr: wrT === '' ? null : num(wrT), st: rcE.st, pay,
-    paid, debt, m: pay === 'credit' || pay === 'none' ? '' : rcE.m, page: pay === 'credit' || pay === 'part' ? page : '', warn: $('hxeWarn').value.trim(), note: $('hxeNote').value.trim(),
+    paid, debt, m: pay === 'credit' || pay === 'none' ? '' : rcE.m, page: pay === 'credit' || pay === 'part' ? $('hxePage').value.trim() : '', warn: $('hxeWarn').value.trim(), note: $('hxeNote').value.trim(),
     photo: $('hxePhoto').value.trim(), money: rcE.money };
   $('hxeSave').disabled = true;
   const r = await hxCall({ action: 'invSave', inv: o });
   $('hxeSave').disabled = false;
   if (!r.ok) { err(hxErrText(r.error)); return; }
-  toast(t('detailsSaved')); hxPut('invoices', o);
+  hxPut('invoices', o);
+  let failed = '';
+  for (const x of rowsIn) {          // every product row becomes a line of the record; the debt page and the Cash book follow by themselves
+    const isC = x.it.u === 'case', pc = isC ? x.it.p : '', ln = { id: 'L' + uid().replace(/-/g, '').slice(0, 10), inv: o.id, p: x.it.n, it: x.it.n, q: x.q, u: x.it.u, pc, pcs: r2(x.q * (pc || 1)),
+      pr: x.pr, s: r2(x.q * x.pr), cnt: 1, qt: '', qs: '', note: '' };
+    const rl = await hxCall({ action: 'invlSave', line: ln });
+    if (rl.ok) hxPut('lines', { id: ln.id, inv: ln.inv, p: ln.p, it: ln.it, q: ln.q, u: ln.u, pc: pc === '' ? null : pc, pcs: ln.pcs, pr: ln.pr, s: ln.s, cnt: 1, qt: '', qs: '', note: '' });
+    else failed = hxErrText(rl.error);
+  }
+  if (failed) toast(failed);
+  toast(t('detailsSaved'));
   const wasNew = !rcE.id; rcE = null;
   if (wasNew) { rcSel = o.id; show('v-hxrec'); } else back();
   loadHist(); hxSync();
@@ -5684,9 +5984,34 @@ async function hxDelBuy(b) {
 }
 
 /* ----- change / add a purchase ----- */
+/* ----- strict choice of a debt page: type to search, tap a suggestion, or create the page ----- */
+function pageMatches(txt, limit) {
+  const q = String(txt || '').trim().toLowerCase(); if (!q) return [];
+  return customersEff().filter(c => (c.name + ' ' + (c.nameFa || '') + ' ' + (c.code || '')).toLowerCase().includes(q)).slice(0, limit || 6);
+}
+function pagePickPaint(input, info, repaint, type) {
+  info.textContent = '';
+  const v = input.value.trim(); if (!v) return;
+  const cu = pageCust(v);
+  if (cu) { info.append(el('span', { style: 'color:var(--good)' }, '✔ ' + cName(cu) + ' · ' + balText(custStats(cu.id).bal, cu.cur))); return; }
+  info.append(el('div', { style: 'color:var(--bad)' }, '✖ ' + t('hx_noPageNamed', { c: v })));
+  const row = el('div', { class: 'chipsrow', style: 'margin:6px 0 0' });
+  pageMatches(v, 6).forEach(c => row.append(el('button', { type: 'button', onclick: () => { input.value = c.name; repaint(); } }, cName(c))));
+  row.append(el('button', { type: 'button', style: 'border-color:var(--accent);color:var(--accent);font-weight:600',
+    onclick: () => openCustEdit(null, id => { const c = custById(id); if (c) input.value = c.name; repaint(); }, { name: v, type }) }, t('pg_create', { c: v })));
+  info.append(row);
+}
+function pageCheck(input, needed, err, orig) {      // true when the text names a real debt page (or is empty and not needed); writes the page's own name back
+  const v = input.value.trim(), cu = v ? pageCust(v) : null;
+  if (orig !== undefined && v === String(orig || '').trim()) return !(!v && needed) || (err(t('hx_err_no_page')), input.focus(), false);   // an old record keeps the page it already has
+  if (v && !cu) { err(t('pg_strict', { c: v })); input.focus(); return false; }
+  if (!v && needed) { err(t('hx_err_no_page')); input.focus(); return false; }
+  if (cu) input.value = cu.name;
+  return true;
+}
 function openBuyEdit(b) {
   const v = b || { id: '', doc: '', d: todayYmd(), sup: '', full: '', buyer: '', cur: '₽', tot: '', paid: 0, page: '', how: '', known: '', dn: '', notes: '' };
-  byE = { id: v.id, cur: v.cur || '₽', cash: b ? !!b.cash : true, totTouched: !!b, first: !b };
+  byE = { page0: v.page || '', id: v.id, cur: v.cur || '₽', cash: b ? !!b.cash : true, totTouched: !!b, first: !b };
   $('hxbFirst').classList.toggle('hidden', !!b); $('hxbRows').textContent = ''; byE.rows = []; if (!b) addBuyRow();
   { const dl = $('hxbItemList'); dl.textContent = ''; hx().items.filter(i => !i.x).forEach(i => dl.append(el('option', { value: i.n }))); }
   $('hxbDoc').value = v.doc; $('hxbDate').value = v.d || ''; $('hxbSup').value = v.sup; $('hxbFull').value = v.full; $('hxbBuyer').value = v.buyer;
@@ -5737,8 +6062,7 @@ function paintBuyEdit() {
       else m = t('hx_cashInfo', { a: plain(paid), d: dLong(d) });
       ci.textContent = m; ci.style.color = bad ? 'var(--warn)' : '';
     } } 
-  const cu = pageCust($('hxbPage').value);
-  if ($('hxbPage').value.trim()) pi.append(cu ? el('span', { style: 'color:var(--good)' }, '✔ ' + cName(cu) + ' · ' + balText(custStats(cu.id).bal)) : el('span', { style: 'color:var(--bad)' }, '✖ ' + t('hx_noPageNamed', { c: $('hxbPage').value.trim() })));
+  pagePickPaint($('hxbPage'), pi, paintBuyEdit, 'supplier');
   const ow = $('hxbOwe'); ow.textContent = '';
   if ($('hxbTot').value.trim() !== '') ow.append(el('span', { style: paid > tot + 0.005 ? 'color:var(--bad)' : '' }, paid > tot + 0.005 ? '✖ ' + t('hx_err_paid_over') : t('hx_weOwe') + ': ' + plain(Math.max(0, r2(tot - paid)))));
   const b = byE.id ? hx().buy.get(byE.id) : null;
@@ -5761,6 +6085,8 @@ async function saveBuyEdit() {
     if ((q === '') !== (pr === '') || (q === '' && byE.rows.length > 1)) { err(t('hx_err_row')); (q === '' ? f.q : f.pr).focus(); return; }
     rowsIn.push({ it, q: q === '' ? '' : num(q), pr: pr === '' ? '' : num(pr) });
   }
+  if (!pageCheck($('hxbPage'), byE.first && r2(tot - paid) > 0.5, err, byE.id ? byE.page0 : undefined)) return;
+  { const pc = pageCust($('hxbPage').value); if (pc && pc.pending) await flushOutbox(); }
   const cashOn = byE.cash && byE.cur === '₽' && paid > 0;
   if (cashOn && !$('hxbDate').value) { err(t('hx_cashNoDate')); $('hxbDate').focus(); return; }
   const o = { id: byE.id || 'N' + uid().replace(/-/g, '').slice(0, 10), doc, d: $('hxbDate').value, sup: $('hxbSup').value.trim(), full: $('hxbFull').value.trim(), buyer: $('hxbBuyer').value.trim(),
@@ -6051,11 +6377,367 @@ function hxPaint(v) {
   else if (v === 'v-hxstock') renderStock();
   else if (v === 'v-hxitem') paintItem();
   else if (v === 'v-hxitemedit') paintItemEdit();
+  else if (v === 'v-hxinv') renderInv(true);
+  else if (v === 'v-hxchk') renderChk();
 }
 window.hxDebug = { stockCalc, hx, get data() { return hxData; } };
 
+/* ===== inventory count (stocktake): count the goods in the shop and in the storage, compare with the books and with "should have" ===== */
+let invData = LS.get('invData', { last: {}, targets: {}, sessions: [] });
+let invDraft = LS.get('invDraft', null) || { id: '', rows: {}, targets: {} };
+let invFilter = 'all', invQuery = '', invGroup = '', invBusy = false, invMsg = null, invCache = [], invLoading = false;
+function invPersist() { LS.set('invDraft', invDraft); }
+function r3(n) { return Math.round(n * 1000) / 1000; }
+// "3", "2,5", "3+2", "2+7p" (2 cases + 7 pieces, only for products counted in cases)  ->  number | null (empty) | NaN (cannot read)
+function invParse(str, it) {
+  const s = String(str === undefined || str === null ? '' : str).trim().toLowerCase().replace(/,/g, '.').replace(/\s/g, '');
+  if (!s) return null;
+  let sum = 0;
+  for (const part of s.split('+')) {
+    const m = /^(\d+(?:\.\d+)?|\.\d+)(p|pc|pcs|шт)?$/.exec(part);
+    if (!m) return NaN;
+    let v = parseFloat(m[1]);
+    if (m[2] && it && it.u === 'case' && num(it.p) > 0) v = v / it.p;
+    sum += v;
+  }
+  return r3(sum);
+}
+function invTargetOf(n, it) {
+  const d = invDraft.targets[n];
+  if (d !== undefined) { const v = invParse(d, it); return Number.isNaN(v) ? null : v; }
+  const s = invData.targets[n]; return s === undefined || s === null || s === '' ? null : num(s);
+}
+function invAgo(days) { const d = new Date(); d.setDate(d.getDate() - days); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function invRate(r) {          // how much of it sells in a week (average of the last 28 days), in the product's own unit
+  const since = invAgo(28), inv = hx().inv, it = r.it; let q = 0;
+  const conv = (pcs, unitCase) => it.u === 'case' ? (unitCase ? pcs : num(it.p) ? pcs / it.p : 0) : pcs;
+  r.sl.forEach(l => { const iv = inv.get(l.inv); if (!iv || !iv.d || iv.d < since) return;
+    const pcs = l.pcs !== null && l.pcs !== undefined ? num(l.pcs) : num(l.q); q += it.u === 'case' ? (l.u === 'case' ? num(l.q) : conv(pcs, false)) : pcs; });
+  r.al.forEach(a => { if (!a.d || a.d < since) return; q += it.u === 'case' ? (num(it.p) ? num(a.pcs) / it.p : 0) : num(a.pcs); });
+  return q / 4;
+}
+function invBuild() {
+  const out = [];
+  stockCalc().forEach((r, n) => out.push({ n, it: r.it, r, rate: invRate(r) }));
+  out.sort((a, b) => (a.it.g || '~').localeCompare(b.it.g || '~') || a.n.localeCompare(b.n));
+  return out;
+}
+function invState(x) {
+  const d = invDraft.rows[x.n] || {}, a = invParse(d.sh, x.it), b = invParse(d.st, x.it);
+  const bad = Number.isNaN(a) || Number.isNaN(b), counted = !bad && (a !== null || b !== null);
+  const total = counted ? r3((a || 0) + (b || 0)) : null, tg = invTargetOf(x.n, x.it);
+  return { a, b, bad, counted, total, tg, diff: counted ? r3(total - x.r.stock) : null, need: counted && tg !== null && total < tg - 0.0005 ? r3(tg - total) : 0,
+    over: counted && tg !== null && total > tg + 0.0005 ? r3(total - tg) : 0, badT: Number.isNaN(invParse(invDraft.targets[x.n], x.it)) };
+}
+function invDraftSize() { return Object.keys(invDraft.rows).filter(k => { const r = invDraft.rows[k]; return r && (String(r.sh || '').trim() || String(r.st || '').trim()); }).length; }
+function invHasDraft() { return invDraftSize() > 0 || Object.keys(invDraft.targets).length > 0; }
+function invGroupsList() { return [...new Set(invCache.map(x => x.it.g || ''))].sort((a, b) => (a || '~').localeCompare(b || '~')); }
+const INV_FILTERS = {
+  all: () => true, todo: (x, s) => !s.counted, done: (x, s) => s.counted, short: (x, s) => s.need > 0,
+  diff: (x, s) => s.counted && Math.abs(s.diff) > 0.005, notg: (x, s) => s.tg === null
+};
+function invOpen() { invFilter = 'all'; invQuery = ''; invGroup = ''; invMsg = null; $('invSearch').value = ''; show('v-hxinv', true); loadHist(); invLoad(); }
+async function invLoad() {
+  if (!apiUrl() || invLoading || !hxCan()) return;
+  invLoading = true; invInfoPaint();
+  const r = await hxCall({ action: 'stkRead' });
+  invLoading = false;
+  if (r && r.ok) { invData = { last: r.last || {}, targets: r.targets || {}, sessions: r.sessions || [] }; LS.set('invData', invData); invMsg = invMsg && invMsg.keep ? invMsg : null; }
+  else if (r && r.error) invMsg = { bad: hxErrText(r.error) };
+  if (view === 'v-hxinv') renderInv(true);
+}
+function invInfoPaint() { const i = $('invInfo'); if (i) i.textContent = t('inv_nProducts', { n: invCache.length }) + (hxData.invoices === null && !hxErr ? ' · ' + t('logLoading') : '') + (invLoading || hxLoading ? ' ⏳' : ''); }
+function invHeadPaint() {
+  let counted = 0, short = 0, diff = 0, val = 0;
+  invCache.forEach(x => { const s = invState(x); if (!s.counted) return; counted++; if (s.need > 0) short++; if (Math.abs(s.diff) > 0.005) diff++; if (x.r.avg > 0) val += s.total * x.r.avg; });
+  const n = invCache.length, h = $('invHead'); h.textContent = '';
+  h.append(el('div', { class: 'big' }, t('inv_countedOf', { a: counted, n })),
+    el('div', { class: 'invprog' }, el('i', { style: 'width:' + (n ? Math.round(counted / n * 100) : 0) + '%' })),
+    el('div', { class: 'invchips' }, hxPill(short ? 'credit' : 'paid', t('inv_below') + ': ' + short), hxPill(diff ? 'part' : 'paid', t('inv_diffBooks') + ': ' + diff),
+      hxPill('void', t('inv_valueCounted') + ': ' + plain(Math.round(val)) + ' ₽')),
+    el('div', { class: 'hint', style: 'margin-top:8px' }, t('inv_tip')));
+  const need = invCache.filter(x => invState(x).need > 0).length;
+  const bar = $('invSaveBar'), cnt = invDraftSize();
+  const show_ = view === 'v-hxinv' && invHasDraft();
+  bar.classList.toggle('hidden', !show_);
+  $('invSaveBtn').textContent = invBusy ? t('inv_saving') : cnt ? t('inv_save', { n: cnt }) : t('inv_saveT');
+  $('invSaveBtn').disabled = invBusy;
+  const act = $('invActs'); act.textContent = '';
+  act.classList.toggle('hidden', !invHasDraft() && !need);
+  if (need) act.append(el('button', { type: 'button', class: 'btn ghost', onclick: invShareOrder }, t('inv_order', { n: need })));
+  if (invHasDraft()) act.append(el('button', { type: 'button', class: 'btn ghost', style: 'color:var(--bad)', onclick: () => { if (confirm(t('inv_clearAsk'))) { invDraft = { id: '', rows: {}, targets: {} }; invPersist(); renderInv(); } } }, t('inv_clear')));
+}
+function invShareOrder() {
+  const lines = [];
+  invCache.forEach(x => { const s = invState(x); if (s.need > 0) lines.push(t('inv_orderRow', { p: x.n, n: plain(s.need), u: hxUnN(x.it.u), h: plain(s.total), s: plain(s.tg) })); });
+  if (lines.length) shareText(t('inv_orderHead', { d: dLong(todayYmd()) }) + '\n' + lines.join('\n'));
+}
+function invRow(x) {
+  const it = x.it, u = it.u, d = invDraft.rows[x.n] || (invDraft.rows[x.n] = { sh: '', st: '' });
+  const last = invData.last[x.n];
+  const box = el('div', { class: 'invrow' });
+  const chip = el('span'), tot = el('div', { class: 'tot' }), dyn = el('div', { class: 'dyn' }), sug = el('div', { class: 'invsug hidden' });
+  const mk = (key, ph) => {
+    const i = el('input', { class: 'in', inputmode: 'text', autocomplete: 'off', enterkeyhint: 'next', placeholder: ph || '', 'data-inv': '1' }); i.value = d[key] || '';
+    i.addEventListener('input', () => { d[key] = i.value; invPersist(); refresh(); invHeadPaint(); });
+    return i;
+  };
+  const iSh = mk('sh', '0'), iSt = mk('st', '0');
+  const tgIn = el('input', { class: 'in', inputmode: 'text', autocomplete: 'off', enterkeyhint: 'next', 'data-inv': '1' });
+  tgIn.value = invDraft.targets[x.n] !== undefined ? invDraft.targets[x.n] : (invData.targets[x.n] !== undefined && invData.targets[x.n] !== '' ? String(invData.targets[x.n]) : '');
+  tgIn.addEventListener('input', () => { invDraft.targets[x.n] = tgIn.value; invPersist(); refresh(); invHeadPaint(); });
+  const zero = el('button', { type: 'button', onclick: () => { d.sh = '0'; d.st = '0'; iSh.value = '0'; iSt.value = '0'; invPersist(); refresh(); invHeadPaint(); } }, t('inv_zero'));
+  box.append(
+    el('div', { class: 'top' }, el('div', { class: 'nm', dir: 'auto' }, x.n), chip),
+    el('div', { class: 'sub', dir: 'auto' }, [it.g || '', t('inv_in', { u: hxUnN(u) }), t('inv_books', { n: plain(x.r.stock) }),
+      last ? t('inv_last', { d: dShort(last.d), n: plain(last.tot) }) : t('inv_noLast')].filter(Boolean).join(' · ')),
+    el('div', { class: 'invgrid' }, el('div', null, el('label', null, t('inv_shop')), iSh), el('div', null, el('label', null, t('inv_store')), iSt),
+      el('div', null, el('label', null, t('inv_total')), tot)),
+    el('div', { class: 'tg' }, el('div', null, el('label', null, t('inv_should')), tgIn), zero),
+    sug, dyn);
+  function refresh() {
+    const s = invState(x);
+    iSh.classList.toggle('bad', Number.isNaN(invParse(d.sh, it))); iSt.classList.toggle('bad', Number.isNaN(invParse(d.st, it))); tgIn.classList.toggle('bad', s.badT);
+    box.classList.toggle('iok', s.counted && !s.need); box.classList.toggle('ishort', s.need > 0);
+    tot.textContent = '';
+    if (s.counted) { tot.append(el('span', { class: 'num' }, plain(s.total))); if (u === 'case' && num(it.p) > 0 && Math.abs(s.total - Math.round(s.total)) > 0.0005) tot.append(el('small', null, t('inv_pcsEq', { n: Math.round(s.total * it.p) }))); }
+    else tot.append(el('span', { style: 'color:var(--muted)' }, '—'));
+    chip.replaceChildren(!s.counted ? hxPill('void', t('inv_notCounted')) : s.tg === null ? hxPill('paid', t('inv_counted')) : s.need > 0 ? hxPill('credit', t('inv_need', { n: plain(s.need) })) : s.over > 0 ? hxPill('part', t('inv_extra', { n: plain(s.over) })) : hxPill('paid', '✔ ' + t('inv_ok')));
+    dyn.textContent = '';
+    if (s.counted) {
+      const dd = s.diff, cls = Math.abs(dd) < 0.005 ? 'eq' : dd > 0 ? 'up' : 'dn';
+      dyn.append(el('span', { class: cls }, Math.abs(dd) < 0.005 ? '✔ ' + t('inv_matchBooks') : (dd > 0 ? '+' : '') + t('inv_vsBooks', { d: plain(dd) })));
+    }
+    const rec = x.rate > 0 ? Math.max(1, Math.ceil(x.rate * 2)) : 0;     // two weeks of sales
+    sug.textContent = ''; sug.classList.toggle('hidden', !(rec && (s.tg === null || Math.abs(s.tg - rec) > 0.0005)));
+    if (rec) sug.append(el('span', null, t('inv_suggest', { r: plain(r2(x.rate)), m: rec })), el('button', { type: 'button', onclick: () => { invDraft.targets[x.n] = String(rec); tgIn.value = String(rec); invPersist(); refresh(); invHeadPaint(); } }, t('inv_use', { m: rec })));
+  }
+  refresh();
+  return box;
+}
+function renderInv(soft) {
+  if (soft && document.activeElement && $('invList').contains(document.activeElement)) { invInfoPaint(); invHeadPaint(); return; }   // do not rebuild while someone is typing
+  invCache = invBuild();
+  const gs = invGroupsList(), sel = $('invGroup'); sel.textContent = '';
+  sel.append(el('option', { value: '' }, t('inv_allGroups'))); gs.forEach(g => sel.append(el('option', { value: g || '\u0000' }, g || t('hx_noGroup'))));
+  sel.value = invGroup;
+  const fr = $('invFilters'); fr.textContent = '';
+  const states = new Map(invCache.map(x => [x.n, invState(x)]));
+  Object.keys(INV_FILTERS).forEach(k => fr.append(el('button', { type: 'button', class: k === invFilter ? 'on' : '', onclick: () => { invFilter = k; renderInv(); } },
+    t('inv_f_' + k) + (k === 'all' ? '' : ' ' + invCache.filter(x => INV_FILTERS[k](x, states.get(x.n))).length))));
+  const q = invQuery.trim().toLowerCase(), box = $('invList'); box.textContent = '';
+  const list = invCache.filter(x => INV_FILTERS[invFilter](x, states.get(x.n)) && (!invGroup || (invGroup === '\u0000' ? !x.it.g : x.it.g === invGroup)) && (!q || (x.n + ' ' + x.it.g + ' ' + x.it.a).toLowerCase().includes(q)));
+  if (!list.length) box.append(el('div', { class: 'empty' }, hxData.invoices === null ? '' : t('inv_empty')));
+  let g0 = null;
+  list.forEach(x => { const g = x.it.g || t('hx_noGroup'); if (g !== g0) { g0 = g; box.append(el('div', { class: 'lg-day' }, g)); } box.append(invRow(x)); });
+  const m = $('invMsg'); m.textContent = '';
+  if (invMsg) { if (invMsg.bad) m.append(el('div', { class: 'msg bad' }, invMsg.bad)); if (invMsg.good) m.append(el('div', { class: 'msg good' }, invMsg.good)); }
+  const hs = $('invHist'); hs.textContent = '';
+  const ses = (invData.sessions || []).slice().reverse().slice(0, 12);
+  if (!ses.length) hs.append(el('div', { class: 'hint' }, t('inv_noHist')));
+  ses.forEach(s => hs.append(el('div', { class: 'dl' }, el('div', { class: 'd-main' }, el('div', { class: 'd-top' }, dLong(s.d) + ' ' + (s.tm || '')),
+    el('div', { class: 'd-sub' }, '👤 ' + (s.who || '') + ' · ' + t('inv_histRow', { n: s.n, s: s.short }))))));
+  invInfoPaint(); invHeadPaint();
+}
+async function invDoSave() {
+  if (invBusy) return;
+  const rows = [], targets = {};
+  for (const x of invCache) {
+    const s = invState(x);
+    if (s.bad || s.badT) { toast(t('inv_badNum', { n: x.n })); invFilter = 'all'; invQuery = x.n; $('invSearch').value = x.n; renderInv(); return; }
+    if (s.counted) rows.push({ it: x.n, sh: s.a || 0, st: s.b || 0, bk: x.r.stock, tg: s.tg === null ? '' : s.tg, n: '' });
+  }
+  Object.keys(invDraft.targets).forEach(k => { const it = hxItem(k) || { u: 'x' }, v = invParse(invDraft.targets[k], it); if (!Number.isNaN(v)) { const old = invData.targets[k]; if ((v === null ? '' : v) !== (old === undefined ? '' : old)) targets[k] = v === null ? '' : v; } });
+  if (!rows.length && !Object.keys(targets).length) { toast(t('inv_nothing')); return; }
+  if (!invDraft.id) { invDraft.id = 'S' + Date.now().toString(36); invPersist(); }
+  invBusy = true; invHeadPaint();
+  const r = await hxCall({ action: 'stkSave', stk: { id: invDraft.id, rows, targets } });
+  invBusy = false;
+  if (!r.ok) { invMsg = { bad: hxErrText(r.error) + (r.error === 'offline' ? ' ' + t('inv_draftKept') : '') }; if (view === 'v-hxinv') renderInv(); return; }
+  const now = todayYmd(), tm = new Date().toTimeString().slice(0, 5);
+  let short = 0, diff = 0;
+  rows.forEach(z => {
+    const tot = r3(z.sh + z.st); if (z.tg !== '' && tot < z.tg) short++; if (Math.abs(tot - z.bk) > 0.005) diff++;
+    invData.last[z.it] = { d: now, tm, it: z.it, sh: z.sh, st: z.st, tot, bk: z.bk, sh2: z.tg === '' ? null : z.tg, who: settings.seller };
+  });
+  Object.keys(targets).forEach(k => { if (targets[k] === '') delete invData.targets[k]; else invData.targets[k] = targets[k]; });
+  if (rows.length) invData.sessions.push({ id: invDraft.id, d: now, tm, who: settings.seller, n: rows.length, short, over: 0 });
+  LS.set('invData', invData);
+  const orderNeed = rows.filter(z => z.tg !== '' && r3(z.sh + z.st) < z.tg).length;
+  invDraft = { id: '', rows: {}, targets: {} }; invPersist();
+  invMsg = { good: t('inv_savedMsg', { n: rows.length, s: short, d: diff }), keep: true };
+  toast(t('inv_saved'));
+  if (view === 'v-hxinv') renderInv();
+}
+
+/* ===== checks: everything in the books that does not add up, in one place (full access) ===== */
+const chkOpen = {};
+let chkMemo = { src: null, k: '', n: 0 };
+function chkGroups() {
+  const c = hx(), out = [];
+  const recs = [...c.inv.values()].filter(r => !r.x && recFlags(r).length).sort((a, b) => (b.d || '').localeCompare(a.d || ''));
+  const buys = [...c.buy.values()].filter(b => !b.x && buyFlags(b).length).sort((a, b) => (b.d || '').localeCompare(a.d || ''));
+  const stk = [...stockCalc().values()].filter(r => r.status === 'check' || r.status === 'nobuy');
+  const nobill = linesEff().filter(l => missingInv(l) && custById(l.c) && custById(l.c).type !== 'supplier').sort((a, b) => (b.d || '').localeCompare(a.d || ''));
+  out.push({ k: 'recs', icon: '📒', rows: recs, row: recRow });
+  out.push({ k: 'buys', icon: '🛒', rows: buys, row: buyRow });
+  out.push({ k: 'stock', icon: '📦', rows: stk, row: stockRow });
+  out.push({ k: 'bills', icon: '🧾', rows: nobill, row: l => {
+    const cu = custById(l.c);
+    return el('button', { type: 'button', class: 'dl', onclick: () => openRecEdit(l) }, el('div', { class: 'd-main' }, el('div', { class: 'd-top', dir: 'auto' }, cu ? cName(cu) : '?'),
+      el('div', { class: 'd-sub' }, [dLong(l.d), l.n].filter(Boolean).join(' · '))), el('div', { class: 'd-amt amt-took' }, el('span', { class: 'num' }, '+' + plain(l.took)))); } });
+  return out;
+}
+function chkCount() {
+  if (!hxData || hxData.invoices === null || hxData.invoices === undefined) return 0;
+  const c = hx(), key = debts.lines.length + ':' + outbox.length;
+  if (chkMemo.src === c && chkMemo.k === key) return chkMemo.n;
+  let n = 0; try { n = chkGroups().reduce((a, g) => a + g.rows.length, 0); } catch (e) { n = 0; }
+  chkMemo = { src: c, k: key, n }; return n;
+}
+function renderChk() {
+  const gs = chkGroups(), total = gs.reduce((a, g) => a + g.rows.length, 0), h = $('chkHead'); h.textContent = '';
+  if (hxData.invoices === null) h.append(el('div', { class: 'hint' }, hxInfo() || t('logLoading')));
+  else h.append(total ? el('div', { class: 'chkwarn' }, '⚠ ' + t('chk_some', { n: total })) : el('div', { class: 'chkgood' }, '✔ ' + t('chk_clear')),
+    el('div', { class: 'hint' }, total ? t('chk_hint') : t('chk_hintOk')));
+  const box = $('chkList'); box.textContent = '';
+  gs.forEach(g => {
+    if (!g.rows.length) return;
+    const open = !!chkOpen[g.k], card = el('div', { class: 'chkgrp' });
+    card.append(el('button', { type: 'button', class: 'hd', onclick: () => { chkOpen[g.k] = !open; renderChk(); } }, el('span', { class: 'ic' }, g.icon), el('span', { class: 'tt' }, t('chk_g_' + g.k) + ' · ' + g.rows.length), el('span', { class: 'ar' }, open ? '▲' : '▼')));
+    if (open) { const bd = el('div', { class: 'bd' }); g.rows.slice(0, 25).forEach(r => bd.append(g.row(r))); if (g.rows.length > 25) bd.append(el('div', { class: 'more' }, t('chk_more', { n: g.rows.length - 25 }))); card.append(bd); }
+    box.append(card);
+  });
+}
+function openChk() { show('v-hxchk', true); loadHist(); loadDebts(); }
+
+/* ===== Excel export: the .xlsx file is built on the phone (no libraries): a few XML parts in a zip without compression ===== */
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u8) { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC_T[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zipStore(files) {
+  const enc = new TextEncoder(), chunks = [], cen = []; let off = 0;
+  const u16 = n => [n & 255, (n >> 8) & 255], u32 = n => [n & 255, (n >> 8) & 255, (n >> 16) & 255, (n >>> 24) & 255];
+  files.forEach(f => {
+    const name = enc.encode(f.name), data = typeof f.data === 'string' ? enc.encode(f.data) : f.data, crc = crc32(data);
+    const lh = new Uint8Array([0x50, 0x4b, 3, 4, 20, 0, 0, 8, 0, 0, 0, 0, 0x21, 0, ...u32(crc), ...u32(data.length), ...u32(data.length), ...u16(name.length), 0, 0]);   // flag 0x0800 = UTF-8 names
+    chunks.push(lh, name, data);
+    cen.push(new Uint8Array([0x50, 0x4b, 1, 2, 20, 0, 20, 0, 0, 8, 0, 0, 0, 0, 0x21, 0, ...u32(crc), ...u32(data.length), ...u32(data.length), ...u16(name.length), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...u32(off)]), name);
+    off += lh.length + name.length + data.length;
+  });
+  let cl = 0; cen.forEach(c => cl += c.length);
+  const end = new Uint8Array([0x50, 0x4b, 5, 6, 0, 0, 0, 0, ...u16(files.length), ...u16(files.length), ...u32(cl), ...u32(off), 0, 0]);
+  const all = [...chunks, ...cen, end], out = new Uint8Array(off + cl + end.length); let p = 0; all.forEach(a => { out.set(a, p); p += a.length; });
+  return out;
+}
+function xlCol(i) { let s = ''; i++; while (i > 0) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; }
+function xlEsc(v) { return String(v).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ''); }
+function xlsxBuild(sheets) {
+  const names = sheets.map((s, i) => xlEsc(String(s.name).replace(/[\\\/?*\[\]:]/g, ' ').slice(0, 31) || 'Sheet' + (i + 1)));
+  const files = [
+    { name: '[Content_Types].xml', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' + sheets.map((s, i) => '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('') + '</Types>' },
+    { name: '_rels/.rels', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>' },
+    { name: 'xl/workbook.xml', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' + names.map((n, i) => '<sheet name="' + n + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>').join('') + '</sheets></workbook>' },
+    { name: 'xl/_rels/workbook.xml.rels', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + sheets.map((s, i) => '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>').join('') + '<Relationship Id="rId' + (sheets.length + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>' },
+    { name: 'xl/styles.xml', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.##"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><name val="Arial"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDDEEEA"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>' }
+  ];
+  sheets.forEach((s, i) => {
+    const w = s.widths || [], cols = w.length ? '<cols>' + w.map((x, j) => '<col min="' + (j + 1) + '" max="' + (j + 1) + '" width="' + x + '" customWidth="1"/>').join('') + '</cols>' : '';
+    const rows = s.rows.map((r, ri) => '<row r="' + (ri + 1) + '">' + r.map((v, ci) => {
+      if (v === null || v === undefined || v === '') return '';
+      const ref = xlCol(ci) + (ri + 1);
+      if (typeof v === 'number' && isFinite(v)) return '<c r="' + ref + '"' + (ri === 0 ? ' s="1"' : ' s="2"') + '><v>' + v + '</v></c>';
+      return '<c r="' + ref + '" t="inlineStr"' + (ri === 0 ? ' s="1"' : '') + '><is><t xml:space="preserve">' + xlEsc(v) + '</t></is></c>';
+    }).join('') + '</row>').join('');
+    files.push({ name: 'xl/worksheets/sheet' + (i + 1) + '.xml', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' + cols + '<sheetData>' + rows + '</sheetData></worksheet>' });
+  });
+  return zipStore(files);
+}
+function xlData() {
+  const c = hx(), cust = customersEff(), sh = [];
+  const cn = id => { const x = cust.find(z => z.id === id); return x ? x.name : id; };
+  const rub = r2;
+  sh.push({ name: 'Debts', widths: [28, 24, 8, 10, 8, 14, 12, 12], rows: [['Page', 'Name (as written)', 'Code', 'Type', 'Currency', 'Balance', 'Unpaid since', 'Last payment'],
+    ...cust.map(x => { const s = custStats(x.id); return [x.name, x.nameFa || '', x.code || '', x.type === 'supplier' ? 'supplier' : 'customer', x.cur || 'RUB', s.bal, s.since || '', s.lastPaid || '']; })] });
+  sh.push({ name: 'Debt ledger', widths: [12, 28, 10, 10, 12, 12, 10, 30, 12], rows: [['Date', 'Page', 'Type', 'Bill №', 'Took / gave', 'Paid / received', 'Method', 'Note', 'By'],
+    ...linesEff().slice().sort((a, b) => (a.d || '').localeCompare(b.d || '')).map(l => [l.d || '', cn(l.c), l.t, hasInv(l.inv) ? String(l.inv) : '', num(l.took), num(l.paid), l.m || '', l.n || '', l.s || ''])] });
+  sh.push({ name: 'Records', widths: [8, 12, 24, 12, 12, 10, 10, 12, 12, 20, 40], rows: [['№', 'Date', 'Customer', 'Written total', 'Counted total', 'Status', 'Payment', 'Paid', 'On debt', 'Debt page', 'Note'],
+    ...[...c.inv.values()].filter(r => !r.x).sort((a, b) => (a.d || '').localeCompare(b.d || '') || hxDocNo(a.doc) - hxDocNo(b.doc)).map(r => [r.doc, r.d || '', r.c, r.wr === null || r.wr === undefined ? '' : num(r.wr), recCounted(r), r.st, r.pay, num(r.paid), num(r.debt), r.page || '', r.note || ''])] });
+  sh.push({ name: 'Record lines', widths: [8, 28, 28, 10, 8, 12, 12, 8], rows: [['Record №', 'Product (written)', 'Stock item', 'Qty', 'Unit', 'Price', 'Sum', 'Counted'],
+    ...[...c.inv.values()].filter(r => !r.x).flatMap(r => recLines(r).map(l => [r.doc, l.p, l.it, l.q === null || l.q === undefined ? '' : num(l.q), l.u, l.pr === null || l.pr === undefined ? '' : num(l.pr), num(l.s), l.cnt ? 'Y' : 'N']))] });
+  sh.push({ name: 'Purchases', widths: [10, 12, 22, 16, 8, 12, 12, 12, 20, 40], rows: [['Receipt', 'Date', 'Supplier', 'Bought by', 'Cur.', 'Total', 'Paid', 'We owe', 'Debt page', 'Note'],
+    ...[...c.buy.values()].filter(b => !b.x).sort((a, b) => (a.d || '').localeCompare(b.d || '')).map(b => [b.doc, b.d || '', b.sup, b.buyer, b.cur, num(b.tot), num(b.paid), buyOwe(b), b.page || '', b.notes || ''])] });
+  sh.push({ name: 'Purchase lines', widths: [10, 28, 28, 10, 12, 12, 12], rows: [['Receipt', 'Product (written)', 'Stock item', 'Qty', 'Price', 'Sum', 'Pieces'],
+    ...[...c.buy.values()].filter(b => !b.x).flatMap(b => buyLinesOf(b).map(l => [b.doc, l.p, l.it, l.q === null || l.q === undefined ? '' : num(l.q), l.pr === null || l.pr === undefined ? '' : num(l.pr), num(l.s), l.pcs === null || l.pcs === undefined ? '' : num(l.pcs)]))] });
+  sh.push({ name: 'Stock (books)', widths: [30, 20, 8, 12, 12, 12, 12, 14, 12], rows: [['Product', 'Group', 'Unit', 'Bought', 'Sold', 'In stock', 'Avg cost', 'Value (cost)', 'Status'],
+    ...[...stockCalc().values()].map(r => [r.it.n, r.it.g || '', r.it.u, r.bought, r.sold, r.stock, rub(r.avg), r.value, r.status])] });
+  const cashItems = (cashData.items || []).slice();
+  sh.push({ name: 'Cash book', widths: [12, 10, 36, 14, 14, 30], rows: [['Date', 'Kind', 'What', 'In (+) / out (−)', 'Balance', 'Note'],
+    ...cashItems.map(x => { const [ti, su] = cashLine(x); return [x.d || '', x.kind, ti, x.dir * num(x.amt), x.bal === undefined ? '' : num(x.bal), su || '']; })] });
+  const last = invData.last || {};
+  sh.push({ name: 'Inventory counts', widths: [30, 12, 10, 10, 10, 12, 12], rows: [['Product', 'Counted on', 'Shop', 'Storage', 'Total', 'Books said', 'Should have'],
+    ...Object.keys(last).sort().map(k => { const z = last[k]; return [k, z.d, num(z.sh), num(z.st), num(z.tot), z.bk === null || z.bk === undefined ? '' : num(z.bk), z.sh2 === null || z.sh2 === undefined ? '' : num(z.sh2)]; })] });
+  return sh;
+}
+async function xlDownload() {
+  const btn = $('xlBtn'), msg = $('xlMsg'); btn.disabled = true; msg.textContent = '';
+  try {
+    await Promise.all([loadHist(), loadCash(), loadDebts(), invLoad()]);
+    const bytes = xlsxBuild(xlData()), name = 'shop-sales-' + todayYmd() + '.xlsx';
+    const blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const file = typeof File === 'function' ? new File([blob], name, { type: blob.type }) : null;
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: name }); msg.append(el('div', { class: 'msg good' }, t('xl_done', { n: name }))); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    const a = el('a', { href: URL.createObjectURL(blob), download: name }); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+    msg.append(el('div', { class: 'msg good' }, t('xl_done', { n: name })));
+  } catch (e) { msg.append(el('div', { class: 'msg bad' }, t('cantDo', { e: String(e && e.message || e) }))); }
+  finally { btn.disabled = false; }
+}
+
+/* ===== cash drawer count: what should be there, a notes calculator, the difference at once, and the earlier counts ===== */
+const CASH_NOTES = [5000, 2000, 1000, 500, 200, 100, 50, 10];
+let cashNotes = {}, cashNotesOpen = false;
+function cashCountPaint() {
+  const exp = cashNow(), box = $('cashExp'); if (!box) return; box.textContent = '';
+  if (exp === null) return;
+  box.append(el('span', null, t('cc_expected')), el('span', { class: 'num' }, money(exp)));
+  const a = $('cashCounted').value.trim(), d = $('cashDiff'); d.textContent = ''; d.style.color = '';
+  if (a !== '' && isFinite(num(a))) {
+    const diff = r2(num(a) - exp);
+    d.textContent = Math.abs(diff) < 0.005 ? '✔ ' + t('cc_same') : diff < 0 ? '✖ ' + t('cc_short', { a: money(-diff) }) : '⚠ ' + t('cc_over', { a: money(diff) });
+    d.style.color = Math.abs(diff) < 0.005 ? 'var(--good)' : diff < 0 ? 'var(--bad)' : '#1d4f7a'; d.style.fontWeight = '700';
+  }
+  $('cashNotes').classList.toggle('hidden', !cashNotesOpen);
+  const hs = $('cashCountHist'); hs.textContent = '';
+  const prev = (cashData.items || []).filter(x => x.kind === 'cash' && x.t === 'fix').slice(-5).reverse();
+  if (prev.length) { hs.append(el('div', { class: 'lg-day' }, t('cc_hist')));
+    prev.forEach(x => hs.append(el('div', { class: 'dl' }, el('div', { class: 'd-main' }, el('div', { class: 'd-top' }, dLong(x.d)), el('div', { class: 'd-sub', dir: 'auto' }, x.n || '')),
+      el('div', { class: 'd-amt ' + (x.dir > 0 ? 'amt-paid' : 'amt-took') }, el('span', { class: 'num' }, (x.dir > 0 ? '+' : '−') + plain(x.amt)))))); }
+}
+function cashNotesBuild() {
+  const g = $('cashNotesGrid'); g.textContent = '';
+  const upd = () => { let sum = 0; CASH_NOTES.forEach(n => sum += n * Math.floor(num(cashNotes[n]))); sum += num(cashNotes.coins);
+    $('cashNotesSum').textContent = t('cc_notesSum', { a: money(sum) }); $('cashCounted').value = sum ? String(r2(sum)) : ''; cashCountPaint(); };
+  CASH_NOTES.concat(['coins']).forEach(n => {
+    const i = el('input', { class: 'in', inputmode: 'numeric', autocomplete: 'off', placeholder: '0' }); i.value = cashNotes[n] || '';
+    i.addEventListener('input', () => { cashNotes[n] = i.value; upd(); });
+    g.append(el('div', null, el('label', null, n === 'coins' ? t('cc_coins') : plain(n) + ' ₽ ×'), i));
+  });
+  upd();
+}
+
 /* ===== wiring ===== */
 $('modeBuys').addEventListener('click', () => setMode('buys'));
+$('modeInv').addEventListener('click', () => setMode('inv'));
+$('chkBtn').addEventListener('click', openChk);
+$('xlBtn').addEventListener('click', xlDownload);
+$('invSearch').addEventListener('input', e => { invQuery = e.target.value; renderInv(); });
+$('invGroup').addEventListener('change', e => { invGroup = e.target.value; renderInv(); });
+$('invNew').addEventListener('click', () => openItemEdit(null, invQuery.trim()));
+$('invRefresh').addEventListener('click', () => { loadHist(); invLoad(); });
+$('invSaveBtn').addEventListener('click', invDoSave);
+$('invList').addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || !e.target.matches('input[data-inv]')) return;
+  e.preventDefault(); const all = [...$('invList').querySelectorAll('input[data-inv]')], i = all.indexOf(e.target); if (all[i + 1]) all[i + 1].focus(); else e.target.blur();
+});
 $('hxOpenRecs').addEventListener('click', openRecs);
 $('hxOpenStock').addEventListener('click', openStock);
 $('hxbStock').addEventListener('click', openStock);
@@ -6065,6 +6747,8 @@ $('hxrSearch').addEventListener('input', e => { rcQuery = e.target.value; rcShow
 $('hxrRefresh').addEventListener('click', () => loadHist());
 $('hxrMore').addEventListener('click', () => { rcShown += 120; renderRecs(); });
 $('hxeSave').addEventListener('click', saveRecEdit);
+$('hxeAddRow').addEventListener('click', addRecRow);
+$('hxeWr').addEventListener('input', () => { if (rcE) rcE.wrTouched = true; });
 $('hxeDel').addEventListener('click', () => { const r = rcE && hx().inv.get(rcE.id); if (r) hxDelRec(r); });
 ['hxeCust', 'hxeWr', 'hxePaid', 'hxeDebt', 'hxePage'].forEach(id => $(id).addEventListener('input', paintRecEdit));
 $('hxlSave').addEventListener('click', saveLine2);
@@ -6158,6 +6842,8 @@ $('cashRefresh').addEventListener('click', () => { flushOutbox(); loadCash(); })
 $('cashMore').addEventListener('click', () => { cashShown += 60; renderCash(); });
 $('cashStartBtn').addEventListener('click', cashStartSave);
 $('cashCountBtn').addEventListener('click', cashCountSave);
+$('cashCounted').addEventListener('input', cashCountPaint);
+$('cashNotesBtn').addEventListener('click', () => { cashNotesOpen = !cashNotesOpen; if (cashNotesOpen) cashNotesBuild(); cashCountPaint(); });
 $('modeCosts').addEventListener('click', () => setMode('costs'));
 $('modeShips').addEventListener('click', () => setMode('ships'));
 $('spAdd').addEventListener('click', () => openShipEdit(null));
