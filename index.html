@@ -6046,8 +6046,9 @@ $('hxbRefresh').addEventListener('click', () => loadHist());
 $('hxbMore').addEventListener('click', () => { bsShown += 120; renderBuys(); });
 $('hxbSave').addEventListener('click', saveBuyEdit);
 $('hxbDel').addEventListener('click', () => { const b = byE && hx().buy.get(byE.id); if (b) hxDelBuy(b); });
+$('hxbTot').addEventListener('input', () => { if (byE) byE.totTouched = $('hxbTot').value.trim() !== ''; });   // BEFORE the repaint below, or the typed total is overwritten at once
+$('hxbTot').addEventListener('focus', e => { if (byE && !byE.totTouched && e.target.value) setTimeout(() => e.target.select(), 0); });   // an automatic total is selected, so typing replaces it
 ['hxbTot', 'hxbPaid', 'hxbPage', 'hxbDate', 'hxbPItem', 'hxbPQty', 'hxbPPrice'].forEach(id => $(id).addEventListener('input', paintBuyEdit));
-$('hxbTot').addEventListener('input', () => { if (byE) byE.totTouched = $('hxbTot').value.trim() !== ''; });
 $('hxmSave').addEventListener('click', saveBuyLine2);
 $('hxmDel').addEventListener('click', delBuyLine2);
 ['hxmProd', 'hxmItem', 'hxmQty', 'hxmPrice'].forEach(id => $(id).addEventListener('input', paintBuyLine));
