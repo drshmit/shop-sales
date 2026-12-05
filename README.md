@@ -287,3 +287,13 @@ Every customer page now has a third button, **− We paid him (money from the sh
 - it appears in the **Cash** tab as "Paid to …" (money out) when the method is cash, and lowers the expected cash balance,
 - it shows in the page history, the activity log, and the PDF/text statement ("Выплачено вам").
 Suppliers already had this button. Edit or delete it like any other line (tap it in the history). Test: `e2e_gave.py`.
+
+## A purchase paid from the shop cash
+
+On **Purchases → + New purchase / Edit** there is a **Paid from** choice: *Cash from the shop* or *Not from the shop cash*.
+- With *Cash from the shop* and an amount in **Paid so far**, the app writes one cash-out line to the Cash tab (Cash sheet, id `buy-<purchase id>`, category Supplier, note "Purchase <no> from <supplier>") on the purchase date. The expected cash balance goes down at once.
+- Changing the amount / date, switching to *Not from the shop cash*, or deleting the purchase moves or cancels that line; restoring a deleted purchase brings it back (unless it had been switched off before).
+- Rubles only (the cash book is in rubles); a date before the cash start is not counted – the form says so.
+- An older purchase that is already marked paid: open it and tap **Count it as paid from the shop cash**.
+- On a **new** purchase you also choose the **product from the list** (type a few letters), the quantity and the price; the total fills itself and the product becomes the first line (linked to the inventory). On a product line the stock product is now the first field and the receipt name is optional.
+Needs the new Code.gs (Apps Script → New version). Test: `e2e_buycash.py`.

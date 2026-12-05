@@ -923,6 +923,15 @@
       <textarea class="in" id="hxbFull" dir="auto"></textarea>
       <label class="f" for="hxbBuyer" data-t="hx_f_buyer">Bought by</label>
       <input class="in" id="hxbBuyer" dir="auto" autocomplete="off" list="hxbBuyerList"><datalist id="hxbBuyerList"></datalist>
+      <div id="hxbFirst">
+        <label class="f" for="hxbPItem" data-t="hx_f_firstProd">Product bought (choose from the list)</label>
+        <input class="in" id="hxbPItem" dir="auto" autocomplete="off" list="hxbItemList"><datalist id="hxbItemList"></datalist>
+        <div class="hint" id="hxbPItemInfo"></div>
+        <div class="row2">
+          <div><label class="f" for="hxbPQty" data-t="hx_f_qtyB">Quantity (cases / kg)</label><input class="in" id="hxbPQty" inputmode="decimal" autocomplete="off"></div>
+          <div><label class="f" for="hxbPPrice" data-t="hx_f_priceB">Price</label><input class="in" id="hxbPPrice" inputmode="decimal" autocomplete="off"></div>
+        </div>
+      </div>
       <label class="f" data-t="hx_f_cur">Currency</label>
       <div class="seg" id="hxbCur"></div>
       <div class="row2">
@@ -930,6 +939,9 @@
         <div><label class="f" for="hxbPaid" data-t="hx_f_paidP">Paid so far</label><input class="in" id="hxbPaid" inputmode="decimal" autocomplete="off"></div>
       </div>
       <div class="hint" id="hxbOwe"></div>
+      <label class="f" data-t="hx_f_cashFrom">Paid from</label>
+      <div class="seg" id="hxbCash"></div>
+      <div class="hint" id="hxbCashInfo"></div>
       <label class="f" for="hxbPage" data-t="hx_f_supPage">Debt page (supplier)</label>
       <input class="in" id="hxbPage" dir="auto" autocomplete="off" list="hxbPageList"><datalist id="hxbPageList"></datalist>
       <div class="hint" id="hxbPageInfo"></div>
@@ -950,15 +962,15 @@
 
   <section id="v-hxbline" class="page hidden">
     <div class="card">
-      <label class="f" for="hxmProd" data-t="hx_f_prod">Product</label>
+      <label class="f" for="hxmItem" data-t="hx_f_item">Product (choose from the list)</label>
+      <input class="in" id="hxmItem" dir="auto" autocomplete="off" list="hxItemList2"><datalist id="hxItemList2"></datalist>
+      <div class="hint" id="hxmItemInfo"></div>
+      <label class="f" for="hxmProd" data-t="hx_f_prod">Name on the receipt (if different)</label>
       <input class="in" id="hxmProd" dir="auto" autocomplete="off">
       <div class="row2">
         <div><label class="f" for="hxmSize" data-t="hx_f_size">Size</label><input class="in" id="hxmSize" dir="auto" autocomplete="off"></div>
         <div><label class="f" for="hxmVar" data-t="hx_f_variant">Variant</label><input class="in" id="hxmVar" dir="auto" autocomplete="off"></div>
       </div>
-      <label class="f" for="hxmItem" data-t="hx_f_item">Stock product (links to inventory)</label>
-      <input class="in" id="hxmItem" dir="auto" autocomplete="off" list="hxItemList2"><datalist id="hxItemList2"></datalist>
-      <div class="hint" id="hxmItemInfo"></div>
       <div class="row2">
         <div><label class="f" for="hxmQty" data-t="hx_f_qtyB">Quantity (cases / kg)</label><input class="in" id="hxmQty" inputmode="decimal" autocomplete="off"></div>
         <div><label class="f" for="hxmUp" data-t="hx_f_unitPcs">Pieces in one</label><input class="in" id="hxmUp" inputmode="decimal" autocomplete="off"></div>
@@ -2622,7 +2634,20 @@ const TXT = {
   hx_linesTotal: ['The lines add up to {a}.', 'Строки в сумме: {a}.', 'جمع ردیف‌ها: {a}.'],
   hx_addLinesAfter: ['Save first, then add the product lines.', 'Сначала сохраните, потом добавьте строки товара.', 'اول ذخیره کنید، بعد ردیف‌های کالا را اضافه کنید.'],
   hx_f_prodWritten: ['Product (as written)', 'Товар (как написано)', 'کالا (طبق نوشته)'],
-  hx_f_item: ['Stock product (links to inventory)', 'Товар на складе (связь со складом)', 'کالای انبار (پیوند به انبار)'],
+  hx_f_item: ['Product (choose from the list)', 'Товар (выберите из списка)', 'کالا (از فهرست انتخاب کنید)'],
+  hx_f_firstProd: ['Product bought (choose from the list)', 'Купленный товар (выберите из списка)', 'کالای خریداری‌شده (از فهرست انتخاب کنید)'],
+  hx_f_cashFrom: ['Paid from', 'Чем оплачено', 'پرداخت از'],
+  hx_cashOpt: ['💵 Cash from the shop', '💵 Наличные из кассы', '💵 نقد مغازه'],
+  hx_noCashOpt: ['Not from the shop cash', 'Не из кассы', 'نه از نقد مغازه'],
+  hx_cashInfo: ['In the Cash tab: −{a} on {d}.', 'Во вкладке «Касса»: −{a} за {d}.', 'در بخش نقد: −{a} در تاریخ {d}.'],
+  hx_cashUsd: ['The cash book is in rubles, so a purchase in US dollars is not counted in it.', 'Касса ведётся в рублях, поэтому закупка в долларах в ней не учитывается.', 'دفتر نقد به روبل است؛ خرید دلاری در آن حساب نمی‌شود.'],
+  hx_cashNoDate: ['Choose the date of the purchase first – the cash book needs it.', 'Сначала укажите дату закупки – она нужна для кассы.', 'ابتدا تاریخ خرید را بنویسید – دفتر نقد به آن نیاز دارد.'],
+  hx_cashBefore: ['This date is before the cash book started ({s}), so it will not be counted.', 'Эта дата раньше начала кассы ({s}), поэтому она не будет учтена.', 'این تاریخ قبل از شروع دفتر نقد ({s}) است و حساب نمی‌شود.'],
+  hx_cashNoPaid: ['Write how much was paid, and it will leave the shop cash.', 'Впишите, сколько оплачено – эта сумма уйдёт из кассы.', 'مبلغ پرداخت‌شده را بنویسید تا از نقد مغازه کم شود.'],
+  hx_cashHow: ['Paid in cash from the shop', 'Оплачено наличными из кассы', 'با نقد مغازه پرداخت شد'],
+  hx_cashDone: ['💵 Paid with cash from the shop – it is in the Cash tab as money out.', '💵 Оплачено наличными из кассы – во вкладке «Касса» это расход.', '💵 با نقد مغازه پرداخت شد – در بخش نقد به‌عنوان خروج پول دیده می‌شود.'],
+  hx_cashMake: ['Count it as paid from the shop cash', 'Учесть как оплату из кассы', 'به‌عنوان پرداخت از نقد مغازه حساب کن'],
+  hx_cashMadeOk: ['Now in the Cash tab as money out.', 'Теперь это расход во вкладке «Касса».', 'اکنون در بخش نقد به‌عنوان خروج ثبت شد.'],
   hx_f_unit: ['Counted in', 'Считается в', 'شمارش بر حسب'],
   hx_f_qty: ['Quantity', 'Количество', 'تعداد'],
   hx_f_pcsCase: ['Pieces per case', 'Штук в ящике', 'تعداد در هر کارتن'],
@@ -2719,7 +2744,7 @@ const TXT = {
   hx_f_how: ['How it was paid', 'Как оплачено', 'نحوهٔ پرداخت'],
   hx_f_known: ['How the total is known', 'Откуда известен итог', 'مجموع از کجا معلوم است'],
   hx_f_dateNote: ['Date note', 'Заметка о дате', 'یادداشت تاریخ'],
-  hx_f_prod: ['Product', 'Товар', 'کالا'],
+  hx_f_prod: ['Name on the receipt (if different)', 'Название в накладной (если отличается)', 'نام روی رسید (اگر فرق دارد)'],
   hx_f_size: ['Size', 'Размер', 'اندازه'],
   hx_f_variant: ['Variant', 'Вариант', 'نوع'],
   hx_f_qtyB: ['Quantity (cases / kg)', 'Количество (ящики / кг)', 'تعداد (کارتن / کیلو)'],
@@ -5591,6 +5616,8 @@ function paintBuy() {
     el('div', null, el('div', { class: 'k' }, t('hx_weOwe')), el('div', { class: 'v num ' + (owe > 0.5 ? 'warnv' : '') }, plain(owe)), el('div', { class: 's' }, owe > 0.5 ? '⚠' : '✔'))));
   const mc = el('div', { class: 'card hxmoney' }, el('h2', null, t('hx_money')));
   if (num(b.paid) > 0) mc.append(hxMoneyRow('💵', t('hx_paidTo', { s: b.sup || '?' }), num(b.paid), 'good'));
+  if (b.cash && !b.x) mc.append(el('div', { class: 'hint hxsub', style: 'color:var(--good)' }, t('hx_cashDone')));
+  else if (num(b.paid) > 0 && b.cur === '₽' && !b.x && b.d && isAdmin()) mc.append(el('button', { type: 'button', class: 'btn ghost', onclick: () => buyMakeCash(b) }, t('hx_cashMake')));
   if (b.how) mc.append(el('div', { class: 'hint hxsub', dir: 'auto' }, b.how));
   if (owe > 0.5) {
     mc.append(hxMoneyRow('📒', t('hx_stillOwed', { s: b.sup || '?' }), owe, 'bad'));
@@ -5632,6 +5659,11 @@ function buyLineRow(b, l) {
       el('div', { class: 'd-amt' }, el('span', { class: 'num' }, plain(l.s)))),
     l.it ? el('button', { type: 'button', class: 'hxchip' + (it ? '' : ' bad'), onclick: () => it ? openItem(it.n) : toast(t('hx_noSuchItem')) }, '📦 ' + (it ? it.n : l.it) + ' ›') : null);
 }
+async function buyMakeCash(b) {
+  const r = await hxCall({ action: 'buySave', buy: Object.assign({}, b, { cash: true }) });
+  if (!r.ok) { toast(hxErrText(r.error)); return; }
+  hxPut('buys', { id: b.id, cash: 1 }); toast(t('hx_cashMadeOk')); hxRepaint(); hxSync(); loadHist();
+}
 async function buyTotalFromLines(b, ls) {
   if (!confirm(t('hx_setTotalConfirm', { a: plain(ls) }))) return;
   const o = Object.assign({}, b, { tot: ls });
@@ -5643,13 +5675,15 @@ async function hxDelBuy(b) {
   if (!confirm(t('hx_delBuyConfirm', { n: buyTitle(b) }))) return;
   const x = await hxCall({ action: 'histDel', kind: 'buy', id: b.id });
   if (!x.ok) { toast(hxErrText(x.error)); return; }
-  hxMark('buys', b.id, true); toast(t('cashDeleted')); back(); loadHist();
+  hxMark('buys', b.id, true); toast(t('cashDeleted')); back(); loadHist(); hxSync();
 }
 
 /* ----- change / add a purchase ----- */
 function openBuyEdit(b) {
   const v = b || { id: '', doc: '', d: todayYmd(), sup: '', full: '', buyer: '', cur: '₽', tot: '', paid: 0, page: '', how: '', known: '', dn: '', notes: '' };
-  byE = { id: v.id, cur: v.cur || '₽' };
+  byE = { id: v.id, cur: v.cur || '₽', cash: b ? !!b.cash : true, totTouched: !!b, first: !b };
+  $('hxbPItem').value = ''; $('hxbPQty').value = ''; $('hxbPPrice').value = ''; $('hxbFirst').classList.toggle('hidden', !!b);
+  { const dl = $('hxbItemList'); dl.textContent = ''; hx().items.filter(i => !i.x).forEach(i => dl.append(el('option', { value: i.n }))); }
   $('hxbDoc').value = v.doc; $('hxbDate').value = v.d || ''; $('hxbSup').value = v.sup; $('hxbFull').value = v.full; $('hxbBuyer').value = v.buyer;
   $('hxbTot').value = v.tot === '' ? '' : String(v.tot); $('hxbPaid').value = num(v.paid) ? String(v.paid) : ''; $('hxbPage').value = v.page;
   $('hxbHow').value = v.how; $('hxbKnown').value = v.known; $('hxbDn').value = v.dn; $('hxbNotes').value = v.notes; $('hxbErr').textContent = '';
@@ -5660,13 +5694,31 @@ function openBuyEdit(b) {
 function paintBuyEdit() {
   if (!byE) return;
   hxSeg('hxbCur', [['₽', '₽ ' + t('hx_rub')], ['US $', 'US $']], byE.cur, k => { byE.cur = k; paintBuyEdit(); });
+  if (byE.first) {                // the product chosen on a new purchase: the total follows quantity × price until it is typed by hand
+    const it = hxItem($('hxbPItem').value), txt = $('hxbPItem').value.trim(), pin = $('hxbPItemInfo'); pin.textContent = '';
+    if (txt) pin.append(it ? el('span', { style: 'color:var(--good)' }, '✔ 📦 ' + it.n + ' · ' + (it.u === 'case' ? t('hx_perCase', { n: it.p }) : hxUnN(it.u))) : el('span', { style: 'color:var(--bad)' }, '✖ ' + t('hx_noSuchItem')));
+    const q = $('hxbPQty').value.trim() === '' ? null : num($('hxbPQty').value), pr = $('hxbPPrice').value.trim() === '' ? null : num($('hxbPPrice').value);
+    if (!byE.totTouched && q !== null && pr !== null) $('hxbTot').value = String(r2(q * pr));
+  }
+  hxSeg('hxbCash', [['cash', t('hx_cashOpt')], ['no', t('hx_noCashOpt')]], byE.cash ? 'cash' : 'no', k => { byE.cash = k === 'cash'; paintBuyEdit(); });
   const tot = num($('hxbTot').value), paid = num($('hxbPaid').value), pi = $('hxbPageInfo'); pi.textContent = '';
+  { const ci = $('hxbCashInfo'); ci.textContent = ''; ci.style.color = '';
+    if (byE.cash) {
+      const d = $('hxbDate').value, st = cashStart();
+      let m = '', bad = false;
+      if (byE.cur !== '₽') { m = t('hx_cashUsd'); bad = true; }
+      else if (!(paid > 0)) m = t('hx_cashNoPaid');
+      else if (!d) { m = t('hx_cashNoDate'); bad = true; }
+      else if (st && d < st) { m = t('hx_cashBefore', { s: dLong(st) }); bad = true; }
+      else m = t('hx_cashInfo', { a: plain(paid), d: dLong(d) });
+      ci.textContent = m; ci.style.color = bad ? 'var(--warn)' : '';
+    } } 
   const cu = pageCust($('hxbPage').value);
   if ($('hxbPage').value.trim()) pi.append(cu ? el('span', { style: 'color:var(--good)' }, '✔ ' + cName(cu) + ' · ' + balText(custStats(cu.id).bal)) : el('span', { style: 'color:var(--bad)' }, '✖ ' + t('hx_noPageNamed', { c: $('hxbPage').value.trim() })));
   const ow = $('hxbOwe'); ow.textContent = '';
   if ($('hxbTot').value.trim() !== '') ow.append(el('span', { style: paid > tot + 0.005 ? 'color:var(--bad)' : '' }, paid > tot + 0.005 ? '✖ ' + t('hx_err_paid_over') : t('hx_weOwe') + ': ' + plain(Math.max(0, r2(tot - paid)))));
   const b = byE.id ? hx().buy.get(byE.id) : null;
-  $('hxbLinesInfo').textContent = b ? t('hx_linesTotal', { a: plain(buyLinesSum(b)) }) : t('hx_addLinesAfter');
+  $('hxbLinesInfo').textContent = b ? t('hx_linesTotal', { a: plain(buyLinesSum(b)) }) : '';
 }
 async function saveBuyEdit() {
   if (!byE) return;
@@ -5675,13 +5727,28 @@ async function saveBuyEdit() {
   if ($('hxbTot').value.trim() === '' || !isFinite(num($('hxbTot').value)) || num($('hxbTot').value) < 0) { err(t('hx_err_no_amount')); $('hxbTot').focus(); return; }
   const tot = num($('hxbTot').value), paid = Math.abs(num($('hxbPaid').value));
   if (paid > tot + 0.005) { err(t('hx_err_paid_over')); $('hxbPaid').focus(); return; }
+  const pit = byE.first ? hxItem($('hxbPItem').value) : null;
+  if (byE.first && $('hxbPItem').value.trim() && !pit) { err(t('hx_noSuchItem')); $('hxbPItem').focus(); return; }
+  const cashOn = byE.cash && byE.cur === '₽' && paid > 0;
+  if (cashOn && !$('hxbDate').value) { err(t('hx_cashNoDate')); $('hxbDate').focus(); return; }
   const o = { id: byE.id || 'N' + uid().replace(/-/g, '').slice(0, 10), doc, d: $('hxbDate').value, sup: $('hxbSup').value.trim(), full: $('hxbFull').value.trim(), buyer: $('hxbBuyer').value.trim(),
-    cur: byE.cur, tot, paid, page: $('hxbPage').value.trim(), how: $('hxbHow').value.trim(), known: $('hxbKnown').value.trim(), dn: $('hxbDn').value.trim(), notes: $('hxbNotes').value.trim() };
+    cur: byE.cur, tot, paid, page: $('hxbPage').value.trim(), how: $('hxbHow').value.trim(), known: $('hxbKnown').value.trim(), dn: $('hxbDn').value.trim(), notes: $('hxbNotes').value.trim(),
+    cash: cashOn };
+  if (cashOn && !o.how) o.how = t('hx_cashHow');
   $('hxbSave').disabled = true;
   const r = await hxCall({ action: 'buySave', buy: o });
+  if (!r.ok) { $('hxbSave').disabled = false; err(hxErrText(r.error)); return; }
+  hxPut('buys', Object.assign({}, o, { cash: cashOn ? 1 : 0 }));
+  if (pit) {                       // the product chosen on the new purchase becomes its first line
+    const q = $('hxbPQty').value.trim() === '' ? '' : num($('hxbPQty').value), pr = $('hxbPPrice').value.trim() === '' ? '' : num($('hxbPPrice').value);
+    const up = pit.u === 'case' ? pit.p : '', ln = { id: 'PL' + uid().replace(/-/g, '').slice(0, 10), b: o.id, p: pit.n, sz: '', v: '', it: pit.n, q, up, pr,
+      s: q !== '' && pr !== '' ? r2(q * pr) : tot, pcs: q !== '' ? r2(q * (up || 1)) : '', ds: '', bs: q !== '' && pr !== '' ? 'Qty × Price' : '' };
+    const r2l = await hxCall({ action: 'buylSave', line: ln });
+    if (r2l.ok) { const nn = k => ln[k] === '' ? null : ln[k]; hxPut('buyLines', { id: ln.id, b: ln.b, p: ln.p, sz: '', v: '', it: ln.it, q: nn('q'), up: nn('up'), pr: nn('pr'), s: ln.s, pcs: nn('pcs'), ds: '', bs: ln.bs }); }
+    else toast(hxErrText(r2l.error));
+  }
   $('hxbSave').disabled = false;
-  if (!r.ok) { err(hxErrText(r.error)); return; }
-  toast(t('detailsSaved')); hxPut('buys', o);
+  toast(t('detailsSaved')); hxSync();
   const wasNew = !byE.id; byE = null;
   if (wasNew) { bySel = o.id; show('v-hxbuy'); } else back();
   loadHist();
@@ -5979,7 +6046,8 @@ $('hxbRefresh').addEventListener('click', () => loadHist());
 $('hxbMore').addEventListener('click', () => { bsShown += 120; renderBuys(); });
 $('hxbSave').addEventListener('click', saveBuyEdit);
 $('hxbDel').addEventListener('click', () => { const b = byE && hx().buy.get(byE.id); if (b) hxDelBuy(b); });
-['hxbTot', 'hxbPaid', 'hxbPage'].forEach(id => $(id).addEventListener('input', paintBuyEdit));
+['hxbTot', 'hxbPaid', 'hxbPage', 'hxbDate', 'hxbPItem', 'hxbPQty', 'hxbPPrice'].forEach(id => $(id).addEventListener('input', paintBuyEdit));
+$('hxbTot').addEventListener('input', () => { if (byE) byE.totTouched = $('hxbTot').value.trim() !== ''; });
 $('hxmSave').addEventListener('click', saveBuyLine2);
 $('hxmDel').addEventListener('click', delBuyLine2);
 ['hxmProd', 'hxmItem', 'hxmQty', 'hxmPrice'].forEach(id => $(id).addEventListener('input', paintBuyLine));
