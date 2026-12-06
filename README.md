@@ -237,7 +237,8 @@ The 5th button, **Shipments**, is only for the accountant (the admin account wit
 - **Real price list** (second tab): every product of every shipment, newest first – "what does Cola REALLY cost us?". Search by name.
 - **Share the cost table** sends / copies a plain-text table of the shipment.
 - Rates (dinar per $, rubles per $), dates, the wagon number, notes: **Change the shipment**. Deleted shipments, costs and goods stay in the sheet marked CANCELLED, and every change has a line in the Log.
-- Needs the new Code.gs: it makes the tabs **Shipments**, **Ship costs** and **Ship goods** in the Google Sheet by itself.
+- **Cars (trucks):** a wagon is split into its cars again in Aktau. The card **Cars (trucks)** lists each car: from → to, status (waiting / loaded / on the way / arrived), loading date, freight (truck rent – in tenge, dollars, dinar or rubles), whether the prepayment is paid (yes / no / not known yet) and the cartons of every product on that car. The freight of every car is counted into stage 4 (To Moscow) – it needs the **Tenge per 1 US $** rate (Change the shipment); until it is typed the freight shows "no rate" and is NOT counted. The card also shows how many of the wagon's cartons are already on cars.
+- Needs the new Code.gs: it makes the tabs **Shipments**, **Ship costs**, **Ship goods** and **Ship cars** in the Google Sheet by itself (the new column *Tenge per $* is added at the end of **Shipments**). Paste the new Code.gs into Apps Script and deploy a new version, otherwise the cars cannot be saved.
 
 ## Sales records, purchases and inventory
 
