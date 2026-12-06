@@ -2994,6 +2994,8 @@ Object.assign(TXT, {
   inv_draftKept: ["Your numbers are kept on this phone – press Save again when the network is back.", "Цифры сохранены на телефоне – нажмите «Сохранить» снова, когда появится сеть.", "اعداد روی همین گوشی مانده‌اند – وقتی اینترنت آمد دوباره ذخیره را بزنید."],
   inv_nothing: ["Nothing counted yet", "Пока ничего не посчитано", "هنوز چیزی شمرده نشده"],
   inv_clear: ["Clear what I typed", "Очистить введённое", "پاک کردن اعداد واردشده"],
+  inv_new: ["Start a new count", "Начать новый подсчёт", "شروع شمارش تازه"],
+  inv_newAsk: ["Start a new count? The numbers on screen are already saved in the history – the boxes will be emptied.", "Начать новый подсчёт? Числа на экране уже сохранены в истории – поля будут очищены.", "شمارش تازه شروع شود؟ عددهای روی صفحه در تاریخچه ذخیره شده‌اند – خانه‌ها خالی می‌شوند."],
   inv_clearAsk: ["Clear all numbers typed in this count?", "Очистить все введённые числа?", "همه اعداد واردشده پاک شود؟"],
   inv_order: ["Share the differences ({n})", "Отправить расхождения ({n})", "ارسال مغایرت‌ها ({n})"],
   inv_orderHead: ["Count differences – {d}", "Расхождения при подсчёте – {d}", "مغایرت‌های شمارش – {d}"],
@@ -6392,9 +6394,20 @@ let invDraft = LS.get('invDraft', null) || { id: '', rows: {}, exp: {}, base: {}
 if (!invDraft.rows) invDraft.rows = {};
 if (!invDraft.exp) invDraft.exp = {};
 if (!invDraft.base) invDraft.base = {};
-if (invDraft.day && invDraft.day !== todayYmd()) {      // a new day = a new count: saved numbers go, unsaved ones stay
-  Object.keys(invDraft.base).forEach(k => { const r = invDraft.rows[k]; if (r && String(r.sh || '') === String(invDraft.base[k].sh || '') && String(r.st || '') === String(invDraft.base[k].st || '')) delete invDraft.rows[k]; });
-  invDraft.base = {}; invDraft.day = '';
+if (!invDraft.skip) invDraft.skip = {};
+// a count is not cut off at midnight: the saved numbers stay in the boxes (on every phone) until you press "Start a new count"
+function invFmt(v) { const n = num(v); return String(Math.round(n * 1000) / 1000); }
+function invSig(l) { return [l.d, l.tm, l.sh, l.st].join('|'); }
+function invSeed() {
+  let changed = false;
+  Object.keys(invData.last || {}).forEach(k => {
+    const l = invData.last[k]; if (!l || !l.d) return;
+    if (invDraft.skip[k] === invSig(l)) return;            // saved before the last "Start a new count" and not counted again since
+    const r = invDraft.rows[k];
+    if (invDraft.base[k] || (r && (String(r.sh || '').trim() || String(r.st || '').trim()))) return;   // already on screen
+    invDraft.rows[k] = { sh: invFmt(l.sh), st: invFmt(l.st) }; invDraft.base[k] = { sh: invFmt(l.sh), st: invFmt(l.st) }; changed = true;
+  });
+  if (changed) invPersist();
 }
 let invFilter = 'all', invQuery = '', invGroup = '', invBusy = false, invMsg = null, invCache = [], invLoading = false;
 function invPersist() { LS.set('invDraft', invDraft); }
@@ -6445,7 +6458,7 @@ async function invLoad() {
   invLoading = true; invInfoPaint();
   const r = await hxCall({ action: 'stkRead' });
   invLoading = false;
-  if (r && r.ok) { invData = { last: r.last || {}, exp: r.exp || {}, expOk: r.exp !== undefined, sessions: r.sessions || [] }; LS.set('invData', invData); invMsg = invMsg && invMsg.keep ? invMsg : null; }
+  if (r && r.ok) { invData = { last: r.last || {}, exp: r.exp || {}, expOk: r.exp !== undefined, sessions: r.sessions || [] }; LS.set('invData', invData); invSeed(); invMsg = invMsg && invMsg.keep ? invMsg : null; }
   else if (r && r.error) invMsg = { bad: hxErrText(r.error) };
   if (view === 'v-hxinv') renderInv(true);
 }
@@ -6466,9 +6479,11 @@ function invHeadPaint() {
   $('invSaveBtn').textContent = invBusy ? t('inv_saving') : cnt ? t('inv_save', { n: cnt }) : t('inv_saveT');
   $('invSaveBtn').disabled = invBusy;
   const act = $('invActs'); act.textContent = '';
-  act.classList.toggle('hidden', !invHasDraft() && !diffs);
+  const hasSaved = Object.keys(invDraft.base).length > 0;
+  act.classList.toggle('hidden', !invHasDraft() && !diffs && !hasSaved);
   if (diffs) act.append(el('button', { type: 'button', class: 'btn ghost', onclick: invShareDiffs }, t('inv_order', { n: diffs })));
-  if (invHasDraft()) act.append(el('button', { type: 'button', class: 'btn ghost', style: 'color:var(--bad)', onclick: () => { if (confirm(t('inv_clearAsk'))) { const b = invDraft.base; invDraft = { id: '', rows: JSON.parse(JSON.stringify(b)), exp: {}, base: b, day: invDraft.day }; invPersist(); renderInv(); } } }, t('inv_clear')));
+  if (invHasDraft()) act.append(el('button', { type: 'button', class: 'btn ghost', style: 'color:var(--bad)', onclick: () => { if (confirm(t('inv_clearAsk'))) { const b = invDraft.base; invDraft = { id: '', rows: JSON.parse(JSON.stringify(b)), exp: {}, base: b, skip: invDraft.skip || {}, day: invDraft.day }; invPersist(); renderInv(); } } }, t('inv_clear')));
+  if (hasSaved) act.append(el('button', { type: 'button', class: 'btn ghost', onclick: () => { if (confirm(t('inv_newAsk'))) { invDraft = { id: '', rows: {}, exp: {}, base: {}, skip: Object.fromEntries(Object.keys(invData.last).map(k => [k, invSig(invData.last[k])])), day: '' }; invPersist(); renderInv(); } } }, t('inv_new')));
 }
 function invShareDiffs() {
   const lines = [];
@@ -6524,6 +6539,7 @@ function invRow(x) {
 }
 function renderInv(soft) {
   if (soft && document.activeElement && $('invList').contains(document.activeElement)) { invInfoPaint(); invHeadPaint(); return; }   // do not rebuild while someone is typing
+  invSeed();
   invCache = invBuild();
   const gs = invGroupsList(), sel = $('invGroup'); sel.textContent = '';
   sel.append(el('option', { value: '' }, t('inv_allGroups'))); gs.forEach(g => sel.append(el('option', { value: g || '\u0000' }, g || t('hx_noGroup'))));
