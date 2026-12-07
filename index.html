@@ -2838,6 +2838,7 @@ const TXT = {
   hx_err_no_doc: ['Write the number.', 'Укажите номер.', 'شماره را بنویسید.'],
   hx_err_bad_date: ['The date is not valid.', 'Дата неверна.', 'تاریخ درست نیست.'],
   hx_err_no_debt: ['Write how much went on debt (and for part paid, how much was paid).', 'Укажите сумму долга (и при частичной оплате – сколько оплачено).', 'مبلغ بدهی را بنویسید (و در پرداخت بخشی، مقدار پرداخت‌شده را).'],
+  hx_err_doc_exists: ['A record with this number and date already exists – open it from the list and add the products there (do not save it twice).', 'Запись с таким номером и датой уже есть – откройте её из списка и добавьте товары там (не сохраняйте дважды).', 'سندی با همین شماره و تاریخ از قبل هست – آن را از فهرست باز کنید و کالاها را همان‌جا اضافه کنید (دوبار ذخیره نکنید).'],
   hx_err_no_page: ['Choose the debt page (customer).', 'Выберите страницу долга (клиента).', 'صفحهٔ بدهی (مشتری) را انتخاب کنید.'],
   hx_err_bad_amount: ['The amount is not a number.', 'Сумма – не число.', 'مبلغ عدد نیست.'],
   hx_err_cancelled: ['This one is deleted – bring it back first.', 'Это удалено – сначала верните.', 'این حذف شده – اول برگردانید.'],
@@ -2935,6 +2936,8 @@ const TXT = {
   hx_ss_nobuy: ['no purchase yet', 'закупки нет', 'خرید ثبت نشده'],
   hx_ss_none: ['–', '–', '–'],
   hx_noGroup: ['No group', 'Без группы', 'بدون گروه'],
+  hx_sinceCount: ['count {d}: {n}', 'подсчёт {d}: {n}', 'شمارش {d}: {n}'],
+  hx_baseNote: ['Stock = last count on {d} ({n} {u}) + bought since {b} − sold since {s} = {t} {u}. Every new record changes it by itself; a new count starts it again.', 'Склад = последний подсчёт {d} ({n} {u}) + куплено после {b} − продано после {s} = {t} {u}. Каждая новая запись меняет его сама; новый подсчёт начинает заново.', 'موجودی = آخرین شمارش در {d} ({n} {u}) + خرید پس از آن {b} − فروش پس از آن {s} = {t} {u}. هر رکورد تازه خودش آن را تغییر می‌دهد؛ شمارش تازه از نو شروع می‌کند.'],
   hx_boughtSold: ['bought {b} · sold {s} {u}', 'куплено {b} · продано {s} {u}', 'خرید {b} · فروش {s} {u}'],
   hx_alsoCalled: ['Also called', 'Также называется', 'نام‌های دیگر'],
   hx_stNobuy: ['Sold, but no purchase is recorded for it – add the purchase.', 'Продано, но закупки нет – добавьте закупку.', 'فروخته شده ولی خریدی ثبت نشده – خرید را اضافه کنید.'],
@@ -5583,6 +5586,7 @@ async function loadHist() {
   hxLoading = false;
   if (r && r.ok) {
     hxData = { invoices: r.invoices || [], lines: r.lines || [], buys: r.buys || [], buyLines: r.buyLines || [], items: r.items || [], app: r.app || [], time: r.time };
+    if (!invData.t || Date.now() - invData.t > 120000) setTimeout(invLoad, 300);   // the last counts are the stock's starting point
     hxTouch(); hxErr = '';
   } else if (r && (r.error === 'bad_pass' || r.error === 'locked')) { passFailed(r.error); return; }
   else hxErr = r && r.error === 'unknown_action' ? 'old_script' : (r && r.error) || 'error';
@@ -5873,7 +5877,7 @@ function paintRecEdit() {
   $('hxeCounted').textContent = rcE.id ? t('hx_linesTotal', { a: plain(cn) }) : rcE.first ? '' : t('hx_addLinesAfter');
 }
 async function saveRecEdit() {
-  if (!rcE) return;
+  if (!rcE || rcE.busy) return;
   const err = m => { $('hxeErr').textContent = ''; $('hxeErr').append(hxBlock(m)); };
   const doc = $('hxeDoc').value.trim(); if (!doc) { err(t('hx_err_no_doc')); $('hxeDoc').focus(); return; }
   const wrT = $('hxeWr').value.trim(); if (wrT !== '' && !isFinite(num(wrT))) { err(t('hx_err_bad_amount')); return; }
@@ -5898,10 +5902,10 @@ async function saveRecEdit() {
   const o = { id: rcE.id || 'N' + uid().replace(/-/g, '').slice(0, 10), doc, d: $('hxeDate').value, c: $('hxeCust').value.trim(), wr: wrT === '' ? null : num(wrT), st: rcE.st, pay,
     paid, debt, m: pay === 'credit' || pay === 'none' ? '' : rcE.m, page: pay === 'credit' || pay === 'part' ? $('hxePage').value.trim() : '', warn: $('hxeWarn').value.trim(), note: $('hxeNote').value.trim(),
     photo: $('hxePhoto').value.trim(), money: rcE.money };
-  $('hxeSave').disabled = true;
+  if (rcE.busy) return;                  // a second tap while the first save is still sending the products must not make a second copy
+  rcE.busy = true; $('hxeSave').disabled = true;
   const r = await hxCall({ action: 'invSave', inv: o });
-  $('hxeSave').disabled = false;
-  if (!r.ok) { err(hxErrText(r.error)); return; }
+  if (!r.ok) { rcE.busy = false; $('hxeSave').disabled = false; err(hxErrText(r.error)); return; }
   hxPut('invoices', o);
   let failed = '';
   for (const x of rowsIn) {          // every product row becomes a line of the record; the debt page and the Cash book follow by themselves
@@ -5913,6 +5917,7 @@ async function saveRecEdit() {
   }
   if (failed) toast(failed);
   toast(t('detailsSaved'));
+  $('hxeSave').disabled = false;
   const wasNew = !rcE.id; rcE = null;
   if (wasNew) { rcSel = o.id; show('v-hxrec'); } else back();
   loadHist(); hxSync();
@@ -6342,34 +6347,41 @@ async function delBuyLine2() {
 // stock of a product = bought (purchase lines) - sold (counted record lines + sales made in the app). Nothing is stored; it is always worked out from the lists.
 function hxUnN(u) { return t('hx_un_' + (u || 'case')); }
 function stockCalc() {
-  const d = hxData, out = new Map();
-  hx().items.forEach(it => { if (!it.x) out.set(it.n, { it, bought: 0, cost: 0, sold: 0, rev: 0, appSold: 0, bl: [], sl: [], al: [] }); });
+  const d = hxData, out = new Map(), lastC = (invData && invData.last) || {};
+  // stock = the last saved count (with its date) + bought AFTER that date - sold AFTER that date. A product never counted: all bought - all sold.
+  // Records dated on the count day itself are taken as already inside the count; everything dated later is added by itself, so the stock always follows new records.
+  const after = (it, day) => { const c = lastC[it.n]; return !c || !c.d || (day && day > c.d); };
+  hx().items.forEach(it => { if (!it.x) { const c = lastC[it.n], has = c && c.d; out.set(it.n, { it, bought: 0, allBought: 0, cost: 0, sold: 0, allSold: 0, rev: 0, appSold: 0, bl: [], sl: [], al: [], base: has ? num(c.tot) : null, baseD: has ? c.d : '' }); } });
   const buyLive = new Map((d.buys || []).filter(b => !b.x).map(b => [b.id, b]));
   (d.buyLines || []).forEach(l => {
     if (l.x || !buyLive.has(l.b)) return;
     const it = hxItem(l.it), r = it && out.get(it.n); if (!r) return;
-    r.bought += it.u === 'case' ? num(l.q) : (l.pcs !== null && l.pcs !== undefined ? num(l.pcs) : num(l.q));
-    r.cost += buyLive.get(l.b).cur === '₽' ? num(l.s) : 0; r.bl.push(l);
+    const q = it.u === 'case' ? num(l.q) : (l.pcs !== null && l.pcs !== undefined ? num(l.pcs) : num(l.q));
+    r.allBought += q; r.cost += buyLive.get(l.b).cur === '₽' ? num(l.s) : 0; r.bl.push(l);
+    if (after(it, buyLive.get(l.b).d)) r.bought += q;
   });
   const invLive = new Map((d.invoices || []).filter(r => !r.x && r.st === 'ok').map(r => [r.id, r]));
   (d.lines || []).forEach(l => {
     if (l.x || !l.cnt || !invLive.has(l.inv)) return;
     const it = hxItem(l.it), r = it && out.get(it.n); if (!r) return;
     const pcs = l.pcs !== null && l.pcs !== undefined ? num(l.pcs) : num(l.q);
-    r.sold += it.u === 'case' ? (l.u === 'case' ? num(l.q) : num(it.p) ? pcs / it.p : 0) : pcs;
-    r.rev += num(l.s); r.sl.push(l);
+    const q = it.u === 'case' ? (l.u === 'case' ? num(l.q) : num(it.p) ? pcs / it.p : 0) : pcs;
+    r.rev += num(l.s); r.allSold += q; r.sl.push(l);
+    if (after(it, invLive.get(l.inv).d)) r.sold += q;
   });
   (d.app || []).forEach(a => {
     const it = hxItem(a.it), r = it && out.get(it.n); if (!r) return;
     const q = it.u === 'case' ? (num(it.p) ? num(a.pcs) / it.p : 0) : num(a.pcs);
-    r.sold += q; r.appSold += q; r.rev += num(a.s); r.al.push(a);
+    r.appSold += q; r.allSold += q; r.rev += num(a.s); r.al.push(a);
+    if (after(it, a.d)) r.sold += q;
   });
   out.forEach(r => {
-    r.bought = r2(r.bought); r.sold = r2(r.sold); r.stock = r2(r.bought - r.sold);
-    r.avg = r.bought > 0 ? r.cost / r.bought : 0;
+    r.bought = r2(r.bought); r.sold = r2(r.sold); r.stock = r2((r.base || 0) + r.bought - r.sold);
+    r.avg = r.allBought > 0 ? r.cost / r.allBought : 0;
     r.value = r.stock > 0 ? r2(r.stock * r.avg) : 0;
-    r.profit = r2(r.rev - r.avg * r.sold);
-    r.status = r.bought === 0 && r.sold === 0 ? 'none' : r.bought === 0 ? 'nobuy' : r.stock < -0.005 ? 'check' : Math.abs(r.stock) <= 0.005 ? 'out' : 'in';
+    r.profit = r2(r.rev - r.avg * r.allSold);
+    const has = r.base !== null;
+    r.status = !has && r.bought === 0 && r.sold === 0 ? 'none' : !has && r.bought === 0 ? 'nobuy' : r.stock < -0.005 ? 'check' : Math.abs(r.stock) <= 0.005 ? 'out' : 'in';
   });
   return out;
 }
@@ -6409,7 +6421,7 @@ function stockRow(r) {
   const u = r.it.u, pcs = u === 'case' && r.it.p ? r2(r.stock * r.it.p) : null;
   return el('button', { type: 'button', class: 'dl', onclick: () => openItem(r.it.n) },
     el('div', { class: 'd-main' }, el('div', { class: 'd-top', dir: 'auto' }, r.it.n),
-      el('div', { class: 'd-sub' }, t('hx_boughtSold', { b: plain(r.bought), s: plain(r.sold), u: hxUnN(u) }))),
+      el('div', { class: 'd-sub' }, (r.baseD ? t('hx_sinceCount', { d: dLong(r.baseD), n: plain(r.base) }) + ' · ' : '') + t('hx_boughtSold', { b: plain(r.bought), s: plain(r.sold), u: hxUnN(u) }))),
     el('div', { class: 'd-amt' }, el('span', { class: 'num ' + (r.status === 'check' || r.status === 'nobuy' ? 'warnv' : '') }, plain(r.stock) + ' ' + hxUnN(u)),
       el('small', null, stPill(r.status)), pcs !== null && r.stock !== 0 ? el('small', null, '= ' + plain(pcs) + ' ' + t('hx_pcs')) : null));
 }
@@ -6428,6 +6440,7 @@ function paintItem() {
       el('div', { class: 'hint', dir: 'auto', style: 'font-size:14px' }, [it.g || t('hx_noGroup'), u === 'case' ? t('hx_perCase', { n: it.p }) : hxUnN(u)].join(' · ')),
       it.a ? el('div', { class: 'hint', dir: 'auto' }, t('hx_alsoCalled') + ': ' + it.a) : null, el('div', { style: 'margin-top:6px' }, stPill(r.status))),
     isAdmin() ? el('button', { type: 'button', class: 'hbtn', style: 'background:var(--accent-2);color:var(--accent)', onclick: () => openItemEdit(it) }, t('edit')) : null));
+  if (r.baseD) head.append(el('div', { class: 'hint', style: 'margin-top:8px' }, t('hx_baseNote', { d: dLong(r.baseD), n: plain(r.base), u: hxUnN(u), b: plain(r.bought), s: plain(r.sold), t: plain(r.stock) })));
   if (r.status === 'nobuy') head.append(el('div', { class: 'msg warn' }, '⚠ ' + t('hx_stNobuy')));
   if (r.status === 'check') head.append(el('div', { class: 'msg warn' }, '⚠ ' + t('hx_stCheck', { a: plain(-r.stock), u: hxUnN(u) })));
   if (it.note) head.append(el('div', { class: 'hint', dir: 'auto', style: 'margin-top:8px' }, it.note));
@@ -6613,7 +6626,7 @@ async function invLoad() {
   invLoading = true; invInfoPaint();
   const r = await hxCall({ action: 'stkRead' });
   invLoading = false;
-  if (r && r.ok) { invData = { last: r.last || {}, exp: r.exp || {}, expOk: r.exp !== undefined, sessions: r.sessions || [] }; LS.set('invData', invData); invSeed(); invMsg = invMsg && invMsg.keep ? invMsg : null; }
+  if (r && r.ok) { invData = { last: r.last || {}, exp: r.exp || {}, expOk: r.exp !== undefined, sessions: r.sessions || [], t: Date.now() }; LS.set('invData', invData); invSeed(); invMsg = invMsg && invMsg.keep ? invMsg : null; }
   else if (r && r.error) invMsg = { bad: hxErrText(r.error) };
   if (view === 'v-hxinv') renderInv(true);
 }
