@@ -2751,6 +2751,8 @@ const TXT = {
   hx_debtNoRec: ['No line with this bill number on that page – open it and check.', 'На этой странице нет строки с таким номером – откройте и проверьте.', 'در آن صفحه ردیفی با این شماره نیست – باز کنید و بررسی کنید.'],
   hx_debtFoundP: ['found on the supplier page: {a} on {d}', 'найдено на странице поставщика: {a}, {d}', 'در صفحهٔ فروشنده پیدا شد: {a} در {d}'],
   hx_debtNoRecP: ['No line with this receipt number on that page – open it and check.', 'На этой странице нет строки с таким номером чека – откройте и проверьте.', 'در آن صفحه ردیفی با این شمارهٔ رسید نیست – باز کنید و بررسی کنید.'],
+  hx_paidLater: ['Paid later on the debt page (this bill)', 'Оплачено позже на странице долга (по этой накладной)', 'بعداً در صفحهٔ بدهی پرداخت شد (همین فاکتور)'],
+  hx_leftOnBill: ['Still owed on this bill', 'Осталось по этой накладной', 'باقی‌مانده از همین فاکتور'],
   hx_balNow: ['Balance now', 'Баланс сейчас', 'مانده اکنون'],
   hx_openPage: ['Open page: {c}', 'Открыть страницу: {c}', 'باز کردن صفحه: {c}'],
   hx_noPageNamed: ['No debt page called “{c}”', 'Нет страницы долга «{c}»', 'صفحهٔ بدهی «{c}» وجود ندارد'],
@@ -5779,6 +5781,11 @@ function moneyCard(r, cn) {
     c.append(hxMoneyRow('📒', t('hx_onDebtOf', { c: r.page || '?' }), num(r.debt), 'bad'));
     if (cu) {
       const st = custStats(cu.id), recs = custLines(cu.id).filter(l => hasInv(l.inv) && String(l.inv) === String(r.doc) && num(l.took) > 0);
+      const later = r2(custLines(cu.id).filter(l => hasInv(l.inv) && String(l.inv) === String(r.doc) && num(l.paid) > 0).reduce((a, l) => a + num(l.paid), 0));
+      if (later > 0) {
+        c.append(hxMoneyRow('✔', t('hx_paidLater'), later, 'good'));
+        c.append(hxMoneyRow(r2(num(r.debt) - later) <= 0.5 ? '✔' : '📒', t('hx_leftOnBill'), Math.max(0, r2(num(r.debt) - later)), r2(num(r.debt) - later) <= 0.5 ? 'good' : 'bad'));
+      }
       c.append(el('div', { class: 'hint hxsub' }, recs.length ? '✔ ' + t('hx_debtFound', { a: plain(recs.reduce((a, l) => a + num(l.took), 0)), d: dLong(recs[0].d) }) : t('hx_debtNoRec')));
       c.append(el('div', { class: 'hint hxsub' }, t('hx_balNow') + ': ' + balText(st.bal)));
       c.append(el('button', { type: 'button', class: 'btn ghost', onclick: () => openCustomer(cu.id) }, t('hx_openPage', { c: cName(cu) })));
