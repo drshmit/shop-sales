@@ -6611,9 +6611,14 @@ function invBuild() {
   out.sort((a, b) => (a.it.g || '~').localeCompare(b.it.g || '~') || a.n.localeCompare(b.n));
   return out;
 }
-// "should have" is always what the books say: bought − sold
+// "should have" = what the books say now (bought − sold). Exception: numbers that are only the saved count shown again (not typed today) are compared with the "should have" saved with that count, so an evened-up count shows 0 and later sales do not look like extra goods
+function invWant(x) {
+  const l = invData.last && invData.last[x.n];
+  if (l && l.sh2 !== null && l.sh2 !== undefined && invDraft.base[x.n] && !invDirty(x.n)) return num(l.sh2);
+  return x.r.stock;
+}
 function invState(x) {
-  const d = invDraft.rows[x.n] || {}, a = invParse(d.sh, x.it), b = invParse(d.st, x.it), want = x.r.stock;
+  const d = invDraft.rows[x.n] || {}, a = invParse(d.sh, x.it), b = invParse(d.st, x.it), want = invWant(x);
   const bad = Number.isNaN(a) || Number.isNaN(b), counted = !bad && (a !== null || b !== null);
   const total = counted ? r3((a || 0) + (b || 0)) : null, diff = counted ? r3(total - want) : null;
   return { a, b, bad, counted, total, want, diff, need: counted && diff < -0.0005 ? r3(-diff) : 0, over: counted && diff > 0.0005 ? diff : 0 };
@@ -6682,7 +6687,7 @@ function invRow(x) {
     el('div', { class: 'sub', dir: 'auto' }, [t('inv_in', { u: hxUnN(u) }), last ? t('inv_last', { d: dShort(last.d), n: plain(last.tot) }) : t('inv_noLast')].filter(Boolean).join(' · ')),
     el('div', { class: 'invgrid' }, el('div', null, el('label', null, t('inv_shop')), iSh), el('div', null, el('label', null, t('inv_store')), iSt),
       el('div', null, el('label', null, t('inv_total')), tot)),
-    el('div', { class: 'should' }, el('span', null, t('inv_should') + ' ', el('b', { class: 'num' }, plain(x.r.stock))), zero),
+    el('div', { class: 'should' }, el('span', null, t('inv_should') + ' ', el('b', { class: 'num' }, plain(invWant(x)))), zero),
     expBox);
   function expSet(list) {
     const clean = [...new Set(list)].sort(), saved = (invData.exp[x.n] || []).slice().sort();
