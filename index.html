@@ -645,6 +645,13 @@
         <button type="button" class="hbtn" id="spRefresh" style="background:var(--accent-2);color:var(--accent)">↻</button></div>
       <div id="spList"></div>
     </div>
+    <div id="spWhBox" class="hidden">
+      <div class="hint" id="spWhHint" style="margin:0 2px 8px"></div>
+      <div class="hint" id="spWhTot" style="margin:0 2px 8px;font-weight:700"></div>
+      <div id="spWhList"></div>
+      <h2 style="margin:14px 2px 6px" data-t="wh_moves">Moved to the shop</h2>
+      <div id="spWhMoves"></div>
+    </div>
     <div id="spGoodsBox" class="hidden">
       <input class="search" id="spSearch" type="search" data-tp="sh_searchPh" placeholder="Search a product…" autocomplete="off" style="margin:0 0 4px;width:100%">
       <div class="hint" id="spGoodsHint" style="margin:0 2px 8px"></div>
@@ -755,6 +762,28 @@
       <div id="spkErr"></div>
       <button class="btn primary" id="spkSave" type="button" data-t="save">Save</button>
       <button class="btn danger hidden" id="spkDel" type="button" data-t="cd_del">Delete</button>
+    </div>
+  </section>
+
+  <!-- Warehouse: move cartons to the shop -->
+  <section id="v-whmove" class="page hidden">
+    <div class="card">
+      <div id="whmTitle" dir="auto" style="font-size:18px;font-weight:700"></div>
+      <div class="hint" id="whmHave" style="margin-bottom:6px"></div>
+      <label class="f" for="whmQty" data-t="wh_f_qty">Cartons to move</label>
+      <div style="display:flex;gap:8px"><input class="in" id="whmQty" inputmode="decimal" autocomplete="off" style="font-size:22px;font-weight:700;flex:1"><button type="button" class="hbtn" id="whmAll" style="background:var(--accent-2);color:var(--accent)" data-t="wh_f_all">all</button></div>
+      <label class="f" for="whmDate" data-t="date">Date</label>
+      <input class="in" id="whmDate" type="date">
+      <label class="f" for="whmItem" data-t="wh_f_item">Shop stock item</label>
+      <input class="in" id="whmItem" dir="auto" list="whmItems" autocomplete="off">
+      <datalist id="whmItems"></datalist>
+      <label class="f" for="whmCost" data-t="wh_f_cost">Cost per carton (₽)</label>
+      <input class="in" id="whmCost" inputmode="decimal" autocomplete="off">
+      <label class="f" for="whmNote" data-t="wh_f_note">Note (optional)</label>
+      <input class="in" id="whmNote" dir="auto" autocomplete="off">
+      <div class="shprev" id="whmPrev"></div>
+      <div id="whmErr"></div>
+      <button class="btn primary" id="whmSave" type="button" data-t="save">Save</button>
     </div>
   </section>
 
@@ -2355,6 +2384,31 @@ const TXT = {
   amount2: ['Amount', 'Сумма', 'مبلغ'],
   sh_tabShips: ['Shipments', 'Поставки', 'محموله‌ها'],
   sh_tabGoods: ['Real price list', 'Реальная себестоимость', 'قیمت تمام‌شده'],
+  sh_tabWh: ['Warehouse', 'Склад', 'انبار'],
+  tt_whMove: ['Move to the shop', 'Перенос в магазин', 'انتقال به مغازه'],
+  wh_hint: ['Goods bought by wagon that are still in the warehouse (sklad). Move cartons to the shop when they go on sale: the shop stock then gets them at their real cost.', 'Товар из вагонов, который лежит на складе. Переносите коробки в магазин, когда они идут в продажу: в остатки магазина они попадут по реальной себестоимости.', 'کالاهای واگن که هنوز در انبار است. وقتی کارتن‌ها به مغازه می‌روند اینجا انتقال بدهید؛ موجودی مغازه با قیمت تمام‌شده زیاد می‌شود.'],
+  wh_empty: ['No goods yet. Add the goods inside a shipment first.', 'Товара пока нет. Сначала добавьте товар внутри поставки.', 'هنوز کالایی نیست. اول داخل محموله کالا اضافه کنید.'],
+  wh_total: ['In the warehouse: {c} cartons · {v}', 'На складе: {c} коробок · {v}', 'در انبار: {c} کارتن · {v}'],
+  wh_line: ['bought {b} · in the shop {m}', 'куплено {b} · в магазине {m}', 'خرید {b} · در مغازه {m}'],
+  wh_ctn: ['cartons', 'коробок', 'کارتن'],
+  wh_move: ['Move to shop', 'В магазин', 'به مغازه'],
+  wh_moves: ['Moved to the shop', 'Перенесено в магазин', 'منتقل‌شده به مغازه'],
+  wh_noMoves: ['Nothing moved yet.', 'Пока ничего не переносили.', 'هنوز چیزی منتقل نشده.'],
+  wh_fromWh: ['Warehouse → shop', 'Склад → магазин', 'انبار ← مغازه'],
+  wh_f_qty: ['Cartons to move', 'Сколько коробок перенести', 'تعداد کارتن برای انتقال'],
+  wh_f_all: ['all', 'все', 'همه'],
+  wh_f_have: ['In the warehouse: {n} cartons', 'На складе: {n} коробок', 'در انبار: {n} کارتن'],
+  wh_f_item: ['Shop stock item', 'Позиция в остатках магазина', 'کالای موجودی مغازه'],
+  wh_f_cost: ['Cost per carton (₽)', 'Себестоимость коробки (₽)', 'قیمت تمام‌شده هر کارتن (₽)'],
+  wh_f_note: ['Note (optional)', 'Заметка (необязательно)', 'یادداشت (اختیاری)'],
+  wh_prev: ['{p} pcs go into the shop stock · worth {v}', '{p} шт. пойдут в остатки магазина · на {v}', '{p} عدد به موجودی مغازه اضافه می‌شود · ارزش {v}'],
+  wh_noRate: ['No cost known for this line (ruble rate missing) – type the cost per carton.', 'Себестоимость неизвестна (нет курса рубля) – введите стоимость коробки.', 'قیمت تمام‌شده معلوم نیست (نرخ روبل نیست) – قیمت هر کارتن را بنویسید.'],
+  wh_err_qty: ['Type how many cartons', 'Введите число коробок', 'تعداد کارتن را بنویسید'],
+  wh_err_more: ['More than is in the warehouse', 'Больше, чем на складе', 'بیشتر از موجودی انبار است'],
+  wh_err_item: ['Choose a product from the stock list', 'Выберите товар из списка остатков', 'کالا را از فهرست موجودی انتخاب کنید'],
+  wh_err_cost: ['Type the cost per carton', 'Введите стоимость коробки', 'قیمت هر کارتن را بنویسید'],
+  wh_moved: ['Moved to the shop', 'Перенесено в магазин', 'به مغازه منتقل شد'],
+  wh_delConfirm: ['Delete this move? The cartons go back to the warehouse.', 'Удалить перенос? Коробки вернутся на склад.', 'این انتقال حذف شود؟ کارتن‌ها به انبار برمی‌گردند.'],
   sh_onWay: ['On the way', 'В пути', 'در راه'],
   sh_cartonsN: ['{n} cartons', '{n} коробок', '{n} کارتن'],
   sh_realOnWay: ['Real cost of what is on the way', 'Реальная стоимость товара в пути', 'قیمت واقعی کالای در راه'],
@@ -3210,7 +3264,7 @@ function photoBox(p, box) {
 }
 
 /* ---------- views ---------- */
-const VIEWS = ['v-sale', 'v-review', 'v-done', 'v-history', 'v-invoice', 'v-setup', 'v-debts', 'v-customer', 'v-entry', 'v-custedit', 'v-recedit', 'v-log', 'v-cash', 'v-cashentry', 'v-cashdetail', 'v-costs', 'v-costentry', 'v-costdetail', 'v-ships', 'v-shipdetail', 'v-shipedit', 'v-shipcost', 'v-shipgood', 'v-shipcar'];
+const VIEWS = ['v-sale', 'v-review', 'v-done', 'v-history', 'v-invoice', 'v-setup', 'v-debts', 'v-customer', 'v-entry', 'v-custedit', 'v-recedit', 'v-log', 'v-cash', 'v-cashentry', 'v-cashdetail', 'v-costs', 'v-costentry', 'v-costdetail', 'v-ships', 'v-shipdetail', 'v-shipedit', 'v-shipcost', 'v-shipgood', 'v-shipcar', 'v-whmove'];
 const TITLES = { 'v-sale': 'tt_sale', 'v-review': 'tt_review', 'v-done': 'tt_done', 'v-history': 'tt_history', 'v-invoice': 'tt_invoice',
   'v-setup': 'tt_setup', 'v-debts': 'tt_debts', 'v-customer': 'tt_customer', 'v-entry': 'tt_entry', 'v-custedit': 'tt_newCust', 'v-recedit': 'tt_recEdit', 'v-log': 'tt_log', 'v-cash': 'tt_cash', 'v-cashentry': 'tt_cashEntry', 'v-cashdetail': 'tt_cashDetail', 'v-costs': 'tt_costs', 'v-costentry': 'tt_costEntry', 'v-costdetail': 'tt_costDetail', 'v-ships': 'tt_ships', 'v-shipdetail': 'tt_shipDetail', 'v-shipedit': 'tt_shipEdit', 'v-shipcost': 'tt_shipCost', 'v-shipgood': 'tt_shipGood' };
 VIEWS.push('v-hxrecs', 'v-hxrec', 'v-hxrecedit', 'v-hxline', 'v-hxbuys', 'v-hxbuy', 'v-hxbuyedit', 'v-hxbline', 'v-hxstock', 'v-hxitem', 'v-hxitemedit', 'v-hxinv', 'v-hxchk');
@@ -3244,6 +3298,7 @@ function show(v, push) {
   if (v === 'v-shipcost') paintShipCost();
   if (v === 'v-shipgood') paintShipGood();
   if (v === 'v-shipcar') paintShipCar();
+  if (v === 'v-whmove') paintWhMove();
   if (v.startsWith('v-hx')) hxPaint(v);
   renderChrome();
   window.scrollTo(0, 0);
@@ -5121,8 +5176,8 @@ function shBody(s) { return { id: s.id, name: s.name, frm: s.frm, seller: s.sell
 /* the list */
 function renderShips() {
   const all = shShips(), tabs = $('spTabs'); tabs.textContent = '';
-  [['ships', 'sh_tabShips'], ['goods', 'sh_tabGoods']].forEach(([k, key]) => tabs.append(el('button', { type: 'button', class: shipTab === k ? 'on' : '', onclick: () => { shipTab = k; renderShips(); } }, t(key))));
-  $('spShipsBox').classList.toggle('hidden', shipTab !== 'ships'); $('spGoodsBox').classList.toggle('hidden', shipTab !== 'goods');
+  [['ships', 'sh_tabShips'], ['wh', 'sh_tabWh'], ['goods', 'sh_tabGoods']].forEach(([k, key]) => tabs.append(el('button', { type: 'button', class: shipTab === k ? 'on' : '', onclick: () => { shipTab = k; if (k === 'wh') loadHist(); renderShips(); } }, t(key))));
+  $('spShipsBox').classList.toggle('hidden', shipTab !== 'ships'); $('spGoodsBox').classList.toggle('hidden', shipTab !== 'goods'); $('spWhBox').classList.toggle('hidden', shipTab !== 'wh');
   // headline numbers: what is still on the way
   const way = all.filter(s => s.st < 5), calc = new Map(all.map(s => [s.id, shCalc(s)]));
   const cart = way.reduce((a, s) => a + calc.get(s.id).cartons, 0), real = way.reduce((a, s) => a + calc.get(s.id).totalUsd, 0);
@@ -5135,6 +5190,7 @@ function renderShips() {
   const info = shipErr === 'old_script' ? t('sh_oldScript') : shipErr ? (shipErr === 'offline' ? t('noNetLater') : t('cantDo', { e: shipErr })) : '';
   $('spInfo').textContent = (shipData.ships === null && !shipErr ? t('logLoading') : t('sh_shipsN', { n: all.length })) + (info ? ' · ' + info : '') + (loadingShips ? ' ⏳' : '');
   if (shipTab === 'goods') { renderShipGoods(all, calc); return; }
+  if (shipTab === 'wh') { renderWarehouse(all, calc); return; }
   const box = $('spList'); box.textContent = '';
   if (!all.length) box.append(el('div', { class: 'empty' }, shipData.ships === null ? '' : t('sh_empty')));
   all.slice().sort((a, b) => (a.st >= 5) - (b.st >= 5) || (b.bd || '').localeCompare(a.bd || '')).forEach(s => box.append(shCard(s, calc.get(s.id))));
@@ -5165,6 +5221,79 @@ function shCard(s, c) {
     c.cartons ? shBar(shParts(s, c)) : null,
     badges.length ? el('div', { class: 'shbadges' }, ...badges) : null);
 }
+/* warehouse (sklad): wagon goods that are not in the shop yet; moving cartons to the shop adds them to the shop stock at their real cost */
+let whE = null, whOld = false;
+function whMoves() { return (hxData.moves || []).filter(m => !m.x); }
+function whState(g) { const moved = whMoves().filter(m => m.good === g.id).reduce((a, m) => a + num(m.q), 0); return { moved: r2(moved), left: r2(num(g.qty) - moved) }; }
+function whGuess(g) {        // the shop stock item that looks most like the goods line: "Fanta plain 250 ml" -> "Fanta glass 250 ml (Фанта)"
+  const tok = x => String(x || '').toLowerCase().split(/[^a-z0-9а-яё.]+/).filter(w => w && !['plain', 'glass', 'the', 'iraq'].includes(w));
+  const want = tok(g.name || g.fa), isCan = /\bcan\b/i.test(g.name || '');
+  let best = '', bs = 0;
+  hx().items.forEach(it => { if (it.x) return;
+    const nm = it.n.toLowerCase(), tk = tok(it.n); let sc = want.filter(w => tk.includes(w)).length; if (!sc) return;
+    sc -= Math.abs(tk.length - want.length) * 0.1; if (isCan ? /\bcan\b/.test(nm) : /glass/.test(nm)) sc += 0.5;
+    if (sc > bs) { bs = sc; best = it.n; } });
+  return best;
+}
+function renderWarehouse(all, calc) {
+  const box = $('spWhList'), mb = $('spWhMoves'); box.textContent = ''; mb.textContent = '';
+  $('spWhHint').textContent = whOld ? t('sh_oldScript') : t('wh_hint');
+  let cart = 0, val = 0, any = false;
+  all.slice().sort((a, b) => (a.st >= 5) - (b.st >= 5) || (b.bd || '').localeCompare(a.bd || '')).forEach(s => {
+    if (!(s.goods || []).length) return; any = true;
+    const card = el('div', { class: 'shpl' }, el('div', { class: 'h', dir: 'auto' }, s.name, el('small', null, ' · ' + t('sh_st' + s.st))));
+    s.goods.forEach(g => {
+      const st = whState(g), l = shLine(s, calc.get(s.id), g); cart += st.left; if (l.rub !== null) val += st.left * l.rub;
+      card.append(el('div', { class: 'r' }, el('div', { class: 'm' }, el('div', { dir: 'auto' }, g.name || g.fa), el('small', { style: 'color:var(--muted)' }, t('wh_line', { b: shNum(g.qty), m: shNum(st.moved) }))),
+        el('div', { class: 'a num' }, shNum(st.left) + ' ', el('small', null, t('wh_ctn'))),
+        st.left > 0 && !whOld ? el('button', { type: 'button', class: 'hbtn', style: 'background:var(--accent-2);color:var(--accent)', onclick: () => openWhMove(s, g) }, t('wh_move')) : null));
+    });
+    box.append(card);
+  });
+  if (!any) box.append(el('div', { class: 'empty' }, shipData.ships === null ? '' : t('wh_empty')));
+  $('spWhTot').textContent = any ? t('wh_total', { c: shNum(cart), v: rub0(val) }) : '';
+  const mv = whMoves().slice().sort((a, b) => (b.d || '').localeCompare(a.d || ''));
+  if (!mv.length) mb.append(el('div', { class: 'hint' }, t('wh_noMoves')));
+  mv.forEach(m => mb.append(el('div', { class: 'shpl' }, el('div', { class: 'r', style: 'border-top:0' }, el('div', { class: 'm' },
+    el('div', { dir: 'auto' }, shNum(m.q) + ' × ' + m.name + ' → ' + m.si), el('small', { style: 'color:var(--muted)' }, [m.d ? dLong(m.d) : t('noDate'), rub0(num(m.q) * num(m.cost)), m.note].filter(Boolean).join(' · '))),
+    el('button', { type: 'button', class: 'hbtn', style: 'background:var(--accent-2);color:var(--accent)', onclick: () => whDel(m) }, '✕')))));
+}
+function openWhMove(s, g) {
+  const st = whState(g), l = shLine(s, shCalc(s), g);
+  whE = { id: uid(), ship: s.id, good: g.id, left: st.left, pc: num(g.pcs), cost: l.rub !== null ? Math.round(l.rub * 100) / 100 : null };
+  $('whmTitle').textContent = (g.name || g.fa) + ' · ' + s.name; $('whmHave').textContent = t('wh_f_have', { n: shNum(st.left) });
+  $('whmQty').value = ''; $('whmDate').value = todayYmd(); $('whmCost').value = whE.cost !== null ? String(whE.cost) : ''; $('whmNote').value = ''; $('whmErr').textContent = '';
+  const dl = $('whmItems'); dl.textContent = ''; hx().items.filter(i => !i.x).forEach(i => dl.append(el('option', { value: i.n })));
+  const last = whMoves().filter(m => m.good === g.id).slice(-1)[0]; $('whmItem').value = last ? last.si : whGuess(g);
+  TITLES['v-whmove'] = 'tt_whMove'; show('v-whmove', true); setTimeout(() => $('whmQty').focus(), 80);
+}
+function paintWhMove() {
+  if (!whE) return; const prev = $('whmPrev'), qty = num($('whmQty').value), cost = num($('whmCost').value), it = hxItem($('whmItem').value);
+  prev.textContent = '';
+  if (whE.cost === null && !(cost > 0)) { prev.textContent = t('wh_noRate'); return; }
+  if (!(qty > 0)) return;
+  const pc = whE.pc || (it && num(it.p)) || 0;
+  prev.textContent = t('wh_prev', { p: pc ? shNum(qty * pc) : '?', v: rub0(qty * cost) });
+}
+async function saveWhMove() {
+  if (!whE) return;
+  const err = m => { $('whmErr').textContent = ''; $('whmErr').append(el('div', { class: 'msg bad' }, t(m))); };
+  const qty = num($('whmQty').value), cost = num($('whmCost').value), it = hxItem($('whmItem').value);
+  if (!(qty > 0)) { err('wh_err_qty'); $('whmQty').focus(); return; }
+  if (qty > whE.left + 0.005) { err('wh_err_more'); $('whmQty').focus(); return; }
+  if (!it) { err('wh_err_item'); $('whmItem').focus(); return; }
+  if (!(cost > 0)) { err('wh_err_cost'); $('whmCost').focus(); return; }
+  const g = (shShips().find(z => z.id === whE.ship) || { goods: [] }).goods.find(z => z.id === whE.good) || {};
+  const o = { id: whE.id, ship: whE.ship, good: whE.good, d: $('whmDate').value || todayYmd(), qty, si: it.n, cost, pc: whE.pc || '', note: $('whmNote').value.trim() };
+  $('whmSave').disabled = true; const ok = await shCall({ action: 'whMoveSave', move: o }); $('whmSave').disabled = false; if (!ok) return;
+  hxPut('moves', { id: o.id, d: o.d, ship: o.ship, good: o.good, name: g.name || g.fa || '', q: qty, pc: whE.pc || null, si: it.n, cost, note: o.note, by: settings.seller });
+  toast(t('wh_moved')); whE = null; back(); loadHist();
+}
+async function whDel(m) {
+  if (!confirm(t('wh_delConfirm'))) return;
+  if (await shCall({ action: 'shipDel', kind: 'move', id: m.id })) { hxMark('moves', m.id, true); toast(t('cashDeleted')); renderShips(); loadHist(); }
+}
+
 /* all goods of all shipments: "what does this product REALLY cost us?" */
 function renderShipGoods(all, calc) {
   const q = spQuery.trim().toLowerCase(), by = new Map();
@@ -5587,14 +5716,15 @@ async function loadHist() {
   let r; try { r = await api({ action: 'hist', code: settings.code, seller: settings.seller }); } catch (e) { r = { ok: false, error: 'offline' }; }
   hxLoading = false;
   if (r && r.ok) {
-    hxData = { invoices: r.invoices || [], lines: r.lines || [], buys: r.buys || [], buyLines: r.buyLines || [], items: r.items || [], app: r.app || [], time: r.time };
+    hxData = { invoices: r.invoices || [], lines: r.lines || [], buys: r.buys || [], buyLines: r.buyLines || [], items: r.items || [], app: r.app || [], moves: r.moves || [], time: r.time };
+    whOld = r.moves === undefined;
     if (!invData.t || Date.now() - invData.t > 120000) setTimeout(invLoad, 300);   // the last counts are the stock's starting point
     hxTouch(); hxErr = '';
   } else if (r && (r.error === 'bad_pass' || r.error === 'locked')) { passFailed(r.error); return; }
   else hxErr = r && r.error === 'unknown_action' ? 'old_script' : (r && r.error) || 'error';
   hxRepaint();
 }
-function hxRepaint() { if (view.startsWith('v-hx')) hxPaint(view); }
+function hxRepaint() { if (view.startsWith('v-hx')) hxPaint(view); else if (view === 'v-ships' && shipTab === 'wh') renderShips(); }
 async function hxCall(body) {
   let r; try { r = await api(Object.assign({ code: settings.code, seller: settings.seller }, body)); } catch (e) { r = { ok: false, error: 'offline' }; }
   if (r && (r.error === 'bad_pass' || r.error === 'locked')) passFailed(r.error);
@@ -6358,7 +6488,7 @@ function stockCalc() {
   // stock = the last saved count (with its date) + bought AFTER that date - sold AFTER that date. A product never counted: all bought - all sold.
   // Records dated on the count day itself are taken as already inside the count; everything dated later is added by itself, so the stock always follows new records.
   const after = (it, day) => { const c = lastC[it.n]; return !c || !c.d || (day && day > c.d); };
-  hx().items.forEach(it => { if (!it.x) { const c = lastC[it.n], has = c && c.d; out.set(it.n, { it, bought: 0, allBought: 0, cost: 0, sold: 0, allSold: 0, rev: 0, appSold: 0, bl: [], sl: [], al: [], base: has ? num(c.tot) : null, baseD: has ? c.d : '' }); } });
+  hx().items.forEach(it => { if (!it.x) { const c = lastC[it.n], has = c && c.d; out.set(it.n, { it, bought: 0, allBought: 0, cost: 0, sold: 0, allSold: 0, rev: 0, appSold: 0, bl: [], ml: [], sl: [], al: [], base: has ? num(c.tot) : null, baseD: has ? c.d : '' }); } });
   const buyLive = new Map((d.buys || []).filter(b => !b.x).map(b => [b.id, b]));
   (d.buyLines || []).forEach(l => {
     if (l.x || !buyLive.has(l.b)) return;
@@ -6366,6 +6496,13 @@ function stockCalc() {
     const q = it.u === 'case' ? num(l.q) : (l.pcs !== null && l.pcs !== undefined ? num(l.pcs) : num(l.q));
     r.allBought += q; r.cost += buyLive.get(l.b).cur === '₽' ? num(l.s) : 0; r.bl.push(l);
     if (after(it, buyLive.get(l.b).d)) r.bought += q;
+  });
+  (d.moves || []).forEach(m => {       // cartons moved from the warehouse (sklad) to the shop count as bought, at the cost they were moved with
+    if (m.x) return;
+    const it = hxItem(m.si), r = it && out.get(it.n); if (!r) return;
+    const q = it.u === 'case' ? num(m.q) : num(m.q) * (num(m.pc) || num(it.p) || 0);
+    r.allBought += q; r.cost += num(m.q) * num(m.cost); r.ml.push(m);
+    if (after(it, m.d)) r.bought += q;
   });
   const invLive = new Map((d.invoices || []).filter(r => !r.x && r.st === 'ok').map(r => [r.id, r]));
   (d.lines || []).forEach(l => {
@@ -6473,13 +6610,17 @@ function paintItem() {
   if (top.length) { const wc = el('div', { class: 'card' }, el('h2', null, t('hx_whoBuys')));
     top.forEach(([n, q]) => wc.append(el('div', { class: 'hxkv' }, el('div', { class: 'k', dir: 'auto' }, n), el('div', { class: 'v num' }, plain(r2(q)) + ' ' + hxUnN(u))))); box.append(wc); }
   const tabs = el('div', { class: 'seg', style: 'margin-bottom:10px' });
-  [['sold', t('hx_tabSold', { n: r.sl.length + r.al.length })], ['bought', t('hx_tabBought', { n: r.bl.length })]].forEach(([k, label]) =>
+  [['sold', t('hx_tabSold', { n: r.sl.length + r.al.length })], ['bought', t('hx_tabBought', { n: r.bl.length + r.ml.length })]].forEach(([k, label]) =>
     tabs.append(el('button', { type: 'button', class: stTab === k ? 'on' : '', onclick: () => { stTab = k; paintItem(); } }, label)));
   box.append(tabs);
   const lc = el('div', { class: 'card' });
   if (stTab === 'bought') {
     const bl = r.bl.slice().sort((a, b) => ((hx().buy.get(b.b) || {}).d || '').localeCompare((hx().buy.get(a.b) || {}).d || ''));
-    if (!bl.length) lc.append(el('div', { class: 'hint' }, t('hx_noBought')));
+    if (!bl.length && !r.ml.length) lc.append(el('div', { class: 'hint' }, t('hx_noBought')));
+    r.ml.slice().sort((a, b) => (b.d || '').localeCompare(a.d || '')).forEach(m => lc.append(el('div', { class: 'dl' },
+      el('div', { class: 'd-main' }, el('div', { class: 'd-top', dir: 'auto' }, t('wh_fromWh') + ' · ' + m.name),
+        el('div', { class: 'd-sub' }, [m.d ? dLong(m.d) : t('noDate'), plain(num(m.q)) + ' ' + t('wh_ctn') + ' × ' + plain(num(m.cost))].join(' · '))),
+      el('div', { class: 'd-amt' }, el('span', { class: 'num' }, plain(Math.round(num(m.q) * num(m.cost))))))));
     bl.forEach(l => { const b = hx().buy.get(l.b); if (!b) return;
       lc.append(el('button', { type: 'button', class: 'dl', onclick: () => { bySel = b.id; show('v-hxbuy', true); } },
         el('div', { class: 'd-main' }, el('div', { class: 'd-top', dir: 'auto' }, hxSupTitle(b)),
@@ -7063,6 +7204,8 @@ $('spSave').addEventListener('click', saveShipEdit);
 $('spcSave').addEventListener('click', saveShipCost); $('spcDel').addEventListener('click', deleteShipCost);
 $('spkSave').addEventListener('click', saveShipCar); $('spkDel').addEventListener('click', deleteShipCar); $('spkAddLine').addEventListener('click', () => { kE.goods.push({ n: '', q: '' }); drawCarGoods(); });
 ['spkFr'].forEach(id => $(id).addEventListener('input', () => paintShipCar()));
+$('whmSave').addEventListener('click', saveWhMove); $('whmAll').addEventListener('click', () => { if (whE) { $('whmQty').value = String(whE.left); paintWhMove(); } });
+['whmQty', 'whmCost', 'whmItem'].forEach(id => $(id).addEventListener('input', () => { $('whmErr').textContent = ''; paintWhMove(); }));
 $('spgSave').addEventListener('click', saveShipGood); $('spgDel').addEventListener('click', deleteShipGood);
 ['spcAmt', 'spcName'].forEach(id => $(id).addEventListener('input', () => paintShipCost()));
 ['spgQty', 'spgPrice', 'spgPcs'].forEach(id => $(id).addEventListener('input', () => paintShipGood()));
