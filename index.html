@@ -430,6 +430,32 @@
   .invsavebar button { display: block; width: 100%; max-width: 596px; margin: 0 auto; background: var(--accent); color: #fff; border: 0; border-radius: 14px; padding: 15px 18px; font-size: 17px; font-weight: 600; box-shadow: 0 4px 14px rgba(15,95,88,.35); }
   .invsavebar button:disabled { opacity: .6; }
   .updbar { position: fixed; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 90; border: 0; border-radius: 12px; padding: 14px; font: inherit; font-weight: 700; background: #0f5f58; color: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.28); }
+
+  /* ----- easier to read and to tap (looks only) ----- */
+  :root { --muted: #56625d; }
+  .modes { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; padding: 5px 4px; background: #fff; overflow: visible; }
+  .modes button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 0; border: 0; border-radius: 10px; background: none; color: #4b5753;
+    font-size: min(11.5px, 2.75vw); font-weight: 600; line-height: 1.15; letter-spacing: -.1px; overflow: hidden; }
+  .modes button::before { font-size: 20px; line-height: 1.15; }
+  .modes button.on { background: var(--accent); color: #fff; }
+  #modeDebts::before { content: '📒'; } #modeSales::before { content: '🛒'; } #modeCash::before { content: '💵'; } #modeCosts::before { content: '🧾'; }
+  #modeBuys::before { content: '🚚'; } #modeInv::before { content: '📦'; } #modeShips::before { content: '🚂'; }
+  header .hbtn { padding: 7px 11px; flex: none; }
+  #chkBtn:not(.hidden) ~ .hbtn .lbl { display: none; }
+  .chipsrow { flex-wrap: wrap; overflow: visible; }
+  .chipsrow button { padding: 7px 11px; font-size: 14px; }
+  select.in { padding: 11px 12px; border: 1px solid #cfd6d3; border-radius: 10px; background: #fff; font-size: 16px; }
+  .cashbar::after { content: '›'; font-size: 20px; line-height: 1; } html[dir=rtl] .cashbar::after { content: '‹'; }
+  #hxrList, #hxbList, #hxsList, #cashList, #coList { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 2px 12px 4px; }
+  #hxrList:empty, #hxbList:empty, #hxsList:empty, #cashList:empty, #coList:empty { display: none; }
+  #hxrList > :last-child, #hxbList > :last-child, #hxsList > :last-child, #cashList > :last-child, #coList > :last-child { border-bottom: 0; }
+  .fold > h2 { cursor: pointer; margin: 0; display: flex; align-items: center; } .fold > h2::after { content: '▲'; margin-inline-start: auto; font-size: 13px; color: var(--muted); }
+  .fold.closed > h2::after { content: '▼'; } .fold.closed > :not(h2) { display: none !important; } .fold:not(.closed) > h2 { margin-bottom: 10px; }
+  .sum2 > div { cursor: pointer; }
+  .sum2 .v { white-space: nowrap; font-size: min(20px, 5.3vw); } .invtools .search { min-width: 0; }
+  .tworow { display: flex; gap: 8px; } .tworow .btn { flex: 1; margin-top: 0; padding: 13px 8px; font-size: 15px; }
+  .cashday { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; font-size: 14px; font-weight: 600; }
+  .cashday span { border-radius: 999px; padding: 4px 11px; } .cashday .in1 { background: #e7f4ec; color: #17663a; } .cashday .out1 { background: #fdecea; color: #a12622; }
 </style>
 </head>
 <body>
@@ -440,9 +466,9 @@
     <h1 id="title">Debts</h1>
     <button class="hbtn badge hidden" id="pendingBtn" type="button"></button>
     <button class="hbtn hidden" id="chkBtn" type="button">✔</button>
-    <button class="hbtn hidden" id="logBtn" type="button" data-t="logBtn">📜 Log</button>
+    <button class="hbtn hidden" id="logBtn" type="button" aria-label="Log">📜 <span class="lbl" data-t="logBtn">Log</span></button>
     <button class="hbtn" id="sellerBtn" type="button"></button>
-    <button class="hbtn" id="historyBtn" type="button" data-t="history">History</button>
+    <button class="hbtn" id="historyBtn" type="button" aria-label="History">🕘 <span class="lbl" data-t="history">History</span></button>
   </header>
   <nav class="modes" id="modes"><button type="button" id="modeDebts" data-t="modeDebts">Debts</button><button type="button" id="modeSales" data-t="modeSales">Sales</button><button type="button" id="modeCash" data-t="modeCash">Cash</button><button type="button" id="modeCosts" data-t="modeCosts">Costs</button><button type="button" id="modeBuys" class="hidden" data-t="modeBuys">Purchases</button><button type="button" id="modeInv" class="hidden" data-t="modeInv">Inventory</button><button type="button" id="modeShips" class="hidden" data-t="modeShips">Shipments</button></nav>
   <button type="button" class="cashbar hidden" id="cashBar"></button>
@@ -523,14 +549,14 @@
 
   <!-- Cash in the shop -->
   <section id="v-cash" class="page hidden">
-    <div class="card cashbig"><div class="k" data-t="cashNow">Cash in the shop now</div><div class="v num" id="cashVal"></div><div class="hint" id="cashSince"></div></div>
+    <div class="card cashbig"><div class="k" data-t="cashNow">Cash in the shop now</div><div class="v num" id="cashVal"></div><div class="cashday" id="cashDay"></div><div class="hint" id="cashSince" style="margin-top:8px"></div><div class="hint" data-t="cashLinks">Changes by itself when a customer pays, a sale is paid in cash, or a cost or purchase is paid from the cash.</div></div>
     <div class="bigbtns" id="cashBtns">
       <button type="button" class="b-paid" id="cashInBtn" data-t="cashInBtn">+ Cash in</button>
       <button type="button" class="b-took" id="cashOutBtn" data-t="cashOutBtn">− Cash out</button>
     </div>
     <div id="cashNote"></div>
     <div id="cashAdmin" class="card hidden">
-      <div id="cashCountBox">
+      <div id="cashCountBox" class="fold closed">
         <h2 data-t="countTitle">Count the cash</h2>
         <div class="hint" data-t="countHint">Count the money in the till and type the total. The balance is corrected and the difference is written in the log.</div>
         <div class="cashexp" id="cashExp"></div>
@@ -839,8 +865,8 @@
     <div id="cBal" class="balcard"></div>
     <div id="cSaved"></div>
     <div class="bigbtns" id="cBtns"></div>
-    <button class="btn primary" id="cPdf" type="button" style="margin-top:0" data-t="statementPdf">📄 Statement (PDF)</button>
-    <button class="btn ghost" id="cShare" type="button" style="padding:10px;font-size:15px" data-t="sendAsText">Send as text instead</button>
+    <div class="tworow"><button class="btn primary" id="cPdf" type="button" data-t="statementPdf">📄 Statement (PDF)</button>
+      <button class="btn ghost" id="cShare" type="button" data-t="sendAsText">Send as text instead</button></div>
     <div class="card" style="margin-top:12px"><h2><span data-t="history2">History</span> <span class="hint" style="font-weight:400" data-t="tapToEdit">(tap a record to add details)</span></h2><div id="cLines"></div></div>
   </section>
 
@@ -1961,7 +1987,10 @@ const TXT = {
   back: ['‹ Back', '‹ Назад', '› بازگشت'],
   back2: ['Back', 'Назад', 'بازگشت'],
   modeCash: ['Cash', 'Касса', 'صندوق'],
-  tt_cash: ['Cash in the shop', 'Наличные в магазине', 'پول نقد مغازه'],
+  cashDayIn: ['Today in: {a}', 'Сегодня пришло: {a}', 'ورودی امروز: {a}'],
+  cashDayOut: ['Today out: {a}', 'Сегодня ушло: {a}', 'خروجی امروز: {a}'],
+  cashLinks: ['Changes by itself when a customer pays, a sale is paid in cash, or a cost or purchase is paid from the cash.', 'Меняется сама, когда клиент платит, продажа оплачена наличными или расход / закупка оплачены из кассы.', 'خودش تغییر می‌کند: وقتی مشتری پول می‌دهد، فروش نقدی است، یا هزینه / خرید از صندوق پرداخت می‌شود.'],
+  tt_cash: ['Cash in the shop', 'Касса', 'پول نقد مغازه'],
   tt_cashEntry: ['Cash movement', 'Движение наличных', 'ثبت نقد'],
   cashBar: ['💵 Cash in the shop: {amt}', '💵 Наличные в магазине: {amt}', '💵 پول نقد مغازه: {amt}'],
   cashBarNo: ['💵 Cash: not started yet', '💵 Касса: ещё не начата', '💵 صندوق: هنوز شروع نشده'],
@@ -2046,7 +2075,7 @@ const TXT = {
   payLine: ['Payment: {how}', 'Оплата: {how}', 'پرداخت: {how}'],
   modeDebts: ['Debts', 'Долги', 'قرض‌ها'],
   modeSales: ['Sales', 'Продажи', 'فروش'],
-  tt_sale: ['New sale', 'Новая продажа', 'فروش جدید'],
+  tt_sale: ['New sale', 'Продажа', 'فروش جدید'],
   tt_review: ['Check & send', 'Проверить и отправить', 'بررسی و ارسال'],
   tt_done: ['Sale', 'Продажа', 'فروش'],
   tt_history: ['My sales', 'Мои продажи', 'فروش‌های من'],
@@ -2307,7 +2336,7 @@ const TXT = {
   savedNoInv: ['⚠ No bill number yet – please add it.', '⚠ Номера накладной пока нет – добавьте его.', '⚠ هنوز شماره بل ندارد – لطفاً اضافه کنید.'],
   addInvNow: ['Add the bill № now', 'Добавить номер сейчас', 'الان شماره بل را اضافه کن'],
   // admin account (full access)
-  logBtn: ['📜 Log', '📜 Журнал', '📜 گزارش'],
+  logBtn: ['Log', 'Журнал', 'گزارش'],
   tt_log: ['Log – everything', 'Журнал – всё', 'گزارش – همه چیز'],
   pwLabel: ['Password for {name}', 'Пароль для {name}', 'رمز {name}'],
   pwHint: ['This account has full access, so it has its own password.', 'У этого аккаунта полный доступ, поэтому у него свой пароль.', 'این حساب دسترسی کامل دارد، برای همین رمز جداگانه دارد.'],
@@ -3082,7 +3111,7 @@ Object.assign(TXT, {
   rc_prods: ['Products on the paper (choose from the list)', 'Товары в накладной (выберите из списка)', 'کالاهای روی برگه (از فهرست انتخاب کنید)'],
   rc_cashDone: ['In the Cash book as a cash sale of this day.', 'В Кассе как продажа за наличные в этот день.', 'در دفتر صندوق به‌عنوان فروش نقدی همین روز ثبت می‌شود.'],
   hx_notInCash: ['In the Cash book as a cash sale of this day.', 'В Кассе как продажа за наличные в этот день.', 'در دفتر صندوق به‌عنوان فروش نقدی همین روز ثبت می‌شود.'],
-  modeInv: ["Inventory", "Инвентаризация", "انبارگردانی"],
+  modeInv: ["Inventory", "Подсчёт", "انبارگردانی"],
   tt_hxinv: ["Inventory count", "Подсчёт товара", "شمارش انبار"],
   inv_search: ["Search product…", "Найти товар…", "جستجوی کالا…"],
   inv_newProd: ["+ New product", "+ Новый товар", "+ کالای جدید"],
@@ -3258,18 +3287,19 @@ function later(fn, ms) { let h = 0; return () => { clearTimeout(h); h = setTimeo
                   older than the save – it is thrown away (isOld() is true) and the data is downloaded once more.
      load.now()   refresh buttons: a download that is already running is enough.
      load.soft()  opening a tab: nothing to do when the data is younger than 30 seconds (or the given time). */
+let loadNo = 0;                   // downloads are numbered: tells which one began later (the phone's clock may be wrong or change)
 function loader(fn) {
-  let run = null, again = false, got = 0;
+  let run = null, again = false, got = -1e12;
   const load = () => {
     if (run) { again = true; return run; }
     run = (async () => {
-      try { do { again = false; load.started = Date.now(); const at = load.started; if (await fn(() => again) !== false) got = at; } while (again); } finally { run = null; }
+      try { do { again = false; load.started = ++loadNo; const at = performance.now(); if (await fn(() => again) !== false) got = at; } while (again); } finally { run = null; }
     })();
     return run;
   };
   load.started = 0;
   load.now = () => run || load();
-  load.soft = ms => run || (Date.now() - got < (ms || 30000) ? Promise.resolve() : load());
+  load.soft = ms => run || (performance.now() - got < (ms || 30000) ? Promise.resolve() : load());
   return load;
 }
 async function getJson(action) {          // one of the reading links of the Google Sheet -> { j: the answer, raw: its text without the time }
@@ -3350,7 +3380,7 @@ function renderChrome() {
   $('cartSum').replaceChildren(el('span', { class: 'num' }, money(cartTotal())));
   $('sellerBtn').textContent = settings.seller ? '👤 ' + settings.seller + (isAdmin() ? ' 🔑' : '') : t('setUp');
   $('logBtn').classList.toggle('hidden', !(isAdmin() && view === home()));
-  { const nChk = isAdmin() && view === home() && hxData && hxData.invoices ? chkCount() : 0; $('chkBtn').classList.toggle('hidden', !(isAdmin() && view === home())); $('chkBtn').textContent = '✔' + (nChk ? ' ' + nChk : ''); $('chkBtn').style.background = nChk ? '#fdf1de' : ''; $('chkBtn').style.color = nChk ? '#8a5a00' : ''; }
+  { const nChk = isAdmin() && view === home() && hxData && hxData.invoices ? chkCount() : 0; $('chkBtn').classList.toggle('hidden', !(isAdmin() && view === home())); $('chkBtn').textContent = nChk ? '⚠ ' + nChk : '✔'; $('chkBtn').setAttribute('aria-label', t('tt_hxchk')); $('chkBtn').style.background = nChk ? '#fdf1de' : ''; $('chkBtn').style.color = nChk ? '#8a5a00' : ''; }
   $('backBtn').textContent = t('back');
   const pend = sales.filter(s => s.status === 'pending').length + outbox.length;
   $('pendingBtn').classList.toggle('hidden', !pend);
@@ -3612,7 +3642,7 @@ async function flush() {
       let res;
       try { res = await api({ action: 'sale', code: settings.code, sale: s }); }
       catch (e) { s.error = 'offline'; break; }
-      if (res && res.ok) { s.status = 'sent'; s.invoice = res.invoice; delete s.error; if (s.payment && s.payment.mode !== 'paid') creditSent = true; }
+      if (res && res.ok) { cashSentAdd(cashOfSale(s, cashStart())); s.status = 'sent'; s.invoice = res.invoice; delete s.error; if (s.payment && s.payment.mode !== 'paid') creditSent = true; }
       else {
         s.error = (res && res.error) || 'unknown';
         if (s.error === 'bad_pass' || s.error === 'locked') { saveSales(); passFailed(s.error); break; }
@@ -3884,7 +3914,7 @@ let loadingDebts = false, flushingOut = false;
 const loadDebts = loader(async isOld => {
   if (!apiUrl()) return false;
   loadingDebts = true;
-  const began = Date.now(), hadErr = debtsLoadError; let same = false, ok = false;
+  const began = loadDebts.started, hadErr = debtsLoadError; let same = false, ok = false;
   try {
     const { j: res, raw } = await getJson('debts');
     if (isOld()) { ok = null; return false; }          // something was saved meanwhile – this answer may not have it yet
@@ -3926,6 +3956,7 @@ async function flushOutbox() {
       let res;
       try { res = await api(body); } catch (e) { o.error = 'offline'; break; }
       if (res && res.ok) {
+        cashSentAdd(cashOfRec(o, cashStart()));
         outbox = outbox.filter(x => x !== o); sent++; applyLocally(o);
       } else {
         o.error = (res && res.error) || 'unknown';
@@ -4731,20 +4762,33 @@ const CASH_CATS = { out: [['sup', 'Supplier'], ['bank', 'To the bank / safe'], [
 function catLabel(raw) { for (const k of ['out', 'in', 'old']) { const f = CASH_CATS[k].find(c => c[1] === raw); if (f) return t('cat_' + f[0]); } return raw || ''; }
 function ymdLocal(iso) { const d = new Date(iso); return isNaN(d) ? todayYmd() : d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 function cashStart() { return cashData && cashData.started ? cashData.start : ''; }
+// how much one waiting record / sale changes the cash in the shop
+function cashOfRec(o, st) {
+  const x = o.data; if (!(x.d >= st)) return 0;
+  if (o.kind === 'cash') return (x.t === 'in' ? 1 : -1) * num(x.amount);
+  if (o.kind === 'cost') return x.from === 'cash' ? -num(x.amount) : 0;
+  if (o.kind !== 'debt' || x.m !== 'cash') return 0;
+  const c = custById(x.c), usd = c && c.cur === 'USD';
+  return x.t === 'paid' ? (usd ? num(x.rb) : num(x.paid)) : x.t === 'gave' ? -(usd ? num(x.rb) : num(x.took)) : 0;
+}
+function cashOfSale(s, st) {
+  if (!s.payment || ymdLocal(s.createdAt) < st || (s.payment.method || 'cash') !== 'cash') return 0;
+  return s.payment.mode === 'paid' ? saleTotal(s) : s.payment.mode === 'part' ? num(s.payment.paidNow) : 0;
+}
+// Just sent, but the cash on this phone was downloaded before that: kept in the number until the next download, so it does not jump back for a moment.
+let cashSent = [];
+function cashSentAdd(delta) { if (cashStart() && delta) cashSent.push({ delta, no: loadNo }); }
 // what this phone has made but the sheet has not got yet: waiting cash entries, debt records paid in cash, sales paid in cash
 function cashPending() {
   const st = cashStart(), list = []; let delta = 0;
   if (!st) return { delta: 0, list };
   outbox.forEach(o => {
-    if (o.kind === 'cash' && o.data.d >= st) { delta += (o.data.t === 'in' ? 1 : -1) * num(o.data.amount); list.push(o.data); }
-    if (o.kind === 'cost' && o.data.from === 'cash' && o.data.d >= st) { delta -= num(o.data.amount); list.push(Object.assign({ cost: true }, o.data)); }
-    if (o.kind === 'debt' && o.data.d >= st && o.data.m === 'cash') { const uc = custById(o.data.c), u = uc && uc.cur === 'USD'; if (o.data.t === 'paid') delta += u ? num(o.data.rb) : num(o.data.paid); if (o.data.t === 'gave') delta -= u ? num(o.data.rb) : num(o.data.took); }
+    delta += cashOfRec(o, st);
+    if (o.kind === 'cash' && o.data.d >= st) list.push(o.data);
+    if (o.kind === 'cost' && o.data.from === 'cash' && o.data.d >= st) list.push(Object.assign({ cost: true }, o.data));
   });
-  sales.forEach(s => {
-    if (s.status !== 'pending' || !s.payment || ymdLocal(s.createdAt) < st || (s.payment.method || 'cash') !== 'cash') return;
-    if (s.payment.mode === 'paid') delta += saleTotal(s);
-    if (s.payment.mode === 'part') delta += num(s.payment.paidNow);
-  });
+  sales.forEach(s => { if (s.status === 'pending') delta += cashOfSale(s, st); });
+  cashSent.forEach(x => { delta += x.delta; });
   return { delta: r2(delta), list };
 }
 function cashNow() { return cashStart() ? r2(num(cashData.balance) + cashPending().delta) : null; }
@@ -4755,6 +4799,7 @@ const loadCash = loader(async isOld => {
     const { j: res } = await getJson('cash');
     if (isOld()) { ok = null; return false; }
     if (res.ok) { cashData = res.started ? { started: true, start: res.start, opening: res.opening, balance: res.balance, items: res.items || [], time: res.time } : { started: false, time: res.time };
+      cashSent = cashSent.filter(x => x.no >= loadCash.started);
       LS.set('cash', cashData); cashErr = ''; ok = true; }
     else cashErr = res.error || 'error';
   } catch (e) { cashErr = 'offline'; }
@@ -4770,10 +4815,17 @@ function cashLine(x) {   // title + subtitle of one row
   if (x.kind === 'cost') return [t('cl_cost') + ' · ' + costCatLabel(x.cat), [x.n, x.to].filter(Boolean).join(' · ')];
   return [t(x.t === 'in' ? 'cl_in' : x.t === 'out' ? 'cl_out' : 'cl_fix') + (x.cat ? ' · ' + catLabel(x.cat) : ''), x.n || ''];
 }
+function cashDayPaint(st) {          // what came in and went out today (only shown – the balance itself comes from the sheet)
+  const box = $('cashDay'); box.textContent = ''; if (!st) return;
+  const day = todayYmd(); let a = 0, b = 0;
+  (cashData.items || []).forEach(x => { if (x.d !== day || !x.dir || x.kind === 'open' || x.t === 'fix') return; if (x.dir > 0) a += num(x.amt); else b += num(x.amt); });
+  box.append(el('span', { class: 'in1' }, t('cashDayIn', { a: money(a) })), el('span', { class: 'out1' }, t('cashDayOut', { a: money(b) })));
+}
 function renderCash() {
   const st = cashStart(), now = cashNow(), admin = isAdmin();
   const v = $('cashVal'); v.textContent = now === null ? '—' : money(now); v.classList.toggle('neg', now !== null && now < 0);
   $('cashSince').textContent = st ? t('cashSince', { d: dLong(st), a: money(num(cashData.opening)) }) : '';
+  cashDayPaint(st);
   $('cashBtns').classList.toggle('hidden', !st);
   $('cashNote').textContent = '';
   if (!st) $('cashNote').append(el('div', { class: 'msg warn' }, admin ? t('startHint') : t('cashNotStarted')));
@@ -5909,11 +5961,13 @@ function renderRecs() {
   });
   $('hxrMore').classList.toggle('hidden', list.length <= rcShown);
 }
+// the customer of a record for the lists: without the notes about the payment and the page number behind the name (the full text stays on the record)
+function recWho(c) { return String(c || '').replace(/\s*[–-]\s*(ON CREDIT|paid (in|by) )[^]*$/i, '').replace(/,?\s*\b(N\d{2}|CM[A-Z0-9]{9})\b(?=\))/, '').replace(/\s*\(\s*\)/g, '').trim(); }
 function recRow(r) {
   const cn = recCounted(r), fl = recFlags(r), n = recLines(r).length;
   return el('button', { type: 'button', class: 'dl', onclick: () => { rcSel = r.id; show('v-hxrec', true); } },
     el('div', { class: 'd-main' },
-      el('div', { class: 'd-top', dir: 'auto' }, t('hx_recNo', { n: r.doc }) + (r.c ? ' · ' + r.c : '') + (r.x ? ' 🗑' : '')),
+      el('div', { class: 'd-top', dir: 'auto' }, t('hx_recNo', { n: r.doc }) + (recWho(r.c) ? ' · ' + recWho(r.c) : '') + (r.x ? ' 🗑' : '')),
       el('div', { class: 'd-sub', dir: 'auto' }, [hxLn(n), recPayShort(r)].join(' · ')),
       fl.length ? el('div', { class: 'hxflags' }, ...fl.map(f => el('span', null, '⚠ ' + t('hx_f_' + f)))) : null),
     el('div', { class: 'd-amt' }, el('span', { class: 'num' }, plain(cn)), el('small', null, recPill(r))));
@@ -7272,6 +7326,7 @@ $('cashInBtn').addEventListener('click', () => openCashEntry('in'));
 $('cashOutBtn').addEventListener('click', () => openCashEntry('out'));
 $('cxSave').addEventListener('click', saveCashEntry);
 $('cxAmt').addEventListener('input', paintCashEntry);
+$('cashCountBox').querySelector('h2').addEventListener('click', () => $('cashCountBox').classList.toggle('closed'));
 $('cashRefresh').addEventListener('click', () => { flushOutbox(); loadCash.now(); });
 $('cashMore').addEventListener('click', () => { cashShown += 60; renderCash(); });
 $('cashStartBtn').addEventListener('click', cashStartSave);
@@ -7313,6 +7368,7 @@ $('payCust').addEventListener('click', () => openPicker(id => {
 $('paidNow').addEventListener('input', e => { cart.pay.paidNow = e.target.value; saveCart(); });
 $('dTookBtn').addEventListener('click', () => openEntry('took', ''));
 $('dPaidBtn').addEventListener('click', () => openEntry('paid', ''));
+['dOwe', 'dWeOwe'].forEach((id, i) => $(id).parentNode.addEventListener('click', () => { dFilter = i ? 'we' : 'owe'; dQuery = ''; $('dSearch').value = ''; renderDebts(); }));
 const dSearchDraw = later(() => { if (view === 'v-debts') renderDebts(); });
 $('dSearch').addEventListener('input', e => { dQuery = e.target.value; dSearchDraw(); });
 $('dRefresh').addEventListener('click', () => { $('dSync').textContent = t('updating'); flushOutbox(); loadDebts.now(); });
