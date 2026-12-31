@@ -10,6 +10,8 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <title>Shop Sales</title>
 <style>
   :root {
@@ -427,6 +429,7 @@
   .invsavebar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; padding: 10px 12px calc(10px + var(--safe-b)); background: linear-gradient(to top, var(--bg) 70%, rgba(245,246,244,0)); }
   .invsavebar button { display: block; width: 100%; max-width: 596px; margin: 0 auto; background: var(--accent); color: #fff; border: 0; border-radius: 14px; padding: 15px 18px; font-size: 17px; font-weight: 600; box-shadow: 0 4px 14px rgba(15,95,88,.35); }
   .invsavebar button:disabled { opacity: .6; }
+  .updbar { position: fixed; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 90; border: 0; border-radius: 12px; padding: 14px; font: inherit; font-weight: 700; background: #0f5f58; color: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.28); }
 </style>
 </head>
 <body>
@@ -1273,7 +1276,7 @@
 const CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbwGbkhFcwYDjyyqD1D7PsGA3badrdhPVm7x6hX5V3GT7aEBp1FKZxxU_WgSYh24VOsaTg/exec'
 };
-const APP_VERSION = '1.0';
+const APP_VERSION = '1.1';
 
 /* Built-in product list (used until the phone downloads the list from the Google Sheet). */
 const FALLBACK_PRODUCTS = [
@@ -1954,6 +1957,7 @@ const TXT = {
   setUp: ['Set up', 'Настроить', 'تنظیم'],
   history: ['History', 'История', 'سابقه'],
   notSentN: ['⏳ {n} not sent', '⏳ {n} не отправлено', '⏳ {n} ارسال نشده'],
+  newVersion: ['↻ A new version is ready – tap to update', '↻ Есть новая версия – нажмите, чтобы обновить', '↻ نسخهٔ تازه آماده است – برای به‌روزرسانی بزنید'],
   back: ['‹ Back', '‹ Назад', '› بازگشت'],
   back2: ['Back', 'Назад', 'بازگشت'],
   modeCash: ['Cash', 'Касса', 'صندوق'],
@@ -3217,9 +3221,10 @@ function el(tag, attrs, ...kids) {
 }
 function num(v) { const n = parseFloat(String(v === null || v === undefined ? '' : v).replace(/\s/g, '').replace(',', '.')); return isFinite(n) ? n : 0; }
 function r2(n) { return Math.round(n * 100) / 100; }
-function money(n) { return r2(n).toLocaleString('ru-RU', { maximumFractionDigits: 2 }) + ' ₽'; }
+const FMT_RU = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });      // made once – building a formatter for every number is slow
+function money(n) { return FMT_RU.format(r2(n)) + ' ₽'; }
 // pages kept in US dollars (the exchange office): amounts are dollars, every line also keeps the rate and the rubles
-function moneyC(n, cur) { return cur === 'USD' ? r2(n).toLocaleString('ru-RU', { maximumFractionDigits: 2 }) + ' $' : money(n); }
+function moneyC(n, cur) { return cur === 'USD' ? FMT_RU.format(r2(n)) + ' $' : money(n); }
 function symC(cur) { return cur === 'USD' ? '$' : '₽'; }
 function usdSync(P, src) {          // dollars, rate and rubles stay linked: change one, the others follow
   const A = $(P.a), R = $(P.r), B = $(P.b);
@@ -3235,7 +3240,7 @@ function usdRead(P, amt) {           // {r, rb}: the rate and the rubles for a d
   return { r, rb };
 }
 function usdSub(l) { return l && num(l.rb) > 0 ? (num(l.r) > 0 ? t('atRate', { r: plain(l.rb), k: plain(l.r) }) : plain(l.rb) + ' ₽') : ''; }
-function plain(n) { return r2(n).toLocaleString('ru-RU', { maximumFractionDigits: 2 }); }
+function plain(n) { return FMT_RU.format(r2(n)); }
 function uid() { try { return crypto.randomUUID(); } catch (e) { return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10); } }
 function lineSum(l) { return r2(l.basis === 'each' ? num(l.qty) * num(l.per) * num(l.price) : num(l.qty) * num(l.price)); }
 function cartTotal() { return r2(cart.lines.reduce((a, l) => a + lineSum(l), 0)); }
@@ -3244,6 +3249,39 @@ function plural(u, n) { return uQty(u, n); }
 function perLabel(p) { return t('perLbl', { inner: uOne(p.innerUnit), unit: uOne(p.qtyUnit) }); }
 function priceLabel(p) { return t('priceLbl', { unit: uOne(p.basis === 'each' ? p.innerUnit : p.qtyUnit) }); }
 function dt(iso) { const d = new Date(iso); return d.toLocaleDateString('ru-RU') + ' ' + d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }); }
+// search boxes: the list is drawn when you stop typing for a moment, not after every letter
+function later(fn, ms) { let h = 0; return () => { clearTimeout(h); h = setTimeout(fn, ms || 130); }; }
+
+/* ---------- downloads: one at a time, and nothing is downloaded twice in a row ----------
+   fn(isOld) does one download; it returns false when nothing was downloaded. The result has 3 ways to be called:
+     load()       after something was saved: always gets the newest data. Called while a download is running, that answer may be
+                  older than the save – it is thrown away (isOld() is true) and the data is downloaded once more.
+     load.now()   refresh buttons: a download that is already running is enough.
+     load.soft()  opening a tab: nothing to do when the data is younger than 30 seconds (or the given time). */
+function loader(fn) {
+  let run = null, again = false, got = 0;
+  const load = () => {
+    if (run) { again = true; return run; }
+    run = (async () => {
+      try { do { again = false; load.started = Date.now(); const at = load.started; if (await fn(() => again) !== false) got = at; } while (again); } finally { run = null; }
+    })();
+    return run;
+  };
+  load.started = 0;
+  load.now = () => run || load();
+  load.soft = ms => run || (Date.now() - got < (ms || 30000) ? Promise.resolve() : load());
+  return load;
+}
+async function getJson(action) {          // one of the reading links of the Google Sheet -> { j: the answer, raw: its text without the time }
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 30000), base = apiUrl();
+  try {
+    const txt = await (await fetch(base + (base.includes('?') ? '&' : '?') + 'action=' + action + '&code=' + encodeURIComponent(settings.code || ''), { signal: ctl.signal })).text();
+    const j = JSON.parse(txt); showWarn(j, action);
+    return { j, raw: rawOf(txt) };
+  } finally { clearTimeout(tm); }
+}
+function rawOf(txt) { const m = /,"time":"[^"]*"\}$/.exec(txt); return m ? txt.slice(0, m.index) : ''; }     // '' = cannot be compared
+
 let toastTimer;
 function toast(t) {
   let n = document.querySelector('.toast'); if (!n) { n = el('div', { class: 'toast' }); document.body.append(n); }
@@ -3272,7 +3310,7 @@ Object.assign(TITLES, { 'v-hxrecs': 'tt_hxrecs', 'v-hxrec': 'tt_hxrec', 'v-hxrec
 let view = '';
 let mode = LS.get('mode', 'debts');          // which part of the app: 'debts' or 'sales'
 function home() { return mode === 'sales' ? 'v-sale' : mode === 'cash' ? 'v-cash' : mode === 'costs' ? 'v-costs' : mode === 'ships' && isAdmin() ? 'v-ships' : mode === 'buys' && hxCan() ? 'v-hxbuys' : mode === 'inv' && hxCan() ? 'v-hxinv' : 'v-debts'; }
-function setMode(m) { mode = m; LS.set('mode', m); viewStack = []; show(home()); if (m === 'debts') { loadDebts(); flushOutbox(); } else if (m === 'costs') { flushOutbox(); loadCosts(); loadCash(); } else if (m === 'ships') loadShips(); else if (m === 'buys') loadHist(); else if (m === 'inv') { loadHist(); invLoad(); } else loadCash(); }
+function setMode(m) { mode = m; LS.set('mode', m); viewStack = []; show(home()); if (m === 'debts') { loadDebts.soft(); loadCash.soft(); flushOutbox(); } else if (m === 'costs') { flushOutbox(); loadCosts.soft(); loadCash.soft(); } else if (m === 'ships') loadShips.soft(); else if (m === 'buys') loadHist.soft(); else if (m === 'inv') { loadHist.soft(); invLoad.soft(); } else loadCash.soft(); }
 function show(v, push) {
   if (push && view && view !== v) viewStack.push(view);
   view = v;
@@ -3537,21 +3575,26 @@ function checkAdmin() {             // after the product list (with the admin in
   if (waitingForPass()) askPass();
 }
 // Rows in the Google Sheet that the app cannot use (e.g. a date it cannot read) are never dropped silently.
-function showWarn(j) {
-  const bar = $('warnBar'); if (!bar || !j || !Array.isArray(j.warn)) return;
-  bar.classList.toggle('hidden', !j.warn.length);
+// Every download keeps its own warnings, so a clean answer about the cash does not wipe a warning about the debts.
+const warnBy = {};
+function showWarn(j, from) {
+  const bar = $('warnBar'); if (!bar || !j || !Array.isArray(j.warn) || !/^(debts|cash|costs|hist|ships|stkRead)$/.test(from || '')) return;
+  warnBy[from] = j.warn;
+  const all = [...new Set(Object.values(warnBy).flat())];
+  bar.classList.toggle('hidden', !all.length);
   bar.textContent = '';
-  if (!j.warn.length) return;
-  bar.append(el('b', {}, t('warnRows')), ...j.warn.slice(0, 6).map(w => el('div', {}, '• ' + w)));
+  if (!all.length) return;
+  bar.append(el('b', {}, t('warnRows')), ...all.slice(0, 6).map(w => el('div', {}, '• ' + w)));
 }
 async function api(body) {
   if (settings.pass && body.pass === undefined) body.pass = settings.pass;
-  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 25000);
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 45000);      // the sheet itself may wait up to 25 s for another phone to finish
   try {
     // No custom headers: keeps it a "simple" request that Google accepts from any site.
     const r = await fetch(apiUrl(), { method: 'POST', body: JSON.stringify(body), signal: ctl.signal, redirect: 'follow' });
-    const j = await r.json();
-    showWarn(j);
+    const txt = await r.text(), j = JSON.parse(txt);
+    showWarn(j, body.action);
+    if (body.action === 'hist' && j && j.ok) Object.defineProperty(j, 'raw', { value: rawOf(txt) });
     return j;
   } finally { clearTimeout(t); }
 }
@@ -3759,8 +3802,9 @@ let outbox = LS.get('outbox', []).filter(o => o.kind !== 'cancelDebt');   // deb
 // Records can only be cancelled by the accountant in the Google Sheet (Status column), never on a phone.
 let debtsLoadError = '', dFilter = 'owe', dQuery = '', curCust = null, entry = null, savedBanner = null;
 let ceEdit = null, ceReturn = null, ceType = 'customer', ceCur = '', ceConfirm = false, pickCb = null;
-const saveOutbox = () => LS.set('outbox', outbox);
-const saveDebts = () => LS.set('debts', debts);
+let debtsRaw = '';        // the last downloaded answer, to see that nothing has changed
+const saveOutbox = () => { effMemo = null; LS.set('outbox', outbox); };
+const saveDebts = () => { effMemo = null; debtsRaw = ''; LS.set('debts', debts); };
 const LATE_DAYS = 14;
 // took-column types make the balance go up (he owes more); paid-column types make it go down.
 const DTYPES = {
@@ -3779,21 +3823,33 @@ function mapType(t, c) {
   const allowed = typesFor(c); if (allowed.includes(t)) return t;
   const col = (DTYPES[t] || DTYPES.took).col; return allowed.find(x => DTYPES[x].col === col) || allowed[0];
 }
-function customersEff() {
-  const m = new Map(debts.customers.map(c => [c.id, Object.assign({}, c)]));
-  outbox.forEach(o => { if (o.kind === 'customer') m.set(o.data.id, Object.assign(m.get(o.data.id) || {}, o.data, { pending: true })); });
-  return [...m.values()];
-}
-function linesEff() {
-  const out = debts.lines.map(l => Object.assign({}, l));
+// Customers and records as this phone sees them: the downloaded ones + what is still waiting to be sent.
+// One page asks for them hundreds of times while it is drawn, so they are worked out once and forgotten as soon as the drawing is over.
+let effMemo = null;
+function eff() {
+  const m = effMemo, cs = debts.customers, ls = debts.lines;
+  if (m && m.cs === cs && m.cn === cs.length && m.ls === ls && m.ln === ls.length && m.ob === outbox && m.on === outbox.length) return m;
+  const byId = new Map(cs.map(c => [c.id, Object.assign({}, c)]));
+  outbox.forEach(o => { if (o.kind === 'customer') byId.set(o.data.id, Object.assign(byId.get(o.data.id) || {}, o.data, { pending: true })); });
+  const out = ls.map(l => Object.assign({}, l));
   outbox.forEach(o => { if (o.kind === 'debt') out.push(Object.assign({ pending: true }, o.data)); });
-  outbox.forEach(o => { if (o.kind === 'editDebt') { const l = out.find(x => x.id === o.data.id); if (l) Object.assign(l, o.data, { pending: true }); } });
-  return out;
+  if (outbox.some(o => o.kind === 'editDebt')) {
+    const at = new Map(); out.forEach(l => { if (!at.has(l.id)) at.set(l.id, l); });
+    outbox.forEach(o => { if (o.kind === 'editDebt') { const l = at.get(o.data.id); if (l) Object.assign(l, o.data, { pending: true }); } });
+  }
+  const byCust = new Map(); out.forEach(l => { const a = byCust.get(l.c); if (a) a.push(l); else byCust.set(l.c, [l]); });
+  const name = new Map(), nameFa = new Map(), low = v => String(v || '').trim().toLowerCase();
+  byId.forEach(c => { const n = low(c.name), f = low(c.nameFa); if (!name.has(n)) name.set(n, c); if (!nameFa.has(f)) nameFa.set(f, c); });
+  effMemo = { cs, cn: cs.length, ls, ln: ls.length, ob: outbox, on: outbox.length, byId, lines: out, byCust, name, nameFa };
+  queueMicrotask(() => { effMemo = null; });
+  return effMemo;
 }
-function custById(id) { return customersEff().find(c => c.id === id) || null; }
+function customersEff() { return [...eff().byId.values()]; }
+function linesEff() { return eff().lines.slice(); }
+function custById(id) { return eff().byId.get(id) || null; }
 function hasInv(v) { return /[1-9]/.test(String(v === undefined || v === null ? '' : v)); }     // "", "0", "00", "-" = no bill number
 function missingInv(l) { return l.t === 'took' && l.s !== 'notebook' && !hasInv(l.inv); }   // old notebook pages had no bills
-function custLines(id) { return linesEff().filter(l => l.c === id); }
+function custLines(id) { return (eff().byCust.get(id) || []).slice(); }
 function custStats(id, lines) {
   lines = lines || custLines(id);
   let bal = 0, lastPaid = '', lastDate = '', credit = 0;
@@ -3825,18 +3881,29 @@ function fmtTime(iso) { const m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/.
 
 /* ---- talking to the Google Sheet ---- */
 let loadingDebts = false, flushingOut = false;
-async function loadDebts() {
-  if (!apiUrl() || loadingDebts) return;
+const loadDebts = loader(async isOld => {
+  if (!apiUrl()) return false;
   loadingDebts = true;
-  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 20000);
+  const began = Date.now(), hadErr = debtsLoadError; let same = false, ok = false;
   try {
-    const u = apiUrl() + (apiUrl().includes('?') ? '&' : '?') + 'action=debts&code=' + encodeURIComponent(settings.code || '');
-    const res = await (await fetch(u, { signal: ctl.signal })).json(); showWarn(res);
-    if (res.ok) { debts = { customers: res.customers || [], lines: res.lines || [], time: res.time }; saveDebts(); debtsLoadError = ''; }
-    else debtsLoadError = res.error || 'error';
+    const { j: res, raw } = await getJson('debts');
+    if (isOld()) { ok = null; return false; }          // something was saved meanwhile – this answer may not have it yet
+    if (res.ok) {
+      ok = true; debtsLoadError = ''; same = !!raw && raw === debtsRaw;
+      if (same) debts.time = res.time;
+      else { debts = { customers: res.customers || [], lines: res.lines || [], time: res.time }; saveDebts(); debtsRaw = raw; }
+    } else debtsLoadError = res.error || 'error';
   } catch (e) { debtsLoadError = 'offline'; }
-  finally { clearTimeout(t); loadingDebts = false; rerenderDebts(); loadCash(); }
-}
+  finally {
+    loadingDebts = false;
+    if (ok !== null) {
+      if (same && !hadErr) { if (view === 'v-debts') $('dSync').textContent = syncText(); }      // nothing new: the page stays as it is
+      else rerenderDebts();
+      if (loadCash.started < began) loadCash();
+    }
+  }
+  return ok === true;
+});
 function rerenderDebts() {
   if (view === 'v-debts') renderDebts(); else if (view === 'v-customer') renderCustomer(); else if (view === 'v-log') renderLog();
   else if (view === 'v-review') paintPay();
@@ -4485,7 +4552,7 @@ const LOG_F = { all: x => !logQuiet(x),
   check: x => !logQuiet(x) && /(_edit|_del|_restore|cancel|cash_count|cash_open|sale_pay)/.test(x.code) || x.code === 'sheet',
   cust: x => !logQuiet(x) && /^cust_/.test(x.code),
   other: x => logQuiet(x) };
-function openLog() { logShown = 150; show('v-log', true); loadLog(); loadDebts(); loadCosts(); }
+function openLog() { logShown = 150; show('v-log', true); loadLog(); loadDebts.soft(); loadCosts.soft(); }
 async function loadLog() {
   if (loadingLog) return;
   loadingLog = true; logErr = '';
@@ -4681,19 +4748,19 @@ function cashPending() {
   return { delta: r2(delta), list };
 }
 function cashNow() { return cashStart() ? r2(num(cashData.balance) + cashPending().delta) : null; }
-async function loadCash() {
-  if (!apiUrl() || loadingCash) return;
-  loadingCash = true;
-  const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 20000);
+const loadCash = loader(async isOld => {
+  if (!apiUrl()) return false;
+  loadingCash = true; let ok = false;
   try {
-    const u = apiUrl() + (apiUrl().includes('?') ? '&' : '?') + 'action=cash&code=' + encodeURIComponent(settings.code || '');
-    const res = await (await fetch(u, { signal: ctl.signal })).json(); showWarn(res);
+    const { j: res } = await getJson('cash');
+    if (isOld()) { ok = null; return false; }
     if (res.ok) { cashData = res.started ? { started: true, start: res.start, opening: res.opening, balance: res.balance, items: res.items || [], time: res.time } : { started: false, time: res.time };
-      LS.set('cash', cashData); cashErr = ''; }
+      LS.set('cash', cashData); cashErr = ''; ok = true; }
     else cashErr = res.error || 'error';
   } catch (e) { cashErr = 'offline'; }
-  finally { clearTimeout(tm); loadingCash = false; if (view === 'v-cash') renderCash(); renderChrome(); }
-}
+  finally { loadingCash = false; if (ok !== null) { if (view === 'v-cash') renderCash(); renderChrome(); } }
+  return ok === true;
+});
 function cashLine(x) {   // title + subtitle of one row
   const how = x.m ? METHODS[x.m] || x.m : '';
   if (x.kind === 'open') return [t('cl_open'), ''];
@@ -4901,18 +4968,19 @@ function isOwnerCost(x) { return x.cat === OWNER_CAT; }
 let costData = LS.get('costs', { items: null }), costErr = '', loadingCosts = false, coShown = 80, coCat = '', coQuery = '', coE = null, costDet = null;
 let coMonth = LS.get('coMonth', '');   // 'YYYY-MM', or 'all'
 function ymNow() { return todayYmd().slice(0, 7); }
-async function loadCosts() {
-  if (!apiUrl() || loadingCosts) return;
-  loadingCosts = true; if (view === 'v-costs') renderCosts();
-  const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 20000);
+const loadCosts = loader(async isOld => {
+  if (!apiUrl()) return false;
+  loadingCosts = true; if (view === 'v-costs') { if (costData.items === null) renderCosts(); else spin('coInfo', true); }
+  let ok = false;
   try {
-    const u = apiUrl() + (apiUrl().includes('?') ? '&' : '?') + 'action=costs&code=' + encodeURIComponent(settings.code || '');
-    const res = await (await fetch(u, { signal: ctl.signal })).json(); showWarn(res);
-    if (res.ok) { costData = { items: res.items || [], time: res.time }; LS.set('costs', costData); costErr = ''; }
+    const { j: res } = await getJson('costs');
+    if (isOld()) { ok = null; return false; }
+    if (res.ok) { costData = { items: res.items || [], time: res.time }; LS.set('costs', costData); costErr = ''; ok = true; }
     else costErr = res.error === 'unknown_action' ? 'old_script' : (res.error || 'error');
   } catch (e) { costErr = 'offline'; }
-  finally { clearTimeout(tm); loadingCosts = false; if (view === 'v-costs') renderCosts(); if (view === 'v-costdetail') paintCostDetail(); }
-}
+  finally { loadingCosts = false; if (ok !== null) { if (view === 'v-costs') renderCosts(); if (view === 'v-costdetail') paintCostDetail(); } }
+  return ok === true;
+});
 function costsAll() {   // the sheet's costs + the ones waiting on this phone
   const list = (costData.items || []).slice();
   outbox.forEach(o => { if (o.kind === 'cost') list.push({ id: o.data.id, d: o.data.d, cat: o.data.cat, what: o.data.what, to: o.data.to, amt: num(o.data.amount),
@@ -5097,7 +5165,8 @@ const curLabel = k => k === 'IQD' ? t('sh_dinar') : k === 'USD' ? '$' : k === 'K
 let kE = null;
 function shShips() { return shipData.ships || []; }
 function curShip() { return shShips().find(s => s.id === shipSel) || null; }
-function shNum(n, d) { return r2(n).toLocaleString('en-US', { minimumFractionDigits: d === undefined ? 0 : d, maximumFractionDigits: d === undefined ? 2 : d }); }
+const FMT_EN = {};
+function shNum(n, d) { const k = d === undefined ? 'x' : d; return (FMT_EN[k] || (FMT_EN[k] = new Intl.NumberFormat('en-US', { minimumFractionDigits: d === undefined ? 0 : d, maximumFractionDigits: d === undefined ? 2 : d }))).format(r2(n)); }
 function usd(n) { return '$' + shNum(n, Math.abs(n) >= 1000 ? 0 : 2); }
 function rub0(n) { return shNum(n, Math.abs(n) >= 100 ? 0 : 2) + ' ₽'; }
 function kids(n, ...c) { c.forEach(x => { if (x !== null && x !== undefined && x !== false) n.append(x); }); return n; }
@@ -5153,16 +5222,18 @@ function shDays(s) {
   const end = s.st >= 5 && s.sd ? s.sd : todayYmd(), n = Math.round((new Date(end + 'T12:00:00') - new Date(s.bd + 'T12:00:00')) / 864e5);
   return n >= 0 ? n + 1 : 0;
 }
-async function loadShips() {
-  if (!apiUrl() || loadingShips || !isAdmin()) return;
-  loadingShips = true; shRepaint();
+const loadShips = loader(async isOld => {
+  if (!apiUrl() || !isAdmin()) return false;
+  loadingShips = true; if (shipData.ships === null) shRepaint(); else spin('spInfo', true);
   let r; try { r = await api({ action: 'ships', code: settings.code, seller: settings.seller }); } catch (e) { r = { ok: false, error: 'offline' }; }
   loadingShips = false;
+  if (isOld()) return false;
   if (r && r.ok) { shipData = { ships: r.ships || [], time: r.time }; LS.set('ships', shipData); shipErr = ''; }
-  else if (r && (r.error === 'bad_pass' || r.error === 'locked')) { passFailed(r.error); return; }
+  else if (r && (r.error === 'bad_pass' || r.error === 'locked')) { passFailed(r.error); return false; }
   else shipErr = r && r.error === 'unknown_action' ? 'old_script' : (r && r.error) || 'error';
   shRepaint();
-}
+  return !!(r && r.ok);
+});
 function shRepaint() { if (view === 'v-ships') renderShips(); else if (view === 'v-shipdetail') paintShipDetail(); }
 async function shCall(body) {
   let r; try { r = await api(Object.assign({ code: settings.code, seller: settings.seller }, body)); } catch (e) { r = { ok: false, error: 'offline' }; }
@@ -5176,7 +5247,7 @@ function shBody(s) { return { id: s.id, name: s.name, frm: s.frm, seller: s.sell
 /* the list */
 function renderShips() {
   const all = shShips(), tabs = $('spTabs'); tabs.textContent = '';
-  [['ships', 'sh_tabShips'], ['wh', 'sh_tabWh'], ['goods', 'sh_tabGoods']].forEach(([k, key]) => tabs.append(el('button', { type: 'button', class: shipTab === k ? 'on' : '', onclick: () => { shipTab = k; if (k === 'wh') loadHist(); renderShips(); } }, t(key))));
+  [['ships', 'sh_tabShips'], ['wh', 'sh_tabWh'], ['goods', 'sh_tabGoods']].forEach(([k, key]) => tabs.append(el('button', { type: 'button', class: shipTab === k ? 'on' : '', onclick: () => { shipTab = k; if (k === 'wh') loadHist.soft(); renderShips(); } }, t(key))));
   $('spShipsBox').classList.toggle('hidden', shipTab !== 'ships'); $('spGoodsBox').classList.toggle('hidden', shipTab !== 'goods'); $('spWhBox').classList.toggle('hidden', shipTab !== 'wh');
   // headline numbers: what is still on the way
   const way = all.filter(s => s.st < 5), calc = new Map(all.map(s => [s.id, shCalc(s)]));
@@ -5209,7 +5280,7 @@ function shCard(s, c) {
   if (!badges.length && c.cartons) badges.push(el('span', { class: 'g' }, '✔ ' + t('sh_allPaidShort')));
   const empties = c.stageN.filter(n => !n).length;
   if (empties && s.st < 5) badges.push(el('span', null, t('sh_emptyStages', { n: empties })));
-  return el('button', { type: 'button', class: 'shcard', onclick: () => { shipSel = s.id; show('v-shipdetail', true); loadShips(); } },
+  return el('button', { type: 'button', class: 'shcard', onclick: () => { shipSel = s.id; show('v-shipdetail', true); loadShips.soft(); } },
     el('div', { class: 'tp' }, el('div', { style: 'flex:1;min-width:0' }, el('div', { class: 'nm', dir: 'auto' }, s.name),
       el('div', { class: 'sb', dir: 'auto' }, [s.wagon, s.seller].filter(Boolean).join(' · '))), shStatusPill(s)),
     shTrack(s, false),
@@ -5698,7 +5769,11 @@ function hx() {
   (d.buyLines || []).forEach(l => { if (!c.bl.has(l.b)) c.bl.set(l.b, []); c.bl.get(l.b).push(l); });
   hxCache = c; return c;
 }
-function hxTouch() { hxCache = null; try { LS.set('hist', hxData); } catch (e) { /* storage full: the data is still on screen */ } }
+let hxRaw = '', hxSaveT = 0;       // hxRaw = the last downloaded answer, to see that nothing has changed
+function hxTouch() { hxCache = null; hxRaw = ''; clearTimeout(hxSaveT); hxSaveT = setTimeout(hxSaveNow, 400); }      // the copy on the phone is big: written once, a moment after the last change
+function hxSaveNow() { if (!hxSaveT) return; clearTimeout(hxSaveT); hxSaveT = 0; LS.set('hist', hxData); }
+function spin(id, on) { const n = $(id), s = n.textContent.replace(/ ⏳$/, ''); n.textContent = on ? s + ' ⏳' : s; }      // the hourglass alone, without drawing the page again
+function hxSpin() { ['hxrInfo', 'hxbInfo', 'hxsInfo'].forEach(id => spin(id, hxLoading)); if (view === 'v-hxinv') invInfoPaint(); }
 function hxItem(name) { return hx().alias.get(String(name || '').trim().toLowerCase()) || null; }
 function hxPut(key, obj) {
   const arr = hxData[key] || (hxData[key] = []), k = key === 'items' ? 'n' : 'id', i = arr.findIndex(z => z[k] === obj[k]);
@@ -5710,20 +5785,25 @@ function hxMark(key, id, gone) {
   if (z) { z.x = gone ? 1 : 0; hxTouch(); }
 }
 function hxSync() { loadCash(); loadDebts(); }        // a record also moves the cash book and the debt pages – show them again
-async function loadHist() {
-  if (!apiUrl() || hxLoading || !hxCan()) return;
-  hxLoading = true; hxRepaint();
+const loadHist = loader(async isOld => {
+  if (!apiUrl() || !hxCan()) return false;
+  hxLoading = true; if (hxData.invoices === null) hxRepaint(); else hxSpin();
   let r; try { r = await api({ action: 'hist', code: settings.code, seller: settings.seller }); } catch (e) { r = { ok: false, error: 'offline' }; }
   hxLoading = false;
+  if (isOld()) return false;         // something was saved meanwhile – this answer may not have it yet
   if (r && r.ok) {
-    hxData = { invoices: r.invoices || [], lines: r.lines || [], buys: r.buys || [], buyLines: r.buyLines || [], items: r.items || [], app: r.app || [], moves: r.moves || [], time: r.time };
     whOld = r.moves === undefined;
-    if (!invData.t || Date.now() - invData.t > 120000) setTimeout(invLoad, 300);   // the last counts are the stock's starting point
-    hxTouch(); hxErr = '';
-  } else if (r && (r.error === 'bad_pass' || r.error === 'locked')) { passFailed(r.error); return; }
+    if (!invData.t || Date.now() - invData.t > 120000) setTimeout(invLoad.soft, 300);   // the last counts are the stock's starting point
+    const same = !!r.raw && r.raw === hxRaw && !hxErr;
+    hxErr = '';
+    if (same) { hxData.time = r.time; hxSpin(); return true; }       // nothing new: the page stays as it is
+    hxData = { invoices: r.invoices || [], lines: r.lines || [], buys: r.buys || [], buyLines: r.buyLines || [], items: r.items || [], app: r.app || [], moves: r.moves || [], time: r.time };
+    hxTouch(); hxRaw = r.raw || '';
+  } else if (r && (r.error === 'bad_pass' || r.error === 'locked')) { passFailed(r.error); return false; }
   else hxErr = r && r.error === 'unknown_action' ? 'old_script' : (r && r.error) || 'error';
   hxRepaint();
-}
+  return !!(r && r.ok);
+});
 function hxRepaint() { if (view.startsWith('v-hx')) hxPaint(view); else if (view === 'v-ships' && shipTab === 'wh') renderShips(); }
 async function hxCall(body) {
   let r; try { r = await api(Object.assign({ code: settings.code, seller: settings.seller }, body)); } catch (e) { r = { ok: false, error: 'offline' }; }
@@ -5747,8 +5827,7 @@ function hxLn(n) { return t(n === 1 ? 'hx_nLine1' : 'hx_nLines', { n }); }
 function hxSupTitle(b) { const ti = buyTitle(b); return b.sup && !ti.toLowerCase().includes(String(b.sup).toLowerCase()) ? ti + ' · ' + b.sup : ti; }
 function pageCust(name) {         // the debt page a name points to
   const n = String(name || '').trim().toLowerCase(); if (!n) return null;
-  const all = customersEff();
-  return all.find(c => String(c.name || '').trim().toLowerCase() === n) || all.find(c => String(c.nameFa || '').trim().toLowerCase() === n) || null;
+  return eff().name.get(n) || eff().nameFa.get(n) || null;
 }
 function fillCustList(id, extra) {
   const dl = $(id); dl.textContent = ''; const seen = new Set();
@@ -5756,9 +5835,9 @@ function fillCustList(id, extra) {
   (extra || []).forEach(v => { if (v && !seen.has(String(v).toLowerCase())) { seen.add(String(v).toLowerCase()); dl.append(el('option', { value: v })); } });
 }
 function hxBlock(msg) { return el('div', { class: 'msg bad' }, msg); }
-function hxMoneyRow(icon, text, amt, cls) {
+function hxMoneyRow(icon, text, amt, cls, cur) {
   return el('div', { class: 'hxmr' + (cls ? ' ' + cls : '') }, el('div', { class: 'ic' }, icon), el('div', { class: 'tx', dir: 'auto' }, text),
-    amt === null || amt === undefined ? null : el('div', { class: 'am num' }, plain(amt)));
+    amt === null || amt === undefined ? null : el('div', { class: 'am num' }, plain(amt) + (cur && cur !== '₽' ? ' $' : '')));
 }
 function hxGroupHead(box, ymd, extra) { box.append(el('div', { class: 'lg-day' }, (ymd ? dayName(ymd) + ' ' + dLong(ymd) : t('noDate')) + (extra ? ' · ' + extra : ''))); }
 
@@ -5793,7 +5872,7 @@ const RC_FILTERS = {
   all: r => !r.x, paid: r => !r.x && r.st === 'ok' && r.pay === 'paid', credit: r => !r.x && r.st === 'ok' && r.pay === 'credit', part: r => !r.x && r.st === 'ok' && r.pay === 'part',
   check: r => !r.x && recFlags(r).length > 0, void: r => !r.x && r.st !== 'ok', gone: r => !!r.x };
 
-function openRecs() { rcFilter = 'all'; rcQuery = ''; rcShown = 120; $('hxrSearch').value = ''; show('v-hxrecs', true); loadHist(); }
+function openRecs() { rcFilter = 'all'; rcQuery = ''; rcShown = 120; $('hxrSearch').value = ''; show('v-hxrecs', true); loadHist.soft(); }
 function renderRecs() {
   const all = hxData.invoices || [], live = all.filter(r => !r.x);
   let counted = 0, paidSale = 0, onCredit = 0, unrec = 0, n = 0;
@@ -6219,14 +6298,14 @@ function paintBuy() {
   box.append(el('div', { class: 'shsum' },
     el('div', null, el('div', { class: 'k' }, t('hx_total')), el('div', { class: 'v num' }, plain(num(b.tot))), el('div', { class: 's' }, b.cur === '₽' ? '₽' : 'US $')),
     el('div', null, el('div', { class: 'k' }, t('hx_paidP')), el('div', { class: 'v num' }, plain(num(b.paid))), el('div', { class: 's' }, hxLn(lines.length))),
-    el('div', null, el('div', { class: 'k' }, t('hx_weOwe')), el('div', { class: 'v num ' + (owe > 0.5 ? 'warnv' : '') }, plain(owe)), el('div', { class: 's' }, owe > 0.5 ? '⚠' : '✔'))));
+    el('div', null, el('div', { class: 'k' }, t('hx_weOwe')), el('div', { class: 'v num ' + (owe > 0.5 ? 'warnv' : '') }, plain(owe) + (b.cur === '₽' ? '' : ' $')), el('div', { class: 's' }, owe > 0.5 ? '⚠' : '✔'))));
   const mc = el('div', { class: 'card hxmoney' }, el('h2', null, t('hx_money')));
-  if (num(b.paid) > 0) mc.append(hxMoneyRow('💵', t('hx_paidTo', { s: b.sup || '?' }), num(b.paid), 'good'));
+  if (num(b.paid) > 0) mc.append(hxMoneyRow('💵', t('hx_paidTo', { s: b.sup || '?' }), num(b.paid), 'good', b.cur));
   if (b.cash && !b.x) mc.append(el('div', { class: 'hint hxsub', style: 'color:var(--good)' }, t('hx_cashDone')));
   else if (num(b.paid) > 0 && b.cur === '₽' && !b.x && b.d && isAdmin()) mc.append(el('button', { type: 'button', class: 'btn ghost', onclick: () => buyMakeCash(b) }, t('hx_cashMake')));
   if (b.how) mc.append(el('div', { class: 'hint hxsub', dir: 'auto' }, b.how));
   if (owe > 0.5) {
-    mc.append(hxMoneyRow('📒', t('hx_stillOwed', { s: b.sup || '?' }), owe, 'bad'));
+    mc.append(hxMoneyRow('📒', t('hx_stillOwed', { s: b.sup || '?' }), owe, 'bad', b.cur));
     const cu = pageCust(b.page);
     if (cu) {
       const recs = custLines(cu.id).filter(l => hasInv(l.inv) && String(l.inv) === String(b.doc) && num(l.paid) > 0);
@@ -6531,7 +6610,7 @@ function stockCalc() {
 }
 function stPill(s) { return hxPill(s === 'in' ? 'paid' : s === 'out' ? 'void' : s === 'none' ? 'void' : 'credit', t('hx_ss_' + s)); }
 const ST_FILTERS = { all: r => true, in: r => r.status === 'in', out: r => r.status === 'out', check: r => r.status === 'check' || r.status === 'nobuy', none: r => r.status === 'none' };
-function openStock() { stFilter = 'all'; stQuery = ''; $('hxsSearch').value = ''; show('v-hxstock', true); loadHist(); }
+function openStock() { stFilter = 'all'; stQuery = ''; $('hxsSearch').value = ''; show('v-hxstock', true); loadHist.soft(); }
 function renderStock() {
   const calc = stockCalc(), rows = [...calc.values()], gone = hx().items.filter(i => i.x);
   const inStock = rows.filter(r => r.status === 'in').length, value = rows.reduce((a, r) => a + r.value, 0), prob = rows.filter(r => r.status === 'check' || r.status === 'nobuy').length;
@@ -6773,16 +6852,16 @@ const INV_FILTERS = {
   all: () => true, todo: (x, s) => !s.counted, done: (x, s) => s.counted,
   diff: (x, s) => s.counted && Math.abs(s.diff) > 0.005, exp: x => invExpSoon(x.n)
 };
-function invOpen() { invFilter = 'all'; invQuery = ''; invGroup = ''; invMsg = null; $('invSearch').value = ''; show('v-hxinv', true); loadHist(); invLoad(); }
-async function invLoad() {
-  if (!apiUrl() || invLoading || !hxCan()) return;
+const invLoad = loader(async () => {
+  if (!apiUrl() || !hxCan()) return false;
   invLoading = true; invInfoPaint();
   const r = await hxCall({ action: 'stkRead' });
   invLoading = false;
   if (r && r.ok) { invData = { last: r.last || {}, exp: r.exp || {}, expOk: r.exp !== undefined, sessions: r.sessions || [], t: Date.now() }; LS.set('invData', invData); invSeed(); invMsg = invMsg && invMsg.keep ? invMsg : null; }
   else if (r && r.error) invMsg = { bad: hxErrText(r.error) };
   if (view === 'v-hxinv') renderInv(true);
-}
+  return !!(r && r.ok);
+});
 function invInfoPaint() { const i = $('invInfo'); if (i) i.textContent = t('inv_nProducts', { n: invCache.length }) + (hxData.invoices === null && !hxErr ? ' · ' + t('logLoading') : '') + (invLoading || hxLoading ? ' ⏳' : ''); }
 function invHeadPaint() {
   let counted = 0, less = 0, more = 0, val = 0;
@@ -6958,7 +7037,7 @@ function renderChk() {
     box.append(card);
   });
 }
-function openChk() { show('v-hxchk', true); loadHist(); loadDebts(); }
+function openChk() { show('v-hxchk', true); loadHist.soft(); loadDebts.soft(); }
 
 /* ===== Excel export: the .xlsx file is built on the phone (no libraries): a few XML parts in a zip without compression ===== */
 const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
@@ -7080,10 +7159,11 @@ $('modeBuys').addEventListener('click', () => setMode('buys'));
 $('modeInv').addEventListener('click', () => setMode('inv'));
 $('chkBtn').addEventListener('click', openChk);
 $('xlBtn').addEventListener('click', xlDownload);
-$('invSearch').addEventListener('input', e => { invQuery = e.target.value; renderInv(); });
+const invSearchDraw = later(() => { if (view === 'v-hxinv') renderInv(); });
+$('invSearch').addEventListener('input', e => { invQuery = e.target.value; invSearchDraw(); });
 $('invGroup').addEventListener('change', e => { invGroup = e.target.value; renderInv(); });
 $('invNew').addEventListener('click', () => openItemEdit(null, invQuery.trim()));
-$('invRefresh').addEventListener('click', () => { loadHist(); invLoad(); });
+$('invRefresh').addEventListener('click', () => { loadHist.now(); invLoad.now(); });
 $('invSaveBtn').addEventListener('click', invDoSave);
 $('invList').addEventListener('keydown', e => {
   if (e.key !== 'Enter' || !e.target.matches('input[data-inv]')) return;
@@ -7094,8 +7174,9 @@ $('hxOpenStock').addEventListener('click', openStock);
 $('hxbStock').addEventListener('click', openStock);
 // records
 $('hxrNew').addEventListener('click', () => hxOpenRecEdit(null));
-$('hxrSearch').addEventListener('input', e => { rcQuery = e.target.value; rcShown = 120; renderRecs(); });
-$('hxrRefresh').addEventListener('click', () => loadHist());
+const hxrSearchDraw = later(() => { if (view === 'v-hxrecs') renderRecs(); });
+$('hxrSearch').addEventListener('input', e => { rcQuery = e.target.value; rcShown = 120; hxrSearchDraw(); });
+$('hxrRefresh').addEventListener('click', () => loadHist.now());
 $('hxrMore').addEventListener('click', () => { rcShown += 120; renderRecs(); });
 $('hxeSave').addEventListener('click', saveRecEdit);
 $('hxeAddRow').addEventListener('click', addRecRow);
@@ -7109,8 +7190,9 @@ $('hxlSum').addEventListener('input', () => { if (lnE) lnE.sumTouched = true; pa
 $('hxlPcs').addEventListener('input', () => { if (lnE) lnE.pcsTouched = true; paintLine(); });
 // purchases
 $('hxbNew').addEventListener('click', () => openBuyEdit(null));
-$('hxbSearch').addEventListener('input', e => { bsQuery = e.target.value; bsShown = 120; renderBuys(); });
-$('hxbRefresh').addEventListener('click', () => loadHist());
+const hxbSearchDraw = later(() => { if (view === 'v-hxbuys') renderBuys(); });
+$('hxbSearch').addEventListener('input', e => { bsQuery = e.target.value; bsShown = 120; hxbSearchDraw(); });
+$('hxbRefresh').addEventListener('click', () => loadHist.now());
 $('hxbMore').addEventListener('click', () => { bsShown += 120; renderBuys(); });
 $('hxbSave').addEventListener('click', saveBuyEdit);
 $('hxbDel').addEventListener('click', () => { const b = byE && hx().buy.get(byE.id); if (b) hxDelBuy(b); });
@@ -7126,8 +7208,9 @@ $('hxmPcs').addEventListener('input', () => { if (blE) blE.pcsTouched = true; pa
 $('hxmUp').addEventListener('input', () => { if (blE) blE.upTouched = true; paintBuyLine(); });
 // inventory
 $('hxsNew').addEventListener('click', () => openItemEdit(null));
-$('hxsSearch').addEventListener('input', e => { stQuery = e.target.value; renderStock(); });
-$('hxsRefresh').addEventListener('click', () => loadHist());
+const hxsSearchDraw = later(() => { if (view === 'v-hxstock') renderStock(); });
+$('hxsSearch').addEventListener('input', e => { stQuery = e.target.value; hxsSearchDraw(); });
+$('hxsRefresh').addEventListener('click', () => loadHist.now());
 $('hxiSave').addEventListener('click', saveItem2);
 
 /* ---------- wire up ---------- */
@@ -7189,7 +7272,7 @@ $('cashInBtn').addEventListener('click', () => openCashEntry('in'));
 $('cashOutBtn').addEventListener('click', () => openCashEntry('out'));
 $('cxSave').addEventListener('click', saveCashEntry);
 $('cxAmt').addEventListener('input', paintCashEntry);
-$('cashRefresh').addEventListener('click', () => { flushOutbox(); loadCash(); });
+$('cashRefresh').addEventListener('click', () => { flushOutbox(); loadCash.now(); });
 $('cashMore').addEventListener('click', () => { cashShown += 60; renderCash(); });
 $('cashStartBtn').addEventListener('click', cashStartSave);
 $('cashCountBtn').addEventListener('click', cashCountSave);
@@ -7198,7 +7281,7 @@ $('cashNotesBtn').addEventListener('click', () => { cashNotesOpen = !cashNotesOp
 $('modeCosts').addEventListener('click', () => setMode('costs'));
 $('modeShips').addEventListener('click', () => setMode('ships'));
 $('spAdd').addEventListener('click', () => openShipEdit(null));
-$('spRefresh').addEventListener('click', () => loadShips());
+$('spRefresh').addEventListener('click', () => loadShips.now());
 $('spSearch').addEventListener('input', e => { spQuery = e.target.value; renderShips(); });
 $('spSave').addEventListener('click', saveShipEdit);
 $('spcSave').addEventListener('click', saveShipCost); $('spcDel').addEventListener('click', deleteShipCost);
@@ -7213,8 +7296,9 @@ $('coAdd').addEventListener('click', () => openCostEntry());
 $('coPrev').addEventListener('click', () => { coMonth = shiftMonth(coMonth === 'all' ? ymNow() : coMonth, -1); LS.set('coMonth', coMonth); coShown = 80; renderCosts(); });
 $('coNext').addEventListener('click', () => { coMonth = shiftMonth(coMonth === 'all' ? ymNow() : coMonth, 1); LS.set('coMonth', coMonth); coShown = 80; renderCosts(); });
 $('coMonth').addEventListener('click', () => { coMonth = coMonth === 'all' ? ymNow() : 'all'; LS.set('coMonth', coMonth); coShown = 80; renderCosts(); });
-$('coSearch').addEventListener('input', e => { coQuery = e.target.value; coShown = 80; renderCosts(); });
-$('coRefresh').addEventListener('click', () => { flushOutbox(); loadCosts(); loadCash(); });
+const coSearchDraw = later(() => { if (view === 'v-costs') renderCosts(); });
+$('coSearch').addEventListener('input', e => { coQuery = e.target.value; coShown = 80; coSearchDraw(); });
+$('coRefresh').addEventListener('click', () => { flushOutbox(); loadCosts.now(); loadCash.now(); });
 $('coMore').addEventListener('click', () => { coShown += 80; renderCosts(); });
 $('kxSave').addEventListener('click', saveCostEntry);
 ['ceAmt', 'ceDate'].forEach(id => $(id).addEventListener('input', paintCostEntry));
@@ -7229,8 +7313,9 @@ $('payCust').addEventListener('click', () => openPicker(id => {
 $('paidNow').addEventListener('input', e => { cart.pay.paidNow = e.target.value; saveCart(); });
 $('dTookBtn').addEventListener('click', () => openEntry('took', ''));
 $('dPaidBtn').addEventListener('click', () => openEntry('paid', ''));
-$('dSearch').addEventListener('input', e => { dQuery = e.target.value; renderDebts(); });
-$('dRefresh').addEventListener('click', () => { $('dSync').textContent = t('updating'); flushOutbox(); loadDebts(); });
+const dSearchDraw = later(() => { if (view === 'v-debts') renderDebts(); });
+$('dSearch').addEventListener('input', e => { dQuery = e.target.value; dSearchDraw(); });
+$('dRefresh').addEventListener('click', () => { $('dSync').textContent = t('updating'); flushOutbox(); loadDebts.now(); });
 $('dNewCust').addEventListener('click', () => openCustEdit(null, null));
 $('cShare').addEventListener('click', () => { const c = custById(curCust); if (c) shareText(statementText(c)); });
 $('eCust').addEventListener('click', () => openPicker(id => { entry.cid = id; entry.confirmDup = false; paintEntry(); }));
@@ -7242,10 +7327,11 @@ $('rDel').addEventListener('click', delRec);
 $('rCust').addEventListener('click', () => openPicker(id => { if (rec) { rec.c = id; rec.confirmDup = false; paintRec(); } }));
 $('ceDel').addEventListener('click', delCust);
 $('logBtn').addEventListener('click', openLog);
-$('logSearch').addEventListener('input', e => { logQuery = e.target.value; logShown = 150; renderLog(); });
+const logSearchDraw = later(() => { if (view === 'v-log') renderLog(); });
+$('logSearch').addEventListener('input', e => { logQuery = e.target.value; logShown = 150; logSearchDraw(); });
 $('logOrder').addEventListener('click', () => { logAsc = !logAsc; renderLog(); });
 $('logWho').addEventListener('change', e => { logWho = e.target.value; logShown = 150; renderLog(); });
-$('logRefresh').addEventListener('click', () => { loadLog(); loadDebts(); });
+$('logRefresh').addEventListener('click', () => { loadLog(); loadDebts.now(); });
 $('logMore').addEventListener('click', () => { logShown += 150; renderLog(); });
 $('pwChangeBtn').addEventListener('click', changePass);
 ['eInv', 'eAmt'].forEach(id => $(id).addEventListener('input', () => { if (entry) { if (id === 'eInv') { entry.confirmDup = false; entry.confirmNoInv = false; $('eErr').textContent = ''; $('eSave').textContent = t('save'); } updateEntryPreview(); } }));
@@ -7308,16 +7394,37 @@ function acInit(inp) {
 document.querySelectorAll('input[list]').forEach(acInit);
 
 window.addEventListener('online', flush);
-setInterval(() => { if (sales.some(s => s.status === 'pending')) flush(); }, 60000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) flush(); });
+// waiting records are sent again every minute (a debt, cash or cost record that met a busy sheet used to wait until the next tap)
+setInterval(() => { if (!document.hidden && (sales.some(s => s.status === 'pending') || outbox.some(o => !o.error || o.error === 'offline' || o.error === 'busy'))) flush(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (document.hidden) hxSaveNow(); else { flush(); refreshView(); } });
+window.addEventListener('pagehide', hxSaveNow);
+function refreshView() {          // back in the app after a while: the open list is brought up to date (never while a form is open)
+  if (!settings.seller) return;
+  const old = 120000;
+  if (view === 'v-debts' || view === 'v-customer') loadDebts.soft(old);
+  else if (view === 'v-cash') loadCash.soft(old);
+  else if (view === 'v-costs') loadCosts.soft(old);
+  else if (view === 'v-ships') loadShips.soft(old);
+  else if (/^v-hx(recs|buys|stock|chk)$/.test(view)) loadHist.soft(old);
+  else if (view === 'v-hxinv') { loadHist.soft(old); invLoad.soft(old); }
+}
 
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
+  // The app opens at once from the copy on the phone; when that copy turns out to be old, sw.js says so here.
+  let touched = false; ['pointerdown', 'keydown'].forEach(k => window.addEventListener(k, () => { touched = true; }, { once: true, capture: true }));
+  navigator.serviceWorker.addEventListener('message', e => {
+    if (!e.data || e.data.type !== 'new-version') return;
+    let once = true; try { once = !sessionStorage.getItem('ss_upd'); sessionStorage.setItem('ss_upd', '1'); } catch (err) { once = false; }
+    if (!touched && once) { hxSaveNow(); location.reload(); return; }       // just opened, nothing done yet: straight to the new version
+    if ($('updBar')) return;
+    document.body.append(el('button', { type: 'button', id: 'updBar', class: 'updbar', onclick: () => { hxSaveNow(); location.reload(); } }, t('newVersion')));
+  });
 }
 
 applyLang();
 if (!settings.seller) openSetup();
-else { show(home()); if (waitingForPass()) askPass(); loadProducts().then(r => { if (r === 'ok') { if (view === 'v-sale') renderGrid(); checkAdmin(); } }); loadDebts(); flush(); if (mode === 'costs') loadCosts(); }
+else { show(home()); if (waitingForPass()) askPass(); loadProducts().then(r => { if (r === 'ok') { if (view === 'v-sale') renderGrid(); checkAdmin(); } }); loadDebts(); loadCash(); flush(); if (mode === 'costs') loadCosts(); }
 </script>
 </body>
 </html>
